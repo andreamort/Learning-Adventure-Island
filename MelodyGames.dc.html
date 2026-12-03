@@ -1,0 +1,819 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Melody games</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;family=Nunito:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FCE3E3}
+a{color:#1E3A5F}a:hover{color:#E8665A}
+button{font:inherit}
+button:focus-visible,a:focus-visible{outline:3px solid #1E3A5F;outline-offset:2px}
+.pop{animation:pop .5s ease-out}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+.pn-room{background:url(./assets/82e1eb5cb53328b1f498adf6466fad0a.jpg) center/cover}
+.sp-room{background:url(./assets/9fa35861f2007bf03d2294d238c16cde.jpg) center/cover}
+.glowpulse{animation:gp 1s ease-in-out infinite}
+@keyframes gp{0%,100%{box-shadow:0 0 0 4px rgba(255,214,107,.95),0 0 18px 6px rgba(255,214,107,.75)}50%{box-shadow:0 0 0 7px rgba(255,214,107,.6),0 0 26px 10px rgba(255,214,107,.45)}}
+@media (prefers-reduced-motion:reduce){.pop,.glowpulse{animation:none}}
+</style>
+</helmet>
+<div style="min-height: 100vh; box-sizing: border-box; font-family: Nunito, system-ui, sans-serif; color: #1E3A5F; background: #FCE3E3; padding: 14px max(3vw, 12px) 32px">
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding-right: 100px; margin-bottom: 14px">
+<a href="MelodyTown.dc.html" style="display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 999px; background: #FFFFFF; text-decoration: none; font-weight: 700; box-shadow: 0 4px 12px rgba(120,40,70,.15)"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="#1E3A5F" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>{{t.back}}</a>
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(28px, 3.4vw, 44px); color: #FFFFFF; text-shadow: 0 3px 0 #D9675A, 0 8px 18px rgba(120,40,70,.25)">{{t.title}}</div>
+<div style="display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; border-radius: 999px; background: #FFFFFF; font-weight: 800; box-shadow: 0 4px 12px rgba(120,40,70,.15)" aria-label="{{starsAria}}"><svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5l1.9 4 4.4.5-3.3 3 .9 4.3L8 11.2l-3.9 2.1.9-4.3-3.3-3 4.4-.5z" fill="#F2B632"></path></svg>{{stars}}</div>
+</div>
+
+<nav aria-label="{{t.pick}}" style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px">
+<sc-for list="{{tabs}}" as="tb" hint-placeholder-count="5">
+<button onClick="{{tb.pick}}" aria-pressed="{{tb.on}}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 8px 16px; border-radius: 999px; border: 3px solid {{tb.ring}}; background: {{tb.bg}}; color: #1E3A5F; cursor: pointer; font-weight: 800; font-size: 15px"><span style="width: 14px; height: 14px; border-radius: 50%; background: {{tb.dot}}"></span>{{tb.name}}</button>
+</sc-for>
+</nav>
+
+<main style="background: #FFFFFF; border-radius: 28px; padding: clamp(16px, 3vw, 32px); box-shadow: 0 10px 30px rgba(120,40,70,.12); max-width: 1180px; margin: 0 auto">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 16px">
+<div style="flex: 1 1 320px; min-width: 0">
+<div style="font-size: 14px; font-weight: 800; color: {{cur.ink}}">{{cur.place}}</div>
+<h1 style="margin: 2px 0 6px; font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(28px, 3vw, 38px)">{{cur.game}}</h1>
+<p style="margin: 0; font-size: 17px; max-width: 640px">{{cur.learn}}</p>
+</div>
+<div role="status" class="{{msgClass}}" style="flex: 0 1 360px; padding: 14px 18px; border-radius: 20px; background: {{msgBg}}; font-weight: 800; font-size: 17px; display: flex; gap: 10px; align-items: center"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true" style="flex: none"><circle cx="15" cy="15" r="15" fill="#FFFFFF"></circle><ellipse cx="11.5" cy="20" rx="5" ry="3.8" transform="rotate(-20 11.5 20)" fill="#EE8A45"></ellipse><rect x="15.4" y="6" width="2.4" height="14" rx="1.2" fill="#EE8A45"></rect></svg><span>{{msg}}</span></div>
+</div>
+
+<sc-if value="{{isPiano}}" hint-placeholder-val="{{ true }}">
+<div class="pn-room" style="border-radius: 24px; padding: clamp(10px, 2vw, 22px)">
+
+<sc-if value="{{pn.hubOn}}" hint-placeholder-val="{{ true }}">
+<div style="background: rgba(255,255,255,.93); border-radius: 22px; padding: 18px">
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 24px; margin-bottom: 12px">{{pn.hubTitle}}</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px">
+<sc-for list="{{pn.cards}}" as="c" hint-placeholder-count="4">
+<button onClick="{{c.pick}}" style="position: relative; min-height: 120px; padding: 16px; border-radius: 20px; border: 3px solid {{c.ring}}; background: #FFFFFF; cursor: pointer; text-align: left; color: #1E3A5F; display: flex; flex-direction: column; gap: 6px; box-shadow: 0 5px 0 {{c.ring}}">
+<span style="width: 40px; height: 40px; border-radius: 12px; background: {{c.col}}; display: flex; align-items: center; justify-content: center; color: #FFFFFF; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 20px">{{c.badge}}</span>
+<span style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 20px">{{c.name}}</span>
+<span style="font-size: 14px; font-weight: 700; color: #4A5A78">{{c.sub}}</span>
+<sc-if value="{{c.done}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; top: 10px; right: 12px; font-weight: 800; color: #B4561C">★</span></sc-if>
+</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{pn.lessonOn}}" hint-placeholder-val="{{ false }}">
+<div>
+<div style="background: #FFFDF7; border-radius: 22px; padding: 10px 14px 6px; box-shadow: 0 6px 18px rgba(30,58,95,.15)">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px">
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 20px">{{pn.cap}}</div>
+<div style="display: flex; gap: 8px">
+<button onClick="{{pn.toggleLabels}}" aria-pressed="{{pn.labelsOn}}" style="min-height: 44px; padding: 8px 14px; border-radius: 999px; border: 2px solid #D8CDEB; background: {{pn.labelsBg}}; font-weight: 800; color: #3C2A6B; cursor: pointer">ABC</button>
+<button onClick="{{pn.toHub}}" style="min-height: 44px; padding: 8px 14px; border-radius: 999px; border: 0; background: #EEE7FB; font-weight: 800; color: #3C2A6B; cursor: pointer">{{t.lessons}}</button>
+</div>
+</div>
+<div style="position: relative; height: 210px; margin-top: 4px; overflow: hidden" aria-hidden="true">
+<sc-for list="{{pn.lines}}" as="ln" hint-placeholder-count="5"><div style="position: absolute; left: 1.5%; right: 1%; top: {{ln.top}}; height: 2px; background: #4A3F5C"></div></sc-for>
+<svg viewBox="0 0 80 200" style="position: absolute; left: 0.6%; top: 14%; height: 72%" aria-hidden="true"><path d="M434 2Q464 -103 464 -170Q464 -223 427.0 -257.0Q390 -291 337 -291Q287 -291 250.0 -261.5Q213 -232 213 -190Q213 -160 233.5 -133.5Q254 -107 283.5 -107.0Q313 -107 331.5 -128.5Q350 -150 350 -178Q350 -240 280 -240Q298 -268 338 -268Q353 -268 368.5 -263.5Q384 -259 401.0 -248.0Q418 -237 428.5 -213.5Q439 -190 439 -157Q439 -136 411 -6Q389 -12 356 -12Q259 -12 189.5 60.0Q120 132 120 232Q120 267 131.5 303.0Q143 339 157.5 366.5Q172 394 200.5 428.5Q229 463 248.5 483.5Q268 504 303 539Q280 621 280 689Q280 779 313.0 839.5Q346 900 379 900Q389 900 401.5 887.0Q414 874 426.0 851.0Q438 828 446.5 790.5Q455 753 455 710Q455 551 342 447L368 329Q384 332 397 332Q458 332 500.0 282.5Q542 233 542 162Q542 44 434 2ZM426 746Q426 801 394 801Q358 801 333.0 748.0Q308 695 308 630Q308 588 321 557Q359 580 392.5 639.5Q426 699 426 746ZM498 128Q498 183 466.0 216.0Q434 249 383 249L428 23Q498 52 498 128ZM407 17 361 247Q334 241 311.5 214.0Q289 187 289 158Q289 143 295.0 128.5Q301 114 309.5 104.0Q318 94 327.0 86.0Q336 78 342.0 74.5Q348 71 348 71L340 66Q307 75 277.5 106.0Q248 137 248 184Q248 231 277.5 270.5Q307 310 343 323L325 430Q168 299 168 177Q168 104 223.0 55.0Q278 6 348 6Q365 6 407 17Z" transform="translate(-2 158) scale(0.15 -0.15)" fill="#4A3F5C"></path></svg>
+<sc-for list="{{pn.notes}}" as="n" hint-placeholder-count="0">
+<div style="position: absolute; left: {{n.left}}; top: 0; bottom: 0; width: 0; opacity: {{n.op}}">
+<sc-for list="{{n.ledgers}}" as="lg" hint-placeholder-count="0"><div style="position: absolute; left: -20px; width: 40px; height: 2px; top: {{lg.top}}; background: #4A3F5C"></div></sc-for>
+<div style="position: absolute; left: -13px; top: {{n.headTop}}; width: 26px; height: 19px; margin-top: -9.5px; border-radius: 50%; box-sizing: border-box; background: {{n.fill}}; border: 3.5px solid {{n.col}}; transform: rotate(-22deg); box-shadow: {{n.glow}}"></div>
+<div style="position: absolute; left: {{n.stemLeft}}; top: {{n.stemTop}}; width: 3px; height: {{n.stemH}}; background: {{n.col}}"></div>
+<div style="position: absolute; left: {{n.flagLeft}}; top: {{n.flagTop}}; width: {{n.flagW}}; height: 4px; border-radius: 3px; background: {{n.col}}; transform: rotate(35deg)"></div>
+<div style="position: absolute; left: 16px; top: {{n.headTop}}; margin-top: -4px; width: {{n.dotW}}; height: {{n.dotW}}; border-radius: 50%; background: {{n.col}}"></div>
+<div style="position: absolute; left: -38px; top: {{n.headTop}}; margin-top: -16px; font-size: 24px; font-weight: 800; color: {{n.col}}">{{n.acc}}</div>
+<div style="position: absolute; left: -30px; width: 60px; text-align: center; bottom: 0; font-weight: 800; font-size: 16px; color: {{n.col}}">{{n.label}}</div>
+<div style="position: absolute; left: -30px; width: 60px; text-align: center; top: 2px; font-weight: 800; font-size: 15px; color: #6A7FA0">{{n.finger}}</div>
+</div>
+</sc-for>
+</div>
+</div>
+
+<sc-if value="{{pn.pickerOn}}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: 12px; background: rgba(255,255,255,.94); border-radius: 22px; padding: 16px">
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 22px; margin-bottom: 10px">{{t.pickSong}}</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<sc-for list="{{pn.songs}}" as="sg" hint-placeholder-count="5"><button onClick="{{sg.pick}}" style="min-height: 52px; padding: 10px 18px; border-radius: 16px; border: 3px solid #D8CDEB; background: #FFFFFF; font-weight: 800; font-size: 16px; color: #3C2A6B; cursor: pointer">{{sg.name}}</button></sc-for>
+</div>
+</div>
+</sc-if>
+
+<div style="margin-top: 14px; background: #2B1E2E; border-radius: 22px 22px 16px 16px; padding: 22px 12px 12px; box-shadow: 0 12px 24px rgba(30,20,40,.35)">
+<div style="position: relative; height: clamp(170px, 24vw, 240px); touch-action: none; user-select: none">
+<div style="display: flex; height: 100%; gap: 3px">
+<sc-for list="{{pn.whites}}" as="k" hint-placeholder-count="21">
+<button onPointerDown="{{k.press}}" onClick="{{k.key}}" aria-label="{{k.aria}}" class="{{k.cls}}" style="flex: 1; min-width: 0; border: 0; border-radius: 0 0 10px 10px; background: {{k.bg}}; box-shadow: inset 0 -12px 0 {{k.band}}; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 2px; padding: 0 0 16px; font-weight: 800; font-size: clamp(11px, 1.3vw, 16px); color: #1E3A5F; position: relative">
+<sc-if value="{{k.mid}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; top: 46%; width: 10px; height: 10px; border-radius: 50%; background: #FF4D5E"></span></sc-if>
+<span>{{k.label}}</span>
+</button>
+</sc-for>
+</div>
+<sc-for list="{{pn.blacks}}" as="k" hint-placeholder-count="15">
+<button onPointerDown="{{k.press}}" onClick="{{k.key}}" aria-label="{{k.aria}}" class="{{k.cls}}" style="position: absolute; top: 0; left: {{k.left}}; width: {{k.width}}; height: 60%; border: 0; border-radius: 0 0 8px 8px; background: {{k.bg}}; box-shadow: inset 0 -8px 0 {{k.band}}; cursor: pointer; color: #FFFFFF; font-weight: 800; font-size: 11px; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 10px">{{k.label}}</button>
+</sc-for>
+</div>
+</div>
+<p style="margin: 10px 4px 0; font-size: 15px; font-weight: 700; color: #1E3A5F; background: rgba(255,255,255,.88); border-radius: 14px; padding: 8px 12px">{{t.pnKeysTip}}</p>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{isSopilka}}" hint-placeholder-val="{{ false }}">
+<div class="sp-room" style="border-radius: 24px; padding: clamp(10px, 2vw, 22px)">
+<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: stretch">
+<div style="flex: 0 1 300px; background: rgba(255,255,255,.95); border-radius: 22px; padding: 12px 16px; display: flex; gap: 12px; align-items: center; border: 4px solid {{sp.col}}">
+<div style="position: relative; width: 130px; height: 84px; flex: none" aria-hidden="true">
+<sc-for list="{{sp.lines}}" as="ln" hint-placeholder-count="5"><div style="position: absolute; left: 0; right: 0; top: {{ln.top}}; height: 2px; background: #4A3F5C"></div></sc-for>
+<sc-if value="{{sp.hasNote}}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; left: 70px; top: {{sp.ledgerTop}}; width: 28px; height: 2px; background: {{sp.ledgerCol}}"></div>
+<div style="position: absolute; left: 74px; top: {{sp.noteTop}}; width: 20px; height: 14px; margin-top: -7px; border-radius: 50%; background: {{sp.col}}; transform: rotate(-20deg)"></div>
+<div style="position: absolute; left: 92px; top: {{sp.noteTop}}; margin-top: -32px; width: 2.5px; height: 32px; background: {{sp.col}}"></div>
+<div style="position: absolute; left: 54px; top: {{sp.noteTop}}; margin-top: -15px; font-size: 20px; font-weight: 800; color: {{sp.col}}">{{sp.sharp}}</div>
+</sc-if>
+</div>
+<div>
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 30px; color: {{sp.col}}; line-height: 1">{{sp.ua}}</div>
+<div style="font-weight: 800; color: #4A5A78">{{sp.lat}}</div>
+<div style="font-weight: 700; font-size: 14px; margin-top: 4px">{{sp.count}}</div>
+</div>
+</div>
+<sc-if value="{{sp.songOn}}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1 1 300px; background: rgba(255,255,255,.95); border-radius: 22px; padding: 12px 14px">
+<div style="font-weight: 800; color: #6A7FA0; font-size: 14px; margin-bottom: 8px">{{t.spSongName}}</div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<sc-for list="{{sp.song}}" as="sn" hint-placeholder-count="7"><div style="min-width: 54px; padding: 10px 8px; border-radius: 14px; text-align: center; font-weight: 800; background: {{sn.bg}}; color: {{sn.ink}}; border: 3px solid {{sn.ring}}">{{sn.name}}</div></sc-for>
+</div>
+</div>
+</sc-if>
+</div>
+
+<div style="margin-top: 14px; background: rgba(255,255,255,.9); border-radius: 22px; padding: 18px 14px 14px">
+<div style="display: flex; justify-content: space-between; font-weight: 800; font-size: 13px; color: #6A7FA0; padding: 0 30% 4px 44%"><span>{{t.leftHand}}</span><span>{{t.rightHand}}</span></div>
+<div style="position: relative; width: 100%; max-width: 1000px; margin: 0 auto; aspect-ratio: 1304 / 115">
+<img src="./assets/8fea463a6f3824412632008b60361dd8.webp" alt="{{t.spAlt}}" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block">
+<sc-for list="{{sp.holes}}" as="h" hint-placeholder-count="8">
+<button onClick="{{h.toggle}}" aria-pressed="{{h.on}}" aria-label="{{h.aria}}" class="{{h.cls}}" style="position: absolute; left: {{h.left}}; top: 50%; width: {{h.size}}; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; border: 3px solid {{h.ring}}; background: {{h.bg}}; cursor: pointer; padding: 0; display: flex; align-items: center; justify-content: center; color: {{h.ink}}; font-weight: 800; font-size: clamp(9px, 1.1vw, 13px)">{{h.num}}</button>
+</sc-for>
+</div>
+<div style="position: relative; width: 100%; max-width: 1000px; margin: 8px auto 0; height: 74px">
+<div style="position: absolute; left: 62%; top: 4px; transform: translateX(-50%); font-weight: 800; font-size: 13px; color: #6A7FA0">{{t.backHoles}}</div>
+<sc-for list="{{sp.thumbs}}" as="th" hint-placeholder-count="2">
+<button onClick="{{th.toggle}}" aria-pressed="{{th.on}}" class="{{th.cls}}" style="position: absolute; left: {{th.left}}; top: 24px; transform: translateX(-50%); min-height: 46px; padding: 6px 14px; border-radius: 999px; border: 3px solid {{th.ring}}; background: {{th.bg}}; color: {{th.ink}}; font-weight: 800; cursor: pointer; white-space: nowrap">{{th.name}}</button>
+</sc-for>
+</div>
+</div>
+
+<sc-if value="{{sp.quizOn}}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: 12px; background: #FFFFFF; border-radius: 22px; padding: 16px">
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 22px; margin-bottom: 10px">{{t.spQuiz}}</div>
+<div style="display: flex; gap: 12px; flex-wrap: wrap">
+<sc-for list="{{sp.quiz}}" as="q" hint-placeholder-count="2">
+<button onClick="{{q.pick}}" style="min-height: 64px; padding: 10px 16px; border-radius: 18px; border: 3px solid {{q.ring}}; background: #FFFFFF; cursor: pointer; display: flex; align-items: center; gap: 10px; font-weight: 800; color: #1E3A5F">
+<span style="display: flex; gap: 4px"><sc-for list="{{q.dots}}" as="d" hint-placeholder-count="8"><span style="width: 14px; height: 14px; border-radius: 50%; border: 2px solid #9A6234; background: {{d.bg}}"></span></sc-for></span>{{q.label}}</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px">
+<button onClick="{{sp.blow}}" class="{{sp.blowCls}}" style="flex: 1 1 260px; min-height: 72px; border-radius: 999px; border: 0; background: #C0392B; color: #FFFFFF; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 26px; cursor: pointer; box-shadow: 0 6px 0 #7D2016">{{t.blow}}</button>
+<button onClick="{{sp.restart}}" style="flex: 0 1 200px; min-height: 72px; border-radius: 999px; border: 0; background: #FFD66B; color: #5A4300; font-weight: 800; cursor: pointer">{{t.spRestart}}</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isFlute}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch; justify-content: center">
+<div aria-hidden="true" style="flex: 1 1 360px; max-width: 520px; height: 300px; border-radius: 24px; background: #DDEFFB; position: relative; overflow: hidden">
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 40px; background: #93C463"></div>
+<div style="position: absolute; left: 50%; bottom: {{fl.kiteY}}; transform: translateX(-50%) rotate(-8deg); width: 0; height: 0">
+<div style="position: absolute; left: -34px; top: -46px; width: 68px; height: 68px; transform: rotate(45deg); background: #8E9BE0; border-radius: 6px; box-shadow: inset 0 0 0 6px #F8E6CC"></div>
+</div>
+<div style="position: absolute; left: 50%; bottom: 40px; width: 3px; height: {{fl.stringH}}; background: #6A7FA0"></div>
+</div>
+<div style="flex: 0 1 360px; display: flex; flex-direction: column; gap: 12px">
+<div style="font-weight: 800; color: #6A7FA0; font-size: 14px">{{t.holdFor}}</div>
+<div style="display: flex; align-items: center; gap: 14px; padding: 14px 18px; border-radius: 20px; background: #F2F4FF">
+<svg width="40" height="56" viewBox="0 0 40 56" aria-hidden="true"><ellipse cx="14" cy="44" rx="11" ry="8" transform="rotate(-20 14 44)" fill="{{fl.headFill}}" stroke="#1E3A5F" stroke-width="3.5"></ellipse><sc-if value="{{fl.stem}}" hint-placeholder-val="{{ true }}"><rect x="23" y="4" width="3.5" height="40" fill="#1E3A5F"></rect></sc-if></svg>
+<div><div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 22px">{{fl.cardName}}</div><div style="font-weight: 700">{{fl.cardBeats}}</div></div>
+</div>
+<div style="display: flex; gap: 8px" aria-label="{{fl.beatsAria}}">
+<sc-for list="{{fl.dots}}" as="d" hint-placeholder-count="4"><div style="flex: 1; height: 18px; border-radius: 9px; background: {{d.bg}}"></div></sc-for>
+</div>
+<button onPointerDown="{{fl.start}}" onPointerUp="{{fl.stop}}" onPointerLeave="{{fl.stop}}" onPointerCancel="{{fl.stop}}" onKeyDown="{{fl.keyStart}}" onKeyUp="{{fl.stop}}" style="min-height: 72px; border-radius: 999px; border: 0; background: #8E9BE0; color: #FFFFFF; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 24px; cursor: pointer; box-shadow: 0 6px 0 #6A76BD; touch-action: none">{{t.holdBlow}}</button>
+<button onClick="{{fl.next}}" style="min-height: 46px; border-radius: 999px; border: 0; background: #FFD66B; color: #5A4300; font-weight: 800; cursor: pointer">{{t.nextNote}}</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isComposer}}" hint-placeholder-val="{{ false }}">
+<div>
+<div style="overflow-x: auto; padding-bottom: 6px">
+<div style="display: grid; grid-template-columns: 70px repeat(8, minmax(52px, 1fr)); gap: 6px; min-width: 560px">
+<sc-for list="{{comp.rows}}" as="r" hint-placeholder-count="5">
+<div style="display: flex; align-items: center; justify-content: flex-end; padding-right: 8px; font-weight: 800; color: {{r.ink}}">{{r.name}}</div>
+<sc-for list="{{r.cells}}" as="c" hint-placeholder-count="8">
+<button onClick="{{c.toggle}}" aria-pressed="{{c.on}}" aria-label="{{c.label}}" style="height: 52px; border-radius: 14px; border: 0; background: {{c.bg}}; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 -3px 0 {{c.edge}}"><span style="width: 24px; height: 18px; border-radius: 50%; background: {{c.dot}}; transform: rotate(-20deg)"></span></button>
+</sc-for>
+</sc-for>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px">
+<button onClick="{{comp.play}}" style="min-height: 50px; padding: 10px 22px; border-radius: 999px; border: 0; background: #FF8A7A; color: #FFFFFF; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 20px; cursor: pointer; box-shadow: 0 5px 0 #D9675A">{{comp.playLabel}}</button>
+<button onClick="{{comp.repeat}}" style="min-height: 50px; padding: 10px 18px; border-radius: 999px; border: 0; background: #EEE7FB; color: #3C2A6B; font-weight: 800; cursor: pointer">{{t.repeat}}</button>
+<button onClick="{{comp.clear}}" style="min-height: 50px; padding: 10px 18px; border-radius: 999px; border: 0; background: #EEF0F6; color: #1E3A5F; font-weight: 800; cursor: pointer">{{t.clear}}</button>
+</div>
+<p style="margin: 12px 0 0; font-size: 16px">{{t.compTip}}</p>
+</div>
+</sc-if>
+
+<sc-if value="{{isConcert}}" hint-placeholder-val="{{ false }}">
+<div>
+<div style="display: flex; flex-wrap: wrap; gap: 22px; align-items: flex-start">
+<div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 14px">
+<div>
+<div style="font-weight: 800; color: #6A7FA0; font-size: 14px; margin-bottom: 6px">{{t.tempo}}</div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<sc-for list="{{con.tempos}}" as="o" hint-placeholder-count="3"><button onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="min-height: 48px; padding: 8px 16px; border-radius: 999px; border: 3px solid {{o.ring}}; background: #FFFFFF; font-weight: 800; color: #1E3A5F; cursor: pointer">{{o.name}}</button></sc-for>
+</div>
+</div>
+<div>
+<div style="font-weight: 800; color: #6A7FA0; font-size: 14px; margin-bottom: 6px">{{t.volume}}</div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<sc-for list="{{con.vols}}" as="o" hint-placeholder-count="2"><button onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="min-height: 48px; padding: 8px 16px; border-radius: 999px; border: 3px solid {{o.ring}}; background: #FFFFFF; font-weight: 800; color: #1E3A5F; cursor: pointer">{{o.name}}</button></sc-for>
+</div>
+</div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<button onClick="{{con.toggle}}" style="min-height: 56px; padding: 10px 24px; border-radius: 999px; border: 0; background: #FF8A7A; color: #FFFFFF; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 21px; cursor: pointer; box-shadow: 0 5px 0 #D9675A">{{con.playLabel}}</button>
+<button onClick="{{con.newMission}}" style="min-height: 56px; padding: 10px 18px; border-radius: 999px; border: 0; background: #FFD66B; color: #5A4300; font-weight: 800; cursor: pointer">{{t.newMission}}</button>
+</div>
+</div>
+<div style="flex: 1 1 360px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{con.families}}" as="f" hint-placeholder-count="4">
+<button onClick="{{f.toggle}}" aria-pressed="{{f.on}}" style="min-height: 92px; padding: 12px; border-radius: 20px; border: 3px solid {{f.ring}}; background: {{f.bg}}; cursor: pointer; text-align: left; color: #1E3A5F">
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 20px">{{f.name}}</div>
+<div style="font-size: 14px; font-weight: 700">{{f.who}}</div>
+</button>
+</sc-for>
+</div>
+</div>
+<div aria-hidden="true" style="display: flex; justify-content: center; gap: 10px; margin-top: 18px">
+<sc-for list="{{con.beats}}" as="b" hint-placeholder-count="4"><div style="width: 22px; height: 22px; border-radius: 50%; background: {{b.bg}}"></div></sc-for>
+</div>
+</div>
+</sc-if>
+</main>
+<div style="position: fixed; right: 14px; top: 12px; width: 84px; height: 110px; z-index: 40; pointer-events: none"><dc-import name="PlaytimeSun"></dc-import></div>
+</div>
+</x-dc>
+
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":900}}'>
+class Component extends DCLogic {
+  /*LAI_I18N*/ L() { try { return window.localStorage.getItem('lai_lang') === 'uk' ? 'uk' : 'en'; } catch (e) { return 'en'; } }
+  VOUK() { return null; }
+  i18nInit() {
+    if (!this.i18nL) { this.i18nL = (e) => { if (!e || e.key === 'lai_lang') this.i18nApply(); }; try { window.addEventListener('storage', this.i18nL); } catch (e) {} }
+    if (this.L() === 'uk') this.i18nStart();
+  }
+  i18nApply() {
+    try { if (this.voStop) this.voStop(); } catch (e) {} this.voP = null;
+    if (this.L() === 'uk') this.i18nStart(); else this.i18nStop();
+    try { this.setState({}); } catch (e) { try { this.forceUpdate(); } catch (e2) {} }
+  }
+  i18nStart() {
+    if (this.i18nOn) return; this.i18nOn = true; this.i18nOrig = new Map();
+    try { document.documentElement.lang = 'uk'; if (!this.i18nSt) { const st = document.createElement('style'); st.textContent = '[style*="Fredoka"]{font-family:Fredoka,Nunito,system-ui,sans-serif!important}'; this.i18nSt = st; } document.head.appendChild(this.i18nSt); } catch (e) {}
+    const go = (D) => {
+      if (this.dead || !this.i18nOn) return; this.i18nD = D;
+      this.i18nWalk(document.body);
+      try { if (this.i18nMO) this.i18nMO.disconnect(); this.i18nMO = new MutationObserver((ms) => { if (!this.i18nOn) return; ms.forEach((m) => { if (m.type === 'characterData') this.i18nNode(m.target); else if (m.type === 'attributes') this.i18nAttr(m.target); else m.addedNodes.forEach((n) => this.i18nWalk(n)); }); }); this.i18nMO.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['aria-label', 'placeholder', 'alt', 'title', 'src'] }); } catch (e) {}
+    };
+    if (this.i18nD) { go(this.i18nD); return; }
+    fetch('./assets/546670153a06698ca37956119e5e25ad.json').then((r) => r.json()).then((D) => { D.rx = D.r.map((p) => [new RegExp(p[0]), p[1]]); go(D); }).catch(() => {});
+  }
+  i18nStop() {
+    if (!this.i18nOn) return; this.i18nOn = false;
+    try { if (this.i18nMO) this.i18nMO.disconnect(); } catch (e) {} this.i18nMO = null;
+    try { (this.i18nOrig || new Map()).forEach((v, n) => { try { if (n.nodeType === 3) { if (n.nodeValue === v.uk) n.nodeValue = v.en; } else Object.keys(v).forEach((a) => { if (n.getAttribute(a) === v[a].uk) n.setAttribute(a, v[a].en); }); } catch (e) {} }); } catch (e) {}
+    this.i18nOrig = new Map();
+    try { document.documentElement.lang = 'en'; if (this.i18nSt && this.i18nSt.parentNode) this.i18nSt.parentNode.removeChild(this.i18nSt); } catch (e) {}
+  }
+  i18nTx(s) {
+    const D = this.i18nD; if (!D || typeof s !== 'string') return null; const t = s.trim(); if (!t || !/[A-Za-z]/.test(t)) return null;
+    if (Object.prototype.hasOwnProperty.call(D.x, t)) return s.replace(t, D.x[t]);
+    for (const [re, tpl] of D.rx) { const m = t.match(re); if (m) { const out = tpl.replace(/\{(\d)\}/g, (_, i) => { const v = this.i18nTx(m[i] || ''); return v ? v.trim() : (m[i] || ''); }).replace(/\$(\d)/g, (_, i) => m[i] || ''); return s.replace(t, out); } }
+    let out = t, hit = false; for (const [en, uk] of D.f) { if (out.indexOf(en) >= 0) { out = out.split(en).join(uk); hit = true; } }
+    return hit ? s.replace(t, out) : null;
+  }
+  i18nNode(n) { if (!this.i18nOn || !n || n.nodeType !== 3) return; const p = n.parentNode; if (p && /^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)) return; const o = n.nodeValue; const v = this.i18nTx(o); if (v !== null && v !== o) { this.i18nOrig.set(n, { en: o, uk: v }); n.nodeValue = v; } }
+  i18nAttr(el) { if (!this.i18nOn || !el || el.nodeType !== 1) return; ['aria-label', 'placeholder', 'alt', 'title'].forEach((a) => { const o = el.getAttribute && el.getAttribute(a); if (o) { const v = this.i18nTx(o); if (v !== null && v !== o) { const r = this.i18nOrig.get(el) || {}; r[a] = { en: o, uk: v }; this.i18nOrig.set(el, r); el.setAttribute(a, v); } } }); if (el.nodeName === 'IMG' && this.i18nD && this.i18nD.img) { const o = el.getAttribute('src'); const m = o && o.match(/[0-9a-f]{32}/); if (m && this.i18nD.img[m[0]]) { const v = o.replace(m[0], this.i18nD.img[m[0]]); const r = this.i18nOrig.get(el) || {}; r.src = { en: o, uk: v }; this.i18nOrig.set(el, r); el.setAttribute('src', v); } } }
+  i18nWalk(root) {
+    if (!root) return; if (root.nodeType === 3) { this.i18nNode(root); return; } if (root.nodeType !== 1) return;
+    this.i18nAttr(root); const w = document.createTreeWalker(root, 5); let n = w.nextNode(); while (n) { if (n.nodeType === 3) this.i18nNode(n); else this.i18nAttr(n); n = w.nextNode(); }
+  }
+  constructor(props) {
+    super(props);
+    let g = 'piano_hall'; try { const s = window.localStorage.getItem('ml_game'); if (s && this.GAMES().indexOf(s) >= 0) g = s; } catch (e) {}
+    const narrow = (typeof window !== 'undefined') && (window.innerWidth < 760 || window.innerHeight > window.innerWidth);
+    this.state = { game: g, stars: 0, msg: null, cheer: 0, narrow,
+      pn: { view: 'hub', cap: '', notes: [], glow: {}, labels: true, groups: false, done: [], picker: false, down: null },
+      sp: { cover: [0, 0, 0, 0, 0, 0, 0, 0], th: [0, 0], target: null, phase: 'thumbs', wantThumbs: true, song: [], si: -1, hi: -1, quiz: null, quizBad: null, blowNo: false, playing: false },
+      fCard: 1, fHold: 0, fOn: false, fBeat: -1, fDone: null,
+      cNotes: [0, 2, 4, 2, 0, 2, 4, 0], cStep: -1,
+      kTempo: 1, kLoud: 1, kFam: { strings: true, wood: true, brass: false, perc: true }, kOn: false, kBeat: -1, kMission: 0 };
+    this.timers = []; this.run = 0;
+  }
+  GAMES() { return ['piano_hall', 'sopilka_lighthouse', 'flute_tower', 'composer_lab', 'concert_hall']; }
+  TXT(uk) { return uk ? {
+    title: 'Ігри острова Мелодія', back: 'До платівки', pick: 'Обери гру', stars: 'зірочок',
+    names: { piano_hall: ['Фортепіанна зала', 'Уроки фортепіано', 'Справжня клавіатура й звук рояля: знайди клавіші, читай ноти на нотному стані та грай справжні пісні.', '#EE8A45', '#B4561C'],
+      sopilka_lighthouse: ['Маяк-сопілка', 'Уроки сопілки', 'Справжня сопілка: великі пальці на задніх отворах, закривай отвори згори вниз і зіграй пісеньку.', '#C0392B', '#7D2016'],
+      flute_tower: ['Вежа-флейта', 'Повітряний змій', 'Довгі й короткі ноти: тримай звук стільки долей, скільки показує нота.', '#8E9BE0', '#4B57A8'],
+      composer_lab: ['Лабораторія композитора', 'Майстер пісень', 'Склади мелодію з восьми нот. Повтори візерунок і закінчи на «домашній» ноті До.', '#8E6FD8', '#5A3FA8'],
+      concert_hall: ['Концертна зала', 'Маленький диригент', 'Ти диригент! Обирай темп, гучність і родини інструментів.', '#E9805A', '#A24A2A'] },
+    notes: ['До', 'Ре', 'Мі', 'Фа', 'Соль', 'Ля', 'Сі'],
+    lessons: '☰ Уроки', pickSong: 'Обери пісню', pnHub: 'Обери урок',
+    pnCards: [['keys', 'Знайди клавіші', 'Чорні клавіші, середнє До, До Ре Мі Фа Соль Ля Сі'], ['read', 'Читай ноти', 'Ноти на нотному стані'], ['songs', 'Пісні', 'Читай і грай справжні пісні'], ['free', 'Вільна гра', 'Бачиш кожну ноту, яку граєш']],
+    pnKeysTip: 'Можна грати й на клавіатурі комп’ютера: A W S E D F T G Y H U J K.',
+    pn_hi: 'Привіт! Готовий музикувати? Обери урок.', pn_keys: 'Чорні клавіші живуть групами: по дві й по три!', pn_middlec: 'Це середнє До. Постав туди великий палець!',
+    pn_find: { c: 'Знайди До: одразу перед двома чорними клавішами.', d: 'Знайди Ре: між двома чорними клавішами.', e: 'Знайди Мі: одразу після двох чорних клавіш.', f: 'Знайди Фа: одразу перед трьома чорними клавішами.', g: 'Знайди Соль!', a: 'Знайди Ля!', b: 'Знайди Сі: одразу після трьох чорних клавіш.' },
+    pn_found: 'Знайшов!', pn_try: 'Майже! Спробуй ще раз.', pn_help: 'Подивись на чорні клавіші, вони підкажуть.',
+    pn_read: 'Прочитай ноту й зіграй її!', pn_lines: 'Лінії: Мі Соль Сі Ре Фа.', pn_spaces: 'Між лініями: Фа Ля До Мі.', pn_higher: 'Вище!', pn_lower: 'Нижче!', pn_great: 'Чудово читаєш!', pn_is: 'Це {n}!',
+    pn_song: 'Дивись на ноти й грай ту, що світиться!', pn_listen: 'А тепер послухай свою пісню!', pn_fingers: 'Гарні пальчики!', pn_free: 'Грай що завгодно, ноти з’являтимуться на нотному стані!',
+    pn_bravo: 'Браво, маестро!', pn_pianist: 'Ти справжній піаніст!', pn_keysDone: 'Ти знаєш усі білі клавіші!', pn_readDone: 'Ти вмієш читати ноти!', pn_songDone: 'Яка гарна пісня!',
+    capGroups: 'Чорні клавіші групами по 2 і 3', capMiddle: 'Середнє До', capFind: 'Знайди {n}', capNote: 'Нота {i} з {n}', capLine: 'Нота на лінії', capSpace: 'Нота між лініями', capFree: 'Грай що завгодно!', middleC: 'середнє До',
+    songs: { buns: 'Гарячі булочки', mary: 'У Марійки є ягнятко', twinkle: 'Зірочка, засяй', ode: 'Ода до радості', jingle: 'Дзвіночки' },
+    leftHand: 'ліва рука', rightHand: 'права рука', backHoles: 'задні отвори', lThumb: 'Лівий великий', rThumb: 'Правий великий', spAlt: 'Сопілка з вісьмома отворами',
+    blow: 'Дмухни!', newMission: 'Нове завдання', spRestart: 'Почати спочатку', spSongName: 'Пісенька «Зірочка, засяй»', spQuiz: 'Яке з них чисте Фа?', holes: 'отв.', hole: 'Отвір', covered: 'закритий', open: 'відкритий', sopilka: 'Сопілка',
+    sp_real: 'Справжня сопілка! 8 отворів спереду і 2 ззаду для великих пальців.', sp_thumbs: 'Великі пальці на задні отвори!', sp_thumbsOk: 'Чудово! Великі пальці тримай ззаду.',
+    sp_demo: 'Слухай: {n}!', sp_turn: 'Твоя черга! {n}', sp_squeak: 'Пищить! Закривай блискучі отвори згори.', sp_thumbsBack: 'Великі пальці на задні отвори!', sp_got: 'Це {g}! {d}',
+    sp_more: 'Закрий ще {k}', sp_less: 'Відкрий {k}', sp_yes: ['Так!', 'Чудово!', 'Молодець!', 'Гарно звучить!'],
+    sp_fa4: 'Чисте Фа — це 4 отвори.', sp_fas: '3 отвори — це Фа-дієз, трохи вище!', sp_quizOk: 'Так! 4 отвори — чисте Фа.', sp_quizNo: 'Це Фа-дієз, послухай, трохи вище!',
+    sp_song: 'Зіграймо «Зірочка, засяй»!', sp_yourTurn: 'Твоя черга!', sp_bravo: 'Браво! Ти граєш на сопілці!', cnt0: '0 отворів · лише великі пальці', cntN: '{k} отв. + обидва великі пальці', cntIntro: '8 отворів + 2 для великих пальців',
+    holdFor: 'Тримай стільки долей:', holdBlow: 'Тримай, щоб грати', nextNote: 'Інша нота',
+    cards: [['Четвертна нота', '1 доля'], ['Половинна нота', '2 долі'], ['Ціла нота', '4 долі']],
+    flStart: 'Тримай кнопку стільки долей, скільки показує нота.', flYes: 'Ти втримав {b} долі. Точно! Ось зірочка!', flShort: 'Ти втримав {b}. Трохи коротко, спробуй довше!', flLong: 'Ти втримав {b}. Трохи задовго, спробуй коротше!', beatsAria: 'Долі',
+    play: 'Грати', stop: 'Стоп', repeat: 'Повторити візерунок', clear: 'Очистити',
+    compTip: 'Торкнись клітинки, щоб поставити ноту. Пісня, що закінчується на До, звучить завершено, ніби повернулась додому.',
+    compStart: 'Склади пісню й натисни «Грати».', compHome: 'Твоя пісня закінчується на До, домашній ноті. Звучить завершено! Ось зірочка!', compAway: 'Пісня закінчилась не на До. Чуєш, ніби вона ще не завершилась? Спробуй закінчити на До.', compRepeat: 'Повтор! Друга половина така сама, як перша. Музиканти часто так роблять.',
+    tempo: 'Темп', volume: 'Гучність', tempos: ['Повільно', 'Помірно', 'Швидко'], vols: ['Тихо', 'Голосно'],
+    families: { strings: ['Струнні', 'скрипка, віолончель'], wood: ['Дерев’яні духові', 'флейта, сопілка'], brass: ['Мідні духові', 'труба, туба'], perc: ['Ударні', 'барабан, тарілки'] },
+    conMissions: ['Колискова: зроби музику повільно й тихо.', 'Парад: швидко, голосно, з мідними духовими й ударними!', 'Лише струнні: вимкни всі інші родини.'],
+    conYes: 'Так звучить! Оркестр слухається тебе. Ось зірочка!', conStart: 'Натисни «Грати» й керуй оркестром.'
+  } : {
+    title: 'Melody island games', back: 'Back to the record', pick: 'Pick a game', stars: 'stars',
+    names: { piano_hall: ['Piano Hall', 'Piano Lessons', 'A real keyboard and grand-piano sound: find the keys, read notes on the staff and play real songs.', '#EE8A45', '#B4561C'],
+      sopilka_lighthouse: ['Sopilka Lighthouse', 'Sopilka Lessons', 'A real sopilka: thumbs on the back holes, cover the holes from the top, then play a little song.', '#C0392B', '#7D2016'],
+      flute_tower: ['Flute Tower', 'Kite Breath', 'Long and short notes: hold the sound for as many beats as the note says.', '#8E9BE0', '#4B57A8'],
+      composer_lab: ['Composer Lab', 'Song Builder', 'Write a tune with eight notes. Repeat a pattern and end on the home note C.', '#8E6FD8', '#5A3FA8'],
+      concert_hall: ['Concert Hall', 'Little Conductor', "You're the conductor! Choose the tempo, the volume and the instrument families.", '#E9805A', '#A24A2A'] },
+    notes: ['C', 'D', 'E', 'F', 'G', 'A', 'B'],
+    lessons: '☰ Lessons', pickSong: 'Pick a song', pnHub: 'Pick a lesson',
+    pnCards: [['keys', 'Find the keys', 'Black keys, middle C, C D E F G A B'], ['read', 'Read notes', 'Notes on the staff'], ['songs', 'Songs', 'Read and play real songs'], ['free', 'Free play', 'See every note you play']],
+    pnKeysTip: 'You can also play with your computer keys: A W S E D F T G Y H U J K.',
+    pn_hi: 'Hi! Ready to make music? Pick a lesson.', pn_keys: 'Black keys come in groups of 2 and 3!', pn_middlec: 'This is middle C. Put your thumb there!',
+    pn_find: { c: 'Find C, right before the 2 black keys.', d: 'Find D, between the 2 black keys.', e: 'Find E, right after the 2 black keys.', f: 'Find F, right before the 3 black keys.', g: 'Find G!', a: 'Find A!', b: 'Find B, right after the 3 black keys.' },
+    pn_found: 'You found it!', pn_try: 'Almost! Try again.', pn_help: 'Look at the black keys to help you.',
+    pn_read: 'Read the note, then play it!', pn_lines: 'Lines: E G B D F. Every Good Boy Does Fine!', pn_spaces: 'Spaces spell F A C E!', pn_higher: 'Higher!', pn_lower: 'Lower!', pn_great: 'Great reading!', pn_is: 'That is {n}!',
+    pn_song: 'Follow the music and play the glowing note!', pn_listen: 'Now listen to your song!', pn_fingers: 'Nice fingers!', pn_free: 'Play anything and watch the notes appear!',
+    pn_bravo: 'Bravo, maestro!', pn_pianist: 'You are a real pianist!', pn_keysDone: 'You know every white key!', pn_readDone: 'You can read music!', pn_songDone: 'What a beautiful song!',
+    capGroups: 'Black keys come in groups of 2 and 3', capMiddle: 'Middle C', capFind: 'Find {n}', capNote: 'Note {i} of {n}', capLine: 'Line note: E G B D F', capSpace: 'Space note: F A C E', capFree: 'Play anything!', middleC: 'middle C',
+    songs: { buns: 'Hot Cross Buns', mary: 'Mary Had a Little Lamb', twinkle: 'Twinkle, Twinkle', ode: 'Ode to Joy', jingle: 'Jingle Bells' },
+    leftHand: 'left hand', rightHand: 'right hand', backHoles: 'back holes', lThumb: 'Left thumb', rThumb: 'Right thumb', spAlt: 'A sopilka with eight holes',
+    blow: 'Blow!', newMission: 'New mission', spRestart: 'Start over', spSongName: 'Little song: «Twinkle, Twinkle»', spQuiz: 'Which one is the clean ФА (F)?', holes: 'holes', hole: 'Hole', covered: 'covered', open: 'open', sopilka: 'Сопілка',
+    sp_real: 'A real sopilka! 8 holes on the front and 2 on the back for your thumbs.', sp_thumbs: 'Thumbs on the back holes!', sp_thumbsOk: 'Great! Thumbs stay on the back.',
+    sp_demo: 'Listen: {n}!', sp_turn: 'Your turn! {n}', sp_squeak: 'Squeak! Cover the shiny holes from the top.', sp_thumbsBack: 'Thumbs on the back holes!', sp_got: "That's {g}! {d}",
+    sp_more: 'Cover {k} more.', sp_less: 'Lift {k}.', sp_yes: ['Yes!', 'Great!', 'Well done!', 'Lovely sound!'],
+    sp_fa4: 'A clean ФА (F) is 4 holes.', sp_fas: '3 holes is ФА-дієз (F sharp), a little higher!', sp_quizOk: 'Yes! 4 holes is a clean ФА.', sp_quizNo: "That one is ФА-дієз. Listen, it's a bit higher!",
+    sp_song: "Let's play «Twinkle, Twinkle»!", sp_yourTurn: 'Your turn!', sp_bravo: 'Bravo! You can play the sopilka!', cnt0: '0 holes · just thumbs', cntN: '{k} holes + both thumbs', cntIntro: '8 holes + 2 for thumbs',
+    holdFor: 'Hold for this many beats:', holdBlow: 'Hold to play', nextNote: 'Another note',
+    cards: [['Quarter note', '1 beat'], ['Half note', '2 beats'], ['Whole note', '4 beats']],
+    flStart: 'Hold the button for as many beats as the note shows.', flYes: 'You held {b} beats. Spot on! Here is a star!', flShort: 'You held {b}. A little short, try longer!', flLong: 'You held {b}. A little long, try shorter!', beatsAria: 'Beats',
+    play: 'Play', stop: 'Stop', repeat: 'Repeat the pattern', clear: 'Clear',
+    compTip: 'Tap a square to place a note. A song that ends on C sounds finished, like coming home.',
+    compStart: 'Build a song, then press Play.', compHome: 'Your song ends on C, the home note. It sounds finished! Here is a star!', compAway: "Your song didn't end on C. Can you hear that it doesn't feel finished? Try ending on C.", compRepeat: 'A repeat! The second half matches the first. Musicians do this all the time.',
+    tempo: 'Tempo', volume: 'Volume', tempos: ['Slow', 'Medium', 'Fast'], vols: ['Soft', 'Loud'],
+    families: { strings: ['Strings', 'violin, cello'], wood: ['Woodwinds', 'flute, sopilka'], brass: ['Brass', 'trumpet, tuba'], perc: ['Percussion', 'drums, cymbals'] },
+    conMissions: ['Lullaby: make the music slow and soft.', 'Parade: fast, loud, with brass and percussion!', 'Strings only: switch every other family off.'],
+    conYes: 'That sounds right! The orchestra follows you. Here is a star!', conStart: 'Press Play and lead the orchestra.'
+  }; }
+  componentDidMount() {
+    this.i18nInit();
+    this.keyH = (e) => {
+      if (this.state.game !== 'piano_hall' || e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
+      const tg = e.target && e.target.tagName; if (tg === 'INPUT' || tg === 'TEXTAREA') return;
+      const KMAP = { a: 60, w: 61, s: 62, e: 63, d: 64, f: 65, t: 66, g: 67, y: 68, h: 69, u: 70, j: 71, k: 72, o: 73, l: 74 };
+      const m = KMAP[(e.key || '').toLowerCase()]; if (m) this.pnPress(m);
+    };
+    try { window.addEventListener('keydown', this.keyH); } catch (e) {}
+    this.pnHub(this.state.game === 'piano_hall');
+    if (this.state.game === 'sopilka_lighthouse') this.spIntro();
+  }
+  componentWillUnmount() { this.dead = true; this.stopAll(); try { window.removeEventListener('keydown', this.keyH); } catch (e) {} try { if (this.i18nL) window.removeEventListener('storage', this.i18nL); } catch (e) {} try { this.ac && this.ac.close(); } catch (e) {} }
+  // ---------- sound ----------
+  audio() {
+    if (!this.ac) { try { const A = window.AudioContext || window.webkitAudioContext; this.ac = new A(); this.out = this.ac.createGain(); this.out.gain.value = 0.9; this.out.connect(this.ac.destination); } catch (e) { return null; } }
+    if (this.ac.state === 'suspended') { try { this.ac.resume(); } catch (e) {} }
+    return this.ac;
+  }
+  hz(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+  tone(m, dur, type, vol, at, filt) {
+    const ac = this.audio(); if (!ac) return; const t0 = ac.currentTime + (at || 0);
+    const o = ac.createOscillator(), g = ac.createGain(); o.type = type || 'triangle'; o.frequency.value = this.hz(m);
+    let last = o; if (filt) { const f = ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = filt; o.connect(f); last = f; }
+    last.connect(g); g.connect(this.out);
+    const v = vol || 0.25; g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(v, t0 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.start(t0); o.stop(t0 + dur + 0.05);
+  }
+  noise(dur, vol, at) {
+    const ac = this.audio(); if (!ac) return; const t0 = ac.currentTime + (at || 0);
+    const n = Math.floor(ac.sampleRate * dur), b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3);
+    const s = ac.createBufferSource(), g = ac.createGain(), f = ac.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 900;
+    s.buffer = b; s.connect(f); f.connect(g); g.connect(this.out); g.gain.value = vol || 0.3; s.start(t0);
+  }
+  holdStart(m, type) {
+    const ac = this.audio(); if (!ac) return; this.holdStop();
+    const o = ac.createOscillator(), g = ac.createGain(), lfo = ac.createOscillator(), lg = ac.createGain();
+    o.type = type || 'sine'; o.frequency.value = this.hz(m); lfo.frequency.value = 5.2; lg.gain.value = this.hz(m) * 0.006;
+    lfo.connect(lg); lg.connect(o.frequency); o.connect(g); g.connect(this.out);
+    g.gain.setValueAtTime(0.0001, ac.currentTime); g.gain.exponentialRampToValueAtTime(0.28, ac.currentTime + 0.06);
+    o.start(); lfo.start(); this.held = { o, g, lfo };
+  }
+  holdStop() {
+    const h = this.held; if (!h || !this.ac) return; this.held = null; const t = this.ac.currentTime;
+    try { h.g.gain.cancelScheduledValues(t); h.g.gain.setValueAtTime(h.g.gain.value, t); h.g.gain.exponentialRampToValueAtTime(0.0001, t + 0.12); h.o.stop(t + 0.15); h.lfo.stop(t + 0.15); } catch (e) {}
+  }
+  later(fn, ms) { const id = setTimeout(() => { this.timers = this.timers.filter((x) => x !== id); if (!this.dead) fn(); }, ms); this.timers.push(id); return id; }
+  stopAll() { this.timers.forEach((x) => clearTimeout(x)); this.timers = []; if (this.kTimer) { clearInterval(this.kTimer); this.kTimer = null; } if (this.fTimer) { clearInterval(this.fTimer); this.fTimer = null; } this.holdStop(); }
+  say(key, vars, good) { this.setState({ msg: { key, vars: vars || {}, good: !!good } }); }
+  sayText(text, good) { this.setState({ msg: { text, good: !!good } }); }
+  star(key, vars) { this.setState((s) => ({ stars: s.stars + 1, cheer: s.cheer + 1, msg: key ? { key, vars: vars || {}, good: true } : s.msg })); this.tone(84, 0.25, 'sine', 0.15, 0.1); this.tone(88, 0.35, 'sine', 0.15, 0.22); }
+  setGame(g) {
+    this.stopAll(); this.run++; try { window.localStorage.setItem('ml_game', g); } catch (e) {}
+    this.setState({ game: g, msg: null, kOn: false, kBeat: -1, cStep: -1, fOn: false });
+    if (g === 'piano_hall') this.pnHub(true);
+    if (g === 'sopilka_lighthouse') this.spIntro();
+  }
+  wait(ms, run) { return new Promise((res) => this.later(() => res(this.run === run), ms)); }
+  // ---------- piano (Piano lesson from Adrian's Quests; samples: Salamander Grand Piano V3 by Alexander Holm, CC BY 3.0) ----------
+  PN_COL() { return { C: '#FF4D5E', D: '#FF9A2E', E: '#E0B000', F: '#3FB34F', G: '#2EC4D6', A: '#4A7DFF', B: '#B45CFF' }; }
+  pnIsBlack(m) { return [0, 2, 4, 5, 7, 9, 11].indexOf(m % 12) < 0; }
+  pnLet(m) { return ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'][m % 12]; }
+  pnName(m, uk) { const N = this.TXT(uk).notes, i = [0, 2, 4, 5, 7, 9, 11].indexOf(this.pnIsBlack(m) ? m % 12 - 1 : m % 12); return N[i] + (this.pnIsBlack(m) ? '♯' : ''); }
+  pnDia(m) { const oct = Math.floor(m / 12) - 1; return oct * 7 + [0, 2, 4, 5, 7, 9, 11].indexOf(this.pnIsBlack(m) ? m % 12 - 1 : m % 12); }
+  SONGS() { return [
+    { id: 'buns', notes: [[64, 1], [62, 1], [60, 2], [64, 1], [62, 1], [60, 2], [60, .5], [60, .5], [60, .5], [60, .5], [62, .5], [62, .5], [62, .5], [62, .5], [64, 1], [62, 1], [60, 2]] },
+    { id: 'mary', notes: [[64, 1.5], [62, .5], [60, 1], [62, 1], [64, 1], [64, 1], [64, 2], [62, 1], [62, 1], [62, 2], [64, 1], [67, 1], [67, 2], [64, 1.5], [62, .5], [60, 1], [62, 1], [64, 1], [64, 1], [64, 1], [64, 1], [62, 1], [62, 1], [64, 1], [62, 1], [60, 4]] },
+    { id: 'twinkle', notes: [[60, 1], [60, 1], [67, 1], [67, 1], [69, 1], [69, 1], [67, 2], [65, 1], [65, 1], [64, 1], [64, 1], [62, 1], [62, 1], [60, 2], [67, 1], [67, 1], [65, 1], [65, 1], [64, 1], [64, 1], [62, 2], [67, 1], [67, 1], [65, 1], [65, 1], [64, 1], [64, 1], [62, 2], [60, 1], [60, 1], [67, 1], [67, 1], [69, 1], [69, 1], [67, 2], [65, 1], [65, 1], [64, 1], [64, 1], [62, 1], [62, 1], [60, 2]] },
+    { id: 'ode', notes: [[64, 1], [64, 1], [65, 1], [67, 1], [67, 1], [65, 1], [64, 1], [62, 1], [60, 1], [60, 1], [62, 1], [64, 1], [64, 1.5], [62, .5], [62, 2], [64, 1], [64, 1], [65, 1], [67, 1], [67, 1], [65, 1], [64, 1], [62, 1], [60, 1], [60, 1], [62, 1], [64, 1], [62, 1.5], [60, .5], [60, 2]] },
+    { id: 'jingle', notes: [[64, 1], [64, 1], [64, 2], [64, 1], [64, 1], [64, 2], [64, 1], [67, 1], [60, 1.5], [62, .5], [64, 4], [65, 1], [65, 1], [65, 1.5], [65, .5], [65, 1], [64, 1], [64, 1], [64, .5], [64, .5], [64, 1], [62, 1], [62, 1], [64, 1], [62, 2], [67, 2]] }
+  ]; }
+  FINGER() { return { 60: 1, 62: 2, 64: 3, 65: 4, 67: 5, 69: 5, 71: 5, 72: 5 }; }
+  pnLoad() {
+    if (this.pnP) return this.pnP; const ac = this.audio(); if (!ac) return Promise.resolve();
+    const M = { C: 0, 'D#': 3, 'F#': 6, A: 9 };
+    this.pnP = fetch('./assets/2c50a35646a6389c20fa8798aa8ac05d.json').then((r) => r.json()).then((j) => Promise.all(Object.keys(j).map((k) => {
+      const mm = k.match(/^([A-G]#?)(\d)$/), midi = (+mm[2] + 1) * 12 + M[mm[1]];
+      const bin = atob(j[k]), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+      return new Promise((res) => { try { ac.decodeAudioData(u.buffer, (b) => res([midi, b]), () => res(null)); } catch (e) { res(null); } });
+    }))).then((list) => { this.pnBuf = list.filter(Boolean).sort((a, b) => a[0] - b[0]); }).catch(() => { this.pnBuf = []; });
+    return this.pnP;
+  }
+  pnPlay(m, vel, dur) {
+    const a = this.audio(); if (!a) return; this.pnLoad(); vel = vel || 0.8; dur = dur || 1.6;
+    if (!this.pnBuf || !this.pnBuf.length) { this.tone(m, 0.9, 'triangle', 0.25, 0, 2400); return; }
+    let best = this.pnBuf[0]; this.pnBuf.forEach((x) => { if (Math.abs(x[0] - m) < Math.abs(best[0] - m)) best = x; });
+    const src = a.createBufferSource(); src.buffer = best[1]; src.playbackRate.value = Math.pow(2, (m - best[0]) / 12);
+    const g = a.createGain(), t = a.currentTime; g.gain.setValueAtTime(vel, t); g.gain.setTargetAtTime(0, t + dur, 0.25);
+    src.connect(g); g.connect(this.out); src.start(t); src.stop(t + dur + 1.4);
+  }
+  pnSet(p) { this.setState((s) => ({ pn: Object.assign({}, s.pn, p) })); }
+  pnGlow(m, cls, ms) { const g = Object.assign({}, this.state.pn.glow); g[m] = cls; this.pnSet({ glow: g }); if (ms) this.later(() => { const g2 = Object.assign({}, this.state.pn.glow); if (g2[m] === cls) { delete g2[m]; this.pnSet({ glow: g2 }); } }, ms); }
+  pnPress(m, fromUser) {
+    this.pnPlay(m); this.pnSet({ down: m }); this.later(() => { if (this.state.pn.down === m) this.pnSet({ down: null }); }, 200);
+    if (fromUser !== false && this.pnOnKey) this.pnOnKey(m);
+  }
+  pnNote(m, x, o) { o = o || {}; return { m, x, beats: o.beats || 1, cls: o.cls || '', label: o.label || '', finger: o.finger || '' }; }
+  pnHub(sayIt) {
+    this.run++; this.pnOnKey = null;
+    this.pnSet({ view: 'hub', cap: '', notes: [], glow: {}, labels: true, groups: false, picker: false });
+    if (sayIt) this.say('pn_hi');
+  }
+  pnStart(id) {
+    const run = ++this.run; this.pnLoad(); this.pnSet({ view: 'lesson', picker: false, glow: {}, groups: false });
+    if (id === 'keys') this.pnKeys(run); else if (id === 'read') this.pnRead(run); else if (id === 'songs') { this.pnSet({ picker: true, notes: [], cap: '' }); this.say('pn_song'); } else this.pnFree(run);
+  }
+  pnDone(id, key) {
+    const done = this.state.pn.done.slice(); const isNew = id !== 'free' && done.indexOf(id) < 0; if (isNew) done.push(id); this.pnSet({ done });
+    if (isNew) this.star(key); else this.say(key, null, true);
+    const run = this.run;
+    this.later(() => { if (this.run !== run) return; this.pnHub(false); if (isNew && done.length === 3) this.say('pn_pianist', null, true); }, 2600);
+  }
+  pnWaitKey(run, ok, onMiss) { return new Promise((res) => { this.pnOnKey = (m) => { if (this.run !== run) return; if (ok(m)) { this.pnOnKey = null; res(m); } else if (onMiss) onMiss(m); }; }); }
+  async pnKeys(run) {
+    const uk = this.L() === 'uk', t = this.TXT(uk), CX = this.VW() / 2;
+    this.pnSet({ labels: false, notes: [], cap: t.capGroups, groups: true }); this.say('pn_keys');
+    if (!(await this.wait(3200, run))) return;
+    this.pnSet({ groups: false, cap: t.capMiddle, notes: [this.pnNote(60, CX, { beats: 4, label: t.middleC })] }); this.pnGlow(60, 'hint'); this.say('pn_middlec');
+    await this.pnWaitKey(run, (m) => m === 60, (m) => { this.pnGlow(m, 'bad', 400); });
+    if (this.run !== run) return; this.pnSet({ glow: {} }); this.pnGlow(60, 'ok', 900);
+    const ORDER = ['c', 'd', 'e', 'f', 'g', 'a', 'b'];
+    for (let i = 0; i < ORDER.length; i++) {
+      if (this.run !== run) return; const n = ORDER[i], pc = [0, 2, 4, 5, 7, 9, 11][i], nm = this.TXT(this.L() === 'uk').notes[i];
+      this.pnSet({ cap: t.capFind.replace('{n}', nm), notes: [this.pnNote(60 + pc, CX, { beats: 4, label: nm })] });
+      this.sayText(t.pn_find[n]); let miss = 0;
+      await this.pnWaitKey(run, (m) => m % 12 === pc, (m) => {
+        this.pnGlow(m, 'bad', 450); miss++;
+        if (miss >= 2) { this.sayText(t.pn_help); for (let k = 48; k <= 83; k++) if (k % 12 === pc) this.pnGlow(k, 'hint', 2500); } else this.sayText(t.pn_try);
+      });
+      if (this.run !== run) return; this.sayText(t.pn_found, true); this.pnGlow(60 + pc, 'ok', 900);
+      if (!(await this.wait(900, run))) return;
+    }
+    this.pnDone('keys', 'pn_keysDone');
+  }
+  async pnRead(run) {
+    const uk = this.L() === 'uk', t = this.TXT(uk), CX = this.VW() / 2, pool = [60, 62, 64, 65, 67, 69, 71, 72];
+    const seq = []; while (seq.length < 10) { const m = pool[Math.floor(Math.random() * pool.length)]; if (m !== seq[seq.length - 1]) seq.push(m); }
+    this.pnSet({ labels: false, notes: [] }); this.say('pn_read'); if (!(await this.wait(1500, run))) return;
+    for (let i = 0; i < seq.length; i++) {
+      if (this.run !== run) return; const want = seq[i];
+      const onLine = this.yOf(want) % 20 === 10;
+      this.pnSet({ notes: [this.pnNote(want, CX, { beats: 4 })], cap: i >= 3 ? (onLine ? t.capLine : t.capSpace) : t.capNote.replace('{i}', i + 1).replace('{n}', seq.length) });
+      if (i === 3) this.say('pn_lines'); else if (i === 6) this.say('pn_spaces');
+      let miss = 0;
+      await this.pnWaitKey(run, (m) => m === want, (m) => {
+        this.pnSet({ notes: [this.pnNote(want, CX, { beats: 4 }), this.pnNote(m, CX + 120, { beats: 4, cls: 'ghost', label: this.pnName(m, uk) })] });
+        this.pnGlow(m, 'bad', 450); this.sayText(m < want ? t.pn_higher : t.pn_lower); if (++miss >= 2) this.pnGlow(want, 'hint', 3000);
+      });
+      if (this.run !== run) return;
+      this.pnSet({ notes: [this.pnNote(want, CX, { beats: 4, cls: 'good', label: this.pnName(want, uk) })] }); this.pnGlow(want, 'ok', 900);
+      this.sayText(i % 3 === 2 ? t.pn_great : t.pn_is.replace('{n}', this.pnName(want, uk)), true);
+      if (!(await this.wait(900, run))) return;
+    }
+    this.pnDone('read', 'pn_readDone');
+  }
+  async pnSong(sg) {
+    const run = ++this.run, uk = this.L() === 'uk', t = this.TXT(uk), N = sg.notes, SP = 78, F = this.FINGER(); let i = 0;
+    this.pnSet({ picker: false, labels: true });
+    const draw = () => {
+      const x0 = 150 - Math.max(0, i - 3) * SP, notes = [];
+      N.forEach(([m, b], j) => { const x = x0 + j * SP; if (x < 110 || x > this.VW() - 20) return; notes.push(this.pnNote(m, x, { beats: b, cls: j < i ? 'past' : j === i ? 'now' : '', label: this.pnName(m, uk), finger: j === i ? String(F[m] || '') : '' })); });
+      const glow = {}; if (i < N.length) glow[N[i][0]] = 'hint';
+      this.pnSet({ notes, glow, cap: t.songs[sg.id] + ' · ' + i + ' / ' + N.length });
+    };
+    draw(); this.say('pn_song');
+    await new Promise((res) => { this.pnOnKey = (m) => { if (this.run !== run) return; if (m === N[i][0]) { i++; draw(); if (i === Math.floor(N.length / 2)) this.say('pn_fingers', null, true); if (i === N.length) { this.pnOnKey = null; res(); } } else this.pnGlow(m, 'bad', 350); }; });
+    if (this.run !== run) return; this.pnSet({ glow: {} }); this.say('pn_listen');
+    let tt = 600; const beat = 520; i = 0; draw();
+    N.forEach(([m, b], j) => { this.later(() => { if (this.run !== run) return; i = j; draw(); this.pnPress(m, false); }, tt); tt += b * beat; });
+    if (!(await this.wait(tt + 400, run))) return; i = N.length; draw(); this.pnDone('songs', 'pn_songDone');
+  }
+  pnFree(run) {
+    const uk = this.L() === 'uk', t = this.TXT(uk); const played = [];
+    this.pnSet({ labels: true, notes: [], cap: t.capFree }); this.say('pn_free');
+    this.pnOnKey = (m) => { if (this.run !== run) return; played.push(m); if (played.length > (this.state.narrow ? 6 : 11)) played.shift();
+      this.pnSet({ notes: played.map((p, j) => this.pnNote(p, 150 + j * 76, { beats: 1, label: this.pnName(p, uk), cls: j === played.length - 1 ? 'now' : '' })), cap: this.pnName(m, uk) + (Math.floor(m / 12) - 1) + (m === 60 ? ' · ' + t.middleC : '') }); };
+  }
+  VW() { return this.state.narrow ? 600 : 1000; }
+  yOf(m) { return 170 - (this.pnDia(m) - 30) * 10; }
+  // ---------- sopilka (Sopilka lesson from Adrian's Quests: a real 10-hole sopilka in C) ----------
+  SOPN() { return {
+    C: { f: 523.25, k: 8, ua: 'До', lat: 'C', col: '#EF4F4F', st: -2 }, Cs: { f: 554.37, k: 7, ua: 'До♯', lat: 'C♯', col: '#E8735A', st: -2, sharp: 1 },
+    D: { f: 587.33, k: 6, ua: 'Ре', lat: 'D', col: '#E5841A', st: -1 }, E: { f: 659.25, k: 5, ua: 'Мі', lat: 'E', col: '#C49A00', st: 0 },
+    F: { f: 698.46, k: 4, ua: 'Фа', lat: 'F', col: '#2F9E3F', st: 1 }, Fs: { f: 739.99, k: 3, ua: 'Фа♯', lat: 'F♯', col: '#13866F', st: 1, sharp: 1 },
+    G: { f: 783.99, k: 2, ua: 'Соль', lat: 'G', col: '#2F7FD6', st: 2 }, A: { f: 880.0, k: 1, ua: 'Ля', lat: 'A', col: '#6C5CE7', st: 3 }, B: { f: 987.77, k: 0, ua: 'Сі', lat: 'B', col: '#A54BC9', st: 4 } }; }
+  SOP_BYK() { return ['B', 'A', 'G', 'Fs', 'F', 'E', 'D', 'Cs', 'C']; }
+  sopTone(freq, dur) {
+    const a = this.audio(); if (!a) return; dur = dur || 0.9; const t = a.currentTime, out = a.createGain(); out.gain.value = 0; out.connect(this.out);
+    out.gain.linearRampToValueAtTime(0.32, t + 0.06); out.gain.setValueAtTime(0.32, t + dur - 0.12); out.gain.linearRampToValueAtTime(0, t + dur);
+    const o1 = a.createOscillator(); o1.type = 'sine'; o1.frequency.value = freq;
+    const o2 = a.createOscillator(); o2.type = 'triangle'; o2.frequency.value = freq * 2; const g2 = a.createGain(); g2.gain.value = 0.08;
+    const lfo = a.createOscillator(); lfo.frequency.value = 5.2; const lg = a.createGain(); lg.gain.value = freq * 0.006; lfo.connect(lg); lg.connect(o1.frequency); lg.connect(o2.frequency);
+    const nb = a.createBuffer(1, Math.floor(a.sampleRate * dur), a.sampleRate), d = nb.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    const ns = a.createBufferSource(); ns.buffer = nb; const bp = a.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = freq * 2; bp.Q.value = 1.2; const ng = a.createGain(); ng.gain.value = 0.05;
+    ns.connect(bp); bp.connect(ng); ng.connect(out); o1.connect(out); o2.connect(g2); g2.connect(out);
+    [o1, o2, lfo, ns].forEach((n) => { n.start(t); n.stop(t + dur + 0.05); });
+  }
+  spSet(p) { this.setState((s) => ({ sp: Object.assign({}, s.sp, p) })); }
+  spShape(n) { const k = this.SOPN()[n].k; return [0, 1, 2, 3, 4, 5, 6, 7].map((i) => (i < k ? 1 : 0)); }
+  spSounding() { const S = this.state.sp; if (!S.th[0] || !S.th[1]) return null; let k = 0; while (k < 8 && S.cover[k]) k++; for (let i = k; i < 8; i++) if (S.cover[i]) return null; return this.SOP_BYK()[k]; }
+  spPlay(n, dur) { this.sopTone(this.SOPN()[n].f, dur || 1.0); this.spSet({ playing: true }); this.later(() => this.spSet({ playing: false }), (dur || 1) * 900); }
+  spIntro() {
+    const run = ++this.run; this.stopAll();
+    this.spSet({ cover: [0, 0, 0, 0, 0, 0, 0, 0], th: [0, 0], target: null, phase: 'thumbs', wantThumbs: false, song: [], si: -1, hi: -1, quiz: null, quizBad: null, li: 0, lock: true });
+    this.say('sp_real');
+    this.later(() => { if (this.run !== run) return; this.spSet({ wantThumbs: true }); this.say('sp_thumbs'); }, 2400);
+  }
+  LEARN() { return ['B', 'A', 'G', 'F', 'E', 'D', 'C']; }
+  SPSONG() { return ['C', 'C', 'G', 'G', 'A', 'A', 'G']; }
+  spThumb(i) {
+    const S = this.state.sp; if (S.lock && S.phase !== 'thumbs') return;
+    const th = S.th.slice(); th[i] ^= 1; this.tone(th[i] ? 79 : 74, 0.05, 'sine', 0.05); this.spSet({ th });
+    if (S.phase === 'thumbs' && th[0] && th[1]) { this.spSet({ phase: 'learn', wantThumbs: false }); this.say('sp_thumbsOk', null, true); const run = this.run; this.later(() => { if (this.run === run) this.spDemo(this.LEARN()[0]); }, 1300); }
+  }
+  spHole(i) { const S = this.state.sp; if (S.lock) return; const c = S.cover.slice(); c[i] ^= 1; this.tone(c[i] ? 81 : 77, 0.04, 'sine', 0.05); this.spSet({ cover: c }); }
+  spDemo(n) {
+    const run = this.run, uk = this.L() === 'uk', N = this.SOPN()[n];
+    this.spSet({ lock: true, target: n, cover: this.spShape(n), th: [1, 1] }); this.sayText(this.TXT(uk).sp_demo.replace('{n}', uk ? N.ua : N.ua + ' · ' + N.lat));
+    this.later(() => { if (this.run !== run) return; this.spPlay(n);
+      this.later(() => { if (this.run !== run) return; this.spSet({ cover: [0, 0, 0, 0, 0, 0, 0, 0], lock: false }); this.sayText(this.TXT(uk).sp_turn.replace('{n}', N.ua)); }, 1400); }, 700);
+  }
+  spBlow() {
+    const S = this.state.sp, uk = this.L() === 'uk', t = this.TXT(uk), SN = this.SOPN();
+    if (S.lock || !S.target) return;
+    const got = this.spSounding(), ok = got === S.target;
+    if (!ok) {
+      this.spSet({ blowNo: true }); this.later(() => this.spSet({ blowNo: false }), 450);
+      if (!S.th[0] || !S.th[1]) { this.sopTone(1660, 0.25); this.sayText(t.sp_thumbsBack); }
+      else if (got) { this.spPlay(got, 0.6); const d = SN[S.target].k - SN[got].k; this.sayText(t.sp_got.replace('{g}', SN[got].ua).replace('{d}', (d > 0 ? t.sp_more : t.sp_less).replace('{k}', Math.abs(d) + ' ' + t.holes))); }
+      else { this.sopTone(1580, 0.3); this.sayText(t.sp_squeak); }
+      return;
+    }
+    const run = this.run; this.spSet({ lock: true }); this.spPlay(S.target, 0.9);
+    if (S.phase === 'learn') {
+      const li = (S.li || 0) + 1; this.spSet({ li }); this.stars0 = true; this.star(); this.sayText(t.sp_yes[li % t.sp_yes.length], true);
+      if (S.target === 'F' && !S.didSharp) return this.later(() => { if (this.run === run) this.spSharp(); }, 1300);
+      this.later(() => { if (this.run === run) this.spNext(); }, 1300);
+    } else {
+      const si = S.si + 1; this.spSet({ si });
+      this.later(() => { if (this.run !== run) return; this.spSet({ cover: [0, 0, 0, 0, 0, 0, 0, 0] });
+        if (si < this.SPSONG().length) { this.spSet({ target: this.SPSONG()[si], lock: false }); } else this.spFinish(); }, 380);
+    }
+  }
+  spNext() { const li = this.state.sp.li || 0; this.spSet({ cover: [0, 0, 0, 0, 0, 0, 0, 0] }); if (li < this.LEARN().length) this.spDemo(this.LEARN()[li]); else this.spSongStart(); }
+  spSharp() {
+    const run = this.run; this.spSet({ lock: true, didSharp: true, target: 'F', cover: this.spShape('F') }); this.say('sp_fa4');
+    this.later(() => { if (this.run !== run) return; this.spPlay('F');
+      this.later(() => { if (this.run !== run) return; this.spSet({ target: 'Fs', cover: this.spShape('Fs') }); this.say('sp_fas');
+        this.later(() => { if (this.run !== run) return; this.spPlay('Fs');
+          this.later(() => { if (this.run !== run) return; const q = Math.random() < 0.5 ? [['F', 4], ['Fs', 3]] : [['Fs', 3], ['F', 4]]; this.spSet({ target: null, cover: [0, 0, 0, 0, 0, 0, 0, 0], quiz: q, quizBad: null }); }, 1400); }, 900); }, 1500); }, 900);
+  }
+  spQuizPick(n) {
+    this.spPlay(n, 0.7);
+    if (n === 'F') { this.star('sp_quizOk'); const run = this.run; this.later(() => { if (this.run !== run) return; this.spSet({ quiz: null }); this.spNext(); }, 2400); }
+    else { this.spSet({ quizBad: n }); this.say('sp_quizNo'); this.later(() => this.spSet({ quizBad: null }), 700); }
+  }
+  spSongStart() {
+    const run = this.run, SONG = this.SPSONG(), SN = this.SOPN();
+    this.spSet({ phase: 'song', si: -1, song: SONG, lock: true, target: null }); this.say('sp_song');
+    SONG.forEach((n, k) => this.later(() => { if (this.run !== run) return; this.sopTone(SN[n].f, 0.42); this.spSet({ hi: k }); }, 1200 + k * 520));
+    this.later(() => { if (this.run !== run) return; this.spSet({ hi: -1, si: 0, target: SONG[0], lock: false }); this.say('sp_yourTurn'); }, 1200 + SONG.length * 520 + 400);
+  }
+  spFinish() {
+    const run = this.run, SN = this.SOPN(); this.spSet({ lock: true, target: null }); this.star('sp_bravo');
+    this.SPSONG().forEach((n, k) => this.later(() => { if (this.run !== run) return; this.sopTone(SN[n].f, 0.42); this.spSet({ hi: k }); }, 300 + k * 470));
+    this.later(() => { if (this.run === run) this.spSet({ hi: -1 }); }, 300 + this.SPSONG().length * 470);
+  }
+  // ---------- flute ----------
+  BEAT() { return 0.75; }
+  flStart() {
+    if (this.state.fOn) return; this.holdStart(79, 'sine'); const t0 = performance.now(); this.fT0 = t0;
+    this.setState({ fOn: true, fHold: 0, fBeat: -1, fDone: null });
+    this.fTimer = setInterval(() => { if (this.dead) return; const s = (performance.now() - t0) / 1000; const b = Math.floor(s / this.BEAT()); if (b !== this.state.fBeat) this.tone(96, 0.05, 'square', 0.05); this.setState({ fHold: s, fBeat: b }); }, 60);
+  }
+  flStop() {
+    if (!this.state.fOn) return; this.holdStop(); clearInterval(this.fTimer); this.fTimer = null;
+    const beats = (performance.now() - this.fT0) / 1000 / this.BEAT(), want = [1, 2, 4][this.state.fCard], b = Math.round(beats * 10) / 10;
+    this.setState({ fOn: false, fDone: beats });
+    if (Math.abs(beats - want) <= Math.max(0.4, want * 0.18)) this.star('flYes', { b }); else this.say(beats < want ? 'flShort' : 'flLong', { b });
+  }
+  // ---------- composer ----------
+  ROWS() { return [79, 77, 76, 74, 72]; }
+  compPlay() {
+    if (this.state.cStep >= 0) { this.stopAll(); this.setState({ cStep: -1 }); return; }
+    const notes = this.state.cNotes, R = this.ROWS().slice().reverse();
+    notes.forEach((n, i) => {
+      this.later(() => { this.setState({ cStep: i }); if (n !== null) this.tone(R[n], 0.42, 'triangle', 0.3, 0, 3000); }, i * 420);
+    });
+    this.later(() => {
+      this.setState({ cStep: -1 });
+      const lastIdx = (() => { for (let i = notes.length - 1; i >= 0; i--) if (notes[i] !== null) return i; return -1; })();
+      if (lastIdx < 0) return;
+      if (notes[lastIdx] === 0) this.star('compHome'); else this.say('compAway');
+    }, notes.length * 420 + 200);
+  }
+  // ---------- conductor ----------
+  SONG() { return [[60, 1], [60, 1], [67, 1], [67, 1], [69, 1], [69, 1], [67, 2], [65, 1], [65, 1], [64, 1], [64, 1], [62, 1], [62, 1], [60, 2]]; }
+  conToggle() {
+    if (this.state.kOn) { clearInterval(this.kTimer); this.kTimer = null; this.setState({ kOn: false, kBeat: -1 }); return; }
+    if (!this.audio()) return;
+    const seq = []; this.SONG().forEach(([m, b]) => { seq.push([m, b]); for (let i = 1; i < b; i++) seq.push([null, 0]); });
+    let k = 0; this.setState({ kOn: true });
+    const tick = () => {
+      const S = this.state, bpm = [72, 104, 144][S.kTempo], beat = 60 / bpm, v = S.kLoud ? 1 : 0.35, F = S.kFam, [m, len] = seq[k % seq.length];
+      if (m !== null) {
+        if (F.strings) this.tone(m, beat * len * 0.95, 'sawtooth', 0.12 * v, 0, 1500);
+        if (F.wood) this.tone(m + 12, beat * len * 0.9, 'sine', 0.14 * v);
+      }
+      if (F.brass && k % 2 === 0) this.tone(48 + (k % 4 === 0 ? 0 : 7), beat * 0.9, 'square', 0.06 * v, 0, 900);
+      if (F.perc) this.noise(0.08, (k % 4 === 0 ? 0.35 : 0.18) * v);
+      this.setState({ kBeat: k % 4 }); k++;
+      const ms = S.kMission, ok = (ms === 0 && S.kTempo === 0 && !S.kLoud) || (ms === 1 && S.kTempo === 2 && S.kLoud && F.brass && F.perc) || (ms === 2 && F.strings && !F.wood && !F.brass && !F.perc);
+      if (ok && !this.kGot) { this.kGot = true; this.star('conYes'); }
+      clearInterval(this.kTimer); this.kTimer = setInterval(tick, beat * 1000);
+    };
+    this.kGot = false; tick();
+  }
+  renderVals() {
+    const S = this.state, uk = this.L() === 'uk', t = this.TXT(uk), G = this.GAMES(), N = t.notes;
+    const tabs = G.map((g) => ({ name: t.names[g][1], dot: t.names[g][3], on: S.game === g ? 'true' : 'false', ring: S.game === g ? t.names[g][3] : '#FFFFFF', bg: S.game === g ? '#FFF7F0' : '#FFFFFF', pick: () => this.setGame(g) }));
+    const nm = t.names[S.game];
+    const cur = { place: nm[0], game: nm[1], learn: nm[2], ink: nm[4] };
+    let msg = '';
+    if (S.msg && S.msg.text) msg = S.msg.text;
+    else if (S.msg) { msg = (t[S.msg.key] || ''); if (Array.isArray(msg)) msg = msg[0]; Object.keys(S.msg.vars || {}).forEach((k) => { msg = msg.replace('{' + k + '}', S.msg.vars[k]); }); }
+    else if (S.game === 'concert_hall') msg = t.conMissions[S.kMission];
+    else msg = t[{ flute_tower: 'flStart', composer_lab: 'compStart' }[S.game]] || '';
+    const good = S.msg && S.msg.good;
+    // ---- piano ----
+    const P = S.pn, COL = this.PN_COL(), LO = S.narrow ? 60 : 48, HI = 83, whitesM = [];
+    for (let m = LO; m <= HI; m++) if (!this.pnIsBlack(m)) whitesM.push(m);
+    const W = whitesM.length;
+    const keyCls = (m) => (P.glow[m] === 'hint' ? 'glowpulse' : '');
+    const whites = whitesM.map((m) => { const g = P.glow[m], dn = P.down === m, c = COL[this.pnLet(m)[0]];
+      return { aria: this.pnName(m, uk) + (Math.floor(m / 12) - 1), label: P.labels ? this.pnName(m, uk) : '', mid: m === 60, cls: keyCls(m),
+        bg: g === 'ok' ? '#C9F2D4' : g === 'bad' ? '#FFD3D3' : g === 'hint' ? '#FFF4C7' : dn ? '#F1E6FF' : '#FFFFFF', band: c,
+        press: (e) => { if (e && e.preventDefault) e.preventDefault(); this.pnPress(m); }, key: (e) => { if (e && e.detail === 0) this.pnPress(m); } }; });
+    const blacks = []; for (let m = LO; m <= HI; m++) if (this.pnIsBlack(m)) { const i = whitesM.indexOf(m - 1), g = P.glow[m], dn = P.down === m, grp = P.groups ? ([1, 3].indexOf(m % 12) >= 0 ? '#EE8A45' : '#8E6FD8') : null;
+      blacks.push({ aria: this.pnName(m, uk) + (Math.floor(m / 12) - 1), label: P.labels && !S.narrow ? this.pnName(m, uk) : '', cls: keyCls(m),
+        left: ((i + 1) / W * 100 - 0.31 / W * 100) + '%', width: (0.62 / W * 100) + '%',
+        bg: g === 'ok' ? '#2F9E3F' : g === 'bad' ? '#D93A3A' : g === 'hint' ? '#E0A21C' : grp || (dn ? '#5A5070' : '#1C1A22'), band: '#000000',
+        press: (e) => { if (e && e.preventDefault) e.preventDefault(); this.pnPress(m); }, key: (e) => { if (e && e.detail === 0) this.pnPress(m); } }); }
+    const VW = this.VW(), pct = (y) => ((y - 22) / 228 * 100) + '%';
+    const lines = [0, 1, 2, 3, 4].map((i) => ({ top: pct(90 + i * 20) }));
+    const notes = (P.notes || []).map((n) => {
+      const y = this.yOf(n.m), d = this.pnDia(n.m), c = n.cls === 'ghost' ? '#9AA3B5' : n.cls === 'good' ? '#2F9E3F' : COL[this.pnLet(n.m)[0]], hollow = n.beats >= 2, up = d < 34;
+      const ledgers = []; for (let ly = 190; ly <= y; ly += 20) ledgers.push({ top: pct(ly) }); for (let ly = 70; ly >= y; ly -= 20) ledgers.push({ top: pct(ly) });
+      const headTop = pct(y), stemH = n.beats < 4 ? '30%' : '0px';
+      return { left: (n.x / VW * 100) + '%', op: n.cls === 'past' ? '0.35' : n.cls === 'ghost' ? '0.6' : '1', col: c, fill: hollow ? '#FFFDF7' : c, ledgers, headTop,
+        glow: n.cls === 'now' ? '0 0 0 5px rgba(255,214,107,.9)' : 'none',
+        stemLeft: up ? '9px' : '-12px', stemTop: up ? 'calc(' + headTop + ' - 30%)' : headTop, stemH,
+        flagLeft: up ? '10px' : '-11px', flagTop: up ? 'calc(' + headTop + ' - 28%)' : 'calc(' + headTop + ' + 26%)', flagW: n.beats === 0.5 ? '18px' : '0px',
+        dotW: n.beats === 1.5 || n.beats === 3 ? '7px' : '0px', acc: this.pnIsBlack(n.m) ? '♯' : '', label: n.label, finger: n.finger };
+    });
+    const pn = { hubOn: P.view === 'hub', lessonOn: P.view === 'lesson', pickerOn: !!P.picker, hubTitle: t.pnHub, cap: P.cap, labelsOn: P.labels ? 'true' : 'false', labelsBg: P.labels ? '#EEE7FB' : '#FFFFFF',
+      cards: t.pnCards.map(([id, name, sub], i) => ({ name, sub, badge: ['1', '2', '3', '♪'][i], col: ['#FF4D5E', '#2EC4D6', '#8B5CF6', '#E0A21C'][i], ring: P.done.indexOf(id) >= 0 ? '#FFC94A' : '#E7DDF6', done: P.done.indexOf(id) >= 0, pick: () => this.pnStart(id) })),
+      songs: this.SONGS().map((sg) => ({ name: t.songs[sg.id], pick: () => this.pnSong(sg) })),
+      whites, blacks, lines, notes,
+      toggleLabels: () => this.pnSet({ labels: !P.labels }), toHub: () => this.pnHub(true) };
+    // ---- sopilka ----
+    const SP = S.sp, SN = this.SOPN(), tg = SP.target ? SN[SP.target] : null, spWant = SP.target ? this.spShape(SP.target) : null;
+    const HL = [0.488, 0.557, 0.613, 0.653, 0.695, 0.755, 0.829, 0.883], HS = [1, 1.05, 0.74, 0.7, 0.62, 1.05, 0.62, 0.58];
+    const gap = 16, bot = 70, ny = (st) => (bot - st * gap / 2);
+    const spLines = [0, 1, 2, 3, 4].map((i) => ({ top: (bot - i * gap) + 'px' }));
+    const show = tg || SN.B;
+    const sp = { col: tg ? tg.col : '#9A6234', ua: tg ? tg.ua : t.sopilka, lat: tg ? (uk ? '' : tg.lat) : '', count: tg ? (tg.k === 0 ? t.cnt0 : t.cntN.replace('{k}', tg.k)) : t.cntIntro,
+      lines: spLines, hasNote: !!tg, noteTop: ny(show.st) + 'px', ledgerTop: ny(-2) + 'px', ledgerCol: show.st <= -2 ? '#4A3F5C' : 'transparent', sharp: show.sharp ? '♯' : '',
+      holes: HL.map((x, i) => { const on = !!SP.cover[i], w = spWant && spWant[i] && !on, extra = spWant && !spWant[i] && on;
+        return { left: (x * 100) + '%', size: (3.6 * HS[i]) + '%', num: String(i + 1), on: on ? 'true' : 'false', aria: t.hole + ' ' + (i + 1) + ', ' + (on ? t.covered : t.open), cls: w ? 'glowpulse' : '',
+          bg: on ? '#3A2414' : w ? '#FFE38A' : '#F6E2C8', ring: extra ? '#D93A3A' : on ? '#3A2414' : '#7A4A26', ink: on ? '#FFE9C9' : '#5A3A22', toggle: () => this.spHole(i) }; }),
+      thumbs: [0.522, 0.725].map((x, i) => { const on = !!SP.th[i], w = !on && (SP.wantThumbs || !!SP.target);
+        return { left: (x * 100) + '%', name: (i ? t.rThumb : t.lThumb), on: on ? 'true' : 'false', cls: w ? 'glowpulse' : '', bg: on ? '#3A2414' : '#FFFFFF', ink: on ? '#FFE9C9' : '#5A3A22', ring: on ? '#3A2414' : '#C98B4E', toggle: () => this.spThumb(i) }; }),
+      songOn: SP.song && SP.song.length > 0,
+      song: (SP.song || []).map((n, k) => { const done = SP.phase === 'song' && k < SP.si, now = SP.phase === 'song' && k === SP.si, hi = SP.hi === k;
+        return { name: SN[n].ua, bg: hi ? SN[n].col : done ? '#E3F6EA' : '#FFFFFF', ink: hi ? '#FFFFFF' : '#1E3A5F', ring: now ? SN[n].col : done ? '#7CC36A' : '#EEDFD0' }; }),
+      quizOn: !!SP.quiz, quiz: (SP.quiz || []).map(([n, k]) => ({ label: k + ' ' + t.holes, ring: SP.quizBad === n ? '#D93A3A' : '#EEDFD0', dots: [0, 1, 2, 3, 4, 5, 6, 7].map((i) => ({ bg: i < k ? '#3A2414' : '#F6E2C8' })), pick: () => this.spQuizPick(n) })),
+      blow: () => this.spBlow(), blowCls: SP.playing ? 'pop' : '', restart: () => this.spIntro() };
+    // flute
+    const want = [1, 2, 4][S.fCard], held = S.fOn ? S.fHold / this.BEAT() : (S.fDone || 0);
+    const fl = { cardName: t.cards[S.fCard][0], cardBeats: t.cards[S.fCard][1], headFill: S.fCard === 0 ? '#1E3A5F' : '#FFFFFF', stem: S.fCard !== 2, beatsAria: t.beatsAria,
+      dots: [0, 1, 2, 3].slice(0, want).map((i) => ({ bg: held > i ? '#8E9BE0' : '#E3E7F7' })),
+      kiteY: (60 + Math.min(200, held * 48)) + 'px', stringH: (20 + Math.min(200, held * 48)) + 'px',
+      start: () => this.flStart(), stop: () => this.flStop(), keyStart: (e) => { if (e && !e.repeat && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); this.flStart(); } },
+      next: () => this.setState({ fCard: (S.fCard + 1) % 3, fDone: null, msg: null }) };
+    // composer
+    const R = this.ROWS(), rowNames = [N[4], N[3], N[2], N[1], N[0]];
+    const comp = { playLabel: S.cStep >= 0 ? t.stop : t.play,
+      rows: R.map((m, ri) => { const idx = 4 - ri; return { name: rowNames[ri], ink: idx === 0 ? '#5A3FA8' : '#1E3A5F',
+        cells: S.cNotes.map((n, ci) => { const on = n === idx, now = S.cStep === ci;
+          return { on: on ? 'true' : 'false', label: rowNames[ri] + ', ' + (ci + 1), bg: now ? '#FFF1C9' : (ri % 2 ? '#F7F3FD' : '#EEE7FB'), edge: now ? '#FFC94A' : '#DCD0F2', dot: on ? (idx === 0 ? '#EE8A45' : '#5A3FA8') : 'transparent',
+            toggle: () => { const n2 = S.cNotes.slice(); n2[ci] = on ? null : idx; this.setState({ cNotes: n2 }); if (!on) this.tone(R.slice().reverse()[idx], 0.35, 'triangle', 0.28, 0, 3000); } }; }) }; }),
+      play: () => this.compPlay(), repeat: () => { const n2 = S.cNotes.slice(0, 4).concat(S.cNotes.slice(0, 4)); this.setState({ cNotes: n2 }); this.say('compRepeat'); },
+      clear: () => this.setState({ cNotes: [null, null, null, null, null, null, null, null], msg: null }) };
+    // conductor
+    const FAM = ['strings', 'wood', 'brass', 'perc'], FC = { strings: '#E9805A', wood: '#45B5A8', brass: '#E7B54C', perc: '#8E6FD8' };
+    const con = { playLabel: S.kOn ? t.stop : t.play,
+      tempos: t.tempos.map((n, i) => ({ name: n, on: S.kTempo === i ? 'true' : 'false', ring: S.kTempo === i ? '#E9805A' : '#EEF0F6', pick: () => { this.kGot = false; this.setState({ kTempo: i }); } })),
+      vols: t.vols.map((n, i) => ({ name: n, on: S.kLoud === i ? 'true' : 'false', ring: S.kLoud === i ? '#E9805A' : '#EEF0F6', pick: () => { this.kGot = false; this.setState({ kLoud: i }); } })),
+      families: FAM.map((f) => ({ name: t.families[f][0], who: t.families[f][1], on: S.kFam[f] ? 'true' : 'false', ring: S.kFam[f] ? FC[f] : '#EEF0F6', bg: S.kFam[f] ? (S.kOn ? '#FFF1E6' : '#FFFFFF') : '#F4F5F8',
+        toggle: () => { this.kGot = false; this.setState({ kFam: Object.assign({}, S.kFam, { [f]: !S.kFam[f] }) }); } })),
+      beats: [0, 1, 2, 3].map((i) => ({ bg: S.kBeat === i ? '#E9805A' : '#F3D9CF' })),
+      toggle: () => this.conToggle(), newMission: () => { this.kGot = false; this.setState({ kMission: (S.kMission + 1) % 3, msg: null }); } };
+    return { t, tabs, cur, msg, msgBg: good ? '#E3F6EA' : '#FFF1E6', msgClass: good ? 'pop' : '', stars: S.stars, starsAria: S.stars + ' ' + t.stars,
+      isPiano: S.game === 'piano_hall', isSopilka: S.game === 'sopilka_lighthouse', isFlute: S.game === 'flute_tower', isComposer: S.game === 'composer_lab', isConcert: S.game === 'concert_hall',
+      pn, sp, fl, comp, con };
+  }
+}
+</script>
+</body>
+</html>

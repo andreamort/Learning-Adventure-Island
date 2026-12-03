@@ -1,0 +1,747 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Brain Builder</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;family=Nunito:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6C9AE}
+a{color:#1E3A5F}a:hover{color:#E8665A}
+button{-webkit-tap-highlight-color:transparent}
+.pop{animation:pop .55s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{0%{transform:scale(1.18);filter:brightness(1.4) drop-shadow(0 0 30px #fff)}100%{transform:scale(1);filter:none}}
+.wig{animation:wig .4s ease}
+@keyframes wig{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.glow{animation:glow 1.6s ease-in-out infinite}
+@keyframes glow{0%,100%{filter:drop-shadow(0 0 10px rgba(255,220,120,.6))}50%{filter:drop-shadow(0 0 34px rgba(255,230,140,1))}}
+.bob{animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.run{animation:run .32s ease-in-out infinite}
+@keyframes run{0%,100%{margin-bottom:0}50%{margin-bottom:8px}}
+.card{transition:transform .15s ease}.card:hover{transform:translateY(-5px) rotate(-1deg)}
+.hit{border-radius:50%;border:0;background:transparent;cursor:pointer;position:absolute;transform:translate(-50%,-50%)}
+.hit.open{background:radial-gradient(closest-side,rgba(255,255,255,.45),rgba(255,255,255,0));animation:arm 1.6s ease-in-out infinite}
+@keyframes arm{0%,100%{opacity:.35}50%{opacity:1}}
+.popin{animation:popin .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes popin{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.peek{animation:peek .28s cubic-bezier(.2,1.6,.4,1)}
+@keyframes peek{from{transform:translateY(60%) scale(.5)}to{transform:translateY(0) scale(1)}}
+.spin{animation:spin 5s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hold{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
+.conf{position:absolute;top:-20px;width:14px;height:18px;border-radius:4px;animation:fall 2.6s linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){.pop,.wig,.glow,.bob,.run,.hit.open,.popin,.peek,.spin,.conf{animation:none}.card{transition:none}}
+@media (max-width:760px){.bubble{font-size:15px !important}.gtitle{font-size:22px !important}}
+</style>
+</helmet>
+<div style="position: relative; min-height: 100vh; font-family: Nunito, system-ui, sans-serif; color: #1E3A5F; overflow: hidden">
+<img src="./assets/8b67e2b989a726b9926ff2a2bbd54cdf.webp" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%">
+
+<div style="position: relative; display: flex; flex-direction: column; min-height: 100vh; max-width: 1280px; margin: 0 auto; padding: 12px max(2vw, 10px) 14px; box-sizing: border-box">
+
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding-right: 112px">
+<sc-if value="{{isHub}}" hint-placeholder-val="{{ true }}">
+<a href="BrainworksTown.dc.html" style="display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 999px; background: rgba(255,255,255,.95); text-decoration: none; font-weight: 700; box-shadow: 0 4px 12px rgba(30,58,95,.15)">
+<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="#1E3A5F" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>Brainworks</a>
+</sc-if>
+<sc-if value="{{isGame}}" hint-placeholder-val="{{ false }}">
+<button onClick="{{toHub}}" style="display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; min-height: 44px; border-radius: 999px; border: 0; background: rgba(255,255,255,.95); cursor: pointer; font: inherit; font-weight: 700; color: #1E3A5F; box-shadow: 0 4px 12px rgba(30,58,95,.15)">
+<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="#1E3A5F" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>My brain</button>
+</sc-if>
+<div class="gtitle" style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(26px, 3.4vw, 42px); color: #FFFFFF; text-shadow: 0 3px 0 #C9775A, 0 6px 14px rgba(120,50,30,.35)">{{title}}</div>
+<div style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px 6px 8px; border-radius: 999px; background: rgba(255,255,255,.95); box-shadow: 0 4px 12px rgba(30,58,95,.15); font-family: Fredoka, sans-serif; font-weight: 600; font-size: 20px" aria-label="{{starAria}}">
+<img src="{{starImg}}" alt="" style="width: 34px; height: 34px">{{starText}}</div>
+</div>
+
+<div style="display: flex; align-items: center; gap: 10px; margin-top: 10px; z-index: 3; position: relative">
+<img class="bob" src="{{guideImg}}" alt="Noodle the brain guide" style="width: clamp(64px, 8vw, 96px); height: auto; filter: drop-shadow(0 8px 10px rgba(120,50,30,.3))">
+<div class="{{bubbleCls}}" role="status" aria-live="polite" style="flex: 0 1 auto; max-width: min(620px, 80%); background: #FFFFFF; border-radius: 24px 24px 24px 6px; padding: 12px 14px; box-shadow: 0 10px 24px rgba(120,50,30,.22); border: 4px solid {{ring}}; display: flex; align-items: center; gap: 10px">
+<span class="bubble" style="font-size: clamp(16px, 1.8vw, 20px); font-weight: 700; line-height: 1.35">{{bubble}}</span>
+<button onClick="{{sayAgain}}" aria-label="Hear it again" style="flex: 0 0 auto; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #FFF1C9; cursor: pointer">
+<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="#5A4300"></path><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" stroke="#5A4300" stroke-width="2" fill="none" stroke-linecap="round"></path></svg>
+</button>
+</div>
+</div>
+
+<sc-if value="{{isHub}}" hint-placeholder-val="{{ true }}">
+<div style="flex: 1 1 auto; position: relative; display: flex; align-items: center; justify-content: center; min-height: 380px">
+<div class="{{boardCls}}" style="position: relative; width: min(62vw, 660px, calc((100vh - 360px) * 1.34)); min-width: 260px; aspect-ratio: 2336 / 1744">
+<img src="./assets/979370a6756a5bd9a9ffdb5fbcd5a3dd.webp" alt="My brain, with spots for six pieces" style="position: absolute; inset: 0; width: 100%; height: 100%">
+<sc-for list="{{placedImgs}}" as="pi" hint-placeholder-count="0">
+<img class="{{pi.cls}}" src="{{pi.src}}" alt="{{pi.label}} piece" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none">
+</sc-for>
+<sc-for list="{{hits}}" as="h" hint-placeholder-count="6">
+<button class="{{h.cls}}" onClick="{{h.tap}}" aria-label="{{h.aria}}" style="left: {{h.x}}; top: {{h.y}}; width: {{h.w}}; height: {{h.h}}"></button>
+</sc-for>
+</div>
+</div>
+<div style="position: relative; z-index: 2; background: linear-gradient(#E9B988, #D99D69); border-radius: 30px; padding: 12px; box-shadow: inset 0 -6px 0 rgba(120,60,20,.25), 0 14px 30px rgba(120,50,30,.3)">
+<sc-if value="{{notDone}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; gap: 10px; overflow-x: auto; padding: 8px 4px 4px; align-items: stretch">
+<sc-for list="{{cards}}" as="c" hint-placeholder-count="6">
+<button class="card" onClick="{{c.open}}" aria-label="{{c.aria}}" style="position: relative; flex: 1 0 128px; max-width: 190px; border-radius: 22px; cursor: pointer; padding: 8px 8px 10px; background: #FFF8EE; border: 4px solid {{c.ring}}; display: flex; flex-direction: column; align-items: center; gap: 2px; font: inherit; color: #1E3A5F; box-shadow: inset 0 -5px 0 rgba(120,60,20,.12)">
+<img src="{{c.thumb}}" alt="" style="width: 100%; height: clamp(54px, 7vw, 80px); object-fit: contain">
+<span style="font-weight: 700; font-size: 13px; color: {{c.ink}}">{{c.part}}</span>
+<span style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 15px; line-height: 1.1; text-align: center">{{c.game}}</span>
+<span style="display: flex; gap: 2px; margin-top: 2px"><sc-for list="{{c.mini}}" as="m" hint-placeholder-count="3"><img src="{{m.src}}" alt="" style="width: 20px; height: 20px; opacity: {{m.op}}"></sc-for></span>
+</button>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{isDone}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; padding: 6px">
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(22px, 3vw, 30px); color: #FFFFFF; text-shadow: 0 2px 0 #A9653A">Your whole brain is lit up!</div>
+<button onClick="{{restart}}" style="padding: 14px 22px; border-radius: 999px; border: 0; background: #FFD66B; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 18px; color: #5A4300; box-shadow: 0 5px 0 #D9AE3C">Play all again</button>
+<a href="BrainworksTown.dc.html" style="display: inline-flex; align-items: center; padding: 14px 22px; border-radius: 999px; background: #6EC1F2; color: #0F2A47; text-decoration: none; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 18px; box-shadow: 0 5px 0 #4E9FD0">Back to town</a>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{isGame}}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1 1 auto; display: flex; align-items: stretch; justify-content: center; margin-top: 12px">
+<div style="position: relative; width: min(100%, 960px); min-height: min(64vh, 560px); background: rgba(255,250,244,.94); border-radius: 34px; box-shadow: 0 18px 40px rgba(120,50,30,.25); border: 6px solid {{gColor}}; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 56px 16px 16px; box-sizing: border-box">
+
+<sc-if value="{{isPlay}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; top: 12px; left: 16px; right: 124px; display: flex; align-items: center; justify-content: space-between; gap: 10px">
+<span style="padding: 6px 14px; border-radius: 999px; background: {{gColor}}; color: #FFFFFF; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 17px">Level {{lvl}}</span>
+<div style="display: flex; gap: 4px" aria-label="{{heartAria}}">
+<sc-for list="{{hearts}}" as="hh" hint-placeholder-count="3">
+<svg class="{{hh.cls}}" width="30" height="28" viewBox="0 0 100 92" aria-hidden="true"><path d="M50 88C20 66 4 50 4 30 4 15 15 4 29 4c9 0 16 5 21 12C55 9 62 4 71 4c14 0 25 11 25 26 0 20-16 36-46 58z" fill="{{hh.fill}}" stroke="#D9342B" stroke-width="6"></path></svg>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isIntro}}" hint-placeholder-val="{{ false }}">
+<div class="popin" style="display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; max-width: 600px">
+<div style="display: flex; align-items: center; gap: 16px">
+<img src="{{gThumb}}" alt="" style="width: clamp(100px, 14vw, 150px); height: auto">
+<img src="{{gIcon}}" alt="" style="width: clamp(76px, 10vw, 110px); height: auto">
+</div>
+<div style="font-weight: 700; color: {{gInk}}; font-size: 17px">{{gPart}} · {{gSci}}</div>
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(28px, 4vw, 40px); line-height: 1.05">{{gName}}</div>
+<div style="font-size: 18px; line-height: 1.4">{{gHow}}</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 4px" role="group" aria-label="Choose a level">
+<sc-for list="{{levels}}" as="lv" hint-placeholder-count="3">
+<button onClick="{{lv.go}}" aria-label="{{lv.aria}}" style="display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 112px; padding: 12px 16px; border-radius: 22px; border: 0; cursor: {{lv.cursor}}; background: {{lv.bg}}; color: {{lv.ink}}; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 20px; box-shadow: 0 6px 0 {{lv.shadow}}">
+<span>Level {{lv.n}}</span>
+<span style="display: flex; gap: 2px">
+<sc-for list="{{lv.stars}}" as="st" hint-placeholder-count="3"><img src="{{st.src}}" alt="" style="width: 22px; height: 22px; opacity: {{st.op}}"></sc-for>
+</span>
+<sc-if value="{{lv.locked}}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2" fill="currentColor"></rect><path d="M8 10V7a4 4 0 018 0v3" stroke="currentColor" stroke-width="2.5" fill="none"></path></svg></sc-if>
+</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isWon}}" hint-placeholder-val="{{ false }}">
+<div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; overflow: hidden">
+<sc-for list="{{confetti}}" as="cf" hint-placeholder-count="0">
+<span class="conf" style="left: {{cf.x}}; background: {{cf.c}}; animation-delay: {{cf.d}}"></span>
+</sc-for>
+</div>
+<div class="popin" style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; max-width: 620px">
+<div style="display: flex; align-items: flex-end; gap: 6px" aria-label="{{wonStarsAria}}">
+<sc-for list="{{wonStars}}" as="ws" hint-placeholder-count="3"><img class="{{ws.cls}}" src="{{ws.src}}" alt="" style="width: {{ws.size}}; height: auto; opacity: {{ws.op}}"></sc-for>
+</div>
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(24px, 3.4vw, 34px)">{{wonTitle}}</div>
+<div style="background: #FFFFFF; border-radius: 22px; border: 4px dashed {{gColor}}; padding: 12px 16px; text-align: left">
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 19px; color: {{gInk}}">Did you know? It's called the {{gSci}}!</div>
+<div style="font-size: 17px; line-height: 1.4; margin-top: 4px">{{gFact}}</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px">
+<sc-if value="{{hasNext}}" hint-placeholder-val="{{ false }}">
+<button onClick="{{nextLevel}}" style="padding: 15px 26px; border-radius: 999px; border: 0; background: #2F9E5B; color: #FFFFFF; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 21px; box-shadow: 0 6px 0 #1F6E3E">Level {{nextN}}</button>
+</sc-if>
+<button onClick="{{placeIt}}" style="padding: 15px 26px; border-radius: 999px; border: 0; background: #FFD66B; color: #5A4300; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 21px; box-shadow: 0 6px 0 #D9AE3C">{{placeLabel}}</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isLost}}" hint-placeholder-val="{{ false }}">
+<div class="popin" style="display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; width: min(100%, 520px)">
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(30px, 4.4vw, 44px); color: {{gInk}}">So close!</div>
+<div style="font-size: 18px; font-weight: 700">{{lostLine}}</div>
+<div style="position: relative; width: 100%; height: 30px; border-radius: 15px; background: #F3DDC4; overflow: hidden" aria-label="{{lostAria}}">
+<div style="height: 100%; width: {{lostPct}}; border-radius: 15px; background: {{gColor}}"></div>
+<span style="position: absolute; top: -2px; bottom: -2px; left: {{bestPct}}; width: 4px; background: #1E3A5F; border-radius: 2px"></span>
+</div>
+<div style="font-size: 15px; color: #5B6B84; font-weight: 700">Black line = your best try: {{bestText}}</div>
+<div style="background: #FFF8DD; border-radius: 18px; padding: 10px 14px; font-size: 17px; font-weight: 700; color: #5A4300">{{tipText}}</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px">
+<button onClick="{{retry}}" style="padding: 15px 28px; border-radius: 999px; border: 0; background: #2F9E5B; color: #FFFFFF; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 22px; box-shadow: 0 6px 0 #1F6E3E">Try again</button>
+<button onClick="{{toHub}}" style="padding: 15px 24px; border-radius: 999px; border: 0; background: #FFFFFF; color: #1E3A5F; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 20px; box-shadow: 0 6px 0 #E3CDB3">Pick another game</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isPlay}}" hint-placeholder-val="{{ false }}">
+
+<sc-if value="{{gFront}}" hint-placeholder-val="{{ false }}">
+<div style="width: 100%; display: flex; flex-direction: column; align-items: center; gap: 14px">
+<div style="display: flex; align-items: center; justify-content: center; gap: 18px; width: 100%">
+<div aria-label="{{rl.aria}}" style="display: flex; flex-direction: column; gap: 7px; padding: 9px; border-radius: 22px; background: #F2B632; box-shadow: inset 0 -6px 0 rgba(120,80,0,.25)">
+<span style="width: 42px; height: 42px; border-radius: 50%; background: {{rl.red}}; box-shadow: {{rl.redGlow}}"></span>
+<span style="width: 42px; height: 42px; border-radius: 50%; background: {{rl.yellow}}; box-shadow: {{rl.yellowGlow}}"></span>
+<span style="width: 42px; height: 42px; border-radius: 50%; background: {{rl.green}}; box-shadow: {{rl.greenGlow}}"></span>
+</div>
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(30px, 5vw, 52px); color: {{rl.wordColor}}">{{rl.word}}</div>
+</div>
+<div style="position: relative; width: 100%; height: 190px; border-radius: 26px; background: linear-gradient(#9BD98A, #79C46B); box-shadow: inset 0 -6px 0 rgba(30,90,30,.2)">
+<div style="position: absolute; left: 3%; right: 3%; top: 46%; height: 6px; border-radius: 3px; background: repeating-linear-gradient(90deg, #FFFFFF 0 24px, transparent 24px 40px); opacity: .8"></div>
+<div style="position: absolute; right: 4%; top: 6px; bottom: 6px; width: 14px; background: repeating-linear-gradient(180deg, #1E3A5F 0 14px, #FFFFFF 14px 28px); border-radius: 4px" aria-hidden="true"></div>
+<img class="{{rl.bearCls}}" src="./assets/72e34c75a6733985988cbfca70815133.webp" alt="Bear, racing you" style="position: absolute; top: 4px; left: {{rl.bearLeft}}; width: 62px; height: auto; transform: translateX(-50%); filter: drop-shadow(0 6px 6px rgba(30,90,30,.3))">
+<img class="{{rl.noodleCls}}" src="{{guideImg}}" alt="Noodle running" style="position: absolute; bottom: 10px; left: {{rl.left}}; width: 84px; height: auto; transform: translateX(-50%); filter: drop-shadow(0 8px 8px rgba(30,90,30,.3))">
+</div>
+<button class="hold" onPointerDown="{{rl.down}}" onPointerUp="{{rl.up}}" onPointerLeave="{{rl.up}}" onPointerCancel="{{rl.up}}" style="width: clamp(140px, 20vw, 190px); height: clamp(140px, 20vw, 190px); border-radius: 50%; border: 8px solid #FFFFFF; background: {{rl.btn}}; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 32px; color: #FFFFFF; box-shadow: 0 10px 0 rgba(0,0,0,.18), 0 14px 30px rgba(30,58,95,.25)">{{rl.label}}</button>
+</div>
+</sc-if>
+
+<sc-if value="{{gTop}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 14px">
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 2vw, 20px); width: min(80vw, 400px, 48vh)">
+<sc-for list="{{tk.cells}}" as="t" hint-placeholder-count="9">
+<button onClick="{{t.tap}}" aria-label="{{t.aria}}" style="position: relative; aspect-ratio: 1 / 1; border-radius: 50%; border: 0; cursor: pointer; background: radial-gradient(circle at 50% 60%, #C98A66, #E9B988 70%); box-shadow: inset 0 10px 18px rgba(90,40,20,.35); overflow: hidden; padding: 0">
+<sc-if value="{{t.on}}" hint-placeholder-val="{{ false }}"><img class="peek" src="{{t.img}}" alt="" style="position: absolute; inset: 6%; width: 88%; height: 88%; object-fit: contain"></sc-if>
+<sc-if value="{{t.got}}" hint-placeholder-val="{{ false }}"><span class="popin" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 22px; color: #FFFFFF; text-shadow: 0 2px 0 #C25A3A">Hee hee!</span></sc-if>
+</button>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; max-width: 420px" aria-label="{{tk.aria}}">
+<sc-for list="{{tk.dots}}" as="d" hint-placeholder-count="10"><span style="width: 16px; height: 16px; border-radius: 50%; background: {{d.bg}}; border: 2px solid #F2B632"></span></sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{gBack}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 10px">
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 21px">Round {{sp.round}} of 4</div>
+<div style="width: min(84vw, 460px); height: 14px; border-radius: 7px; background: #F3DDC4; overflow: hidden" aria-hidden="true"><div style="height: 100%; width: {{sp.timer}}; background: {{sp.timerColor}}; border-radius: 7px"></div></div>
+<div style="display: grid; grid-template-columns: {{sp.cols}}; gap: 7px; width: {{sp.w}}">
+<sc-for list="{{sp.cells}}" as="s" hint-placeholder-count="9">
+<button class="{{s.cls}}" onClick="{{s.tap}}" aria-label="{{s.aria}}" style="aspect-ratio: 1 / 1; border-radius: 16px; border: 3px solid #F3DDC4; background: #FFFFFF; cursor: pointer; padding: 8%">
+<img src="{{s.img}}" alt="" style="width: 100%; height: 100%; object-fit: contain; transform: rotate({{s.rot}}) scale({{s.scale}}); filter: {{s.filter}}">
+</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{gSide}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 14px">
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 24px; color: {{sm.modeColor}}">{{sm.modeText}}</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; width: min(76vw, 340px, 46vh)">
+<sc-for list="{{sm.pads}}" as="p" hint-placeholder-count="4">
+<button onClick="{{p.tap}}" aria-label="{{p.aria}}" style="aspect-ratio: 1 / 1; border-radius: {{p.radius}}; border: 6px solid #FFFFFF; cursor: pointer; background: {{p.bg}}; transform: scale({{p.scale}}); transition: transform .1s ease, background .1s ease; box-shadow: {{p.glow}}"></button>
+</sc-for>
+</div>
+<div style="display: flex; gap: 6px" aria-label="{{sm.aria}}">
+<sc-for list="{{sm.dots}}" as="d" hint-placeholder-count="4"><span style="width: 20px; height: 20px; border-radius: 50%; background: {{d.bg}}; border: 2px solid #4FB548"></span></sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{gLittle}}" hint-placeholder-val="{{ false }}">
+<div style="width: 100%; display: flex; flex-direction: column; align-items: center; gap: 12px">
+<div style="position: relative; width: 100%; height: clamp(220px, 34vh, 290px)">
+<sc-if value="{{tr.windOn}}" hint-placeholder-val="{{ false }}">
+<div class="popin" style="position: absolute; top: 0; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; padding: 6px 16px; border-radius: 999px; background: {{tr.windBg}}; color: #FFFFFF; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 22px; z-index: 2">
+<svg width="40" height="24" viewBox="0 0 40 24" aria-hidden="true" style="transform: scaleX({{tr.windFlip}})"><path d="M2 8h26M2 16h20M24 2l12 10-12 10" stroke="#FFFFFF" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>{{tr.windText}}</div>
+</sc-if>
+<div style="position: absolute; left: 3%; bottom: 40px; width: 18px; height: 62%; border-radius: 9px; background: #C9775A"></div>
+<div style="position: absolute; right: 3%; bottom: 40px; width: 18px; height: 62%; border-radius: 9px; background: #C9775A"></div>
+<div style="position: absolute; left: 3%; right: 3%; bottom: calc(40px + 58%); height: 6px; border-radius: 3px; background: #9A5BD8"></div>
+<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true" style="position: absolute; right: calc(3% - 10px); bottom: calc(40px + 62%)"><path d="M20 3l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#F2B632"></path></svg>
+<img class="{{tr.cls}}" src="{{guideImg}}" alt="Noodle on the tightrope" style="position: absolute; bottom: calc(40px + 58% + 4px); left: {{tr.left}}; width: clamp(80px, 10vw, 110px); height: auto; transform: translateX(-50%) rotate({{tr.rot}}); transform-origin: 50% 100%; transition: transform .08s linear, left .1s linear; filter: drop-shadow(0 8px 8px rgba(80,40,120,.3))">
+<div style="position: absolute; left: 50%; bottom: 4px; transform: translateX(-50%); width: min(70%, 320px); height: 22px; border-radius: 11px; background: linear-gradient(90deg, #F2765B, #F5C242 30%, #79C46B 42%, #79C46B 58%, #F5C242 70%, #F2765B)" aria-label="Balance meter">
+<span style="position: absolute; top: -6px; left: {{tr.meter}}; width: 8px; height: 34px; border-radius: 4px; background: #1E3A5F; transform: translateX(-50%)"></span>
+</div>
+</div>
+<div style="display: flex; gap: 24px">
+<button onClick="{{tr.left1}}" aria-label="Lean left" style="width: clamp(96px, 14vw, 126px); height: clamp(96px, 14vw, 126px); border-radius: 28px; border: 0; background: #9A5BD8; cursor: pointer; box-shadow: 0 8px 0 #6E3CA6">
+<svg width="56" height="56" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8" stroke="#FFFFFF" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+<button onClick="{{tr.right1}}" aria-label="Lean right" style="width: clamp(96px, 14vw, 126px); height: clamp(96px, 14vw, 126px); border-radius: 28px; border: 0; background: #9A5BD8; cursor: pointer; box-shadow: 0 8px 0 #6E3CA6">
+<svg width="56" height="56" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8" stroke="#FFFFFF" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{gStem}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 10px">
+<div style="padding: 6px 18px; border-radius: 999px; background: {{hb.secBg}}; color: #FFFFFF; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 22px">{{hb.sec}}</div>
+<button onClick="{{hb.tap}}" aria-label="Tap on the beat" style="position: relative; width: clamp(230px, 34vw, 320px); max-width: 46vh; aspect-ratio: 1 / 1; border: 0; background: transparent; cursor: pointer; padding: 0">
+<span style="position: absolute; left: 50%; top: 50%; width: 52%; height: 52%; border-radius: 50%; border: 8px solid #22A79C; transform: translate(-50%, -50%) scale({{hb.ring}}); opacity: {{hb.ringOp}}; box-sizing: border-box"></span>
+<svg viewBox="0 0 100 92" aria-hidden="true" style="position: absolute; left: 50%; top: 50%; width: 50%; transform: translate(-50%, -50%) scale({{hb.heart}}); transition: transform .1s ease-out"><defs><radialGradient id="hg" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#FF9A8B"></stop><stop offset="1" stop-color="#D9342B"></stop></radialGradient></defs><path d="M50 88C20 66 4 50 4 30 4 15 15 4 29 4c9 0 16 5 21 12C55 9 62 4 71 4c14 0 25 11 25 26 0 20-16 36-46 58z" fill="url(#hg)"></path><ellipse cx="30" cy="24" rx="9" ry="6" fill="#FFFFFF" opacity=".55"></ellipse></svg>
+<span style="position: absolute; left: 50%; top: 2%; transform: translateX(-50%); white-space: nowrap; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 26px; color: {{hb.fbColor}}">{{hb.fb}}</span>
+</button>
+<div style="width: min(84vw, 420px); height: 12px; border-radius: 6px; background: #D6F2EF; overflow: hidden" aria-label="{{hb.aria}}"><div style="height: 100%; width: {{hb.prog}}; background: #22A79C"></div></div>
+</div>
+</sc-if>
+
+</sc-if>
+</div>
+</div>
+</sc-if>
+
+<div style="margin-top: 8px; font-size: 12px; color: #7A3E24; text-align: center">Draft prototype · brain facts simplified for ages 4–8, to be reviewed by an expert</div>
+</div>
+<sc-if value="{{allLit}}" hint-placeholder-val="{{ false }}">
+<img class="glow" src="./assets/52a7f2e34f3253b7d58301d45ea1b54d.webp" alt="" aria-hidden="true" style="position: absolute; left: 50%; top: 46%; width: min(90vw, 860px); transform: translate(-50%, -50%); pointer-events: none; opacity: .8">
+</sc-if>
+<div style="position: fixed; right: 14px; top: 12px; width: 84px; height: 110px; z-index: 40; pointer-events: none"><dc-import name="PlaytimeSun"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":820}}'>
+class Component extends DCLogic {
+  /*LAI_I18N*/ L() { try { return window.localStorage.getItem('lai_lang') === 'uk' ? 'uk' : 'en'; } catch (e) { return 'en'; } }
+  VOUK() { return ["./assets/dd00c25cfa11bea76462f8455ae29d66.mp4",{"n_intro":[0,9.127],"n_pick":[9.427,5.479],"g_front":[15.206,9.846],"g_top":[25.352,8.443],"g_back":[34.095,5.207],"g_side":[39.602,8.559],"g_little":[48.461,7.177],"g_stem":[55.938,7.383],"f_red":[63.621,3.472],"f_listen":[67.393,2.211],"f_turn":[69.904,1.914],"f_look":[72.118,3.616],"f_wobble":[76.034,2.882],"w_front":[79.216,14.068],"w_top":[93.584,12.549],"w_back":[106.433,11.209],"w_side":[117.942,13.415],"w_little":[131.657,11.615],"w_stem":[143.572,11.135],"b_finale":[155.007,8.698],"b_again":[164.005,2.084],"l_lose":[166.389,5.021],"l_two":[171.71,3.733],"l_three":[175.743,3.646],"t_front":[179.689,5.95],"t_top":[185.939,5.547],"t_back":[191.786,5.621],"t_side":[197.707,6.609],"t_little":[204.616,4.511],"t_stem":[209.427,7.09],"d_ember":[216.817,3.362],"d_wind":[220.479,2.265],"d_run":[223.044,5.57],"d_sleep":[228.914,5.145],"d_bear":[234.359,3.575]}]; }
+  i18nInit() {
+    if (!this.i18nL) { this.i18nL = (e) => { if (!e || e.key === 'lai_lang') this.i18nApply(); }; try { window.addEventListener('storage', this.i18nL); } catch (e) {} }
+    if (this.L() === 'uk') this.i18nStart();
+  }
+  i18nApply() {
+    try { if (this.voStop) this.voStop(); } catch (e) {} this.voP = null;
+    if (this.L() === 'uk') this.i18nStart(); else this.i18nStop();
+    try { this.setState({}); } catch (e) { try { this.forceUpdate(); } catch (e2) {} }
+  }
+  i18nStart() {
+    if (this.i18nOn) return; this.i18nOn = true; this.i18nOrig = new Map();
+    try { document.documentElement.lang = 'uk'; if (!this.i18nSt) { const st = document.createElement('style'); st.textContent = '[style*="Fredoka"]{font-family:Fredoka,Nunito,system-ui,sans-serif!important}'; this.i18nSt = st; } document.head.appendChild(this.i18nSt); } catch (e) {}
+    const go = (D) => {
+      if (this.dead || !this.i18nOn) return; this.i18nD = D;
+      this.i18nWalk(document.body);
+      try { if (this.i18nMO) this.i18nMO.disconnect(); this.i18nMO = new MutationObserver((ms) => { if (!this.i18nOn) return; ms.forEach((m) => { if (m.type === 'characterData') this.i18nNode(m.target); else if (m.type === 'attributes') this.i18nAttr(m.target); else m.addedNodes.forEach((n) => this.i18nWalk(n)); }); }); this.i18nMO.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['aria-label', 'placeholder', 'alt', 'title', 'src'] }); } catch (e) {}
+    };
+    if (this.i18nD) { go(this.i18nD); return; }
+    fetch('./assets/546670153a06698ca37956119e5e25ad.json').then((r) => r.json()).then((D) => { D.rx = D.r.map((p) => [new RegExp(p[0]), p[1]]); go(D); }).catch(() => {});
+  }
+  i18nStop() {
+    if (!this.i18nOn) return; this.i18nOn = false;
+    try { if (this.i18nMO) this.i18nMO.disconnect(); } catch (e) {} this.i18nMO = null;
+    try { (this.i18nOrig || new Map()).forEach((v, n) => { try { if (n.nodeType === 3) { if (n.nodeValue === v.uk) n.nodeValue = v.en; } else Object.keys(v).forEach((a) => { if (n.getAttribute(a) === v[a].uk) n.setAttribute(a, v[a].en); }); } catch (e) {} }); } catch (e) {}
+    this.i18nOrig = new Map();
+    try { document.documentElement.lang = 'en'; if (this.i18nSt && this.i18nSt.parentNode) this.i18nSt.parentNode.removeChild(this.i18nSt); } catch (e) {}
+  }
+  i18nTx(s) {
+    const D = this.i18nD; if (!D || typeof s !== 'string') return null; const t = s.trim(); if (!t || !/[A-Za-z]/.test(t)) return null;
+    if (Object.prototype.hasOwnProperty.call(D.x, t)) return s.replace(t, D.x[t]);
+    for (const [re, tpl] of D.rx) { const m = t.match(re); if (m) { const out = tpl.replace(/\{(\d)\}/g, (_, i) => { const v = this.i18nTx(m[i] || ''); return v ? v.trim() : (m[i] || ''); }).replace(/\$(\d)/g, (_, i) => m[i] || ''); return s.replace(t, out); } }
+    let out = t, hit = false; for (const [en, uk] of D.f) { if (out.indexOf(en) >= 0) { out = out.split(en).join(uk); hit = true; } }
+    return hit ? s.replace(t, out) : null;
+  }
+  i18nNode(n) { if (!this.i18nOn || !n || n.nodeType !== 3) return; const p = n.parentNode; if (p && /^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)) return; const o = n.nodeValue; const v = this.i18nTx(o); if (v !== null && v !== o) { this.i18nOrig.set(n, { en: o, uk: v }); n.nodeValue = v; } }
+  i18nAttr(el) { if (!this.i18nOn || !el || el.nodeType !== 1) return; ['aria-label', 'placeholder', 'alt', 'title'].forEach((a) => { const o = el.getAttribute && el.getAttribute(a); if (o) { const v = this.i18nTx(o); if (v !== null && v !== o) { const r = this.i18nOrig.get(el) || {}; r[a] = { en: o, uk: v }; this.i18nOrig.set(el, r); el.setAttribute(a, v); } } }); if (el.nodeName === 'IMG' && this.i18nD && this.i18nD.img) { const o = el.getAttribute('src'); const m = o && o.match(/[0-9a-f]{32}/); if (m && this.i18nD.img[m[0]]) { const v = o.replace(m[0], this.i18nD.img[m[0]]); const r = this.i18nOrig.get(el) || {}; r.src = { en: o, uk: v }; this.i18nOrig.set(el, r); el.setAttribute('src', v); } } }
+  i18nWalk(root) {
+    if (!root) return; if (root.nodeType === 3) { this.i18nNode(root); return; } if (root.nodeType !== 1) return;
+    this.i18nAttr(root); const w = document.createTreeWalker(root, 5); let n = w.nextNode(); while (n) { if (n.nodeType === 3) this.i18nNode(n); else this.i18nAttr(n); n = w.nextNode(); }
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  constructor(props) {
+    super(props);
+    let stars = {}, best = {};
+    try { stars = JSON.parse(window.localStorage.getItem('lai_brain_stars') || 'null') || {}; } catch (e) { stars = {}; }
+    try { const old = JSON.parse(window.localStorage.getItem('lai_brain_done') || '[]') || []; old.forEach((k) => { if (!stars[k]) stars[k] = 1; }); } catch (e) {}
+    try { best = JSON.parse(window.localStorage.getItem('lai_brain_best') || '{}') || {}; } catch (e) { best = {}; }
+    this.state = { screen: 'hub', game: null, phase: 'intro', lv: 1, stars, best, last: null, wig: 0, gs: {}, now: 0, newStars: 0, lostPct: 0, said: {},
+      bubble: "Hi, I'm Noodle! My brain pieces got all mixed up. Tap a spot on my brain to play a game and win a piece back!", voKey: 'n_intro', ring: '#FFD66B' };
+    this.iv = null;
+  }
+  componentDidMount() { this.i18nInit(); this.voIntro('n_intro', this.state.bubble); }
+  componentWillUnmount() { this.halt(); this.voStop(); try { this.ac && this.ac.close(); } catch (e) {} }
+  halt() { if (this.iv) { clearInterval(this.iv); this.iv = null; } }
+  run() { if (!this.iv) this.iv = setInterval(() => this.tick(), 50); }
+  voInit() {
+    try {
+      const A = window.AudioContext || window.webkitAudioContext; if (!A) return;
+      this.ac = this.ac || new A();
+      if (!this.voP) this.voP = fetch(this.L() === 'uk' && this.VOUK() ? this.VOUK()[0] : './assets/06ea6f66028f3701db705f32fcef6604.mp4').then((r) => r.arrayBuffer()).then((b) => new Promise((res, rej) => this.ac.decodeAudioData(b, res, rej))).catch(() => null);
+    } catch (e) { this.voP = null; }
+  }
+  vo(key, text, then) {
+    const M = (this.L() === 'uk' && this.VOUK()) ? this.VOUK()[1] : {"n_intro":[0,7.825],"n_pick":[8.175,4.465],"g_front":[12.99,7.619],"g_top":[20.959,7.326],"g_back":[28.635,6.203],"g_side":[35.188,7.412],"g_little":[42.95,6.705],"g_stem":[50.005,6.285],"f_red":[56.64,3.521],"f_listen":[60.511,1.863],"f_turn":[62.724,1.716],"f_look":[64.79,3.534],"f_wobble":[68.674,3.154],"w_front":[72.178,11.133],"w_top":[83.661,11.32],"w_back":[95.331,9.166],"w_side":[104.847,10.679],"w_little":[115.876,8.752],"w_stem":[124.978,9.57],"b_finale":[134.898,7.205],"b_again":[142.453,1.836],"l_lose":[144.639,6.31],"l_two":[151.299,3.741],"l_three":[155.39,4.302],"t_front":[160.042,4.505],"t_top":[164.897,4.739],"t_back":[169.986,4.934],"t_side":[175.27,5.29],"t_little":[180.91,4.047],"t_stem":[185.307,6.532],"d_ember":[192.189,3.495],"d_wind":[196.034,3.189],"d_run":[199.573,5.214],"d_sleep":[205.137,5.101],"d_bear":[210.588,2.98]}, m = M[key];
+    this.voStop();
+    const tok = this.voTok = (this.voTok || 0) + 1;
+    const fallback = () => { try { const s = window.speechSynthesis; if (s && text) { s.cancel(); const u = new SpeechSynthesisUtterance(text); u.rate = 0.95; u.pitch = 1.2; if (then) u.onend = () => { if (tok === this.voTok) then(); }; s.speak(u); } else if (then) then(); } catch (e) {} };
+    try {
+      this.voInit();
+      if (!this.ac || !this.voP || !m) { fallback(); return; }
+      if (this.ac.state === 'suspended') { try { this.ac.resume(); } catch (e) {} }
+      this.voP.then((buf) => {
+        if (tok !== this.voTok) return;
+        if (!buf) { fallback(); return; }
+        const s = this.ac.createBufferSource(); s.buffer = buf; s.connect(this.ac.destination);
+        s.onended = () => { if (tok === this.voTok && then) then(); };
+        s.start(0, m[0], m[1]); this.voSrc = s;
+      });
+    } catch (e) { fallback(); }
+  }
+  voStop() { try { if (this.voSrc) { this.voSrc.onended = null; this.voSrc.stop(); } } catch (e) {} this.voSrc = null; try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {} }
+  voIntro(key, text) {
+    this.voInit();
+    try { if (this.voP) this.voP.then((buf) => { if (buf && this.ac && this.ac.state === 'running' && !this.voTok) this.vo(key, text); }); } catch (e) {}
+  }
+  talk(key, text, ring, then) { this.setState({ bubble: text, voKey: key, ring: ring || '#FFD66B' }); this.vo(key, text, then); }
+  once(key, text, ring) { const sd = this.state.said || {}; if (sd[key]) return; this.setState({ said: Object.assign({}, sd, { [key]: 1 }) }); this.talk(key, text, ring); }
+  save(k, v) { try { window.localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  sfx(kind, f) {
+    try {
+      const A = window.AudioContext || window.webkitAudioContext; if (!A) return;
+      this.ac = this.ac || new A(); const ac = this.ac, t = ac.currentTime; if (ac.state === 'suspended') ac.resume();
+      const tone = (fr, s, d, type, v) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = type || 'sine'; o.frequency.setValueAtTime(fr, t + s);
+        g.gain.setValueAtTime(0.0001, t + s); g.gain.exponentialRampToValueAtTime(v || 0.14, t + s + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, t + s + d);
+        o.connect(g); g.connect(ac.destination); o.start(t + s); o.stop(t + s + d + 0.02); return o; };
+      const noise = (d, v, lp) => { const b = ac.createBuffer(1, Math.floor(ac.sampleRate * d), ac.sampleRate), x = b.getChannelData(0); for (let i = 0; i < x.length; i++) x[i] = (Math.random() * 2 - 1) * Math.sin(Math.PI * i / x.length);
+        const n = ac.createBufferSource(), fl = ac.createBiquadFilter(), g = ac.createGain(); n.buffer = b; fl.type = 'lowpass'; fl.frequency.value = lp; g.gain.value = v; n.connect(fl); fl.connect(g); g.connect(ac.destination); n.start(t); };
+      if (kind === 'tone') tone(f, 0, 0.4, 'triangle', 0.18);
+      if (kind === 'pop') { const o = tone(500, 0, 0.16, 'sine', 0.16); o.frequency.exponentialRampToValueAtTime(1300, t + 0.12); }
+      if (kind === 'ding') { tone(880, 0, 0.2); tone(1320, 0.07, 0.25, 'sine', 0.09); }
+      if (kind === 'buzz') tone(150, 0, 0.32, 'square', 0.06);
+      if (kind === 'hurt') { const o = tone(520, 0, 0.35, 'square', 0.05); o.frequency.exponentialRampToValueAtTime(160, t + 0.32); }
+      if (kind === 'thump') { const o = tone(90, 0, 0.16, 'sine', 0.35); o.frequency.exponentialRampToValueAtTime(48, t + 0.14); }
+      if (kind === 'step') tone(660, 0, 0.05, 'square', 0.03);
+      if (kind === 'wind') noise(1.1, 0.5, 900);
+      if (kind === 'cheer') [523, 659, 784, 1047, 1319].forEach((fr, i) => tone(fr, i * 0.09, 0.3, 'triangle', 0.11));
+      if (kind === 'sad') [392, 349, 311, 262].forEach((fr, i) => tone(fr, i * 0.16, 0.3, 'triangle', 0.09));
+    } catch (e) {}
+  }
+  P() { return [
+    { id: 'front', part: 'Thinking part', short: 'thinking', sci: 'frontal lobe', color: '#EE5A43', ink: '#C23A26', full: '4206197d6297ad179eedc78b8a64fb90', thumb: '7144292294b7bdc42dc967e70aeb5906', hit: [24.2, 36.8, 23.1, 39.8],
+      game: 'Red Light, Green Light', icon: 'e547147ae99ae791a3b0946eea8f7a83', how: 'Race Bear to the flag! Hold GO on green. Let go and FREEZE on red, or you slide back.',
+      intro: 'Red light, green light! Hold the GO button on green... and FREEZE on red. Your thinking brain helps you wait!',
+      tip: 'Tip! Yellow means red is coming. Get ready to stop!', unit: 'of the race',
+      fact: "It's like your brain's boss! It helps you stop, think and wait, just like freezing on red.",
+      win: "You did it! Did you know? The front of your brain is called the frontal lobe. It's like your brain's boss! It helps you stop, think, and wait... just like freezing on red!",
+      line: 'This is the front part. It helps you plan, make choices, and wait your turn.' },
+    { id: 'top', part: 'Touch part', short: 'touch', sci: 'parietal lobe', color: '#F2B632', ink: '#8A5F00', full: '233e6ea23f149b91b004bb61daffc351', thumb: '58695c3c91067cfa3bc8bd1155314bfd', hit: [56.0, 24.0, 22.6, 27.8],
+      game: 'Tickle-a-Mole', icon: '557f60e6a13209e7b717ff0a1293b35d', how: 'Tap the tickly feathers before they hide. Do NOT tickle grumpy Ember, or you lose a heart!',
+      intro: 'Tickle time! Tap the feathers as fast as you can. Your touch brain feels every tickle!',
+      tip: 'Tip! Only tickle the feathers... not grumpy Ember!', unit: 'of the tickles',
+      fact: 'When something touches your skin, a message zooms up to this part, and that is how you feel it.',
+      win: "Tickle champion! Did you know? The top of your brain is called the parietal lobe. When something touches your skin, a message zooms up to this part... and that's how you feel it!",
+      line: 'The top part helps you feel touch, like a soft blanket... or a tickle!' },
+    { id: 'back', part: 'Seeing part', short: 'seeing', sci: 'occipital lobe', color: '#3E9BE0', ink: '#1F6FAE', full: '24fcba715319cc817272eed80b521cc1', thumb: '3ad48b4212e5e89eed84b35587c1616c', hit: [80.6, 43.5, 15.9, 32.1],
+      game: 'Spot It!', icon: '2f2cf0a6449b7faf1b3684dc0daf1530', how: 'Find the one that is different before the time bar runs out. Wrong taps cost a heart!',
+      intro: "Spot it! Find the one that's different. Your seeing brain is way at the back of your head!",
+      tip: 'Tip! Look at the colors AND the shapes. Some are upside down!', unit: 'of the rounds',
+      fact: 'Your eyes take the pictures, but the very back of your brain figures out what you are seeing.',
+      win: "Great spotting! Did you know? Your eyes take the pictures, but the very back of your brain, the occipital lobe, figures out what you're seeing!",
+      line: 'Surprise! The part at the very back helps your eyes see.' },
+    { id: 'side', part: 'Hearing part', short: 'hearing', sci: 'temporal lobe', color: '#4FB548', ink: '#2E7D2A', full: '77501eb061ebbc0669d696d061afbfe9', thumb: '1d04c2c2ad82dc33c4df615aec67d7dc', hit: [48.1, 61.4, 26.9, 21.7],
+      game: 'Copy My Song', icon: 'ce0921ae2bc67d11d8f4e8e51a5a176d', how: 'Watch and listen, then tap the same colors back. The song gets longer each time!',
+      intro: 'Listen carefully! Watch and hear my pattern... then play it back. Your hearing brain loves music!',
+      tip: 'Tip! Say the colors out loud. Saying things helps your brain remember!', unit: 'of the song',
+      fact: 'Sounds travel from your ears to the sides of your brain. That is how you remember songs and understand words.',
+      win: "What great listening! Did you know? Sounds travel from your ears to the sides of your brain, called the temporal lobes. That's how you remember songs and understand words!",
+      line: 'The side part helps you hear sounds and understand words, like mine!' },
+    { id: 'little', part: 'Balance part', short: 'balance', sci: 'cerebellum', color: '#9A5BD8', ink: '#6E3CA6', full: '0b19ad1896ddd33db5d155d4ec37a18f', thumb: '691b2e024481dd6655d9482f24902b41', hit: [71.9, 75.3, 16.2, 16.4],
+      game: 'Tightrope', icon: 'ce0921ae2bc67d11d8f4e8e51a5a176d', how: 'Tap left and right to keep Noodle balanced to the star. Watch out for wind!',
+      intro: 'Tightrope time! Tap left and right to keep me balanced. Whoa... whoa!',
+      tip: 'Tip! When the wind blows, lean the other way!', unit: 'of the rope',
+      fact: 'It helps you balance, ride a bike and catch a ball.',
+      win: 'You kept me balanced! Did you know? This little part is called the cerebellum. It helps you balance, ride a bike, and catch a ball!',
+      line: 'This little part helps you balance and move smoothly, like riding a bike.' },
+    { id: 'stem', part: 'Heartbeat part', short: 'heartbeat', sci: 'brain stem', color: '#22A79C', ink: '#14776F', full: '54feb22b96ccfeb3553c9693e8d79c1a', thumb: 'ddde87761d9b21631ed4de41a97f4646', hit: [56.1, 86.8, 9.1, 14.5],
+      game: 'Heartbeat', icon: 'ce0921ae2bc67d11d8f4e8e51a5a176d', how: 'Tap the heart when the ring touches it. The beat changes when we run and when we sleep!',
+      intro: 'Feel the heartbeat. Tap the heart when the ring touches it. Boom... boom...',
+      tip: 'Tip! Your heart beats faster when you run, and slower when you sleep. Listen for the change!', unit: 'of the beats',
+      fact: 'It keeps your heart beating and your lungs breathing all by themselves, even when you are fast asleep.',
+      win: "Boom... boom. Did you know? Your brain stem keeps your heart beating and your lungs breathing all by themselves... even when you're fast asleep!",
+      line: 'The stem keeps you breathing and your heart beating, even while you sleep.' }
+  ]; }
+  newGame(id, lv) {
+    const now = performance.now(), R = (a, b) => a + Math.random() * (b - a), L = lv - 1;
+    const base = { lv, hearts: 3, max: 3, hurtUntil: 0 };
+    if (id === 'front') return Object.assign(base, { pos: 0, bear: 0, light: 'green', next: now + R(2400, 3400), redAt: 0, holding: false, fake: false });
+    if (id === 'top') return Object.assign(base, { hits: 0, need: [10, 14, 18][L], cell: -1, kind: 'f', until: 0, gap: now + 700, got: -1, gotUntil: 0, last: -1 });
+    if (id === 'back') return this.spotRound(Object.assign(base, { round: 0, bad: -1 }), now);
+    if (id === 'side') { const seq = []; for (let i = 0; i < 10; i++) seq.push(Math.floor(Math.random() * 4)); return Object.assign(base, { seq, len: 2, target: [4, 6, 8][L], showMs: [540, 430, 340][L], step: 0, mode: 'show', showIdx: 0, lit: -1, at: now + 1500, flash: -1, flashUntil: 0 }); }
+    if (id === 'little') return Object.assign(base, { tilt: 0, drift: 0.5, nextDrift: now + 1200, prog: 0, fallUntil: 0, windAt: lv > 1 ? now + R(3500, 5500) : 1e15, windDir: 1, windState: 'none', windUntil: 0 });
+    if (id === 'stem') {
+      const secs = [[{ n: 12, ms: 1000, k: 'rest' }], [{ n: 8, ms: 1000, k: 'rest' }, { n: 8, ms: 620, k: 'run' }], [{ n: 6, ms: 1000, k: 'rest' }, { n: 8, ms: 560, k: 'run' }, { n: 6, ms: 1400, k: 'sleep' }]][L];
+      const times = [], kinds = [], gaps = []; let t = now + 2200;
+      secs.forEach((s) => { for (let i = 0; i < s.n; i++) { times.push(t); kinds.push(s.k); gaps.push(s.ms); t += s.ms; } });
+      const h = [4, 3, 4][L];
+      return Object.assign(base, { hearts: h, max: h, times, kinds, gaps, k: 0, hits: 0, win: [260, 175, 150][L], fb: '', fbColor: '#14776F', fbUntil: 0, lastThump: -1 });
+    }
+    return base;
+  }
+  spotRound(g, now) {
+    const L = g.lv - 1, sizes = [[3, 3, 4, 4], [4, 4, 5, 5], [5, 5, 6, 6]][L], n = sizes[Math.min(g.round, 3)];
+    const pool = ['2f2cf0a6449b7faf1b3684dc0daf1530', '8298118e0940c4876de70d21bc3a2027', '58cbd0ead5390efdd339bd160ea72d4b', '557f60e6a13209e7b717ff0a1293b35d'];
+    const pick = (a) => a[Math.floor(Math.random() * a.length)];
+    const baseImg = pick(pool); let oddImg = baseImg, variant = 'other';
+    if (L === 0) { do { oddImg = pick(pool); } while (oddImg === baseImg); }
+    else variant = pick(L === 1 ? ['hue', 'flip'] : ['hue2', 'small', 'flip']);
+    return Object.assign(g, { n, odd: Math.floor(Math.random() * n * n), baseImg, oddImg, variant, bad: -1, dur: [11000, 9000, 7000][L], deadline: now + [11000, 9000, 7000][L] });
+  }
+  hurt(g, now, key, text) {
+    g.hearts--; g.hurtUntil = now + 500; this.sfx('hurt');
+    if (key) this.once(key, text, '#EE5A43');
+    return g.hearts <= 0;
+  }
+  win() {
+    this.halt(); this.sfx('cheer');
+    const S = this.state, p = this.P().find((x) => x.id === S.game), had = S.stars[p.id] || 0;
+    const ns = Object.assign({}, S.stars, { [p.id]: Math.max(had, S.lv) });
+    const nb = Object.assign({}, S.best, { [p.id + S.lv]: 100 });
+    this.save('lai_brain_stars', ns); this.save('lai_brain_best', nb);
+    this.setState({ phase: 'won', stars: ns, best: nb, newStars: S.lv });
+    if (S.lv === 3) this.talk('l_three', "THREE stars! You're a brain master!", '#F2B632');
+    else if (S.lv === 2) this.talk('l_two', 'Two stars! Can you get all three?', '#F2B632');
+    else this.talk('w_' + p.id, p.win, p.color);
+  }
+  lose(pct, key, text) {
+    this.halt(); this.sfx('sad');
+    const S = this.state, p = this.P().find((x) => x.id === S.game), bk = p.id + S.lv;
+    const v = Math.max(0, Math.min(99, Math.round(pct)));
+    const nb = Object.assign({}, S.best, { [bk]: Math.max(S.best[bk] || 0, v) });
+    this.save('lai_brain_best', nb);
+    this.setState({ phase: 'lost', lostPct: v, best: nb });
+    const tipNext = () => this.vo('t_' + p.id, p.tip);
+    if (key) this.talk(key, text, p.color, tipNext); else this.talk('l_lose', 'Ohhh, so close! You almost had it. Want to try again?', p.color, tipNext);
+  }
+  tick() {
+    const S = this.state; if (S.screen !== 'game' || S.phase !== 'play') return;
+    const now = performance.now(), g = Object.assign({}, S.gs), R = (a, b) => a + Math.random() * (b - a), L = g.lv - 1;
+    if (S.game === 'front') {
+      if (now >= g.next) {
+        if (g.light === 'green') { g.light = 'yellow'; g.fake = L > 0 && Math.random() < [0, 0.3, 0.42][L]; g.next = now + [1000, 760, 600][L]; }
+        else if (g.light === 'yellow') { if (g.fake) { g.light = 'green'; g.next = now + R(1200, 2600); } else { g.light = 'red'; g.redAt = now; g.next = now + R(1500, 2700); } }
+        else { g.light = 'green'; g.next = now + R([1800, 1400, 1100][L], [3400, 3000, 2600][L]); }
+      }
+      const bs = [0.31, 0.55, 0.6][L];
+      if (g.light === 'green') g.bear += bs; else if (g.light === 'yellow') g.bear += bs * 0.5;
+      if (g.holding) {
+        if (g.light === 'red' && now - g.redAt > [700, 450, 380][L]) {
+          g.holding = false; g.pos = Math.max(0, g.pos - [15, 25, 28][L]);
+          if (this.hurt(g, now)) { this.setState({ gs: g }); this.lose(g.pos); return; }
+          this.setState({ gs: g, wig: S.wig + 1 }); this.talk('f_red', 'Oops! Red means freeze!', '#EE5A43'); return;
+        }
+        if (g.light !== 'red') { const b0 = g.pos; g.pos += 0.85; if (Math.floor(g.pos / 6) !== Math.floor(b0 / 6)) this.sfx('step'); }
+        if (g.pos >= 100) { g.pos = 100; this.setState({ gs: g }); this.win(); return; }
+      }
+      if (g.bear >= 100) { g.bear = 100; this.setState({ gs: g }); this.lose(g.pos, 'd_bear', 'Bear won the race this time!'); return; }
+    } else if (S.game === 'top') {
+      const st = [1500, 1250, 1050][L], mn = [900, 700, 560][L], dp = [0.2, 0.3, 0.38][L];
+      if (g.cell < 0 && now >= g.gap) { let c; do { c = Math.floor(Math.random() * 9); } while (c === g.last); g.cell = c; g.last = c; g.kind = Math.random() < dp ? 'e' : 'f'; g.until = now + Math.max(mn, st - g.hits * 45); }
+      else if (g.cell >= 0 && now >= g.until) {
+        const missed = g.kind === 'f' && L > 0; g.cell = -1; g.gap = now + R(250, 450);
+        if (missed && this.hurt(g, now)) { this.setState({ gs: g }); this.lose(100 * g.hits / g.need); return; }
+      }
+      if (g.got >= 0 && now >= g.gotUntil) g.got = -1;
+    } else if (S.game === 'back') {
+      if (now >= g.deadline) {
+        if (this.hurt(g, now)) { this.setState({ gs: g }); this.lose(100 * g.round / 4); return; }
+        this.spotRound(g, now);
+      }
+    } else if (S.game === 'side') {
+      if (g.mode === 'show' && now >= g.at) {
+        if (g.lit < 0) {
+          if (g.showIdx < g.len) { g.lit = g.seq[g.showIdx]; this.sfx('tone', [262, 330, 392, 523][g.lit]); g.at = now + g.showMs; }
+          else { g.mode = 'input'; g.step = 0; this.setState({ gs: g }); this.talk('f_turn', 'Your turn!', '#4FB548'); return; }
+        } else { g.lit = -1; g.showIdx++; g.at = now + 200; }
+      }
+      if (g.flash >= 0 && now >= g.flashUntil) g.flash = -1;
+    } else if (S.game === 'little') {
+      if (now < g.fallUntil) { this.setState({ gs: g }); return; }
+      if (now >= g.nextDrift) { const dr = [1.0, 1.35, 1.6][L]; g.drift = R(-dr, dr); if (Math.abs(g.drift) < 0.35) g.drift = g.drift < 0 ? -0.5 : 0.5; g.nextDrift = now + R(900, 1800); }
+      if (g.windState === 'none' && now >= g.windAt - 1100) { g.windState = 'warn'; g.windDir = Math.random() < 0.5 ? -1 : 1; this.sfx('wind'); this.once('d_wind', 'Whoosh! Here comes the wind!', '#9A5BD8'); }
+      else if (g.windState === 'warn' && now >= g.windAt) { g.windState = 'gust'; g.windUntil = now + 900; }
+      else if (g.windState === 'gust' && now >= g.windUntil) { g.windState = 'none'; g.windAt = now + (L === 1 ? R(3500, 6000) : R(2200, 4200)); }
+      g.tilt += g.drift + g.tilt * [0.03, 0.04, 0.05][L] + (g.windState === 'gust' ? g.windDir * [0, 2.4, 2.7][L] : 0);
+      if (Math.abs(g.tilt) >= 42) {
+        g.fallUntil = now + 1300; g.tilt = 0; g.windState = 'none'; g.windAt = now + 4000;
+        if (this.hurt(g, now)) { this.setState({ gs: g }); this.lose(g.prog); return; }
+        this.setState({ gs: g, wig: S.wig + 1 }); this.talk('f_wobble', "Whoa! Let's try again!", '#9A5BD8'); return;
+      }
+      if (Math.abs(g.tilt) < 26) g.prog += [0.5, 0.45, 0.42][L];
+      if (g.prog >= 100) { g.prog = 100; this.setState({ gs: g }); this.win(); return; }
+    } else if (S.game === 'stem') {
+      const T = g.times;
+      for (let i = Math.max(0, g.lastThump + 1); i < T.length; i++) { if (now >= T[i] - 15 && now < T[i] + 120) { g.lastThump = i; this.sfx('thump'); break; } if (T[i] > now) break; }
+      if (g.k < T.length && now > T[g.k] + g.win) {
+        g.k++; g.fb = 'Missed!'; g.fbColor = '#C23A26'; g.fbUntil = now + 500;
+        if (this.hurt(g, now)) { this.setState({ gs: g }); this.lose(100 * g.k / T.length); return; }
+      }
+      if (g.k > 0 && g.k < T.length && g.kinds[g.k] !== g.kinds[g.k - 1]) {
+        if (g.kinds[g.k] === 'run') this.once('d_run', "Now we're running! Your heart beats faster to send your body more energy!", '#22A79C');
+        if (g.kinds[g.k] === 'sleep') this.once('d_sleep', "Now we're sleeping... your heart slows down and rests.", '#22A79C');
+      }
+      if (g.fbUntil && now > g.fbUntil) { g.fb = ''; g.fbUntil = 0; }
+      if (g.k >= T.length) { this.setState({ gs: g }); this.win(); return; }
+    }
+    this.setState({ gs: g, now });
+  }
+  open(id) {
+    this.halt();
+    const p = this.P().find((x) => x.id === id);
+    this.setState({ screen: 'game', game: id, phase: 'intro', gs: {} });
+    this.talk('g_' + id, p.intro, p.color);
+  }
+  start(lv) {
+    this.halt(); this.sfx('ding');
+    this.setState({ phase: 'play', lv, said: {}, gs: this.newGame(this.state.game, lv) });
+    this.run();
+  }
+  renderVals() {
+    const S = this.state, B = (id) => 'assets/' + id, P = this.P(), set = (o) => this.setState(o);
+    const STAR = B('01f05bb20c31d09b851ef4d472c8d335');
+    const stars = S.stars, won = (id) => (stars[id] || 0) > 0;
+    const doneN = P.filter((x) => won(x.id)).length, allDone = doneN === P.length;
+    const total = P.reduce((a, x) => a + (stars[x.id] || 0), 0);
+    const p = P.find((x) => x.id === S.game) || P[0];
+    const g = S.gs || {}, now = performance.now(), mine = stars[p.id] || 0;
+    const bestV = S.best[p.id + S.lv] || 0;
+    const vals = {
+      isHub: S.screen === 'hub', isGame: S.screen === 'game',
+      isIntro: S.screen === 'game' && S.phase === 'intro', isPlay: S.screen === 'game' && S.phase === 'play',
+      isWon: S.screen === 'game' && S.phase === 'won', isLost: S.screen === 'game' && S.phase === 'lost',
+      title: S.screen === 'game' ? p.game : 'Brain Builder',
+      starImg: STAR, starText: total + ' / 18', starAria: total + ' of 18 stars',
+      guideImg: (allDone || S.phase === 'won') ? B('f00f667d0a6eeaa79e94714f67c78b8d') : B('ce0921ae2bc67d11d8f4e8e51a5a176d'),
+      bubble: S.bubble, ring: S.ring, bubbleCls: S.wig % 2 ? 'wig' : '',
+      sayAgain: () => this.vo(S.voKey, S.bubble),
+      toHub: () => { this.halt(); set({ screen: 'hub', game: null }); this.talk('n_pick', 'Which piece should we win next? Tap a spot on my brain!', '#FFD66B'); },
+      allLit: S.screen === 'hub' && allDone, isDone: allDone, notDone: !allDone, boardCls: allDone ? 'glow' : '',
+      placedImgs: P.filter((x) => won(x.id)).map((x) => ({ src: B(x.full), label: x.part, cls: S.last === x.id ? 'pop' : '' })),
+      hits: P.map((x) => { const has = won(x.id); return { x: x.hit[0] + '%', y: x.hit[1] + '%', w: x.hit[2] + '%', h: x.hit[3] + '%', cls: 'hit' + (has ? '' : ' open'),
+        aria: (has ? 'Play ' + x.game + ' again' : 'Play ' + x.game + ' to win the ' + x.short + ' piece'), tap: () => this.open(x.id) }; }),
+      cards: P.map((x) => ({ part: x.part, game: x.game, ink: x.ink, thumb: B(x.thumb), done: won(x.id),
+        mini: [1, 2, 3].map((n) => ({ src: STAR, op: n <= (stars[x.id] || 0) ? 1 : 0.22 })),
+        ring: won(x.id) ? x.color : '#F3DDC4', aria: x.game + ', ' + (stars[x.id] || 0) + ' of 3 stars', open: () => this.open(x.id) })),
+      restart: () => { this.save('lai_brain_stars', {}); this.save('lai_brain_done', []); set({ stars: {}, last: null }); this.talk('b_again', "Let's build it again!", '#FFD66B'); },
+      gColor: p.color, gInk: p.ink, gThumb: B(p.thumb), gPart: p.part, gPartShort: p.short, gName: p.game, gHow: p.how, gSci: p.sci, gFact: p.fact, gIcon: B(p.icon),
+      levels: [1, 2, 3].map((n) => { const open = n <= mine + 1; return { n, locked: !open, cursor: open ? 'pointer' : 'not-allowed',
+        bg: open ? (n <= mine ? '#FFF1C9' : '#2F9E5B') : '#E7DCCF', ink: open ? (n <= mine ? '#5A4300' : '#FFFFFF') : '#8A7B6A', shadow: open ? (n <= mine ? '#E3C45E' : '#1F6E3E') : '#CDBFAE',
+        stars: [1, 2, 3].map((k) => ({ src: STAR, op: k <= n ? (n <= mine ? 1 : 0.85) : 0.18 })),
+        aria: 'Level ' + n + (open ? (n <= mine ? ', beaten' : '') : ', locked. Beat level ' + (n - 1) + ' first'),
+        go: () => { if (open) this.start(n); else { set({ wig: S.wig + 1 }); this.sfx('buzz'); } } }; }),
+      lvl: S.lv,
+      hearts: Array.from({ length: g.max || 3 }, (_, i) => ({ fill: i < (g.hearts || 0) ? '#FF5A4D' : '#FFFFFF', cls: now < (g.hurtUntil || 0) && i === (g.hearts || 0) ? 'wig' : '' })),
+      heartAria: (g.hearts || 0) + ' hearts left',
+      wonStars: [1, 2, 3].map((n) => ({ src: STAR, op: n <= S.lv ? 1 : 0.2, size: n === 2 ? 'clamp(84px, 11vw, 120px)' : 'clamp(64px, 8vw, 90px)', cls: n === S.newStars ? 'popin' : '' })),
+      wonStarsAria: S.lv + ' of 3 stars', wonTitle: S.lv === 1 ? 'You won the ' + p.short + ' piece!' : 'Level ' + S.lv + ' beaten!',
+      hasNext: S.lv < 3, nextN: S.lv + 1, nextLevel: () => this.start(S.lv + 1),
+      placeLabel: S.lv === 1 ? 'Put it in my brain!' : 'Back to my brain',
+      lostPct: S.lostPct + '%', bestPct: bestV + '%', bestText: bestV + '%', lostAria: 'You got ' + S.lostPct + ' percent of the way',
+      lostLine: 'You got ' + S.lostPct + '% ' + p.unit + '!', tipText: p.tip,
+      retry: () => this.start(S.lv),
+      placeIt: () => {
+        this.halt(); set({ screen: 'hub', game: null, last: p.id }); this.sfx('ding');
+        if (allDone && S.lv === 1) this.talk('b_finale', 'You did it! Every part has a job, and they all work together, even when you have big feelings.', '#F2B632');
+        else this.talk('n_pick', 'Which piece should we win next? Tap a spot on my brain!', '#FFD66B');
+      },
+      confetti: S.phase === 'won' ? Array.from({ length: 22 }, (_, i) => ({ x: ((i * 37) % 100) + '%', c: ['#EE5A43', '#F2B632', '#3E9BE0', '#4FB548', '#9A5BD8'][i % 5], d: ((i * 0.21) % 2.2).toFixed(2) + 's' })) : [],
+      gFront: S.game === 'front', gTop: S.game === 'top', gBack: S.game === 'back', gSide: S.game === 'side', gLittle: S.game === 'little', gStem: S.game === 'stem'
+    };
+    const Lt = g.light || 'green';
+    vals.rl = {
+      red: Lt === 'red' ? '#FF4D3D' : '#7A2A22', yellow: Lt === 'yellow' ? '#FFE14D' : '#7A6420', green: Lt === 'green' ? '#5CE65C' : '#25602A',
+      redGlow: Lt === 'red' ? '0 0 24px #FF4D3D' : 'none', yellowGlow: Lt === 'yellow' ? '0 0 24px #FFE14D' : 'none', greenGlow: Lt === 'green' ? '0 0 24px #5CE65C' : 'none',
+      word: Lt === 'red' ? 'FREEZE!' : Lt === 'yellow' ? 'Careful...' : 'GO!', wordColor: Lt === 'red' ? '#D9342B' : Lt === 'yellow' ? '#9A6A00' : '#1F7A45',
+      aria: Lt + ' light', left: (5 + (g.pos || 0) * 0.86) + '%', bearLeft: (5 + (g.bear || 0) * 0.86) + '%',
+      noodleCls: g.holding && Lt !== 'red' ? 'run' : (S.wig % 2 ? 'wig' : ''), bearCls: Lt === 'red' ? '' : 'run',
+      btn: g.holding ? '#1F7A45' : '#2F9E5B', label: g.holding ? 'GOING!' : 'GO',
+      down: (e) => { try { e && e.preventDefault && e.preventDefault(); } catch (x) {} if (this.state.phase === 'play') set({ gs: Object.assign({}, this.state.gs, { holding: true }) }); },
+      up: () => { if (this.state.gs && this.state.gs.holding) set({ gs: Object.assign({}, this.state.gs, { holding: false }) }); }
+    };
+    vals.tk = {
+      cells: Array.from({ length: 9 }, (_, i) => ({ on: g.cell === i, got: g.got === i, img: B(g.kind === 'e' ? '49b8ed2b3582bb8407495b4198a927cc' : '557f60e6a13209e7b717ff0a1293b35d'),
+        aria: g.cell === i ? (g.kind === 'e' ? 'Grumpy Ember, do not tap' : 'Feather! Tap it') : 'Empty hole',
+        tap: () => { const s = Object.assign({}, this.state.gs); if (this.state.phase !== 'play' || s.cell !== i) return; const tn = performance.now();
+          if (s.kind === 'e') { s.cell = -1; s.gap = tn + 400; const dead = this.hurt(s, tn, 'd_ember', "Ouch! Don't tickle grumpy Ember!"); set({ gs: s, wig: this.state.wig + 1 }); if (dead) this.lose(100 * s.hits / s.need); return; }
+          const n = Object.assign(s, { hits: s.hits + 1, cell: -1, gap: tn + 240, got: i, gotUntil: tn + 450 }); this.sfx('pop'); set({ gs: n }); if (n.hits >= n.need) this.win(); } })),
+      dots: Array.from({ length: g.need || 10 }, (_, i) => ({ bg: i < (g.hits || 0) ? '#F2B632' : '#FFFFFF' })), aria: (g.hits || 0) + ' of ' + (g.need || 10) + ' tickles'
+    };
+    const n = g.n || 3, nn = n * n;
+    vals.sp = {
+      round: Math.min((g.round || 0) + 1, 4), cols: 'repeat(' + n + ', minmax(0, 1fr))', w: 'min(84vw, ' + (n * 88) + 'px, 50vh)',
+      timer: (g.deadline ? Math.max(0, Math.min(100, 100 * (g.deadline - now) / g.dur)) : 100).toFixed(1) + '%',
+      timerColor: g.deadline && (g.deadline - now) < 2500 ? '#EE5A43' : '#3E9BE0',
+      cells: Array.from({ length: nn }, (_, i) => { const odd = i === g.odd; const v = g.variant; const r0 = ((i * 47) % 24) - 12;
+        return { img: B(odd ? g.oddImg : g.baseImg), rot: (r0 + (odd && v === 'flip' ? 180 : 0)) + 'deg', scale: odd && v === 'small' ? 0.68 : 1,
+          filter: odd && v === 'hue' ? 'hue-rotate(170deg) saturate(1.3)' : odd && v === 'hue2' ? 'hue-rotate(50deg)' : 'none',
+          cls: g.bad === i ? 'wig' : '', aria: 'Picture ' + (i + 1),
+          tap: () => { const s = Object.assign({}, this.state.gs); if (this.state.phase !== 'play') return; const tn = performance.now();
+            if (odd) { this.sfx('ding'); s.round++; if (s.round >= 4) { set({ gs: s }); this.win(); return; } this.spotRound(s, tn); set({ gs: s }); }
+            else { s.bad = i; const dead = this.hurt(s, tn); set({ gs: s, wig: this.state.wig + 1 }); if (dead) { this.lose(100 * s.round / 4); return; } this.talk('f_look', 'Hmm, not that one. Look again!', '#3E9BE0'); } } }; })
+    };
+    const PADC = [['#EE5A43', '#FF9A8B'], ['#F2B632', '#FFE58A'], ['#3E9BE0', '#9FD4FF'], ['#4FB548', '#A8F0A0']];
+    vals.sm = {
+      modeText: g.mode === 'input' ? 'Your turn! ' + (g.step || 0) + ' / ' + (g.len || 2) : 'Watch and listen...', modeColor: g.mode === 'input' ? '#1F7A45' : '#1F6FAE',
+      pads: PADC.map((c, i) => { const lit = g.lit === i || g.flash === i; return { bg: lit ? c[1] : c[0], scale: lit ? 1.06 : 1, glow: lit ? '0 0 30px ' + c[1] : '0 8px 0 rgba(0,0,0,.15)',
+        radius: ['60px 18px 18px 18px', '18px 60px 18px 18px', '18px 18px 18px 60px', '18px 18px 60px 18px'][i], aria: ['Red', 'Yellow', 'Blue', 'Green'][i] + ' pad',
+        tap: () => { const s = Object.assign({}, this.state.gs); if (this.state.phase !== 'play' || s.mode !== 'input') return; const tn = performance.now();
+          this.sfx('tone', [262, 330, 392, 523][i]); s.flash = i; s.flashUntil = tn + 250;
+          if (i === s.seq[s.step]) {
+            s.step++;
+            if (s.step >= s.len) {
+              if (s.len >= s.target) { s.mode = 'done'; set({ gs: s }); setTimeout(() => { if (this.state.phase === 'play') this.win(); }, 450); return; }
+              s.len++; s.mode = 'show'; s.showIdx = 0; s.lit = -1; s.at = tn + 1100; set({ gs: s }); setTimeout(() => this.sfx('ding'), 300);
+            } else set({ gs: s });
+          } else {
+            const dead = this.hurt(s, tn); if (dead) { set({ gs: s }); this.lose(100 * (s.len - 1) / s.target); return; }
+            s.mode = 'show'; s.showIdx = 0; s.lit = -1; s.at = tn + 1900; set({ gs: s }); this.talk('f_listen', 'Listen again!', '#3E9BE0');
+          } } }; }),
+      dots: Array.from({ length: g.target || 4 }, (_, i) => ({ bg: i < (g.len || 2) - 1 || g.mode === 'done' ? '#4FB548' : '#FFFFFF' })), aria: 'Song length ' + (g.len || 2) + ' of ' + (g.target || 4)
+    };
+    const tilt = g.tilt || 0, falling = now < (g.fallUntil || 0);
+    vals.tr = {
+      left: (8 + (g.prog || 0) * 0.84) + '%', rot: (falling ? 0 : tilt).toFixed(1) + 'deg', cls: falling ? 'wig' : '',
+      meter: Math.max(0, Math.min(100, 50 + tilt * 1.2)) + '%',
+      windOn: g.windState === 'warn' || g.windState === 'gust', windText: g.windState === 'gust' ? 'WHOOSH!' : 'Wind coming!', windBg: g.windState === 'gust' ? '#6E3CA6' : '#9A5BD8', windFlip: g.windDir || 1,
+      left1: () => { const s = this.state.gs; if (this.state.phase === 'play') set({ gs: Object.assign({}, s, { tilt: s.tilt - 9 }) }); },
+      right1: () => { const s = this.state.gs; if (this.state.phase === 'play') set({ gs: Object.assign({}, s, { tilt: s.tilt + 9 }) }); }
+    };
+    let ring = 2.6, ringOp = 0, heart = 1, sec = 'Resting', secBg = '#22A79C';
+    if (S.game === 'stem' && g.times) {
+      const T = g.times, k = Math.min(g.k, T.length - 1), gap = g.gaps[k], dt = T[k] - now;
+      ring = 1 + Math.max(0, Math.min(1.6, dt / gap * 1.6)); ringOp = g.k < T.length && dt < gap ? 0.9 : 0;
+      const prev = g.lastThump >= 0 ? T[g.lastThump] : -1e9; heart = (now - prev >= 0 && now - prev < 150) ? 1.15 : 1;
+      const kind = g.kinds[k]; sec = kind === 'run' ? 'Running!' : kind === 'sleep' ? 'Sleeping...' : 'Resting'; secBg = kind === 'run' ? '#EE5A43' : kind === 'sleep' ? '#5B6BC8' : '#22A79C';
+    }
+    vals.hb = {
+      ring: ring.toFixed(3), ringOp, heart, sec, secBg, fb: g.fb || '', fbColor: g.fbColor || '#14776F',
+      prog: (g.times ? 100 * g.k / g.times.length : 0).toFixed(1) + '%', aria: (g.hits || 0) + ' beats caught',
+      tap: () => { const s = Object.assign({}, this.state.gs); if (this.state.phase !== 'play' || !s.times || s.k >= s.times.length) return; const tn = performance.now(); const dt = tn - s.times[s.k];
+        if (Math.abs(dt) <= s.win) { this.sfx('pop'); Object.assign(s, { hits: s.hits + 1, k: s.k + 1, fb: Math.abs(dt) < s.win * 0.45 ? 'Perfect!' : 'Boom!', fbColor: Math.abs(dt) < s.win * 0.45 ? '#9A6A00' : '#14776F', fbUntil: tn + 500 });
+          if (s.k >= s.times.length) { set({ gs: s }); this.win(); return; } set({ gs: s }); }
+        else if (dt < -s.win && dt > -s.gaps[s.k] * 0.5) { Object.assign(s, { k: s.k + 1, fb: 'Too early!', fbColor: '#C23A26', fbUntil: tn + 600 }); const dead = this.hurt(s, tn); set({ gs: s }); if (dead) this.lose(100 * s.k / s.times.length); }
+        else set({ gs: Object.assign(s, { fb: 'Wait for the ring...', fbColor: '#5B6B84', fbUntil: tn + 600 }) }); }
+    };
+    return vals;
+  }
+}
+</script>
+</body>
+</html>

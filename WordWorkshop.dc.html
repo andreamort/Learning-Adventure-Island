@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Word Workshop</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;family=Nunito:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#CFEDE2}
+a{color:#1E3A5F}
+.pop{animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{0%{transform:scale(.4)}100%{transform:scale(1)}}
+.popin{animation:popin .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes popin{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+.zoomin{animation:zoomin .6s cubic-bezier(.2,1.3,.4,1)}
+@keyframes zoomin{from{transform:scale(.3) rotate(-6deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+.wig{animation:wig .4s ease}
+@keyframes wig{0%,100%{transform:translateX(0)}25%{transform:translateX(-9px) rotate(-4deg)}75%{transform:translateX(9px) rotate(4deg)}}
+.bob{animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.beckon{animation:beckon 1.2s ease-in-out infinite}
+@keyframes beckon{0%,100%{box-shadow:0 0 0 0 rgba(255,210,74,.9),0 8px 0 rgba(0,0,0,.15)}50%{box-shadow:0 0 0 14px rgba(255,210,74,0),0 8px 0 rgba(0,0,0,.15)}}
+.fall{animation:fall .7s ease-in}
+@keyframes fall{0%{transform:translateY(-60px) rotate(-10deg);opacity:0}100%{transform:translateY(0) rotate(0);opacity:1}}
+.zap{stroke-dasharray:10 8;animation:zap .5s linear infinite}
+@keyframes zap{to{stroke-dashoffset:-36}}
+.nodelit{animation:nodelit .7s ease}
+@keyframes nodelit{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
+.cakeup{animation:cakeup .9s cubic-bezier(.2,1.5,.4,1)}
+@keyframes cakeup{from{transform:translate(-50%,60%) scale(.5);opacity:0}to{transform:translate(-50%,0) scale(1);opacity:1}}
+.tile{transition:transform .12s ease}.tile:hover{transform:translateY(-4px)}
+.hud{position:absolute;z-index:7;transition:all .7s cubic-bezier(.3,1.2,.4,1)}
+.hudsmall{right:max(1.5vw,8px);top:70px;width:clamp(150px,17vw,210px)}
+.hudbig{right:50%;top:50%;width:min(80vw,520px);transform:translate(50%,-46%)}
+@media (prefers-reduced-motion:reduce){.pop,.popin,.zoomin,.wig,.bob,.beckon,.fall,.zap,.nodelit,.cakeup{animation:none}.tile,.hud{transition:none}}
+@media (max-width:760px){.hudsmall{top:auto;bottom:8px;width:130px}.casefile{display:none !important}.bubble{font-size:15px !important}}
+</style>
+</helmet>
+<div style="position: relative; height: 100vh; min-height: 640px; font-family: Nunito, system-ui, sans-serif; color: #24324A; overflow: hidden">
+<img src="./assets/61ac82d1013cd098ba27b0ba0f73e302.jpg" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%">
+
+<div style="position: relative; z-index: 8; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 124px 0 max(2vw, 10px)">
+<a href="BrainworksTown.dc.html" style="display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 999px; background: rgba(255,255,255,.95); text-decoration: none; font-weight: 700; color: #1E3A5F; box-shadow: 0 4px 12px rgba(30,60,50,.18)">
+<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="#1E3A5F" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>Brainworks</a>
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(24px, 3.2vw, 40px); color: #FFFFFF; text-shadow: 0 3px 0 #2E9C85, 0 6px 14px rgba(20,70,60,.35)">Word Workshop</div>
+<div style="width: clamp(150px, 17vw, 210px)"></div>
+</div>
+
+<sc-if value="{{showBubble}}" hint-placeholder-val="{{ true }}">
+<div style="position: relative; z-index: 8; padding: 10px max(2vw, 10px)">
+<div role="status" aria-live="polite" style="max-width: min(600px, 70%); margin: 0 auto; background: #FFFFFF; border-radius: 24px; padding: 8px 12px 8px 8px; box-shadow: 0 10px 24px rgba(20,70,60,.2); border: 4px solid {{ring}}; display: flex; align-items: center; gap: 10px">
+<img src="{{speakerImg}}" alt="{{speakerName}}" style="width: 52px; height: 52px; object-fit: contain; flex: 0 0 auto">
+<span class="bubble" style="font-size: clamp(16px, 1.7vw, 20px); font-weight: 700; line-height: 1.35; flex: 1 1 auto">{{bubble}}</span>
+<button onClick="{{sayAgain}}" aria-label="Hear it again" style="flex: 0 0 auto; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #DDF5EC; cursor: pointer">
+<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="#1F6B5A"></path><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" stroke="#1F6B5A" stroke-width="2" fill="none" stroke-linecap="round"></path></svg>
+</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{showHud}}" hint-placeholder-val="{{ true }}">
+<div class="hud {{hudCls}}" aria-label="{{hudAria}}" role="img">
+<div style="background: rgba(255,255,255,.95); border-radius: 22px; padding: 6px 8px 2px; box-shadow: 0 8px 20px rgba(20,70,60,.2)">
+<svg viewBox="0 0 200 138" style="display: block; width: 100%; height: auto" aria-hidden="true">
+<path d="M30 70 C20 30 70 8 110 14 C150 8 190 30 182 70 C190 100 160 122 120 116 C100 126 70 124 55 112 C35 110 22 92 30 70 Z" fill="#F9C9D2" stroke="#E68AA0" stroke-width="3"></path>
+<path d="M70 30 q10 12 0 24 M120 24 q-8 14 6 26 M150 40 q-12 6 -6 20 M90 100 q12 -8 24 2" stroke="#EAA0B2" stroke-width="3" fill="none" stroke-linecap="round"></path>
+<line x1="152" y1="58" x2="102" y2="92" stroke="#FFC21F" stroke-width="{{lw}}" stroke-opacity="{{lo}}" stroke-linecap="round" class="{{zapA}}"></line>
+<line x1="102" y1="92" x2="52" y2="56" stroke="#FFC21F" stroke-width="{{lw}}" stroke-opacity="{{lo}}" stroke-linecap="round" class="{{zapB}}"></line>
+<line x1="152" y1="58" x2="52" y2="56" stroke="#FFC21F" stroke-width="{{lw}}" stroke-opacity="{{lo}}" stroke-linecap="round" class="{{zapC}}"></line>
+<g class="{{eyeCls}}" style="transform-origin: 152px 58px; transform-box: view-box">
+<circle cx="152" cy="58" r="17" fill="{{eyeFill}}" stroke="#3D7DD8" stroke-width="3"></circle>
+<path d="M141 58 q11 -10 22 0 q-11 10 -22 0z" fill="#FFFFFF" stroke="#24324A" stroke-width="2"></path><circle cx="152" cy="58" r="3.5" fill="#24324A"></circle>
+</g>
+<g class="{{earCls}}" style="transform-origin: 102px 92px; transform-box: view-box">
+<circle cx="102" cy="92" r="17" fill="{{earFill}}" stroke="#2E9C85" stroke-width="3"></circle>
+<path d="M97 86 q4 -8 10 -2 q4 5 -2 10 q-3 3 -1 7" stroke="#24324A" stroke-width="2.5" fill="none" stroke-linecap="round"></path>
+</g>
+<g class="{{bulbCls}}" style="transform-origin: 52px 56px; transform-box: view-box">
+<circle cx="52" cy="56" r="17" fill="{{bulbFill}}" stroke="#EE8A2A" stroke-width="3"></circle>
+<circle cx="52" cy="53" r="7" fill="#FFFFFF" stroke="#24324A" stroke-width="2"></circle><rect x="48.5" y="60" width="7" height="5" rx="1.5" fill="#24324A"></rect>
+</g>
+<text x="152" y="88" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="12" fill="#24324A">seeing</text>
+<text x="102" y="125" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="12" fill="#24324A">sounds</text>
+<text x="52" y="86" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="12" fill="#24324A">meaning</text>
+</svg>
+<div style="text-align: center; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 13px; padding-bottom: 4px; color: #1F6B5A">{{hudLabel}}</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{showCase}}" hint-placeholder-val="{{ true }}">
+<div class="casefile" style="position: absolute; z-index: 6; left: max(1.5vw, 8px); top: 160px; display: flex; flex-direction: column; gap: 8px; background: rgba(255,255,255,.9); padding: 10px; border-radius: 20px; box-shadow: 0 8px 20px rgba(20,70,60,.18)" aria-label="{{caseAria}}">
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 14px; text-align: center; color: #1F6B5A">Clues</div>
+<sc-for list="{{caseCards}}" as="c" hint-placeholder-count="3">
+<div style="width: 78px; height: 78px; border-radius: 16px; background: {{c.bg}}; border: 3px {{c.border}} #8FCDB9; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: Fredoka, sans-serif; font-weight: 600; color: #1F6B5A">
+<sc-if value="{{c.done}}" hint-placeholder-val="{{ false }}"><img class="pop" src="{{c.img}}" alt="" style="height: 46px; width: auto"><span style="font-size: 16px; line-height: 1">{{c.word}}</span></sc-if>
+<sc-if value="{{c.todo}}" hint-placeholder-val="{{ true }}"><span style="font-size: 30px">?</span><span style="font-size: 12px">clue {{c.n}}</span></sc-if>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<div style="position: absolute; z-index: 5; left: 50%; top: 56%; transform: translate(-50%, -50%); width: min(94vw, 820px); display: flex; flex-direction: column; align-items: center; gap: 16px">
+
+<sc-if value="{{isIntro}}" hint-placeholder-val="{{ true }}">
+<div class="popin" style="width: min(92vw, 660px); background: rgba(255,255,255,.97); border-radius: 32px; padding: 22px; box-shadow: 0 18px 40px rgba(20,70,60,.3); display: flex; gap: 16px; align-items: center; box-sizing: border-box; flex-wrap: wrap; justify-content: center">
+<div style="position: relative; width: clamp(130px, 18vw, 190px)">
+<img class="bob" src="./assets/93285feae7412347c5f40daec14e3344.webp" alt="Ember the baby dragon" style="width: 100%; height: auto">
+</div>
+<div style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(24px, 3vw, 32px)">The Case of the Missing Cake</div>
+<div style="font-size: 18px; line-height: 1.45">Ember's birthday cake is gone! Ember left <b>word clues</b> all over the workshop. Zoom in, listen to the letters, and read your way to the cake.</div>
+<button onClick="{{start}}" style="align-self: flex-start; padding: 15px 26px; border-radius: 999px; border: 0; background: #FFD24A; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 21px; color: #5A4300; box-shadow: 0 5px 0 #D9AE3C">Start the case!</button>
+<sc-if value="{{hasBest}}" hint-placeholder-val="{{ false }}"><div style="font-weight: 700; color: #1F6B5A">Best so far: {{bestStars}}</div></sc-if>
+<div style="font-size: 12.5px; line-height: 1.4; color: #4A5A70">For grown-ups: learning to read links the brain's seeing areas with its spoken-language areas. <a href="https://pubmed.ncbi.nlm.nih.gov/21071632/" target="_blank" rel="noopener">Dehaene et al., Science, 2010</a></div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isStory}}" hint-placeholder-val="{{ false }}">
+<button onClick="{{skipStory}}" style="margin-top: min(42vh, 330px); padding: 14px 26px; border-radius: 999px; border: 0; background: #FFD24A; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 20px; color: #5A4300; box-shadow: 0 5px 0 #D9AE3C">Let's find clue 1!</button>
+</sc-if>
+
+<sc-if value="{{isClue}}" hint-placeholder-val="{{ false }}">
+<div class="popin" style="display: flex; align-items: center; gap: clamp(16px, 4vw, 40px); flex-wrap: wrap; justify-content: center">
+<button onClick="{{zoom}}" aria-label="Clue {{clueN}}. Zoom in on the word" style="position: relative; transform: rotate(-3deg); background: #FFFBEE; border: 0; border-radius: 10px; padding: 26px 34px 22px; box-shadow: 0 14px 28px rgba(60,40,20,.25); cursor: pointer; font: inherit">
+<span style="position: absolute; left: 50%; top: -12px; width: 24px; height: 24px; border-radius: 50%; background: #EE5A43; transform: translateX(-50%); box-shadow: 0 3px 0 #B8402E"></span>
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 16px; letter-spacing: 2px; color: #B8402E">CLUE {{clueN}}</div>
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 44px; color: #24324A; margin-top: 4px">{{word}}</div>
+<div style="font-size: 14px; color: #7A6A50">Look for the...</div>
+</button>
+<button class="beckon" onClick="{{zoom}}" aria-label="Zoom in" style="width: 120px; height: 120px; border-radius: 50%; border: 10px solid #C99A3A; background: radial-gradient(circle at 35% 30%, #FFFFFF, #CFEFFF 60%, #9FD6F2); cursor: pointer; position: relative">
+<span style="position: absolute; right: -34px; bottom: -30px; width: 54px; height: 18px; border-radius: 9px; background: #7A4A22; transform: rotate(45deg)"></span>
+<span style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 18px; color: #1E3A5F">Zoom!</span>
+</button>
+</div>
+</sc-if>
+
+<sc-if value="{{isSee}}" hint-placeholder-val="{{ false }}">
+<div class="zoomin" style="display: flex; flex-direction: column; align-items: center; gap: 14px">
+<div style="background: rgba(255,255,255,.94); border-radius: 30px; padding: 22px; box-shadow: 0 16px 36px rgba(20,70,60,.25); display: flex; gap: clamp(10px, 2vw, 20px)">
+<sc-for list="{{seeLetters}}" as="l" hint-placeholder-count="3">
+<button class="{{l.cls}}" onClick="{{l.tap}}" aria-label="Letter {{l.ch}}. Tap to hear its sound" style="width: clamp(96px, 13vw, 140px); height: clamp(110px, 15vw, 160px); border-radius: 26px; border: 6px solid {{l.ring}}; background: {{l.bg}}; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(76px, 10vw, 116px); line-height: 1; color: {{l.color}}; box-shadow: 0 8px 0 rgba(0,0,0,.15)">{{l.ch}}</button>
+</sc-for>
+</div>
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 20px; color: #FFFFFF; text-shadow: 0 2px 6px rgba(20,70,60,.6)">Tap each letter. Listen!</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isBuild}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 16px">
+<div style="background: rgba(255,255,255,.94); border-radius: 30px; padding: 18px 22px; box-shadow: 0 16px 36px rgba(20,70,60,.25); display: flex; gap: clamp(10px, 2vw, 18px); align-items: center">
+<sc-for list="{{slotList}}" as="s" hint-placeholder-count="3">
+<div class="{{s.cls}}" style="width: clamp(86px, 11vw, 120px); height: clamp(100px, 13vw, 136px); border-radius: 22px; border: 5px {{s.style}} {{s.ring}}; background: {{s.bg}}; display: flex; align-items: center; justify-content: center; font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(64px, 8vw, 96px); color: {{s.color}}">{{s.ch}}</div>
+</sc-for>
+<button onClick="{{listen}}" aria-label="Hear the sound we need" style="width: 72px; height: 72px; border-radius: 50%; border: 0; background: #DDF5EC; cursor: pointer; margin-left: 6px; display: flex; align-items: center; justify-content: center; flex-direction: column; font-weight: 700; font-size: 12px; color: #1F6B5A">
+<svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7 q4 -6 9 -1 q3 4 -2 8 q-2 2 -1 5" stroke="#1F6B5A" stroke-width="2.4" fill="none" stroke-linecap="round"></path></svg>listen</button>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; background: rgba(120,80,40,.25); padding: 14px; border-radius: 26px">
+<sc-for list="{{tileList}}" as="t" hint-placeholder-count="5">
+<button class="tile {{t.cls}}" onClick="{{t.tap}}" aria-label="Letter {{t.ch}}" aria-disabled="{{t.used}}" style="width: clamp(74px, 9vw, 96px); height: clamp(74px, 9vw, 96px); border-radius: 20px; border: 5px solid {{t.ring}}; background: {{t.bg}}; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(48px, 6vw, 64px); line-height: 1; color: {{t.color}}; opacity: {{t.op}}; box-shadow: 0 6px 0 rgba(0,0,0,.18)">{{t.ch}}</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isBlend}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 10px">
+<div style="background: rgba(255,255,255,.94); border-radius: 30px; padding: 18px 22px 14px; box-shadow: 0 16px 36px rgba(20,70,60,.25); display: flex; flex-direction: column; align-items: stretch; gap: 12px">
+<div style="display: flex; gap: clamp(10px, 2vw, 18px)">
+<sc-for list="{{blendLetters}}" as="b" hint-placeholder-count="3">
+<div style="width: clamp(86px, 11vw, 120px); height: clamp(100px, 13vw, 136px); border-radius: 22px; border: 5px solid {{b.ring}}; background: {{b.bg}}; display: flex; align-items: center; justify-content: center; font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(64px, 8vw, 96px); color: {{b.color}}; transition: background .15s">{{b.ch}}</div>
+</sc-for>
+</div>
+<div onPointerDown="{{blendDown}}" onPointerMove="{{blendMove}}" onPointerUp="{{blendUp}}" onPointerCancel="{{blendUp}}" aria-hidden="true" style="position: relative; height: 74px; border-radius: 37px; background: linear-gradient(90deg, #FFE9A8 {{blendFill}}, #EEF6F2 {{blendFill}}); border: 4px solid #C99A3A; touch-action: none; cursor: grab; user-select: none">
+<div style="position: absolute; right: 18px; top: 50%; transform: translateY(-50%); font-family: Fredoka, sans-serif; font-weight: 600; font-size: 18px; color: #8A6A30; pointer-events: none">slide me →</div>
+<div style="position: absolute; left: {{handleLeft}}; top: 50%; width: 66px; height: 66px; transform: translate(-50%, -50%); border-radius: 50%; border: 8px solid #C99A3A; background: radial-gradient(circle at 35% 30%, #FFFFFF, #CFEFFF 60%, #9FD6F2); box-shadow: 0 4px 10px rgba(0,0,0,.25); pointer-events: none; box-sizing: border-box"></div>
+</div>
+</div>
+<button onClick="{{blendForMe}}" style="padding: 10px 18px; border-radius: 999px; border: 0; background: rgba(255,255,255,.9); cursor: pointer; font-weight: 700; color: #1F6B5A">Blend it for me</button>
+</div>
+</sc-if>
+
+<sc-if value="{{isMean}}" hint-placeholder-val="{{ false }}">
+<div class="popin" style="display: flex; flex-direction: column; align-items: center; gap: 16px">
+<div style="background: rgba(255,255,255,.94); border-radius: 22px; padding: 6px 26px; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 64px; color: #24324A; box-shadow: 0 10px 24px rgba(20,70,60,.2)">{{word}}</div>
+<div style="display: flex; gap: clamp(10px, 2.4vw, 22px); flex-wrap: wrap; justify-content: center">
+<sc-for list="{{meanOpts}}" as="m" hint-placeholder-count="3">
+<button class="tile {{m.cls}}" onClick="{{m.pick}}" aria-label="Picture of a {{m.k}}" style="width: clamp(150px, 19vw, 200px); height: clamp(150px, 19vw, 200px); border-radius: 28px; border: 6px solid #FFFFFF; background: #FFF8EC; cursor: pointer; padding: 14px; box-shadow: 0 10px 24px rgba(20,70,60,.22)">
+<img src="{{m.img}}" alt="" style="width: 100%; height: 100%; object-fit: contain">
+</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isGot}}" hint-placeholder-val="{{ false }}">
+<div class="popin" style="display: flex; align-items: center; gap: 22px; background: rgba(255,255,255,.95); border-radius: 32px; padding: 18px 26px; box-shadow: 0 18px 40px rgba(20,70,60,.28); flex-wrap: wrap; justify-content: center">
+<img class="bob" src="{{gotImg}}" alt="A {{word}}" style="height: clamp(150px, 22vh, 220px); width: auto">
+<div style="display: flex; flex-direction: column; align-items: flex-start; gap: 10px">
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 72px; line-height: 1; color: #24324A">{{word}}</div>
+<div style="font-weight: 700; color: #1F6B5A">Clue {{clueN}} solved!</div>
+<button onClick="{{nextClue}}" style="padding: 14px 24px; border-radius: 999px; border: 0; background: #FFD24A; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 20px; color: #5A4300; box-shadow: 0 5px 0 #D9AE3C">{{nextLabel}}</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isFinal}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 14px; width: 100%">
+<div class="zoomin" style="transform: rotate(-1.5deg); background: #FFFBEE; border-radius: 12px; padding: 14px 20px; box-shadow: 0 14px 28px rgba(60,40,20,.25); display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; max-width: 96%">
+<span style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 14px; letter-spacing: 2px; color: #B8402E; width: 100%; text-align: center">EMBER'S BIG CLUE</span>
+<sc-for list="{{sentence}}" as="w" hint-placeholder-count="9">
+<sc-if value="{{w.key}}" hint-placeholder-val="{{ false }}"><button onClick="{{w.tap}}" aria-label="Read the word {{w.t}}" style="padding: 4px 14px; border-radius: 16px; border: 4px solid {{w.ring}}; background: {{w.bg}}; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(32px, 4vw, 44px); color: #24324A; box-shadow: 0 4px 0 rgba(0,0,0,.12)">{{w.t}}</button></sc-if>
+<sc-if value="{{w.plain}}" hint-placeholder-val="{{ true }}"><span style="font-family: Fredoka, sans-serif; font-weight: 500; font-size: clamp(24px, 3vw, 32px); color: #6A7A90">{{w.t}}</span></sc-if>
+</sc-for>
+<button onClick="{{readToMe}}" style="margin-left: 8px; padding: 8px 14px; border-radius: 999px; border: 0; background: #DDF5EC; cursor: pointer; font-weight: 700; color: #1F6B5A">Read it to me</button>
+</div>
+<div style="display: flex; gap: clamp(10px, 2vw, 20px); flex-wrap: wrap; justify-content: center">
+<sc-for list="{{scenes}}" as="s" hint-placeholder-count="3">
+<button class="tile {{s.cls}}" onClick="{{s.pick}}" aria-label="{{s.aria}}" style="position: relative; width: clamp(170px, 22vw, 230px); height: clamp(160px, 20vw, 210px); border-radius: 26px; border: 6px solid #FFFFFF; background: #FFF8EC; cursor: pointer; box-shadow: 0 10px 24px rgba(20,70,60,.22); overflow: hidden; padding: 0">
+<img src="./assets/8a1ea88649588a0f0f8638ae82a33ded.png" alt="" style="position: absolute; right: 6%; bottom: 6%; width: 50%; height: auto">
+<img src="{{s.animal}}" alt="" style="position: absolute; left: 6%; bottom: 6%; height: 70%; width: auto">
+<sc-if value="{{s.hat}}" hint-placeholder-val="{{ false }}"><img src="./assets/d776cda2b40be0c3cbf3a4d6c9a8b3eb.png" alt="" style="position: absolute; left: {{s.hatX}}; bottom: {{s.hatY}}; width: 24%; height: auto; transform: rotate(-8deg)"></sc-if>
+</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isWon}}" hint-placeholder-val="{{ false }}">
+<div class="popin" style="display: flex; align-items: center; gap: 18px; background: rgba(255,255,255,.96); border-radius: 32px; padding: 18px 24px; box-shadow: 0 18px 40px rgba(20,70,60,.3); flex-wrap: wrap; justify-content: center; max-width: 94vw; box-sizing: border-box">
+<div style="position: relative; width: clamp(170px, 22vw, 240px); height: clamp(190px, 24vw, 260px)">
+<img src="./assets/9fa9def689a3b1830357b7821ea06e61.webp" alt="Ember's pink birthday cake" class="cakeup" style="position: absolute; left: 50%; top: 0; width: 78%; height: auto; transform: translateX(-50%)">
+<img src="./assets/8a1ea88649588a0f0f8638ae82a33ded.png" alt="" style="position: absolute; left: 50%; bottom: 0; width: 80%; height: auto; transform: translateX(-50%)">
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; align-items: flex-start; max-width: 360px">
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(26px, 3.2vw, 36px)">Case solved!</div>
+<div style="display: flex; gap: 6px" aria-label="{{starsAria}}">
+<sc-for list="{{starRow}}" as="st" hint-placeholder-count="3">
+<img src="./assets/01f05bb20c31d09b851ef4d472c8d335.webp" alt="" style="width: 50px; height: 50px; object-fit: contain; opacity: {{st.op}}; filter: {{st.f}}">
+</sc-for>
+</div>
+<div style="font-size: 16px; line-height: 1.4">{{wonNote}}</div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap">
+<button onClick="{{again}}" style="padding: 13px 20px; border-radius: 999px; border: 0; background: #FFD24A; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 18px; color: #5A4300; box-shadow: 0 5px 0 #D9AE3C">Solve it again</button>
+<a href="BrainworksTown.dc.html" style="display: inline-flex; align-items: center; padding: 13px 20px; border-radius: 999px; background: #6EC1F2; color: #0F2A47; text-decoration: none; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 18px; box-shadow: 0 5px 0 #4E9FD0">Back to town</a>
+</div>
+<div style="font-size: 12.5px; line-height: 1.4; color: #4A5A70">For grown-ups: each word linked what your child <b>saw</b> (letters), <b>heard</b> (sounds) and <b>understood</b> (meaning), then reused it in a new clue. <a href="https://pubmed.ncbi.nlm.nih.gov/21071632/" target="_blank" rel="noopener">The research</a></div>
+</div>
+<img class="bob" src="./assets/93285feae7412347c5f40daec14e3344.webp" alt="Ember, so happy" style="width: clamp(110px, 14vw, 160px); height: auto">
+</div>
+</sc-if>
+
+</div>
+<div style="position: fixed; right: 14px; top: 12px; width: 84px; height: 110px; z-index: 40; pointer-events: none"><dc-import name="PlaytimeSun"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":820}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    let best = 0;
+    try { best = parseInt(window.localStorage.getItem('lai_words_best') || '0', 10) || 0; } catch (e) { best = 0; }
+    this.state = this.fresh({ best, phase: 'intro' });
+    this.timers = [];
+  }
+  fresh(extra) {
+    return Object.assign({ phase: 'clue', wi: 0, tapped: [false, false, false], slots: [null, null, null], tiles: [], wrongId: -1, wobble: 0, slotWrong: 0, hintId: -1,
+      firstWrong: true, blendIdx: -1, blendX: 0, blendDone: false, meanOrder: ['cat', 'hat', 'box'], meanWrong: '', solved: [], strength: 0,
+      lit: { eye: false, ear: false, bulb: false }, zap: '', mistakes: 0, hints: 0, finalOrder: ['ok', 'nohat', 'dog'], finalWrong: '', chipOn: '',
+      bubble: "Hi! I'm Noodle. Ember needs a word detective!", voKey: '', ring: '#8FCDB9', speaker: 'noodle' }, extra || {});
+  }
+  componentWillUnmount() { this.dead = true; this.timers.forEach((t) => clearTimeout(t)); this.voStop(); try { this.ac && this.ac.close(); } catch (e) {} }
+  later(fn, ms) { const t = setTimeout(() => { if (!this.dead) fn(); }, ms); this.timers.push(t); return t; }
+  W() { return [
+    { w: 'cat', img: './assets/419ad97d424165097c7252773bf5ae48.png', ls: ['c', 'a', 't'], extra: ['h', 'o'], got: 'w_gotcat', gotT: 'Yes! A cat! Your seeing brain and your word brain worked together. The cake is near a cat!', clue: 'w_clue1', clueT: 'Clue number one! Tap the magnifying glass to zoom in on the word.' },
+    { w: 'hat', img: './assets/d776cda2b40be0c3cbf3a4d6c9a8b3eb.png', ls: ['h', 'a', 't'], extra: ['c', 'b'], got: 'w_gothat', gotT: 'A hat! Great reading! The cake is near something wearing a hat!', clue: 'w_clue2', clueT: 'Clue number two! Zoom in, detective!' },
+    { w: 'box', img: './assets/8a1ea88649588a0f0f8638ae82a33ded.png', ls: ['b', 'o', 'x'], extra: ['d', 'a'], got: 'w_gotbox', gotT: 'A box! You did it! The cake is hiding in a box!', clue: 'w_clue3', clueT: 'Last clue! Zoom in on this word.' } ]; }
+  PH() { return { c: 'kuh', a: 'aah', t: 'tuh', h: 'huh', b: 'buh', o: 'ah', x: 'ks', d: 'duh' }; }
+  IMG() { return { cat: './assets/419ad97d424165097c7252773bf5ae48.png', hat: './assets/d776cda2b40be0c3cbf3a4d6c9a8b3eb.png', box: './assets/8a1ea88649588a0f0f8638ae82a33ded.png', dog: './assets/31bc9ffba0bb621466022b44992c7a1b.png' }; }
+  shuffle(a) { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = b[i]; b[i] = b[j]; b[j] = t; } return b; }
+  voInit() {
+    try {
+      const A = window.AudioContext || window.webkitAudioContext; if (!A) return;
+      this.ac = this.ac || new A();
+      if (!this.voP) this.voP = fetch('./assets/7b98fac79f5e9ee4aef5e554fab8a4fc.mp4').then((r) => r.arrayBuffer()).then((b) => new Promise((res, rej) => this.ac.decodeAudioData(b, res, rej))).catch(() => null);
+    } catch (e) { this.voP = null; }
+  }
+  vo(key, text, then) {
+    const M = {"w_intro":[0,12.66],"w_brain":[13.01,9.659],"w_clue1":[23.019,5.55],"w_clue2":[28.919,3.915],"w_clue3":[33.184,3.943],"w_see":[37.477,4.668],"w_link":[42.495,6.296],"w_build":[49.141,6.017],"w_wrong":[55.508,5.484],"w_blend":[61.342,5.014],"w_mean":[66.706,4.04],"w_meanno":[71.096,4.607],"w_gotcat":[76.053,6.86],"w_gothat":[83.263,5.393],"w_gotbox":[89.006,5.438],"w_bridge":[94.794,8.833],"w_final":[103.977,7.787],"w_nohat":[112.114,3.757],"w_dog":[116.221,4.094],"w_sentence":[120.665,3.216],"w_found":[124.231,6.859],"w_again":[131.44,5.036],"w_cat":[136.826,0.508],"w_hat":[137.684,0.487],"w_box":[138.521,0.692],"p_c":[139.563,0.2],"p_a":[140.113,0.573],"p_t":[141.036,0.188],"p_h":[141.575,0.265],"p_b":[142.19,0.302],"p_o":[142.841,0.547],"p_x":[143.738,0.456],"p_d":[144.545,0.302],"w_ember":[145.197,4.738],"w_sentence2":[150.285,2.282]}, m = M[key];
+    this.voStop();
+    const tok = this.voTok = (this.voTok || 0) + 1;
+    const fallback = () => { try { const s = window.speechSynthesis; if (s && text) { s.cancel(); const u = new SpeechSynthesisUtterance(text); u.rate = 0.95; u.pitch = 1.2; if (then) u.onend = () => { if (tok === this.voTok) then(); }; s.speak(u); } else if (then) then(); } catch (e) {} };
+    try {
+      this.voInit();
+      if (!this.ac || !this.voP || !m) { fallback(); return; }
+      if (this.ac.state === 'suspended') { try { this.ac.resume(); } catch (e) {} }
+      this.voP.then((buf) => {
+        if (tok !== this.voTok) return;
+        if (!buf) { fallback(); return; }
+        const s = this.ac.createBufferSource(); s.buffer = buf; s.connect(this.ac.destination);
+        s.onended = () => { if (tok === this.voTok && then) then(); };
+        s.start(0, m[0], m[1]); this.voSrc = s;
+      });
+    } catch (e) { fallback(); }
+  }
+  voStop() { try { if (this.voSrc) { this.voSrc.onended = null; this.voSrc.stop(); } } catch (e) {} this.voSrc = null; try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {} }
+  voIntro(key, text) {
+    this.voInit();
+    try { if (this.voP) this.voP.then((buf) => { if (buf && this.ac && this.ac.state === 'running' && !this.voTok) this.vo(key, text); }); } catch (e) {}
+  }
+  say(key, text, then, who) { this.seqTok = (this.seqTok || 0) + 1; this.setState({ bubble: text, voKey: key, speaker: who || 'noodle', ring: who === 'ember' ? '#F47BB4' : '#8FCDB9' }); this.vo(key, text, then); }
+  phon(ch, then) { this.seqTok = (this.seqTok || 0) + 1; this.vo('p_' + ch, this.PH()[ch], then); }
+  seq(keys, texts, gap, onStep, done) {
+    const tok = this.seqTok = (this.seqTok || 0) + 1; let i = 0;
+    const step = () => { if (tok !== this.seqTok || this.dead) return; if (i >= keys.length) { if (done) done(); return; }
+      const k = keys[i], tx = texts[i]; if (onStep) onStep(i); i++; this.vo(k, tx, () => this.later(step, gap)); };
+    step();
+  }
+  flash(nodes, zap) {
+    const lit = { eye: false, ear: false, bulb: false }; nodes.forEach((n) => { lit[n] = true; });
+    this.setState({ lit, zap: zap || '' });
+    clearTimeout(this.flashT); this.flashT = this.later(() => this.setState({ lit: { eye: false, ear: false, bulb: false }, zap: '' }), 750);
+  }
+  sfx(kind) {
+    try {
+      const A = window.AudioContext || window.webkitAudioContext; if (!A) return;
+      this.ac = this.ac || new A(); const ac = this.ac, t = ac.currentTime;
+      if (ac.state === 'suspended') { try { ac.resume(); } catch (e) {} }
+      const tone = (f, s, d, type, v, f2) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = type || 'sine'; o.frequency.setValueAtTime(f, t + s); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + s + d);
+        g.gain.setValueAtTime(0.0001, t + s); g.gain.exponentialRampToValueAtTime(v || 0.1, t + s + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + s + d);
+        o.connect(g); g.connect(ac.destination); o.start(t + s); o.stop(t + s + d + 0.02); };
+      if (kind === 'ding') { tone(880, 0, 0.16, 'sine', 0.08); tone(1320, 0.05, 0.18, 'sine', 0.06); }
+      if (kind === 'boing') tone(260, 0, 0.3, 'triangle', 0.1, 140);
+      if (kind === 'whoosh') tone(300, 0, 0.45, 'sine', 0.06, 1200);
+      if (kind === 'cheer') { [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.09, 0.22, 'triangle', 0.08)); }
+    } catch (e) {}
+  }
+  startClue(i) {
+    const W = this.W()[i]; this.adv = false;
+    this.setState({ phase: 'clue', wi: i, tapped: [false, false, false], slots: [null, null, null], tiles: [], wrongId: -1, slotWrong: 0, hintId: -1, blendIdx: -1, blendX: 0, blendDone: false, meanWrong: '' });
+    this.say(W.clue, W.clueT);
+  }
+  fallOff() {
+    const W = this.W()[this.state.wi];
+    const tiles = this.shuffle(W.ls.concat(W.extra)).map((ch, id) => ({ ch, id, used: false }));
+    this.setState({ phase: 'build', tiles, slots: [null, null, null] });
+    this.say('w_build', 'Whoops! The letters fell off! Listen to the sounds, and put the letters back in order.', () => this.later(() => this.target(), 250));
+  }
+  target() { const S = this.state, W = this.W()[S.wi], k = S.slots.indexOf(null); if (k >= 0) { this.flash(['ear']); this.phon(W.ls[k]); } }
+  finishBlend() {
+    const S = this.state, W = this.W()[S.wi];
+    if (S.blendDone) return;
+    this.setState({ blendDone: true, blendX: 1 });
+    this.seq(W.ls.map((c) => 'p_' + c).concat(['w_' + W.w]), W.ls.map((c) => this.PH()[c]).concat([W.w]), 40,
+      (i) => { this.setState({ blendIdx: i > 2 ? 3 : i }); this.flash(i > 2 ? ['eye', 'ear'] : ['ear'], i > 2 ? 'A' : ''); },
+      () => this.later(() => { this.setState({ phase: 'mean', meanOrder: this.shuffle(['cat', 'hat', 'box']), meanWrong: '' }); this.say('w_mean', 'What does the word mean? Tap the picture that matches.'); }, 350));
+  }
+  afterGot() {
+    const S = this.state;
+    if (S.wi < 2) this.startClue(S.wi + 1);
+    else { this.setState({ phase: 'final', finalOrder: this.shuffle(['ok', 'nohat', 'dog']), finalWrong: '', chipOn: '' }); this.say('w_final', "Here's Ember's big clue! It uses the words you practiced. Tap the words to read them. Then find the right box!"); }
+  }
+  renderVals() {
+    const S = this.state, set = (o) => this.setState(o), ph = S.phase, W = this.W(), cw = W[S.wi], IMG = this.IMG();
+    const VOW = { a: 1, o: 1 }, colOf = (ch) => (VOW[ch] ? '#E0482F' : '#2F6FD0');
+    const st = S.strength, lw = 2 + st * 2.6, lo = 0.3 + st * 0.22;
+    const nextTap = S.tapped.indexOf(false);
+    const stars = S.mistakes + S.hints === 0 ? 3 : (S.mistakes + S.hints * 2 <= 4 ? 2 : 1);
+    const sentence = [['Look', 0], ['in', 0], ['the', 0], ['box', 1], ['by', 0], ['the', 0], ['cat', 1], ['with', 0], ['a', 0], ['hat', 1]];
+    const SC = { ok: { animal: IMG.cat, hat: true, aria: 'A box next to a cat wearing a hat' }, nohat: { animal: IMG.cat, hat: false, aria: 'A box next to a cat with no hat' }, dog: { animal: IMG.dog, hat: true, aria: 'A box next to a dog wearing a hat' } };
+    return {
+      showBubble: ph !== 'intro', showHud: ph !== 'intro', showCase: ph !== 'intro' && ph !== 'story' && ph !== 'won',
+      hudCls: ph === 'story' ? 'hudbig' : 'hudsmall',
+      hudLabel: ph === 'story' ? 'Reading links seeing + sounds + meaning' : (st === 0 ? 'Brain paths: new' : st === 1 ? 'Brain paths: growing' : st === 2 ? 'Brain paths: stronger' : 'Brain paths: super strong!'),
+      hudAria: 'Brain map. Seeing, sounds and meaning are connected. Path strength ' + st + ' of 3',
+      lw, lo,
+      zapA: S.zap === 'A' || S.zap === 'all' ? 'zap' : '', zapB: S.zap === 'B' || S.zap === 'all' ? 'zap' : '', zapC: S.zap === 'C' || S.zap === 'all' ? 'zap' : '',
+      eyeFill: S.lit.eye ? '#FFE27A' : '#FFFFFF', earFill: S.lit.ear ? '#FFE27A' : '#FFFFFF', bulbFill: S.lit.bulb || st >= 3 ? '#FFE27A' : '#FFFFFF',
+      eyeCls: S.lit.eye ? 'nodelit' : '', earCls: S.lit.ear ? 'nodelit' : '', bulbCls: S.lit.bulb ? 'nodelit' : '',
+      bubble: S.bubble, ring: S.ring,
+      speakerImg: S.speaker === 'ember' ? './assets/93285feae7412347c5f40daec14e3344.webp' : './assets/ce0921ae2bc67d11d8f4e8e51a5a176d.webp', speakerName: S.speaker === 'ember' ? 'Ember' : 'Noodle',
+      sayAgain: () => { if (S.voKey) this.vo(S.voKey, S.bubble); },
+      caseAria: 'Clues solved: ' + S.solved.length + ' of 3',
+      caseCards: W.map((x, i) => { const done = S.solved.indexOf(i) >= 0; return { done, todo: !done, img: x.img, word: x.w, n: i + 1, bg: done ? '#FFFFFF' : (i === S.wi && ph !== 'final' ? '#FFF6D6' : '#EEF6F2'), border: done ? 'solid' : 'dashed' }; }),
+      isIntro: ph === 'intro', hasBest: S.best > 0, bestStars: S.best + (S.best === 1 ? ' star' : ' stars'),
+      start: () => {
+        this.sfx('ding');
+        set(this.fresh({ best: S.best, phase: 'story' }));
+        this.say('w_intro', "Welcome to the Word Workshop! Oh no... Ember's birthday cake is missing! Ember left us secret clues. And clues are made of words. Let's be word detectives!", () => {
+          this.flash(['eye', 'ear', 'bulb'], 'all');
+          this.say('w_brain', 'Here\'s a secret. When you learn to read, parts of your brain that handle seeing and language learn to work together. Watch the lights on my brain!', () => this.later(() => { if (this.state.phase === 'story') this.startClue(0); }, 500));
+          this.later(() => this.flash(['eye'], ''), 1600); this.later(() => this.flash(['ear'], ''), 3400); this.later(() => this.flash(['eye', 'ear'], 'A'), 5200); this.later(() => this.flash(['eye', 'ear', 'bulb'], 'all'), 7200);
+        });
+      },
+      isStory: ph === 'story', skipStory: () => this.startClue(0),
+      isClue: ph === 'clue', clueN: S.wi + 1, word: cw.w,
+      zoom: () => { this.sfx('whoosh'); this.flash(['eye']); set({ phase: 'see', tapped: [false, false, false] }); this.say('w_see', 'Every letter makes a sound. Tap each letter and listen.'); },
+      isSee: ph === 'see',
+      seeLetters: cw.ls.map((ch, j) => ({ ch, color: colOf(ch),
+        bg: S.tapped[j] ? '#FFF3C4' : '#FFFFFF', ring: S.tapped[j] ? '#FFC21F' : (j === nextTap ? '#8FCDB9' : '#E3EDE8'),
+        cls: j === nextTap ? 'beckon' : (S.tapped[j] ? 'pop' : ''),
+        tap: () => {
+          const t = this.state.tapped.slice(); t[j] = true; set({ tapped: t });
+          this.flash(['eye', 'ear'], 'A');
+          this.phon(ch, () => { if (this.state.tapped.every((x) => x) && this.state.phase === 'see' && !this.adv) { this.adv = true; this.later(() => {
+            if (this.state.wi === 0) this.say('w_link', 'Your eyes see the letter, and your ears hear the sound. Look! The lights are connecting!', () => this.later(() => this.fallOff(), 300));
+            else this.fallOff(); }, 300); } });
+        } })),
+      isBuild: ph === 'build',
+      slotList: S.slots.map((ch, k) => { const nxt = S.slots.indexOf(null) === k; return { ch: ch || '', color: ch ? colOf(ch) : '#24324A', bg: ch ? '#FFFFFF' : (nxt ? '#FFF6D6' : '#F4F8F6'), ring: ch ? '#8FCDB9' : (nxt ? '#FFC21F' : '#B9D9CD'), style: ch ? 'solid' : 'dashed', cls: ch ? 'pop' : '' }; }),
+      listen: () => this.target(),
+      tileList: S.tiles.map((t) => ({ ch: t.ch, used: t.used, op: t.used ? 0.25 : 1, color: colOf(t.ch), bg: '#FFFFFF',
+        ring: S.hintId === t.id && !t.used ? '#FFC21F' : '#E8D6B8', cls: (S.wrongId === t.id ? (S.wobble % 2 ? 'wig' : 'pop') : '') + (S.hintId === t.id && !t.used ? ' beckon' : ''),
+        tap: () => {
+          const s2 = this.state; if (s2.phase !== 'build' || t.used) return;
+          const k = s2.slots.indexOf(null); if (k < 0) return;
+          if (t.ch === cw.ls[k]) {
+            const slots = s2.slots.slice(); slots[k] = t.ch; const tiles = s2.tiles.map((x) => (x.id === t.id ? Object.assign({}, x, { used: true }) : x));
+            set({ slots, tiles, slotWrong: 0, hintId: -1, wrongId: -1 }); this.sfx('ding'); this.flash(['eye', 'ear'], 'A');
+            if (k === 2) this.phon(t.ch, () => this.later(() => { set({ phase: 'blend', blendIdx: -1, blendX: 0, blendDone: false }); this.say('w_blend', 'Now slide the magnifier under the letters, to blend the sounds together.'); }, 300));
+            else this.phon(t.ch, () => this.later(() => this.target(), 350));
+          } else {
+            const fw = s2.firstWrong, sw = s2.slotWrong + 1; const corr = s2.tiles.find((x) => !x.used && x.ch === cw.ls[k]);
+            set({ wrongId: t.id, wobble: s2.wobble + 1, mistakes: s2.mistakes + 1, slotWrong: sw, hintId: sw >= 2 && corr ? corr.id : s2.hintId, hints: sw === 2 ? s2.hints + 1 : s2.hints, firstWrong: false });
+            this.sfx('boing');
+            this.phon(t.ch, () => this.later(() => { if (fw) this.say('w_wrong', 'Hmm, listen. That letter makes a different sound. Try another one!', () => this.later(() => this.target(), 250)); else this.target(); }, 250));
+          }
+        } })),
+      isBlend: ph === 'blend',
+      blendLetters: cw.ls.map((ch, j) => { const on = S.blendIdx === 3 || S.blendIdx === j; return { ch, color: colOf(ch), bg: on ? '#FFE27A' : '#FFFFFF', ring: on ? '#FFC21F' : '#E3EDE8' }; }),
+      blendPct: Math.round(S.blendX * 100), blendFill: Math.round(S.blendX * 100) + '%', handleLeft: 'calc(37px + ' + S.blendX + ' * (100% - 74px))',
+      blendDown: (e) => { if (this.state.blendDone) return; try { e.currentTarget.setPointerCapture(e.pointerId); } catch (x) {} this.dragging = true; this.blendAt(e); },
+      blendMove: (e) => { if (this.dragging && !this.state.blendDone) this.blendAt(e); },
+      blendUp: () => { this.dragging = false; if (!this.state.blendDone) set({ blendX: 0, blendIdx: -1 }); },
+      blendForMe: () => this.finishBlend(),
+      isMean: ph === 'mean',
+      meanOpts: S.meanOrder.map((k) => ({ k, img: IMG[k], cls: S.meanWrong === k ? (S.wobble % 2 ? 'wig' : 'pop') : '',
+        pick: () => {
+          if (this.state.phase !== 'mean') return;
+          if (k === cw.w) {
+            this.sfx('cheer'); const solved = this.state.solved.concat([S.wi]);
+            set({ phase: 'got', solved, strength: solved.length }); this.flash(['eye', 'ear', 'bulb'], 'all');
+            this.say(cw.got, cw.gotT, () => { if (S.wi === 1) this.later(() => { if (this.state.phase === 'got') this.say('w_bridge', 'Every time you read a word, the path between seeing and sounds gets stronger. Like a road that gets smoother every time you ride on it!'); }, 300); });
+          } else {
+            set({ meanWrong: k, wobble: S.wobble + 1, mistakes: S.mistakes + 1 }); this.sfx('boing');
+            this.say('w_meanno', 'Not that one! Sound it out again. What word did we make?', () => this.seq(cw.ls.map((c) => 'p_' + c), cw.ls.map((c) => this.PH()[c]), 120, (i) => this.flash(['ear'])));
+          }
+        } })),
+      isGot: ph === 'got', gotImg: cw.img, nextLabel: S.wi < 2 ? 'Next clue →' : 'Read the big clue →',
+      nextClue: () => { this.voStop(); this.afterGot(); },
+      isFinal: ph === 'final',
+      sentence: sentence.map(([t, key]) => ({ t, key: !!key, plain: !key, bg: S.chipOn === t ? '#FFE27A' : '#FFFFFF', ring: S.chipOn === t ? '#FFC21F' : '#8FCDB9',
+        tap: () => { const x = W.find((q) => q.w === t); set({ chipOn: t }); this.flash(['eye']);
+          this.seq(x.ls.map((c) => 'p_' + c).concat(['w_' + t]), x.ls.map((c) => this.PH()[c]).concat([t]), 60, (i) => this.flash(i > 2 ? ['eye', 'ear', 'bulb'] : ['eye', 'ear'], i > 2 ? 'all' : 'A'), () => set({ chipOn: '' })); } })),
+      readToMe: () => { set({ hints: S.hints + 1 }); this.say('w_sentence2', 'Look in the box by the cat with a hat!'); },
+      scenes: S.finalOrder.map((k) => ({ animal: SC[k].animal, hat: SC[k].hat, aria: SC[k].aria, hatX: k === 'dog' ? '23%' : '17%', hatY: k === 'dog' ? '62%' : '60%', cls: S.finalWrong === k ? (S.wobble % 2 ? 'wig' : 'pop') : '',
+        pick: () => {
+          if (this.state.phase !== 'final') return;
+          if (k === 'ok') {
+            this.sfx('cheer'); const s = this.state; const sc = s.mistakes + s.hints === 0 ? 3 : (s.mistakes + s.hints * 2 <= 4 ? 2 : 1); const best = Math.max(s.best, sc);
+            try { window.localStorage.setItem('lai_words_best', String(best)); } catch (e) {}
+            set({ phase: 'won', best, strength: 3 }); this.flash(['eye', 'ear', 'bulb'], 'all');
+            this.say('w_found', "You found it! You used words you practiced to solve a brand new mystery. That's what reading does!", () => this.later(() => this.say('w_ember', 'My birthday cake! You found it! Thank you, word detective!', () => this.later(() => { if (sc < 3) this.say('w_again', 'Want to solve the case again? Try it with no hints for three stars!'); }, 500), 'ember'), 300));
+          } else {
+            set({ finalWrong: k, wobble: S.wobble + 1, mistakes: S.mistakes + 1 }); this.sfx('boing');
+            if (k === 'nohat') this.say('w_nohat', 'Look again! Does that cat have a hat?'); else this.say('w_dog', 'Hmm, is that a cat? Read the word again!');
+          }
+        } })),
+      isWon: ph === 'won',
+      starRow: [0, 1, 2].map((i) => ({ op: i < stars ? 1 : 0.35, f: i < stars ? 'none' : 'grayscale(1)' })), starsAria: stars + ' of 3 stars',
+      wonNote: stars === 3 ? 'Three stars! You read every clue with no hints.' : 'You read every clue! Try again with no mistakes or hints for three stars.',
+      again: () => { this.sfx('ding'); set(this.fresh({ best: S.best, phase: 'clue' })); this.startClue(0); }
+    };
+  }
+  blendAt(e) {
+    const S = this.state, W = this.W()[S.wi];
+    const r = e.currentTarget.getBoundingClientRect(); const x = Math.max(0, Math.min(1, (e.clientX - r.left - 37) / Math.max(1, r.width - 74)));
+    const idx = x < 0.12 ? -1 : (x < 0.42 ? 0 : (x < 0.72 ? 1 : 2));
+    const upd = { blendX: Math.max(S.blendX, x) };
+    if (idx > S.blendIdx) { upd.blendIdx = idx; this.flash(['ear']); this.phon(W.ls[idx]); }
+    this.setState(upd);
+    if (x > 0.93 && (upd.blendIdx === 2 || S.blendIdx === 2)) { this.dragging = false; this.later(() => this.finishBlend(), 250); }
+  }
+}
+</script>
+</body>
+</html>

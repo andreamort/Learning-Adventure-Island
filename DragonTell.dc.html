@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dragon Has a Tell</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;family=Nunito:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F3DDBF}
+a{color:#1E3A5F}
+.pop{animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{0%{transform:scale(.4)}100%{transform:scale(1)}}
+.twitch{animation:twitch 1.4s ease-in-out infinite}
+@keyframes twitch{0%,80%,100%{transform:rotate(0)}85%{transform:rotate(-2deg)}90%{transform:rotate(2deg)}95%{transform:rotate(-1deg)}}
+.shake{animation:shake .35s linear infinite}
+@keyframes shake{0%,100%{transform:translate(0,0)}25%{transform:translate(-3px,1px)}50%{transform:translate(2px,-1px)}75%{transform:translate(-1px,2px)}}
+.calmbob{animation:calmbob 2.4s ease-in-out infinite}
+@keyframes calmbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.wig{animation:wig .4s ease}
+@keyframes wig{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.breath{animation:breath 4s ease-in-out infinite}
+@keyframes breath{0%,100%{transform:scale(.82)}50%{transform:scale(1.08)}}
+.cheer{animation:cheer .6s ease-in-out 3}
+@keyframes cheer{0%,100%{transform:translateY(0)}50%{transform:translateY(-22px)}}
+.popin{animation:popin .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes popin{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+.tool{transition:transform .12s ease}.tool:hover{transform:translateY(-4px)}
+@media (prefers-reduced-motion:reduce){.pop,.twitch,.shake,.calmbob,.wig,.breath,.cheer,.popin{animation:none}.tool{transition:none}}
+@media (max-width:760px){.bubble{font-size:15px !important}.ordercard{transform:scale(.85);transform-origin:bottom left}}
+</style>
+</helmet>
+<div style="position: relative; height: 100vh; min-height: 600px; font-family: Nunito, system-ui, sans-serif; color: #3B2414; overflow: hidden">
+<img src="./assets/ccf90eb8dd93299c740b777f162a6ae7.webp" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%">
+
+<div style="position: relative; z-index: 6; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 124px 0 max(2vw, 10px)">
+<a href="BrainworksTown.dc.html" style="display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 999px; background: rgba(255,255,255,.95); text-decoration: none; font-weight: 700; color: #1E3A5F; box-shadow: 0 4px 12px rgba(60,30,10,.15)">
+<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="#1E3A5F" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>Brainworks</a>
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(24px, 3.2vw, 40px); color: #FFFFFF; text-shadow: 0 3px 0 #C25A3A, 0 6px 14px rgba(90,40,20,.35)">Dragon Has a Tell</div>
+<div style="display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.95); box-shadow: 0 4px 12px rgba(60,30,10,.15); font-weight: 700" aria-label="{{windowAria}}">
+<span>Bakery window</span>
+<sc-for list="{{windowRow}}" as="w" hint-placeholder-count="6">
+<span style="width: 30px; height: 30px; border-radius: 8px; background: {{w.bg}}; border: 2px dashed {{w.border}}; display: inline-block"></span>
+</sc-for>
+</div>
+</div>
+
+<div style="position: relative; z-index: 6; padding: 10px max(2vw, 10px)">
+<div class="{{bubbleCls}}" role="status" aria-live="polite" style="max-width: min(560px, 92%); margin: 0 auto; background: #FFFFFF; border-radius: 24px; padding: 12px 14px; box-shadow: 0 10px 24px rgba(90,40,20,.2); border: 4px solid {{ring}}; display: flex; align-items: center; gap: 10px">
+<span class="bubble" style="font-size: clamp(16px, 1.8vw, 20px); font-weight: 700; line-height: 1.35">{{bubble}}</span>
+<button onClick="{{sayAgain}}" aria-label="Hear it again" style="flex: 0 0 auto; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #FFF1C9; cursor: pointer">
+<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="#5A4300"></path><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" stroke="#5A4300" stroke-width="2" fill="none" stroke-linecap="round"></path></svg>
+</button>
+</div>
+</div>
+
+<sc-if value="{{showScene}}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; z-index: 2; left: max(1.5vw, 6px); bottom: 21%; display: flex; flex-direction: column; align-items: flex-start; gap: 6px">
+<div class="ordercard" style="background: #FFFFFF; border-radius: 20px 20px 20px 6px; padding: 10px 12px; box-shadow: 0 8px 18px rgba(90,40,20,.2); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; max-width: 220px" aria-label="{{orderAria}}">
+<span aria-hidden="true" style="width: 30px; height: 30px; border-radius: 50%; background: {{orderSwatch}}; border: 3px solid #FFFFFF; box-shadow: 0 0 0 2px #E7D3BE; display: inline-block"></span>
+<sc-for list="{{orderIcons}}" as="o" hint-placeholder-count="4">
+<img src="{{o.src}}" alt="" style="width: 32px; height: 32px; object-fit: contain">
+</sc-for>
+</div>
+<img class="{{custCls}}" src="{{custImg}}" alt="{{custName}}, today's customer" style="width: clamp(120px, 15vw, 220px); height: auto; filter: drop-shadow(0 10px 10px rgba(90,40,20,.25))">
+</div>
+
+<div style="position: absolute; z-index: 3; left: 50%; bottom: 19%; transform: translateX(-50%); width: clamp(220px, 27vw, 390px); aspect-ratio: 1 / 1">
+<img class="{{cakeCls}}" src="{{cakeImg}}" alt="{{cakeAlt}}" style="position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 14px 12px rgba(90,40,20,.28))">
+<sc-for list="{{tops}}" as="t" hint-placeholder-count="0">
+<img class="{{t.cls}}" src="{{t.src}}" alt="" style="position: absolute; left: {{t.x}}; top: {{t.y}}; width: {{t.w}}; transform: translate(-50%, -78%) scaleY({{t.sy}}); pointer-events: none">
+</sc-for>
+</div>
+
+<div style="position: absolute; z-index: 4; right: max(1.5vw, 6px); bottom: 19%; width: clamp(150px, 18vw, 260px)">
+<button class="{{emberWig}}" onClick="{{tapEmber}}" aria-label="{{emberAria}}" style="display: block; width: 100%; padding: 0; border: 0; background: transparent; cursor: pointer">
+<img class="{{emberCls}}" src="{{emberImg}}" alt="" style="display: block; width: 100%; height: auto; filter: drop-shadow(0 12px 10px rgba(90,40,20,.3))">
+</button>
+</div>
+</sc-if>
+
+<sc-if value="{{showTray}}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; z-index: 5; left: max(1.5vw, 6px); right: max(1.5vw, 6px); bottom: 22px; background: linear-gradient(#F7E3C6, #E9C89E); border-radius: 26px; padding: 10px; box-shadow: inset 0 -6px 0 rgba(120,60,20,.2), 0 12px 26px rgba(90,40,20,.3); display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px">
+<div style="display: flex; gap: 8px; align-items: center" role="group" aria-label="Frosting">
+<sc-for list="{{frostBtns}}" as="f" hint-placeholder-count="3">
+<button class="tool" onClick="{{f.pick}}" aria-label="{{f.label}} frosting" aria-pressed="{{f.on}}" style="width: 54px; height: 54px; border-radius: 50%; cursor: pointer; background: {{f.color}}; border: 5px solid {{f.ring}}; box-shadow: inset 0 -6px 0 rgba(0,0,0,.12)"></button>
+</sc-for>
+</div>
+<div style="width: 3px; align-self: stretch; background: rgba(120,60,20,.18); border-radius: 3px"></div>
+<sc-for list="{{topBtns}}" as="b" hint-placeholder-count="4">
+<button class="tool" onClick="{{b.add}}" aria-label="Add {{b.label}}" style="width: clamp(64px, 8vw, 84px); height: clamp(64px, 8vw, 84px); border-radius: 20px; cursor: pointer; background: #FFF8EE; border: 4px solid #F1D8B8; padding: 6px; box-shadow: inset 0 -5px 0 rgba(120,60,20,.12)">
+<img src="{{b.src}}" alt="" style="width: 100%; height: 100%; object-fit: contain">
+</button>
+</sc-for>
+<button class="tool" onClick="{{serve}}" style="padding: 16px 24px; border-radius: 999px; border: 0; background: #FF8A7A; color: #FFFFFF; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 21px; box-shadow: 0 5px 0 #D9675A">Serve!</button>
+</div>
+</sc-if>
+
+<sc-if value="{{isIntro}}" hint-placeholder-val="{{ true }}">
+<div class="popin" style="position: absolute; z-index: 8; left: 50%; top: 54%; transform: translate(-50%, -50%); width: min(92vw, 640px); background: rgba(255,255,255,.97); border-radius: 32px; padding: 20px; box-shadow: 0 18px 40px rgba(90,40,20,.3); display: flex; gap: 16px; align-items: center; box-sizing: border-box; flex-wrap: wrap; justify-content: center">
+<img class="calmbob" src="./assets/93285feae7412347c5f40daec14e3344.webp" alt="Ember the baby dragon baker" style="width: clamp(120px, 18vw, 190px); height: auto">
+<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(24px, 3vw, 32px)">Meet Ember!</div>
+<div style="font-size: 17px; line-height: 1.45">Ember is learning to bake. Sometimes Ember gets frustrated. Before the big feeling comes out, Ember shows a little <b>tell</b>. Can you spot it?</div>
+<button onClick="{{open}}" style="align-self: flex-start; padding: 15px 26px; border-radius: 999px; border: 0; background: #FFD66B; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 21px; color: #5A4300; box-shadow: 0 5px 0 #D9AE3C">Open the bakery!</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isHelp}}" hint-placeholder-val="{{ false }}">
+<div class="popin" style="position: absolute; z-index: 8; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(94vw, 760px); background: rgba(255,255,255,.97); border-radius: 32px; padding: 18px; box-shadow: 0 18px 40px rgba(90,40,20,.3); box-sizing: border-box">
+<sc-if value="{{caughtEarly}}" hint-placeholder-val="{{ false }}">
+<div style="text-align: center; margin-bottom: 6px"><span style="display: inline-block; padding: 6px 14px; border-radius: 999px; background: #FFE58A; font-weight: 700; color: #5A4300">You spotted it early!</span></div>
+</sc-if>
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(22px, 2.8vw, 30px); text-align: center; margin-bottom: 12px">How can we help Ember?</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px">
+<button class="tool" onClick="{{chooseBreathe}}" style="padding: 12px; border-radius: 24px; border: 4px solid #6EC1F2; background: #EAF7FF; cursor: pointer; font: inherit; color: #1E3A5F; box-shadow: 0 6px 0 #6EC1F2; display: flex; flex-direction: column; align-items: center; gap: 6px">
+<img src="./assets/58cbd0ead5390efdd339bd160ea72d4b.webp" alt="" style="height: 80px">
+<span style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 19px">Dragon breaths</span>
+<span style="font-size: 14px; font-weight: 600">Breathe slow together</span>
+</button>
+<button class="tool" onClick="{{chooseHold}}" style="padding: 12px; border-radius: 24px; border: 4px solid #79C46B; background: #EEF9EA; cursor: pointer; font: inherit; color: #1E3A5F; box-shadow: 0 6px 0 #79C46B; display: flex; flex-direction: column; align-items: center; gap: 6px">
+<svg width="80" height="80" viewBox="0 0 80 80" aria-hidden="true"><circle cx="28" cy="44" r="18" fill="#F6C9A0"></circle><circle cx="52" cy="44" r="18" fill="#9BD98A"></circle><path d="M30 26c4-10 16-10 20 0" stroke="#EE5A43" stroke-width="5" fill="none" stroke-linecap="round"></path></svg>
+<span style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 19px">Help out</span>
+<span style="font-size: 14px; font-weight: 600">Hold the frosting together</span>
+</button>
+<button class="tool" onClick="{{chooseBreak}}" style="padding: 12px; border-radius: 24px; border: 4px solid #C9A0F2; background: #F6EEFF; cursor: pointer; font: inherit; color: #1E3A5F; box-shadow: 0 6px 0 #C9A0F2; display: flex; flex-direction: column; align-items: center; gap: 6px">
+<svg width="80" height="80" viewBox="0 0 80 80" aria-hidden="true"><path d="M22 22h36l-5 46H27z" fill="#BFE6FF" stroke="#5B8DB8" stroke-width="3"></path><path d="M25 38h30l-3 28H28z" fill="#6EC1F2"></path><path d="M48 10l-6 22" stroke="#EE5A43" stroke-width="4" stroke-linecap="round"></path></svg>
+<span style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 19px">Take a break</span>
+<span style="font-size: 14px; font-weight: 600">A sip of water and a rest</span>
+</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isBreathe}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; z-index: 8; left: 50%; top: 52%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 12px">
+<button class="breath" onClick="{{breathe}}" aria-label="Take a dragon breath" style="width: clamp(200px, 26vw, 300px); aspect-ratio: 1 / 1; border-radius: 50%; border: 8px solid #FFFFFF; background: radial-gradient(circle at 40% 35%, #BFE6FF, #6EC1F2); cursor: pointer; box-shadow: 0 0 0 10px rgba(110,193,242,.3), 0 18px 40px rgba(30,58,95,.3); font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(20px, 2.4vw, 26px); color: #0F2A47; padding: 20px">Smell the cake... blow out the candle!</button>
+<div style="display: flex; gap: 10px" aria-label="{{breathAria}}">
+<sc-for list="{{breathDots}}" as="b" hint-placeholder-count="3">
+<span style="width: 26px; height: 26px; border-radius: 50%; background: {{b.bg}}; border: 3px solid #FFFFFF; box-shadow: 0 2px 6px rgba(0,0,0,.2)"></span>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isServed}}" hint-placeholder-val="{{ false }}">
+<div class="popin" style="position: absolute; z-index: 8; left: 50%; bottom: 24px; transform: translateX(-50%); background: rgba(255,255,255,.97); border-radius: 28px; padding: 16px 18px; box-shadow: 0 18px 40px rgba(90,40,20,.3); display: flex; flex-direction: column; align-items: center; gap: 10px; max-width: 92vw">
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(20px, 2.6vw, 28px)">{{servedTitle}}</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center">
+<button onClick="{{nextCust}}" style="padding: 14px 22px; border-radius: 999px; border: 0; background: #FFD66B; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 18px; color: #5A4300; box-shadow: 0 5px 0 #D9AE3C">Next customer</button>
+<a href="BrainworksTown.dc.html" style="display: inline-flex; align-items: center; padding: 14px 22px; border-radius: 999px; background: #6EC1F2; color: #0F2A47; text-decoration: none; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 18px; box-shadow: 0 5px 0 #4E9FD0">Back to town</a>
+</div>
+</div>
+</sc-if>
+
+<div style="position: absolute; z-index: 5; left: 0; right: 0; bottom: 3px; font-size: 12px; color: #5A3A22; text-align: center; pointer-events: none">Draft prototype · feelings ideas simplified for ages 4–8, to be reviewed by an expert</div>
+<div style="position: fixed; right: 14px; top: 12px; width: 84px; height: 110px; z-index: 40; pointer-events: none"><dc-import name="PlaytimeSun"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":820}}'>
+class Component extends DCLogic {
+  /*LAI_I18N*/ L() { try { return window.localStorage.getItem('lai_lang') === 'uk' ? 'uk' : 'en'; } catch (e) { return 'en'; } }
+  VOUK() { return ["./assets/aafcd1486d02581a26e5f198371de335.mp4",{"e_cust_bear":[0,10.427],"e_cust_bunny":[10.727,11.163],"e_cust_owl":[22.19,10.741],"e_toast":[33.231,11.872],"e_calmnow":[45.403,7.146],"e_spotted":[52.849,11.959],"e_noticed":[65.108,12.416],"e_breathe":[77.824,10.734],"e_breath1":[88.858,3.078],"e_breath2":[92.236,4.012],"e_breath3":[96.548,5.108],"e_hold":[101.956,6.499],"e_breakdone":[108.755,5.285],"e_break":[114.34,3.491],"e_wait":[118.131,5.444],"e_toppings":[123.875,4.004],"e_full":[128.179,2.889],"e_hi":[131.367,5.561],"e_great":[137.228,3.796],"e_thanks":[141.324,4.361],"e_fresh":[145.985,4.234],"e_yum":[150.519,4.744],"e_surprise":[155.563,5.78]}]; }
+  i18nInit() {
+    if (!this.i18nL) { this.i18nL = (e) => { if (!e || e.key === 'lai_lang') this.i18nApply(); }; try { window.addEventListener('storage', this.i18nL); } catch (e) {} }
+    if (this.L() === 'uk') this.i18nStart();
+  }
+  i18nApply() {
+    try { if (this.voStop) this.voStop(); } catch (e) {} this.voP = null;
+    if (this.L() === 'uk') this.i18nStart(); else this.i18nStop();
+    try { this.setState({}); } catch (e) { try { this.forceUpdate(); } catch (e2) {} }
+  }
+  i18nStart() {
+    if (this.i18nOn) return; this.i18nOn = true; this.i18nOrig = new Map();
+    try { document.documentElement.lang = 'uk'; if (!this.i18nSt) { const st = document.createElement('style'); st.textContent = '[style*="Fredoka"]{font-family:Fredoka,Nunito,system-ui,sans-serif!important}'; this.i18nSt = st; } document.head.appendChild(this.i18nSt); } catch (e) {}
+    const go = (D) => {
+      if (this.dead || !this.i18nOn) return; this.i18nD = D;
+      this.i18nWalk(document.body);
+      try { if (this.i18nMO) this.i18nMO.disconnect(); this.i18nMO = new MutationObserver((ms) => { if (!this.i18nOn) return; ms.forEach((m) => { if (m.type === 'characterData') this.i18nNode(m.target); else if (m.type === 'attributes') this.i18nAttr(m.target); else m.addedNodes.forEach((n) => this.i18nWalk(n)); }); }); this.i18nMO.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['aria-label', 'placeholder', 'alt', 'title', 'src'] }); } catch (e) {}
+    };
+    if (this.i18nD) { go(this.i18nD); return; }
+    fetch('./assets/546670153a06698ca37956119e5e25ad.json').then((r) => r.json()).then((D) => { D.rx = D.r.map((p) => [new RegExp(p[0]), p[1]]); go(D); }).catch(() => {});
+  }
+  i18nStop() {
+    if (!this.i18nOn) return; this.i18nOn = false;
+    try { if (this.i18nMO) this.i18nMO.disconnect(); } catch (e) {} this.i18nMO = null;
+    try { (this.i18nOrig || new Map()).forEach((v, n) => { try { if (n.nodeType === 3) { if (n.nodeValue === v.uk) n.nodeValue = v.en; } else Object.keys(v).forEach((a) => { if (n.getAttribute(a) === v[a].uk) n.setAttribute(a, v[a].en); }); } catch (e) {} }); } catch (e) {}
+    this.i18nOrig = new Map();
+    try { document.documentElement.lang = 'en'; if (this.i18nSt && this.i18nSt.parentNode) this.i18nSt.parentNode.removeChild(this.i18nSt); } catch (e) {}
+  }
+  i18nTx(s) {
+    const D = this.i18nD; if (!D || typeof s !== 'string') return null; const t = s.trim(); if (!t || !/[A-Za-z]/.test(t)) return null;
+    if (Object.prototype.hasOwnProperty.call(D.x, t)) return s.replace(t, D.x[t]);
+    for (const [re, tpl] of D.rx) { const m = t.match(re); if (m) { const out = tpl.replace(/\{(\d)\}/g, (_, i) => { const v = this.i18nTx(m[i] || ''); return v ? v.trim() : (m[i] || ''); }).replace(/\$(\d)/g, (_, i) => m[i] || ''); return s.replace(t, out); } }
+    let out = t, hit = false; for (const [en, uk] of D.f) { if (out.indexOf(en) >= 0) { out = out.split(en).join(uk); hit = true; } }
+    return hit ? s.replace(t, out) : null;
+  }
+  i18nNode(n) { if (!this.i18nOn || !n || n.nodeType !== 3) return; const p = n.parentNode; if (p && /^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)) return; const o = n.nodeValue; const v = this.i18nTx(o); if (v !== null && v !== o) { this.i18nOrig.set(n, { en: o, uk: v }); n.nodeValue = v; } }
+  i18nAttr(el) { if (!this.i18nOn || !el || el.nodeType !== 1) return; ['aria-label', 'placeholder', 'alt', 'title'].forEach((a) => { const o = el.getAttribute && el.getAttribute(a); if (o) { const v = this.i18nTx(o); if (v !== null && v !== o) { const r = this.i18nOrig.get(el) || {}; r[a] = { en: o, uk: v }; this.i18nOrig.set(el, r); el.setAttribute(a, v); } } }); if (el.nodeName === 'IMG' && this.i18nD && this.i18nD.img) { const o = el.getAttribute('src'); const m = o && o.match(/[0-9a-f]{32}/); if (m && this.i18nD.img[m[0]]) { const v = o.replace(m[0], this.i18nD.img[m[0]]); const r = this.i18nOrig.get(el) || {}; r.src = { en: o, uk: v }; this.i18nOrig.set(el, r); el.setAttribute('src', v); } } }
+  i18nWalk(root) {
+    if (!root) return; if (root.nodeType === 3) { this.i18nNode(root); return; } if (root.nodeType !== 1) return;
+    this.i18nAttr(root); const w = document.createTreeWalker(root, 5); let n = w.nextNode(); while (n) { if (n.nodeType === 3) this.i18nNode(n); else this.i18nAttr(n); n = w.nextNode(); }
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  constructor(props) {
+    super(props);
+    let win = [];
+    try { win = JSON.parse(window.localStorage.getItem('lai_bakery_window') || '[]') || []; } catch (e) { win = []; }
+    this.state = { phase: 'intro', mood: 0, t: 0, frost: 'pink', tops: [], toasted: false, cust: 0, caught: null, helped: false,
+      breaths: 0, calmT: 0, win, last: -1, wig: 0, cheer: false,
+      bubble: "Hi! I'm Ember, the baker dragon! Let's bake yummy cakes together!", voKey: 'e_hi', ring: '#FFC93C' };
+    this.iv = null;
+  }
+  componentDidMount() { this.i18nInit(); this.voIntro('e_hi', this.state.bubble); }
+  componentWillUnmount() { if (this.iv) clearInterval(this.iv); this.iv = null; this.voStop(); try { this.ac && this.ac.close(); } catch (e) {} }
+  voInit() {
+    try {
+      const A = window.AudioContext || window.webkitAudioContext; if (!A) return;
+      this.ac = this.ac || new A();
+      if (!this.voP) this.voP = fetch(this.L() === 'uk' && this.VOUK() ? this.VOUK()[0] : './assets/5b8438b08089d13e1ef30cc2b1cb48f4.mp4').then((r) => r.arrayBuffer()).then((b) => new Promise((res, rej) => this.ac.decodeAudioData(b, res, rej))).catch(() => null);
+    } catch (e) { this.voP = null; }
+  }
+  vo(key, text, then) {
+    const M = (this.L() === 'uk' && this.VOUK()) ? this.VOUK()[1] : {"e_cust_bear":[0.0,8.073],"e_cust_bunny":[8.423,8.796],"e_cust_owl":[17.569,8.665],"e_toast":[26.584,10.024],"e_calmnow":[36.958,6.052],"e_spotted":[43.36,9.439],"e_noticed":[53.149,7.907],"e_breathe":[61.406,8.274],"e_breath1":[70.03,4.133],"e_breath2":[74.513,4.938],"e_breath3":[79.801,4.831],"e_hold":[84.982,5.054],"e_breakdone":[90.386,4.394],"e_break":[95.13,4.399],"e_wait":[99.879,4.708],"e_toppings":[104.937,3.69],"e_full":[108.977,2.972],"e_hi":[112.299,6.06],"e_great":[118.709,4.11],"e_thanks":[123.169,5.302],"e_fresh":[128.821,4.186],"e_yum":[133.357,4.571],"e_surprise":[138.278,4.799]}, m = M[key];
+    this.voStop();
+    const tok = this.voTok = (this.voTok || 0) + 1;
+    const fallback = () => { try { const s = window.speechSynthesis; if (s && text) { s.cancel(); const u = new SpeechSynthesisUtterance(text); u.rate = 0.95; u.pitch = 1.2; if (then) u.onend = () => { if (tok === this.voTok) then(); }; s.speak(u); } else if (then) then(); } catch (e) {} };
+    try {
+      this.voInit();
+      if (!this.ac || !this.voP || !m) { fallback(); return; }
+      if (this.ac.state === 'suspended') { try { this.ac.resume(); } catch (e) {} }
+      this.voP.then((buf) => {
+        if (tok !== this.voTok) return;
+        if (!buf) { fallback(); return; }
+        const s = this.ac.createBufferSource(); s.buffer = buf; s.connect(this.ac.destination);
+        s.onended = () => { if (tok === this.voTok && then) then(); };
+        s.start(0, m[0], m[1]); this.voSrc = s;
+      });
+    } catch (e) { fallback(); }
+  }
+  voStop() { try { if (this.voSrc) { this.voSrc.onended = null; this.voSrc.stop(); } } catch (e) {} this.voSrc = null; try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {} }
+  voIntro(key, text) {
+    this.voInit();
+    try { if (this.voP) this.voP.then((buf) => { if (buf && this.ac && this.ac.state === 'running' && !this.voTok) this.vo(key, text); }); } catch (e) {}
+  }
+  talk(key, text, ring, then) { this.setState({ bubble: text, voKey: key, ring: ring || '#FFC93C' }); this.vo(key, text, then); }
+  sfx(kind) {
+    try {
+      const A = window.AudioContext || window.webkitAudioContext; if (!A) return;
+      this.ac = this.ac || new A(); const ac = this.ac, t = ac.currentTime;
+      const tone = (f, s, d, type, v) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = type || 'sine'; o.frequency.setValueAtTime(f, t + s);
+        g.gain.setValueAtTime(0.0001, t + s); g.gain.exponentialRampToValueAtTime(v || 0.12, t + s + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + s + d);
+        o.connect(g); g.connect(ac.destination); o.start(t + s); o.stop(t + s + d + 0.02); return o; };
+      const noise = (d, v, lp) => { const b = ac.createBuffer(1, ac.sampleRate * d, ac.sampleRate), x = b.getChannelData(0); for (let i = 0; i < x.length; i++) x[i] = (Math.random() * 2 - 1) * (1 - i / x.length);
+        const n = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); n.buffer = b; f.type = 'lowpass'; f.frequency.value = lp; g.gain.value = v; n.connect(f); f.connect(g); g.connect(ac.destination); n.start(t); };
+      if (kind === 'ding') { tone(880, 0, 0.18); tone(1320, 0.06, 0.2, 'sine', 0.08); }
+      if (kind === 'puff') noise(0.35, 0.25, 900);
+      if (kind === 'rumble') { tone(70, 0, 0.6, 'sawtooth', 0.06); noise(0.5, 0.2, 400); }
+      if (kind === 'whoosh') noise(0.9, 0.45, 1800);
+      if (kind === 'cheer') { [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.1, 0.25, 'triangle', 0.1)); }
+      if (kind === 'calm') { tone(392, 0, 0.6, 'sine', 0.08); tone(494, 0.2, 0.7, 'sine', 0.07); tone(587, 0.4, 0.9, 'sine', 0.06); }
+    } catch (e) {}
+  }
+  C() { return [
+    { name: 'Bear', img: '72e34c75a6733985988cbfca70815133', frost: 'choc', want: { strawberry: 3, candle: 1 } },
+    { name: 'Bunny', img: '237af86b9d454dd6daeb19fcb9b20e90', frost: 'pink', want: { sprinkles: 2, star: 1 } },
+    { name: 'Owl', img: '3dee85c854bb240ec75e8487709fcfd1', frost: 'mint', want: { star: 2, candle: 2 } } ]; }
+  F() { return { pink: { label: 'Pink', color: '#F47BB4', img: '9fa9def689a3b1830357b7821ea06e61' }, mint: { label: 'Mint', color: '#8EDDB4', img: 'b74ddcfbf42d2db79dc5221abaf305fe' }, choc: { label: 'Chocolate', color: '#6B3A22', img: '28442e2ed1edabbbb161ee00b74cf3e0' } }; }
+  T() { return { strawberry: { label: 'strawberry', img: '2f2cf0a6449b7faf1b3684dc0daf1530', w: 15, sy: 1 }, sprinkles: { label: 'sprinkles', img: 'dd1c066d560c4acfa767b9b9d5eb5525', w: 20, sy: 0.45 },
+    candle: { label: 'candle', img: '58cbd0ead5390efdd339bd160ea72d4b', w: 9, sy: 1 }, star: { label: 'star cookie', img: '8298118e0940c4876de70d21bc3a2027', w: 15, sy: 1 } }; }
+  slots() { return [[50, 8], [36, 10], [64, 10], [29, 14], [71, 14], [43, 15], [57, 15], [50, 20]]; }
+  tick() {
+    const S = this.state;
+    if (S.calmT > 0) this.setState({ calmT: S.calmT - 100 });
+    if (S.phase !== 'bake' || S.helped || S.toasted) return;
+    const t = S.t + 100; this.setState({ t });
+    if (S.mood === 0 && t >= 7000) { this.setState({ mood: 1 }); this.sfx('puff'); }
+    else if (S.mood === 1 && t >= 14000) { this.setState({ mood: 2 }); this.sfx('rumble'); }
+    else if (S.mood === 2 && t >= 20000) {
+      this.sfx('whoosh');
+      this.setState({ toasted: true, tops: [], phase: 'help', caught: null });
+      this.talk('e_toast', "Whoosh! Ember got so frustrated that the fire came out, and the cake got toasty! It happens. Let's help Ember calm down.", '#EE5A43');
+    }
+  }
+  calm(key, line) {
+    const S = this.state; this.sfx('calm');
+    const fresh = S.toasted;
+    this.setState({ phase: 'bake', mood: 0, helped: true, calmT: 3200, toasted: false, breaths: 0, tops: fresh ? [] : S.tops });
+    const tk = fresh ? 'e_fresh' : 'e_thanks', tt = fresh ? "Thank you! Now let's make a fresh cake together." : "Thank you! I feel calm now. Let's keep decorating!";
+    this.talk(key, line + ' ' + tt, '#79C46B', () => this.vo(tk, tt));
+  }
+  startCake(i) {
+    this.setState({ phase: 'bake', cust: i, mood: 0, t: 0, tops: [], toasted: false, caught: null, helped: false, breaths: 0, cheer: false, frost: 'pink' });
+    const c = this.C()[i];
+    this.talk('e_cust_' + c.name.toLowerCase(), c.name + ' wants a cake! Look at the picture order. Ember will do the tricky frosting swirls... so keep an eye on Ember!', '#FFC93C');
+    if (!this.iv) this.iv = setInterval(() => this.tick(), 100);
+  }
+  renderVals() {
+    const S = this.state, B = (id) => 'assets/' + id, set = (o) => this.setState(o);
+    const C = this.C(), F = this.F(), T = this.T(), c = C[S.cust], ph = S.phase;
+    const sl = this.slots();
+    const tops = S.tops.map((k, i) => ({ src: B(T[k].img), x: sl[i][0] + '%', y: sl[i][1] + '%', w: T[k].w + '%', sy: T[k].sy, cls: i === S.last ? 'pop' : '', ord: sl[i][1] }))
+      .sort((a, b) => a.ord - b.ord);
+    let emberImg = '93285feae7412347c5f40daec14e3344', emberCls = 'calmbob';
+    if (S.calmT > 0) { emberImg = '03ea51d4c7bb6457ff883256773e086d'; emberCls = 'calmbob'; }
+    else if (S.toasted || (S.mood === 2 && !S.helped)) { emberImg = (ph === 'breathe' && S.breaths > 0) ? '828235e39bf98520dc0461e668de2eb1' : '49b8ed2b3582bb8407495b4198a927cc'; emberCls = (ph === 'breathe' || ph === 'rest') ? '' : 'shake'; }
+    else if (S.mood === 1 && !S.helped) { emberImg = '828235e39bf98520dc0461e668de2eb1'; emberCls = (ph === 'breathe' || ph === 'rest') ? '' : 'twitch'; }
+    const orderIcons = [];
+    Object.keys(c.want).forEach((k) => { for (let i = 0; i < c.want[k]; i++) orderIcons.push({ src: B(T[k].img) }); });
+    const winRow = [];
+    for (let i = 0; i < 6; i++) { const w = S.win[S.win.length - 6 + i]; winRow.push({ bg: w ? 'url(' + B(F[w].img) + ') center / contain no-repeat #FFF8EE' : 'rgba(120,60,20,.06)', border: w ? '#F1B48E' : '#D9C2A6' }); }
+    const count = (k) => S.tops.filter((x) => x === k).length;
+    const matches = S.frost === c.frost && Object.keys(c.want).every((k) => count(k) === c.want[k]) && S.tops.length === Object.values(c.want).reduce((a, b) => a + b, 0);
+    const help = (key, line) => this.calm(key, line);
+    return {
+      isIntro: ph === 'intro', isHelp: ph === 'help', isBreathe: ph === 'breathe', isServed: ph === 'served',
+      showScene: ph !== 'intro', showTray: ph === 'bake',
+      bubble: S.bubble, ring: S.ring, bubbleCls: S.wig % 2 ? 'wig' : '',
+      custImg: B(c.img), custName: c.name, custCls: S.cheer ? 'cheer' : '',
+      orderSwatch: F[c.frost].color, orderIcons,
+      orderAria: c.name + ' wants ' + F[c.frost].label + ' frosting with ' + Object.keys(c.want).map((k) => c.want[k] + ' ' + T[k].label).join(' and '),
+      cakeImg: B(S.toasted ? '9a7ab85a5a64046fabeb203bc7ac4965' : F[S.frost].img), cakeCls: '', cakeAlt: S.toasted ? 'A toasty cake' : F[S.frost].label + ' cake',
+      tops,
+      emberImg: B(emberImg), emberCls, emberWig: S.wig % 2 ? 'wig' : '',
+      emberAria: 'Ember the dragon. Tap to check on Ember',
+      caughtEarly: S.caught === 1,
+      breathDots: [0, 1, 2].map((i) => ({ bg: i < S.breaths ? '#6EC1F2' : 'rgba(255,255,255,.6)' })),
+      breathAria: S.breaths + ' of 3 dragon breaths',
+      servedTitle: matches ? 'Yum! Just what ' + c.name + ' wanted!' : c.name + ' loves the surprise cake!',
+      windowRow: winRow, windowAria: 'Cakes in the bakery window: ' + S.win.length,
+      frostBtns: Object.keys(F).map((k) => ({ label: F[k].label, color: F[k].color, on: S.frost === k ? 'true' : 'false', ring: S.frost === k ? '#3B2414' : '#FFFFFF',
+        pick: () => { this.sfx('ding'); set({ frost: k }); } })),
+      topBtns: Object.keys(T).map((k) => ({ label: T[k].label, src: B(T[k].img),
+        add: () => {
+          if (S.tops.length >= sl.length) { this.talk('e_full', 'The cake is full! Time to serve it?', '#FFC93C'); return; }
+          this.sfx('ding'); set({ tops: S.tops.concat([k]), last: S.tops.length });
+        } })),
+      open: () => { this.startCake(0); },
+      tapEmber: () => {
+        if (ph !== 'bake') return;
+        if (S.helped || S.mood === 0) { if (S.helped) this.talk('e_great', 'I feel great! Thanks for helping.', '#79C46B'); else this.talk('e_calmnow', 'Ember feels happy and calm right now. Keep watching Ember while you decorate!', '#79C46B'); return; }
+        if (S.mood === 1) { this.sfx('cheer'); set({ phase: 'help', caught: 1 }); this.talk('e_spotted', 'You spotted Ember\'s tell! A little smoke puff and a twitchy tail mean Ember is starting to feel frustrated. How can we help?', '#FFC93C'); return; }
+        set({ phase: 'help', caught: 2 }); this.talk('e_noticed', 'You noticed! Big smoke and puffy cheeks mean Ember is VERY frustrated. How can we help?', '#F2765B');
+      },
+      chooseBreathe: () => { set({ phase: 'breathe', breaths: 0 }); this.talk('e_breathe', 'Let\'s take dragon breaths. Smell the cake slowly... then blow out the candle. Tap the circle each time.', '#6EC1F2'); },
+      breathe: () => {
+        const n = S.breaths + 1;
+        if (n >= 3) { set({ breaths: 3 }); help('e_breath3', 'Three big dragon breaths. Ahhh.'); return; }
+        set({ breaths: n }); if (n === 1) this.talk('e_breath1', 'Smell... and blow. That\'s one!', '#6EC1F2'); else this.talk('e_breath2', 'Smell... and blow. Two! One more.', '#6EC1F2');
+      },
+      chooseHold: () => help('e_hold', 'You held the frosting bag steady with Ember. Teamwork!'),
+      chooseBreak: () => { set({ phase: 'rest', breaths: 0 }); this.talk('e_break', 'Ember is sipping some water and resting for a moment...', '#C9A0F2', () => setTimeout(() => { if (this.state.phase === 'rest') help('e_breakdone', 'A little break helps big feelings get smaller.'); }, 700)); },
+      serve: () => {
+        if (S.mood > 0 && !S.helped) { set({ wig: S.wig + 1 }); this.talk('e_wait', 'Wait! Look at Ember first. Does Ember look okay?', '#F2765B'); return; }
+        if (!S.tops.length) { this.talk('e_toppings', 'Add some yummy toppings first!', '#FFC93C'); return; }
+        const win = S.win.concat([S.frost]).slice(-30);
+        try { window.localStorage.setItem('lai_bakery_window', JSON.stringify(win)); } catch (e) {}
+        this.sfx('cheer');
+        set({ phase: 'served', win, cheer: true });
+        if (matches) this.talk('e_yum', "Yum! It's exactly what I wanted! Thank you!", '#79C46B'); else this.talk('e_surprise', 'Ooh, a surprise cake! I love it! Thank you!', '#79C46B');
+      },
+      nextCust: () => this.startCake((S.cust + 1) % C.length),
+      sayAgain: () => this.vo(S.voKey, S.bubble)
+    };
+  }
+}
+</script>
+</body>
+</html>

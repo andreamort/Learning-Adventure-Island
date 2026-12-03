@@ -1,0 +1,787 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Body Guards</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;family=Nunito:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F7D3D6}
+a{color:#1E3A5F}
+.popin{animation:popin .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes popin{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+.bob{animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.wig{animation:wig .35s ease}
+@keyframes wig{0%,100%{transform:translate(-50%,-50%)}25%{transform:translate(-58%,-50%) rotate(-8deg)}75%{transform:translate(-42%,-50%) rotate(8deg)}}
+.jit{animation:jit .5s ease-in-out infinite}
+@keyframes jit{0%,100%{transform:translate(-50%,-50%) rotate(-4deg)}50%{transform:translate(-50%,-53%) rotate(4deg)}}
+.wob{animation:wob 1.6s ease-in-out infinite}
+@keyframes wob{0%,100%{transform:translate(-50%,-50%) scale(1,1)}50%{transform:translate(-50%,-50%) scale(1.06,.94)}}
+.fx{animation:fx .7s ease-out forwards}
+@keyframes fx{0%{transform:translate(-50%,-50%) scale(.5);opacity:1}100%{transform:translate(-50%,-90%) scale(1.25);opacity:0}}
+.wave{animation:wave .55s ease-out forwards}
+@keyframes wave{0%{opacity:.95}100%{opacity:0}}
+.shiver{animation:shiver .12s linear infinite}
+@keyframes shiver{0%,100%{transform:translate(0,0)}25%{transform:translate(-4px,1px)}75%{transform:translate(4px,-1px)}}
+.ready{animation:ready 1.2s ease-in-out infinite}
+@keyframes ready{0%,100%{box-shadow:0 0 0 0 rgba(255,210,74,.9),0 5px 0 rgba(0,0,0,.15)}50%{box-shadow:0 0 0 12px rgba(255,210,74,0),0 5px 0 rgba(0,0,0,.15)}}
+.flipin{animation:flipin .3s ease}
+@keyframes flipin{from{transform:rotateY(90deg)}to{transform:rotateY(0)}}
+.tool{transition:transform .12s ease}.tool:hover{transform:translateY(-3px)}
+@media (prefers-reduced-motion:reduce){.popin,.bob,.wig,.jit,.wob,.fx,.shiver,.ready,.flipin,.wave{animation:none}.tool{transition:none}}
+@media (max-width:760px){.bubble{font-size:14px !important}.coachimg{width:40px !important;height:40px !important}.hidesm{display:none !important}}
+</style>
+</helmet>
+<div style="position: relative; min-height: 100vh; font-family: Nunito, system-ui, sans-serif; color: #2A2F45; overflow: hidden; background: #F7D3D6">
+<img src="{{pageBg}}" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: {{pageBgFilter}}">
+
+<sc-if value="{{notPlay}}" hint-placeholder-val="{{ true }}">
+<div style="position: relative; z-index: 6; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 124px 0 max(2vw, 10px)">
+<a href="HeartbeatTown.dc.html" style="display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 999px; background: rgba(255,255,255,.95); text-decoration: none; font-weight: 700; color: #1E3A5F; box-shadow: 0 4px 12px rgba(30,40,80,.15)">
+<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="#1E3A5F" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>Heartbeat</a>
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(26px, 3.2vw, 40px); color: #FFFFFF; text-shadow: 0 3px 0 #2D4A8A, 0 6px 14px rgba(20,30,80,.3)">Body Guards</div>
+<sc-if value="{{showMenuBtn}}" hint-placeholder-val="{{ false }}"><button onClick="{{toMenu}}" style="padding: 11px 18px; border-radius: 999px; border: 0; background: rgba(255,255,255,.95); cursor: pointer; font: inherit; font-weight: 700; color: #1E3A5F; box-shadow: 0 4px 12px rgba(30,40,80,.15)">Missions</button></sc-if>
+<sc-if value="{{noMenuBtn}}" hint-placeholder-val="{{ true }}"><div style="padding: 9px 16px; border-radius: 999px; background: rgba(255,255,255,.95); font-weight: 700; color: #2D4A8A">{{totalStars}} stars</div></sc-if>
+</div>
+<div style="position: relative; z-index: 6; padding: 8px max(2vw, 10px) 4px">
+<div role="status" aria-live="polite" style="max-width: min(680px, 94%); margin: 0 auto; background: #FFFFFF; border-radius: 24px; padding: 6px 10px 6px 6px; box-shadow: 0 10px 24px rgba(30,40,80,.18); border: 4px solid #9ED9B4; display: flex; align-items: center; gap: 10px">
+<img class="coachimg" src="./assets/91c64d841562b8df6f308af4fb0d5bf7.png" alt="Coach" style="width: 54px; height: 54px; object-fit: contain; flex: 0 0 auto">
+<span class="bubble" style="font-size: clamp(15px, 1.6vw, 19px); font-weight: 700; line-height: 1.35; flex: 1 1 auto">{{bubble}}</span>
+<button onClick="{{sayAgain}}" aria-label="Hear it again" style="flex: 0 0 auto; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #DDF5EC; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="#1F6B5A"></path><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" stroke="#1F6B5A" stroke-width="2" fill="none" stroke-linecap="round"></path></svg></button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isMenu}}" hint-placeholder-val="{{ true }}">
+<div style="position: relative; z-index: 5; max-width: 1120px; margin: 10px auto 0; padding: 0 max(2vw, 10px) 24px; box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px; background: rgba(255,255,255,.92); border-radius: 30px; padding: 12px 20px; margin-bottom: 14px; box-shadow: 0 8px 18px rgba(30,40,80,.12)">
+<img class="bob" src="{{fortImg}}" alt="Germ Fort, a strong stone fortress with guard cells on the walls" style="height: clamp(120px, 18vw, 190px); width: auto">
+<div style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 8px">
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(24px, 3vw, 34px)">Welcome to Germ Fort</div>
+<div style="font-size: 16px; line-height: 1.45">This is where your body's guards live. Every mission is a real job your immune system does, every single day.</div>
+<div aria-label="{{progressAria}}" style="display: flex; align-items: center; gap: 10px"><span style="font-weight: 700; color: #2D4A8A">Fort power</span><span style="flex: 1 1 auto; max-width: 260px; height: 14px; border-radius: 7px; background: #E3E9F5; overflow: hidden; display: inline-block"><span style="display: block; height: 100%; width: {{progressW}}; background: linear-gradient(90deg, #5FA8E3, #2D4A8A); border-radius: 7px"></span></span><span style="font-weight: 700">{{totalStars}} / 24</span></div>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px">
+<sc-for list="{{missions}}" as="m" hint-placeholder-count="8">
+<button class="tool" onClick="{{m.pick}}" aria-label="{{m.aria}}" style="position: relative; text-align: left; padding: 0; border-radius: 26px; border: 4px solid {{m.ring}}; background: #FFFFFF; cursor: pointer; font: inherit; color: #2A2F45; box-shadow: 0 8px 18px rgba(30,40,80,.15); overflow: hidden; opacity: {{m.op}}">
+<span style="display: block; position: relative; height: 92px; overflow: hidden"><img src="{{m.bg}}" alt="" style="width: 100%; height: 100%; object-fit: cover; filter: {{m.bgFilter}}"><img src="{{m.icon}}" alt="" style="position: absolute; right: 10px; bottom: 6px; height: 64px; width: auto; filter: drop-shadow(0 4px 6px rgba(0,0,0,.25))"><span style="position: absolute; left: 10px; top: 8px; padding: 3px 10px; border-radius: 999px; background: rgba(255,255,255,.92); font-size: 12px; font-weight: 700; color: #2D4A8A">{{m.kind}}</span></span>
+<span style="display: flex; flex-direction: column; gap: 2px; padding: 10px 14px 12px">
+<span style="font-size: 13px; font-weight: 700; color: #2D4A8A">Mission {{m.n}}</span>
+<span style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 20px; line-height: 1.1">{{m.name}}</span>
+<span style="font-size: 13px; font-weight: 600">{{m.sub}}</span>
+<span style="font-weight: 700; color: #D4A11E; letter-spacing: 2px">{{m.starTxt}}</span>
+</span>
+</button>
+</sc-for>
+</div>
+<div style="margin-top: 18px; background: rgba(255,255,255,.9); border-radius: 26px; padding: 12px 16px; box-shadow: 0 8px 18px rgba(30,40,80,.12)">
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 20px; margin-bottom: 6px">Meet your team</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-around">
+<sc-for list="{{team}}" as="h" hint-placeholder-count="5">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 4px; width: 150px; text-align: center"><img class="bob" src="{{h.img}}" alt="" style="height: 84px; width: auto"><span style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 17px">{{h.name}}</span><span style="font-size: 13px; font-weight: 600; line-height: 1.3">{{h.job}}</span></div>
+</sc-for>
+</div>
+</div>
+<div style="text-align: center; font-size: 12px; color: #5A5060; padding: 14px 10px 4px">For grown-ups: a simplified, kid-friendly picture of the immune system. It is not medical advice. If your child feels unwell, check with your doctor.</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isBrief}}" hint-placeholder-val="{{ false }}">
+<div class="popin" style="position: relative; z-index: 5; width: min(92vw, 700px); margin: 18px auto 0; background: rgba(255,255,255,.96); border-radius: 32px; padding: 22px; box-shadow: 0 18px 40px rgba(30,40,80,.25); box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; align-items: center; text-align: center">
+<div style="font-size: 14px; font-weight: 700; color: #2D4A8A">Mission {{cur.n}} · {{cur.kind}}</div>
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(26px, 3.4vw, 36px)">{{cur.name}}</div>
+<div style="font-size: 17px; line-height: 1.45; max-width: 540px">{{cur.goal}}</div>
+<div style="display: flex; gap: 14px; justify-content: center; flex-wrap: wrap">
+<sc-for list="{{briefTools}}" as="t" hint-placeholder-count="2">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 4px; width: 130px"><img class="bob" src="{{t.img}}" alt="" style="height: 76px; width: auto; filter: {{t.filter}}"><span style="font-family: Fredoka, sans-serif; font-weight: 600">{{t.name}}</span><span style="font-size: 13px; font-weight: 600; line-height: 1.3">{{t.job}}</span></div>
+</sc-for>
+</div>
+<button onClick="{{go}}" style="padding: 15px 30px; border-radius: 999px; border: 0; background: #FFD24A; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 22px; color: #5A4300; box-shadow: 0 5px 0 #D9AE3C">Start!</button>
+</div>
+</sc-if>
+
+<sc-if value="{{isPlay}}" hint-placeholder-val="{{ false }}">
+<div class="{{arenaCls}}" style="position: fixed; inset: 0; z-index: 20; overflow: hidden; background: #F6C9CE">
+<img src="{{bg}}" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: {{bgFilter}}">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: radial-gradient(circle at 50% 70%, rgba(255,60,60,.4), rgba(255,120,80,.12) 60%, rgba(0,0,0,0)); opacity: {{redOp}}; transition: opacity .5s; pointer-events: none"></div>
+<div aria-hidden="true" style="position: absolute; inset: 0; background: {{tintBg}}; transition: background .6s; pointer-events: none"></div>
+<button onClick="{{arenaTap}}" onPointerDown="{{arenaDown}}" onPointerMove="{{arenaMove}}" onPointerUp="{{arenaUp}}" onPointerCancel="{{arenaUp}}" aria-label="{{arenaAria}}" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0; padding: 0; background: transparent; cursor: {{arenaCursor}}; touch-action: none"></button>
+
+<sc-for list="{{gates}}" as="gt" hint-placeholder-count="0">
+<button class="tool {{gt.cls}}" onClick="{{gt.tap}}" aria-label="{{gt.aria}}" style="position: absolute; left: {{gt.x}}; top: 79%; transform: translate(-50%, -50%); min-width: 130px; padding: 8px 14px; border-radius: 22px; border: 5px solid {{gt.ring}}; background: {{gt.bg}}; cursor: pointer; font: inherit; display: flex; flex-direction: column; align-items: center; gap: 2px; box-shadow: 0 6px 0 rgba(0,0,0,.15); z-index: 3">
+<img src="{{gt.icon}}" alt="" style="height: 44px; width: auto; filter: {{gt.iconFilter}}">
+<span style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 18px; color: #1E2A4A">{{gt.label}}</span>
+<span style="font-size: 12px; font-weight: 700; color: #4A5470">{{gt.state}}</span>
+</button>
+</sc-for>
+<sc-for list="{{blobs}}" as="bl" hint-placeholder-count="0">
+<div aria-hidden="true" style="position: absolute; left: {{bl.x}}; top: {{bl.y}}; width: {{bl.w}}; height: {{bl.h}}; transform: translate(-50%, -50%); border-radius: {{bl.r}}; background: {{bl.bg}}; border: 4px solid {{bl.ring}}; opacity: .85; pointer-events: none; display: flex; align-items: center; justify-content: center; font-family: Fredoka, sans-serif; font-weight: 600; color: {{bl.ink}}; font-size: 15px">{{bl.t}}</div>
+</sc-for>
+<sc-for list="{{cells}}" as="c" hint-placeholder-count="0">
+<button class="{{c.cls}}" onClick="{{c.tap}}" aria-label="{{c.aria}}" style="position: absolute; left: {{c.x}}; top: {{c.y}}; width: 9vmin; height: 9vmin; transform: translate(-50%, -50%); border: 0; padding: 0; background: transparent; cursor: pointer">
+<img src="./assets/e96dac27b54fd79cccba029aecb5176b.png" alt="" style="width: 100%; height: 100%; object-fit: contain; filter: {{c.filter}}">
+<sc-if value="{{c.inf}}" hint-placeholder-val="{{ false }}"><img src="./assets/ec3f1b4debc426ca49314e785a4dc9cb.png" alt="" style="position: absolute; left: 30%; top: 30%; width: 40%"><span style="position: absolute; left: 50%; top: -14%; transform: translateX(-50%); background: #6B4FB8; color: #FFFFFF; font-weight: 700; font-size: 12px; padding: 1px 8px; border-radius: 999px">{{c.timer}}</span></sc-if>
+<sc-if value="{{c.sleep}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; right: -6%; top: -8%; font-family: Fredoka, sans-serif; font-weight: 600; color: #2D4A8A">zz</span></sc-if>
+</button>
+</sc-for>
+<sc-for list="{{drops}}" as="d" hint-placeholder-count="0">
+<button class="bob" onClick="{{d.tap}}" aria-label="Water drop. Tap to sip" style="position: absolute; left: {{d.x}}; top: {{d.y}}; width: 7vmin; transform: translate(-50%, -50%); border: 0; padding: 0; background: transparent; cursor: pointer; z-index: 2"><img src="./assets/2a98f90a1d8d67f500543b5c33e8eac8.png" alt="" style="width: 100%; height: auto"></button>
+</sc-for>
+<sc-for list="{{ents}}" as="e" hint-placeholder-count="0">
+<button class="{{e.cls}}" onClick="{{e.tap}}" aria-label="{{e.aria}}" style="position: absolute; left: {{e.x}}; top: {{e.y}}; width: {{e.w}}; transform: translate(-50%, -50%); border: 0; padding: 0; background: transparent; cursor: pointer; opacity: {{e.op}}; pointer-events: {{e.pe}}">
+<img src="{{e.src}}" alt="" style="width: 100%; height: auto; filter: {{e.filter}}">
+<sc-if value="{{e.tagged}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 20 20" aria-hidden="true" style="position: absolute; right: -10%; top: -10%; width: 50%"><circle cx="10" cy="10" r="9" fill="#FFD24A" stroke="#FFFFFF" stroke-width="2"></circle><path d="M6 5l4 5 4-5M10 10v6" stroke="#5A4300" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if>
+<sc-if value="{{e.hasHp}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; left: 50%; top: -18%; transform: translateX(-50%); background: #2D4A8A; color: #FFFFFF; font-weight: 700; font-size: 12px; padding: 1px 8px; border-radius: 999px; white-space: nowrap">{{e.hp}}</span></sc-if>
+</button>
+</sc-for>
+<sc-if value="{{hasPlayer}}" hint-placeholder-val="{{ false }}"><img class="jit" src="./assets/8ea2939c5689e6bbc0f192d52053f5fc.png" alt="" aria-hidden="true" style="position: absolute; left: {{player.x}}; top: {{player.y}}; width: 11vmin; transform: translate(-50%, -50%); pointer-events: none; filter: drop-shadow(0 6px 8px rgba(0,0,0,.25)); z-index: 2"></sc-if>
+<sc-for list="{{shots}}" as="sh" hint-placeholder-count="0">
+<div aria-hidden="true" style="position: absolute; left: {{sh.x}}; top: {{sh.y}}; width: 2.6vmin; height: 2.6vmin; transform: translate(-50%, -50%); border-radius: 50%; background: {{sh.bg}}; border: 3px solid {{sh.ring}}; box-shadow: 0 0 10px {{sh.ring}}; pointer-events: none"></div>
+</sc-for>
+<sc-for list="{{picks}}" as="pk" hint-placeholder-count="0">
+<img class="bob" src="{{pk.src}}" alt="" aria-hidden="true" style="position: absolute; left: {{pk.x}}; top: {{pk.y}}; width: 6vmin; transform: translate(-50%, -50%); pointer-events: none; filter: {{pk.filter}}">
+</sc-for>
+<sc-if value="{{hasBoss}}" hint-placeholder-val="{{ false }}">
+<div aria-label="{{bossAria}}" style="position: absolute; left: {{boss.x}}; top: {{boss.y}}; width: 20vmin; transform: translate(-50%, -50%); pointer-events: none">
+<div style="position: relative; z-index: 2; text-align: center; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 16px; color: #FFFFFF; text-shadow: 0 2px 0 #5C9E1E">MEGA GERM</div>
+<div style="position: relative; z-index: 2; height: 14px; border-radius: 7px; background: #FFFFFF; overflow: hidden; margin: 2px 8% 4px; box-shadow: 0 2px 6px rgba(0,0,0,.2)"><div style="height: 100%; width: {{boss.hpW}}; background: #8BC34A; border-radius: 6px"></div></div>
+<img class="bob" src="./assets/282f15f6bdcbb2ff962a4f97fc571ac4.png" alt="" style="width: 100%; height: auto; filter: {{boss.filter}}">
+</div>
+</sc-if>
+<sc-if value="{{hasShip}}" hint-placeholder-val="{{ false }}">
+<div aria-hidden="true" style="position: absolute; left: {{ship.x}}; top: 86%; width: 12vmin; transform: translate(-50%, -50%); pointer-events: none">
+<img src="{{ship.guard}}" alt="" style="position: absolute; left: 50%; bottom: 38%; width: 62%; transform: translateX(-50%)">
+<img src="./assets/7c60ff73fe0220310da7b5302472a61a.png" alt="" style="width: 100%; height: auto; display: block">
+</div>
+</sc-if>
+<sc-if value="{{hasLauncher}}" hint-placeholder-val="{{ false }}">
+<img src="{{launcher.img}}" alt="" aria-hidden="true" style="position: absolute; left: 50%; top: 84%; width: 10vmin; transform: translate(-50%, -50%) rotate({{launcher.rot}}); transform-origin: 50% 70%; pointer-events: none; filter: drop-shadow(0 4px 6px rgba(0,0,0,.25)); transition: transform .12s">
+</sc-if>
+<sc-for list="{{helpers}}" as="h" hint-placeholder-count="0">
+<img class="jit" src="./assets/8ea2939c5689e6bbc0f192d52053f5fc.png" alt="" aria-hidden="true" style="position: absolute; left: {{h.x}}; top: {{h.y}}; width: 7vmin; transform: translate(-50%, -50%); pointer-events: none">
+</sc-for>
+<sc-for list="{{waves}}" as="wv" hint-placeholder-count="0">
+<div class="wave" aria-hidden="true" style="position: absolute; left: {{wv.x}}; top: {{wv.y}}; width: {{wv.len}}; height: 9vmin; transform: translate(-50%, -50%) rotate({{wv.ang}}); border-radius: 999px; background: linear-gradient(90deg, rgba(120,210,240,0), rgba(120,210,240,.85), rgba(255,255,255,.9)); pointer-events: none"></div>
+</sc-for>
+
+<sc-if value="{{isThermo}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 50%; top: 52%; transform: translate(-50%, -50%); display: flex; align-items: center; gap: clamp(16px, 4vw, 48px); z-index: 3">
+<button class="tool" onClick="{{shiver}}" aria-label="Shiver to warm up" style="width: clamp(110px, 16vmin, 160px); height: clamp(110px, 16vmin, 160px); border-radius: 50%; border: 6px solid #FFFFFF; background: #FFB45E; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 20px; color: #5A2E00; box-shadow: 0 8px 0 #D98C33">Shiver<br>warm up</button>
+<div aria-label="{{thermoAria}}" style="position: relative; width: clamp(70px, 9vmin, 96px); height: 58vh; border-radius: 48px; background: #FFFFFF; box-shadow: 0 10px 30px rgba(30,40,80,.25); padding: 10px; box-sizing: border-box">
+<div style="position: relative; width: 100%; height: 100%; border-radius: 40px; overflow: hidden; background: linear-gradient(0deg, #7EC3F2 0%, #7EC3F2 35%, #8ED6A1 35%, #8ED6A1 70%, #F2796B 70%, #F2796B 100%)">
+<span style="position: absolute; left: 0; right: 0; top: 6%; text-align: center; font-weight: 700; font-size: 11px; color: #FFFFFF">too hot</span>
+<span style="position: absolute; left: 0; right: 0; top: 47%; text-align: center; font-weight: 700; font-size: 11px; color: #1F5E36">fever zone</span>
+<span style="position: absolute; left: 0; right: 0; bottom: 6%; text-align: center; font-weight: 700; font-size: 11px; color: #FFFFFF">chilly</span>
+</div>
+<div style="position: absolute; left: -14px; right: -14px; bottom: {{needleY}}; height: 18px; transform: translateY(50%); border-radius: 9px; background: #1E2A4A; border: 3px solid #FFFFFF; box-shadow: 0 2px 8px rgba(0,0,0,.3); transition: bottom .1s linear"></div>
+</div>
+<button class="tool" onClick="{{sweat}}" aria-label="Sweat to cool down" style="width: clamp(110px, 16vmin, 160px); height: clamp(110px, 16vmin, 160px); border-radius: 50%; border: 6px solid #FFFFFF; background: #8FCBF2; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 20px; color: #0F2A47; box-shadow: 0 8px 0 #5FA2CC">Sweat<br>cool down</button>
+</div>
+<div style="position: absolute; right: 3vw; top: 50%; transform: translateY(-50%); width: min(24vw, 260px); background: rgba(255,255,255,.88); border-radius: 26px; padding: 12px; box-shadow: 0 8px 18px rgba(30,40,80,.18); z-index: 3" aria-label="{{germAria}}">
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 18px; text-align: center">Germs in the body</div>
+<div style="display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; min-height: 90px; padding: 6px 0">
+<sc-for list="{{germDots}}" as="gd" hint-placeholder-count="6"><img class="bob" src="{{gd.src}}" alt="" style="width: 34px; height: auto"></sc-for>
+</div>
+<div style="font-weight: 700; text-align: center; color: {{zoneCol}}">{{zoneTxt}}</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isSort}}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{hasItem}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: {{item.x}}; top: 46%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 6px; pointer-events: none; z-index: 2">
+<img class="{{item.cls}}" src="{{item.src}}" alt="{{item.alt}}" style="width: 18vmin; height: auto; filter: {{item.filter}}">
+<sc-if value="{{item.showName}}" hint-placeholder-val="{{ false }}"><span style="padding: 4px 12px; border-radius: 999px; background: #FFFFFF; font-weight: 700; color: {{item.nameCol}}">{{item.name}}</span></sc-if>
+</div>
+</sc-if>
+<div style="position: absolute; left: 50%; top: 22%; transform: translateX(-50%); padding: 8px 18px; border-radius: 999px; background: rgba(255,255,255,.92); font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(18px, 2.4vw, 26px); z-index: 3">Germ, or harmless?</div>
+<div style="position: absolute; left: 50%; bottom: 12vh; transform: translateX(-50%); display: flex; gap: clamp(14px, 4vw, 40px); z-index: 3">
+<button class="tool" onClick="{{letPass}}" style="padding: 18px 30px; border-radius: 28px; border: 0; background: #8ED6A1; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(20px, 2.6vw, 28px); color: #14532D; box-shadow: 0 6px 0 #5FB07A">Let it pass</button>
+<button class="tool" onClick="{{attack}}" style="padding: 18px 30px; border-radius: 28px; border: 0; background: #F2796B; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(20px, 2.6vw, 28px); color: #FFFFFF; box-shadow: 0 6px 0 #C9574A">Attack!</button>
+</div>
+<div style="position: absolute; right: 3vw; top: 22%; padding: 6px 14px; border-radius: 999px; background: rgba(255,255,255,.92); font-weight: 700; z-index: 3">Good calls in a row: {{streak}}</div>
+</sc-if>
+
+<sc-if value="{{isMatch}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 50%; top: 56%; transform: translate(-50%, -50%); display: grid; grid-template-columns: repeat(4, clamp(80px, 15vmin, 150px)); gap: clamp(8px, 2vmin, 18px); z-index: 3">
+<sc-for list="{{cards}}" as="cd" hint-placeholder-count="8">
+<button class="tool {{cd.cls}}" onClick="{{cd.tap}}" aria-label="{{cd.aria}}" style="aspect-ratio: 3 / 4; border-radius: 18px; border: 5px solid {{cd.ring}}; background: {{cd.bg}}; cursor: pointer; padding: 8px; box-shadow: 0 6px 0 rgba(0,0,0,.15); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px">
+<sc-if value="{{cd.up}}" hint-placeholder-val="{{ false }}"><span style="font-weight: 700; font-size: 11px; letter-spacing: 1px; color: #8A4A10">WANTED</span><img src="{{cd.src}}" alt="" style="width: 80%; height: auto; filter: {{cd.filter}}"></sc-if>
+<sc-if value="{{cd.down}}" hint-placeholder-val="{{ true }}"><img src="./assets/1c1b68a78b3ace3042dea0617378119e.png" alt="" style="width: 70%; height: auto; opacity: .9"></sc-if>
+</button>
+</sc-for>
+</div>
+</sc-if>
+<sc-if value="{{showPosters}}" hint-placeholder-val="{{ false }}">
+<div aria-label="Wanted posters your memory cells remember" style="position: absolute; left: 50%; top: 13%; transform: translateX(-50%); display: flex; gap: 10px; padding: 8px 12px; border-radius: 20px; background: rgba(255,255,255,.85); z-index: 3">
+<span style="font-weight: 700; font-size: 13px; color: #8A4A10; align-self: center">Remembered:</span>
+<sc-for list="{{posters}}" as="po" hint-placeholder-count="4"><span style="width: 52px; height: 60px; border-radius: 10px; background: #FFF6D6; border: 3px solid #D4A11E; display: flex; align-items: center; justify-content: center"><img src="{{po.src}}" alt="" style="width: 80%; height: auto; filter: {{po.filter}}"></span></sc-for>
+</div>
+</sc-if>
+
+<sc-for list="{{fx}}" as="f" hint-placeholder-count="0">
+<div class="fx" aria-hidden="true" style="position: absolute; left: {{f.x}}; top: {{f.y}}; pointer-events: none; font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(16px, 2.2vw, 26px); color: {{f.col}}; text-shadow: 0 2px 0 #FFFFFF, 0 0 8px #FFFFFF; white-space: nowrap; display: flex; flex-direction: column; align-items: center; z-index: 4">
+<sc-if value="{{f.hasImg}}" hint-placeholder-val="{{ false }}"><img src="{{f.img}}" alt="" style="width: clamp(40px, 6vmin, 70px); height: auto"></sc-if>
+<span>{{f.t}}</span>
+</div>
+</sc-for>
+<sc-if value="{{showCount}}" hint-placeholder-val="{{ false }}"><div class="popin" aria-hidden="true" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(70px, 12vmin, 140px); color: #FFFFFF; text-shadow: 0 6px 0 #2D4A8A; z-index: 6">{{countTxt}}</div></sc-if>
+
+<div style="position: absolute; left: 0; right: 0; top: 0; display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding: 12px 124px 12px 14px; pointer-events: none; z-index: 5">
+<button onClick="{{toMenu}}" style="pointer-events: auto; display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; border-radius: 999px; border: 0; background: rgba(255,255,255,.95); cursor: pointer; font: inherit; font-weight: 700; color: #1E3A5F; box-shadow: 0 4px 12px rgba(30,40,80,.18)"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="#1E3A5F" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>Missions</button>
+<div class="hidesm" style="padding: 8px 18px; border-radius: 999px; background: rgba(255,255,255,.92); font-family: Fredoka, sans-serif; font-weight: 600; font-size: 20px; box-shadow: 0 4px 12px rgba(30,40,80,.15)">{{cur.n}}. {{cur.name}}</div>
+<div style="display: flex; flex-direction: column; gap: 6px; align-items: flex-end">
+<div aria-label="{{meterAria}}" style="display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,.95); border-radius: 999px; padding: 7px 12px; box-shadow: 0 4px 12px rgba(30,40,80,.15)"><span style="font-weight: 700; font-size: 14px">{{meterName}}</span><span style="width: clamp(100px, 14vw, 190px); height: 16px; border-radius: 8px; background: #ECE6F2; overflow: hidden; display: inline-block"><span style="display: block; height: 100%; width: {{meterW}}; background: {{meterCol}}; border-radius: 8px; transition: width .2s"></span></span></div>
+<sc-if value="{{hasBar}}" hint-placeholder-val="{{ false }}"><div aria-label="{{barAria}}" style="display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,.95); border-radius: 999px; padding: 7px 12px; box-shadow: 0 4px 12px rgba(30,40,80,.15)"><span style="font-weight: 700; font-size: 14px">{{barName}}</span><span style="width: clamp(90px, 12vw, 160px); height: 16px; border-radius: 8px; background: #E3EEF7; overflow: hidden; display: inline-block"><span style="display: block; height: 100%; width: {{barW}}; background: #5FA8E3; border-radius: 8px; transition: width .2s"></span></span></div></sc-if>
+<sc-if value="{{hasLeft}}" hint-placeholder-val="{{ true }}"><div style="background: rgba(255,255,255,.95); border-radius: 999px; padding: 6px 12px; font-weight: 700; font-size: 14px">Germs left: {{left}}</div></sc-if>
+</div>
+</div>
+<div role="status" aria-live="polite" style="position: absolute; left: 14px; bottom: 14px; max-width: min(400px, 44vw); display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,.94); border-radius: 20px; padding: 6px 8px 6px 6px; border: 3px solid #9ED9B4; box-shadow: 0 6px 16px rgba(30,40,80,.2); z-index: 5">
+<img class="coachimg" src="./assets/91c64d841562b8df6f308af4fb0d5bf7.png" alt="Coach" style="width: 44px; height: 44px; object-fit: contain; flex: 0 0 auto">
+<span class="bubble" style="font-size: 14px; font-weight: 700; line-height: 1.3">{{bubble}}</span>
+<button onClick="{{sayAgain}}" aria-label="Hear it again" style="flex: 0 0 auto; width: 36px; height: 36px; border-radius: 50%; border: 0; background: #DDF5EC; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="#1F6B5A"></path></svg></button>
+</div>
+<div style="position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; z-index: 5; max-width: 52vw">
+<sc-for list="{{tools}}" as="t" hint-placeholder-count="0">
+<button class="tool" onClick="{{t.pick}}" aria-pressed="{{t.on}}" aria-label="{{t.aria}}" style="display: flex; align-items: center; gap: 8px; padding: 6px 16px 6px 8px; border-radius: 22px; border: 5px solid {{t.ring}}; background: {{t.bg}}; cursor: pointer; font: inherit; box-shadow: 0 5px 0 rgba(0,0,0,.12); transform: translateY({{t.lift}})">
+<img src="{{t.img}}" alt="" style="height: 50px; width: auto"><span style="display: flex; flex-direction: column; align-items: flex-start"><span style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 18px">{{t.name}}</span><span style="font-size: 12px; font-weight: 700; color: #5A607A">{{t.hint}}</span></span>
+</button>
+</sc-for>
+<sc-for list="{{specials}}" as="s" hint-placeholder-count="0">
+<button class="tool {{s.cls}}" onClick="{{s.tap}}" aria-label="{{s.aria}}" style="padding: 8px 18px; min-height: 62px; border-radius: 22px; border: 0; background: {{s.bg}}; color: {{s.ink}}; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 18px; opacity: {{s.op}}; box-shadow: 0 5px 0 rgba(0,0,0,.15)">{{s.label}}</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isWon}}" hint-placeholder-val="{{ false }}">
+<div class="popin" style="position: relative; z-index: 5; width: min(92vw, 720px); margin: 16px auto 0; background: rgba(255,255,255,.97); border-radius: 32px; padding: 20px 22px; box-shadow: 0 18px 40px rgba(30,40,80,.25); box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; align-items: center">
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(26px, 3.4vw, 36px)">Mission complete!</div>
+<div style="display: flex; gap: 6px" aria-label="{{starsAria}}"><sc-for list="{{starRow}}" as="st" hint-placeholder-count="3"><img src="./assets/01f05bb20c31d09b851ef4d472c8d335.webp" alt="" style="width: 54px; height: 54px; object-fit: contain; opacity: {{st.op}}; filter: {{st.f}}"></sc-for></div>
+<div style="align-self: stretch; background: #EEF3FB; border-radius: 22px; padding: 12px 16px">
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 18px; margin-bottom: 6px; color: #2D4A8A">What your body did</div>
+<sc-for list="{{facts}}" as="f" hint-placeholder-count="3"><div style="display: flex; gap: 10px; align-items: flex-start; font-size: 16px; line-height: 1.4; margin: 4px 0"><span style="flex: 0 0 auto; width: 22px; height: 22px; border-radius: 50%; background: #9ED9B4; margin-top: 1px"></span><span>{{f.t}}</span></div></sc-for>
+</div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center">
+<sc-if value="{{hasNext}}" hint-placeholder-val="{{ true }}"><button onClick="{{next}}" style="padding: 14px 24px; border-radius: 999px; border: 0; background: #FFD24A; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 19px; color: #5A4300; box-shadow: 0 5px 0 #D9AE3C">Next mission</button></sc-if>
+<button onClick="{{retry}}" style="padding: 14px 24px; border-radius: 999px; border: 0; background: #DCE6F7; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 19px; color: #2D4A8A; box-shadow: 0 5px 0 #B4C6E8">Play again</button>
+<button onClick="{{toMenu}}" style="padding: 14px 24px; border-radius: 999px; border: 0; background: #6EC1F2; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 19px; color: #0F2A47; box-shadow: 0 5px 0 #4E9FD0">All missions</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isLost}}" hint-placeholder-val="{{ false }}">
+<div class="popin" style="position: relative; z-index: 5; width: min(92vw, 560px); margin: 24px auto 0; background: rgba(255,255,255,.97); border-radius: 32px; padding: 22px; box-shadow: 0 18px 40px rgba(30,40,80,.25); box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; align-items: center; text-align: center">
+<img class="bob" src="./assets/78eb73ee3a875498fb7aadaab1dea963.png" alt="A sleepy guard cell resting" style="height: 110px; width: auto">
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 30px">Rest day!</div>
+<div style="font-size: 17px; line-height: 1.45">The germs got ahead this time. Even real guards need rest, water and another try.</div>
+<div style="font-weight: 700; color: #2D4A8A">{{lostTip}}</div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center">
+<button onClick="{{retry}}" style="padding: 14px 24px; border-radius: 999px; border: 0; background: #FFD24A; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 19px; color: #5A4300; box-shadow: 0 5px 0 #D9AE3C">Try again</button>
+<button onClick="{{toMenu}}" style="padding: 14px 24px; border-radius: 999px; border: 0; background: #6EC1F2; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 19px; color: #0F2A47; box-shadow: 0 5px 0 #4E9FD0">All missions</button>
+</div>
+</div>
+</sc-if>
+<div style="position: fixed; right: 14px; top: 12px; width: 84px; height: 110px; z-index: 40; pointer-events: none"><dc-import name="PlaytimeSun"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":860}}'>
+class Component extends DCLogic {
+  /*LAI_I18N*/ L() { try { return window.localStorage.getItem('lai_lang') === 'uk' ? 'uk' : 'en'; } catch (e) { return 'en'; } }
+  VOUK() { return ["./assets/b57e0634ec32d2110b98a483318d4a51.mp4",{"bg_intro":[0,9.156],"m1_brief":[9.456,14.38],"m1_win":[24.136,9.206],"m2_brief":[33.642,12.215],"m2_tip":[46.157,7.194],"m2_red":[53.651,8.465],"m2_win":[62.416,12.763],"m3_brief":[75.479,17.48],"m3_sneeze":[93.259,5.523],"m3_win":[99.082,5.932],"m4_brief":[105.314,13.402],"m4_on":[119.016,10.691],"m4_energy":[130.007,9.305],"m4_off":[139.612,5.312],"m4_win":[145.224,10.567],"m5_brief":[156.091,9.067],"m5_flush":[165.458,8.172],"m5_water":[173.93,8.961],"m5_win":[183.191,8.083],"m6_brief":[191.574,11.243],"m6_oops":[203.117,10.502],"m6_win":[213.919,7.665],"m7_brief":[221.884,12.214],"m7_memory":[234.398,5.631],"m7_win":[240.329,8.849],"g_bact":[249.478,4.737],"g_virus":[254.515,6.004],"g_cell":[260.819,3.627],"g_lose":[264.746,7.4],"g_all":[272.446,4.705],"g_go":[277.451,2.402],"m8_brief":[280.153,17.353],"m8_star":[297.806,3.925],"m8_boss":[302.031,5.858],"m8_win":[308.189,7.623],"g_shoot":[316.112,5.215],"g_miss":[321.627,4.403],"m1b":[326.33,18.401],"m1_mucus":[345.031,3.983],"m1_soap":[349.314,4.981],"m1_band":[354.595,4.93],"m2b":[359.825,11.988],"m4b":[372.113,18.184],"m4_cold":[390.597,5.597],"m4_hot":[396.494,5.314],"m4_zone":[402.108,6.809],"m5b":[409.217,14.342],"m5_swipe":[423.859,3.77],"m6b":[427.929,16.242],"m6_good":[444.471,1.326],"m6_pass":[446.097,5.41],"m7b":[451.807,16.076],"m7_match":[468.183,6.758],"m7_new":[475.241,6.37]}]; }
+  i18nInit() {
+    if (!this.i18nL) { this.i18nL = (e) => { if (!e || e.key === 'lai_lang') this.i18nApply(); }; try { window.addEventListener('storage', this.i18nL); } catch (e) {} }
+    if (this.L() === 'uk') this.i18nStart();
+  }
+  i18nApply() {
+    try { if (this.voStop) this.voStop(); } catch (e) {} this.voP = null;
+    if (this.L() === 'uk') this.i18nStart(); else this.i18nStop();
+    try { this.setState({}); } catch (e) { try { this.forceUpdate(); } catch (e2) {} }
+  }
+  i18nStart() {
+    if (this.i18nOn) return; this.i18nOn = true; this.i18nOrig = new Map();
+    try { document.documentElement.lang = 'uk'; if (!this.i18nSt) { const st = document.createElement('style'); st.textContent = '[style*="Fredoka"]{font-family:Fredoka,Nunito,system-ui,sans-serif!important}'; this.i18nSt = st; } document.head.appendChild(this.i18nSt); } catch (e) {}
+    const go = (D) => {
+      if (this.dead || !this.i18nOn) return; this.i18nD = D;
+      this.i18nWalk(document.body);
+      try { if (this.i18nMO) this.i18nMO.disconnect(); this.i18nMO = new MutationObserver((ms) => { if (!this.i18nOn) return; ms.forEach((m) => { if (m.type === 'characterData') this.i18nNode(m.target); else if (m.type === 'attributes') this.i18nAttr(m.target); else m.addedNodes.forEach((n) => this.i18nWalk(n)); }); }); this.i18nMO.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['aria-label', 'placeholder', 'alt', 'title', 'src'] }); } catch (e) {}
+    };
+    if (this.i18nD) { go(this.i18nD); return; }
+    fetch('./assets/546670153a06698ca37956119e5e25ad.json').then((r) => r.json()).then((D) => { D.rx = D.r.map((p) => [new RegExp(p[0]), p[1]]); go(D); }).catch(() => {});
+  }
+  i18nStop() {
+    if (!this.i18nOn) return; this.i18nOn = false;
+    try { if (this.i18nMO) this.i18nMO.disconnect(); } catch (e) {} this.i18nMO = null;
+    try { (this.i18nOrig || new Map()).forEach((v, n) => { try { if (n.nodeType === 3) { if (n.nodeValue === v.uk) n.nodeValue = v.en; } else Object.keys(v).forEach((a) => { if (n.getAttribute(a) === v[a].uk) n.setAttribute(a, v[a].en); }); } catch (e) {} }); } catch (e) {}
+    this.i18nOrig = new Map();
+    try { document.documentElement.lang = 'en'; if (this.i18nSt && this.i18nSt.parentNode) this.i18nSt.parentNode.removeChild(this.i18nSt); } catch (e) {}
+  }
+  i18nTx(s) {
+    const D = this.i18nD; if (!D || typeof s !== 'string') return null; const t = s.trim(); if (!t || !/[A-Za-z]/.test(t)) return null;
+    if (Object.prototype.hasOwnProperty.call(D.x, t)) return s.replace(t, D.x[t]);
+    for (const [re, tpl] of D.rx) { const m = t.match(re); if (m) { const out = tpl.replace(/\{(\d)\}/g, (_, i) => { const v = this.i18nTx(m[i] || ''); return v ? v.trim() : (m[i] || ''); }).replace(/\$(\d)/g, (_, i) => m[i] || ''); return s.replace(t, out); } }
+    let out = t, hit = false; for (const [en, uk] of D.f) { if (out.indexOf(en) >= 0) { out = out.split(en).join(uk); hit = true; } }
+    return hit ? s.replace(t, out) : null;
+  }
+  i18nNode(n) { if (!this.i18nOn || !n || n.nodeType !== 3) return; const p = n.parentNode; if (p && /^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)) return; const o = n.nodeValue; const v = this.i18nTx(o); if (v !== null && v !== o) { this.i18nOrig.set(n, { en: o, uk: v }); n.nodeValue = v; } }
+  i18nAttr(el) { if (!this.i18nOn || !el || el.nodeType !== 1) return; ['aria-label', 'placeholder', 'alt', 'title'].forEach((a) => { const o = el.getAttribute && el.getAttribute(a); if (o) { const v = this.i18nTx(o); if (v !== null && v !== o) { const r = this.i18nOrig.get(el) || {}; r[a] = { en: o, uk: v }; this.i18nOrig.set(el, r); el.setAttribute(a, v); } } }); if (el.nodeName === 'IMG' && this.i18nD && this.i18nD.img) { const o = el.getAttribute('src'); const m = o && o.match(/[0-9a-f]{32}/); if (m && this.i18nD.img[m[0]]) { const v = o.replace(m[0], this.i18nD.img[m[0]]); const r = this.i18nOrig.get(el) || {}; r.src = { en: o, uk: v }; this.i18nOrig.set(el, r); el.setAttribute('src', v); } } }
+  i18nWalk(root) {
+    if (!root) return; if (root.nodeType === 3) { this.i18nNode(root); return; } if (root.nodeType !== 1) return;
+    this.i18nAttr(root); const w = document.createTreeWalker(root, 5); let n = w.nextNode(); while (n) { if (n.nodeType === 3) this.i18nNode(n); else this.i18nAttr(n); n = w.nextNode(); }
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  constructor(props) {
+    super(props);
+    let save = {};
+    try { save = JSON.parse(window.localStorage.getItem('lai_guards') || '{}') || {}; } catch (e) { save = {}; }
+    this.state = { screen: 'menu', mi: 0, tool: '', n: 0, save, bubble: "Hey, Body Guard! I'm Coach. Germs are trying to sneak into our body, and I need your help. Pick a mission!", voKey: 'bg_intro', result: null, count: 0 };
+    this.g = null; this.timers = [];
+  }
+  componentDidMount() { this.i18nInit(); this.voIntro('bg_intro', this.state.bubble); }
+  componentWillUnmount() { this.dead = true; this.stopLoop(); this.timers.forEach((t) => clearTimeout(t)); this.voStop(); try { this.ac && this.ac.close(); } catch (e) {} }
+  later(fn, ms) { const t = setTimeout(() => { if (!this.dead) fn(); }, ms); this.timers.push(t); return t; }
+  B(id) { return 'assets/' + id; }
+  IMG() { return { gob: this.B('8ea2939c5689e6bbc0f192d52053f5fc'), munch: this.B('1c1b68a78b3ace3042dea0617378119e'), coach: this.B('91c64d841562b8df6f308af4fb0d5bf7'), tag: this.B('046b05c0b31c09b3da18e45faea6c1f5'), shield: this.B('2cb941b48324859550386d85c3b5cdcb'),
+    bac: this.B('282f15f6bdcbb2ff962a4f97fc571ac4'), vir: this.B('ec3f1b4debc426ca49314e785a4dc9cb'), cell: this.B('e96dac27b54fd79cccba029aecb5176b'), pol: this.B('ec4a5831be6c9d69e5e3e33668fffb9b'), drop: this.B('2a98f90a1d8d67f500543b5c33e8eac8'), wbc: this.B('78eb73ee3a875498fb7aadaab1dea963'),
+    bubble: this.B('c1ca4d2dbd2fcdb62f216e57d3d4c56a'), rbc: this.B('7c60ff73fe0220310da7b5302472a61a'), star: this.B('47e4a7dbde788fff3722281108be281b'), fort: this.B('f9b347cd03f1894b6c77e8521dfde954'),
+    bgArena: this.B('fe16d3343bd4afaec024eb3482578de3'), bgGates: this.B('2c6a5e7dc259cecd070038cb3fa011db'), bgNose: this.B('394fe0b527d92399195a074a2adbcb15'), bgBrain: this.B('a7c3c53de113f24fcb8205584ec72402'), bgTummy: this.B('04c4dbb21281dfb57b07ce5beac24f39'), bgAirway: this.B('4b6b3c53df028d817360438732692b01'), bgHall: this.B('f1d751ee22e390a48d095a9be562f594'), sky: this.B('75b1dd86c19957501f0593cbc5a4cc9b') }; }
+  TOOLS() { const I = this.IMG(); return {
+    gob: { name: 'Gobbler', img: I.gob, job: 'Gobbles up bacteria', hint: 'for bacteria' },
+    tag: { name: 'Tagger', img: I.tag, job: 'Sticks tags on viruses so they can\'t get in', hint: 'for viruses' },
+    shield: { name: 'Shield', img: I.shield, job: 'Closes cells that a virus took over', hint: 'for sick cells' } }; }
+  VAR() { return { bac: { src: 'bac', f: 'none', name: 'green bacteria' }, bacO: { src: 'bac', f: 'hue-rotate(-70deg) saturate(1.3)', name: 'orange bacteria' }, vir: { src: 'vir', f: 'none', name: 'purple virus' }, virB: { src: 'vir', f: 'hue-rotate(-60deg)', name: 'blue virus' },
+    bacP: { src: 'bac', f: 'hue-rotate(200deg) saturate(1.2)', name: 'new pink bacteria' }, virT: { src: 'vir', f: 'hue-rotate(-130deg) saturate(1.2)', name: 'new teal virus' } }; }
+  MS() { const I = this.IMG(); return [
+    { n: 1, kind: 'Defend the doors', name: 'The Gates', sub: 'Mucus, soap and bandages', icon: I.wbc, bg: I.bgGates, bgf: 'none', tools: [], brief: 'm1b', briefT: "Mission one: The Gates! Germs are marching toward your body's three doors. Tap the nose door to make sticky mucus. Tap the hands door to scrub with soap. Tap the scrape door to put on a bandage. Keep them out!", goal: 'Germs march toward 3 doors. Nose: sticky mucus. Hands: scrub, scrub. Scrape: bandage. Keep them all out!', briefIcons: [{ img: I.drop, name: 'Nose', job: 'Sticky mucus traps germs', filter: 'hue-rotate(-90deg) saturate(.8)' }, { img: I.bubble, name: 'Hands', job: 'Soap washes germs off', filter: 'none' }, { img: I.wbc, name: 'Scrape', job: 'A bandage blocks the way', filter: 'sepia(.6)' }], win: 'm1_win', winT: "Great job! Skin, mucus and hand washing are your body's first wall. Most germs never even get inside!",
+      facts: ['Skin is a wall that keeps germs out, so we cover scrapes.', 'Sticky mucus in your nose traps germs.', 'Washing your hands with soap washes germs away.'], tip: 'Tip: watch which door the germs are walking to, and get ready early.' },
+    { n: 2, kind: 'Chase and gobble', name: 'Scrape Alarm', sub: 'Bacteria in a cut', icon: I.bac, bg: I.bgArena, bgf: 'hue-rotate(-12deg) saturate(1.25)', tools: [], brief: 'm2b', briefT: 'Mission two: Scrape Alarm! Bacteria got into a scrape. Drag Gobbler around to gobble them up. Be quick, because bacteria split in two!', goal: 'Drag Gobbler around the scrape and gobble the bacteria before they split. Too many? Call the guards!', briefIcons: [{ img: I.gob, name: 'Gobbler', job: 'Drag me to gobble bacteria', filter: 'none' }], win: 'm2_win', winT: "Bacteria gobbled! The redness and swelling were your guards at work. And the white goo you sometimes see in a cut? That's tired guard cells after a big battle.",
+      facts: ['Bacteria can split in two and multiply fast.', 'Red, warm, puffy skin means extra blood is bringing guards.', 'White goo in a cut is tired guard cells after a battle.'], tip: 'Tip: go for the bacteria about to split, and save Call the guards for big crowds.' },
+    { n: 3, kind: 'Aim and shoot', name: 'Cold in the Nose', sub: 'Viruses sneak into cells', icon: I.vir, bg: I.bgNose, bgf: 'none', tools: ['tag', 'shield'], brief: 'm3_brief', briefT: 'Mission three: Cold in the Nose. Viruses sneak inside your cells and use them to make more viruses. Use Tagger to stick tags on viruses before they get in. If a cell gets a virus inside, send Shield to close the virus factory!', goal: 'Aim and shoot tags at viruses before they reach a cell. If a cell turns purple, shoot it with Shield fast!', win: 'm3_win', winT: 'You stopped the cold! The runny nose, the sneezes and the coughs were your body pushing the viruses out.',
+      facts: ['Viruses hide inside your cells to make copies.', 'Tags (antibodies) stop viruses from getting into cells.', 'Runny noses, sneezes and coughs push germs out.'], tip: 'Tip: switch to Shield the moment a cell turns purple.' },
+    { n: 4, kind: 'Control room', name: 'Turn Up the Heat', sub: 'What a fever does', icon: I.drop, bg: I.bgBrain, bgf: 'none', tools: [], brief: 'm4b', briefT: "Mission four: Turn Up the Heat! You're in the brain's control room. Keep the body's heat in the fever zone. Too chilly, and germs grow. Too hot, and you get tired. Shiver to warm up, sweat to cool down, and sip water!", goal: "You're the brain's thermostat! Keep the needle in the green fever zone. Shiver to warm up, sweat to cool down, and sip water drops.", briefIcons: [{ img: I.drop, name: 'Water', job: 'Sips keep your energy up', filter: 'none' }], win: 'm4_win', winT: "You did it! A fever isn't the sickness itself. It's one of the ways your body fights. If you ever feel hot and sick, tell a grown-up.",
+      facts: ['A fever is your brain turning up your body\'s heat.', 'Warmth slows many germs down, and guards work faster.', 'Shivers make heat. Sweat cools you down. If you feel hot and sick, tell a grown-up.'], tip: 'Tip: chills come suddenly. Shiver right away, and sip water so you don\'t get too tired.' },
+    { n: 5, kind: 'Swipe to flush', name: 'Tummy Bug', sub: 'Wash the germs out', icon: I.bac, bg: I.bgTummy, bgf: 'none', tools: [], brief: 'm5b', briefT: 'Mission five: Tummy Bug! Germs are hiding in the tummy. Swipe your finger to send a big wave and flush them out. Every wave uses water, so tap the water drops to sip!', goal: 'Swipe across germs to send a wave that flushes them out. Waves use water, so tap water drops to sip!', briefIcons: [{ img: I.drop, name: 'Water', job: 'Fills up your wave power', filter: 'none' }], win: 'm5_win', winT: 'Tummy bug flushed! Remember: rest, little sips of water, and tell a grown-up when your tummy hurts.',
+      facts: ['Throwing up and runny poop flush germs out fast.', 'Flushing uses up water, so little sips of water help.', 'Rest helps your tummy get better.'], tip: 'Tip: one long swipe through a line of germs flushes many at once.' },
+    { n: 6, kind: 'Germ or harmless?', name: 'False Alarm', sub: 'Pollen is harmless', icon: I.pol, bg: I.bgAirway, bgf: 'none', tools: [], brief: 'm6b', briefT: 'Mission six: False Alarm! Lots of things float into your nose. Some are germs, but some are harmless, like pollen and dust. Look closely! Tap Attack for germs, and Let it pass for harmless things.', goal: 'One thing floats in at a time. Is it a germ? Tap Attack! Is it harmless, like pollen or dust? Let it pass!', briefIcons: [{ img: I.pol, name: 'Pollen', job: 'Harmless', filter: 'none' }, { img: I.bac, name: 'Germ', job: 'Attack!', filter: 'none' }], win: 'm6_win', winT: 'Nice job telling the difference! Allergies happen when guards get confused by harmless things, like pollen.',
+      facts: ['Pollen and dust are harmless.', 'An allergy is when guards attack something harmless.', 'That\'s why some people sneeze around flowers.'], tip: 'Tip: germs have little faces that look sneaky. Pollen and dust look sleepy.' },
+    { n: 7, kind: 'Memory match', name: 'Second Visit', sub: 'Your body remembers', icon: I.munch, bg: I.bgHall, bgf: 'none', tools: [], brief: 'm7b', briefT: 'Mission seven: Second Visit! Big Munch saved wanted posters of germs you met before. First, match the posters so your memory cells remember. Then catch the germs!', goal: 'Match the wanted posters. Then tap germs: remembered germs pop with 1 tap, brand-new germs take 3!', briefIcons: [{ img: I.munch, name: 'Big Munch', job: 'Keeps the wanted posters', filter: 'none' }], win: 'm7_win', winT: 'That was so fast! Your body remembers germs it has met before, so it can beat them quicker next time.',
+      facts: ['Memory cells remember germs your body has met.', 'Germs your body remembers get caught super fast.', 'New germs take longer, because your body is meeting them for the first time.'], tip: 'Tip: catch the brand-new germs early, because they take more taps.' },
+    { n: 8, kind: 'Bonus shooter', name: 'Bloodstream Blaster', sub: 'Ride the bloodstream!', icon: I.rbc, bg: I.bgArena, bgf: 'hue-rotate(-6deg) saturate(1.1)', tools: ['gob', 'tag'], bonus: true, brief: 'm8_brief', briefT: 'Bonus mission: Bloodstream Blaster! Ride a red blood cell through the bloodstream. Tap where you want to go, and your guard shoots by itself! Gobbler bubbles for bacteria, Tagger tags for viruses.', goal: 'Tap or drag to steer. Your guard shoots by itself. Bubbles for green bacteria, tags for purple viruses. Catch water drops and memory stars!', win: 'm8_win', winT: 'You beat the Mega Germ! When lots of guards work together, even a big infection loses.',
+      facts: ['Your blood carries guard cells all around your body, super fast.', 'Lots of guards working together can beat even a big infection.', 'Each guard has its own job, so picking the right one matters.'], tip: 'Tip: switch to the right guard before the germs reach the bottom.' } ]; }
+  voInit() {
+    try {
+      const A = window.AudioContext || window.webkitAudioContext; if (!A) return;
+      this.ac = this.ac || new A();
+      if (!this.voP) this.voP = fetch(this.L() === 'uk' && this.VOUK() ? this.VOUK()[0] : './assets/de3b24440890ed7ff0fbb735afbd6665.mp4').then((r) => r.arrayBuffer()).then((b) => new Promise((res, rej) => this.ac.decodeAudioData(b, res, rej))).catch(() => null);
+    } catch (e) { this.voP = null; }
+  }
+  vo(key, text, then) {
+    const M = (this.L() === 'uk' && this.VOUK()) ? this.VOUK()[1] : {"bg_intro":[0,7.589],"m1_brief":[7.939,13.468],"m1_win":[21.757,8.676],"m2_brief":[30.783,11.935],"m2_tip":[43.068,6.758],"m2_red":[50.176,8.386],"m2_win":[58.912,11.04],"m3_brief":[70.302,17.215],"m3_sneeze":[87.867,6.343],"m3_win":[94.56,8.403],"m4_brief":[103.313,12.453],"m4_on":[116.116,10.001],"m4_energy":[126.467,8.441],"m4_off":[135.258,5.319],"m4_win":[140.927,9.884],"m5_brief":[151.161,8.31],"m5_flush":[159.821,9.135],"m5_water":[169.306,9.218],"m5_win":[178.874,8.639],"m6_brief":[187.863,11.939],"m6_oops":[200.152,10.344],"m6_win":[210.846,7.849],"m7_brief":[219.045,11.119],"m7_memory":[230.514,5.713],"m7_win":[236.577,8.166],"g_bact":[245.093,4.628],"g_virus":[250.071,5.491],"g_cell":[255.912,4.735],"g_lose":[260.997,7.367],"g_all":[268.714,5.517],"g_go":[274.581,2.192],"m8_brief":[277.123,13.899],"m8_star":[291.372,4.161],"m8_boss":[295.883,5.698],"m8_win":[301.931,7.134],"g_shoot":[309.415,4.484],"g_miss":[314.249,3.759],"m1b":[318.358,16.692],"m1_mucus":[335.4,4.671],"m1_soap":[340.421,5.675],"m1_band":[346.446,4.872],"m2b":[351.668,11.966],"m4b":[363.984,17.874],"m4_cold":[382.208,5.081],"m4_hot":[387.639,4.522],"m4_zone":[392.511,6.439],"m5b":[399.3,13.563],"m5_swipe":[413.213,4.068],"m6b":[417.631,15.734],"m6_good":[433.715,2.172],"m6_pass":[436.237,5.267],"m7b":[441.854,13.0],"m7_match":[455.204,6.509],"m7_new":[462.063,5.93]}, m = M[key];
+    this.voStop();
+    const tok = this.voTok = (this.voTok || 0) + 1;
+    const fallback = () => { try { const s = window.speechSynthesis; if (s && text) { s.cancel(); const u = new SpeechSynthesisUtterance(text); u.rate = 0.95; u.pitch = 1.2; if (then) u.onend = () => { if (tok === this.voTok) then(); }; s.speak(u); } else if (then) then(); } catch (e) {} };
+    try {
+      this.voInit();
+      if (!this.ac || !this.voP || !m) { fallback(); return; }
+      if (this.ac.state === 'suspended') { try { this.ac.resume(); } catch (e) {} }
+      this.voP.then((buf) => {
+        if (tok !== this.voTok) return;
+        if (!buf) { fallback(); return; }
+        const s = this.ac.createBufferSource(); s.buffer = buf; s.connect(this.ac.destination);
+        s.onended = () => { if (tok === this.voTok && then) then(); };
+        s.start(0, m[0], m[1]); this.voSrc = s;
+      });
+    } catch (e) { fallback(); }
+  }
+  voStop() { try { if (this.voSrc) { this.voSrc.onended = null; this.voSrc.stop(); } } catch (e) {} this.voSrc = null; try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {} }
+  voIntro(key, text) {
+    this.voInit();
+    try { if (this.voP) this.voP.then((buf) => { if (buf && this.ac && this.ac.state === 'running' && !this.voTok) this.vo(key, text); }); } catch (e) {}
+  }
+  say(key, text, then) { this.setState({ bubble: text, voKey: key }); this.vo(key, text, then); }
+  once(k, key, text) { const g = this.g; if (!g || g.said[k]) return; g.said[k] = 1; this.say(key, text); }
+  sfx(kind) {
+    try {
+      const A = window.AudioContext || window.webkitAudioContext; if (!A) return;
+      this.ac = this.ac || new A(); const ac = this.ac, t = ac.currentTime;
+      if (ac.state === 'suspended') { try { ac.resume(); } catch (e) {} }
+      const tone = (f, s, d, type, v, f2) => { const o = ac.createOscillator(), gn = ac.createGain(); o.type = type || 'sine'; o.frequency.setValueAtTime(f, t + s); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + s + d);
+        gn.gain.setValueAtTime(0.0001, t + s); gn.gain.exponentialRampToValueAtTime(v || 0.08, t + s + 0.02); gn.gain.exponentialRampToValueAtTime(0.0001, t + s + d); o.connect(gn); gn.connect(ac.destination); o.start(t + s); o.stop(t + s + d + 0.02); };
+      if (kind === 'pew') tone(880, 0, 0.09, 'triangle', 0.035, 1500);
+      if (kind === 'chomp') { tone(420, 0, 0.08, 'square', 0.05, 200); tone(300, 0.09, 0.08, 'square', 0.05, 150); }
+      if (kind === 'tag') { tone(990, 0, 0.1, 'sine', 0.06); tone(1480, 0.06, 0.12, 'sine', 0.05); }
+      if (kind === 'shield') tone(520, 0, 0.3, 'triangle', 0.08, 780);
+      if (kind === 'nope') tone(220, 0, 0.25, 'triangle', 0.08, 150);
+      if (kind === 'drink') { tone(660, 0, 0.08, 'sine', 0.06, 880); tone(880, 0.07, 0.1, 'sine', 0.05, 1100); }
+      if (kind === 'whoosh') tone(200, 0, 0.6, 'sine', 0.07, 900);
+      if (kind === 'pop') tone(700, 0, 0.12, 'sine', 0.07, 1400);
+      if (kind === 'flip') tone(500, 0, 0.06, 'triangle', 0.05, 700);
+      if (kind === 'win') [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.1, 0.25, 'triangle', 0.08));
+      if (kind === 'lose') [392, 330, 262].forEach((f, i) => tone(f, i * 0.16, 0.3, 'triangle', 0.07));
+    } catch (e) {}
+  }
+  stopLoop() { if (this.iv) clearInterval(this.iv); this.iv = null; }
+  ax() { try { return Math.max(0.6, (window.innerWidth || 16) / (window.innerHeight || 9)); } catch (e) { return 1.778; } }
+  plan(mi) {
+    const P = [], R = (a, b) => a + Math.random() * (b - a);
+    if (mi === 0) { let t = 1.5, last = -1, run = 0; for (let i = 0; i < 26; i++) { let lane = Math.floor(Math.random() * 3); if (lane === last && ++run >= 2) { lane = (lane + 1) % 3; run = 0; } else if (lane !== last) run = 0; last = lane; P.push({ t, k: Math.random() < 0.55 ? 'bac' : 'vir', lane }); t += Math.max(1.25, 2.2 - i * 0.04); } }
+    if (mi === 1) { for (let i = 0; i < 5; i++) P.push({ t: 0.5 + i * 0.4, k: 'bac' }); for (let i = 0; i < 15; i++) P.push({ t: 3 + i * 2.1, k: 'bac' }); }
+    if (mi === 2) { for (let i = 0; i < 26; i++) P.push({ t: 1.5 + i * 1.45, k: 'vir' }); }
+    if (mi === 4) { for (let i = 0; i < 5; i++) P.push({ t: 0.4 + i * 0.3, k: 'bac' }); for (let i = 0; i < 14; i++) P.push({ t: 3 + i * 2.5, k: 'bac' }); }
+    if (mi === 6) { const ks = ['bac', 'bacO', 'vir', 'virB']; for (let i = 0; i < 18; i++) P.push({ t: 0.6 + i * 1.95, k: (i % 3 === 2) ? (i % 2 ? 'bacP' : 'virT') : ks[i % 4] }); }
+    if (mi === 7) { const W = [['bac', 5], ['vir', 5], ['mix', 6], ['bac', 7], ['mix', 7]];
+      W.forEach(([k, n], w) => { for (let i = 0; i < n; i++) P.push({ t: 2 + w * 6.2 + i * 0.15, k: k === 'mix' ? (i % 2 ? 'vir' : 'bac') : k, x: 12 + i * (76 / Math.max(1, n - 1)), y: -6 - (i % 2) * 4 }); }); }
+    return P.sort((a, b) => a.t - b.t);
+  }
+  start(mi) {
+    this.stopLoop(); this.voStop();
+    const M = this.MS()[mi], R = (a, b) => a + Math.random() * (b - a);
+    const cells = mi === 2 ? [[12, 78], [28, 88], [44, 76], [60, 88], [76, 76], [90, 86]].map(([x, y], i) => ({ id: 'c' + i, x, y, st: 'ok', t: 0 })) : [];
+    this.g = { mi, t: 0, ents: [], cells, plan: this.plan(mi), pi: 0, sick: 0, maxSick: 0, uid: 0, fx: [], drops: [], helpers: [], said: {}, shots: [], picks: [], waves: [],
+      energy: 100, water: 100, callCD: 0, redT: 0, sneezeCD: 0, shiverT: 0, dropT: 2, over: false, aim: { x: 50, y: 40 }, shootCD: 0,
+      gates: [{ k: 'nose', on: 0, cd: 0 }, { k: 'hands', on: 0, cd: 0 }, { k: 'scrape', on: 0, cd: 0 }],
+      player: { x: 50, y: 55, tx: 50, ty: 55 },
+      temp: 26, germ: 55, chillT: R(4, 6), heatT: R(9, 12), zoneT: 0,
+      items: mi === 5 ? this.sortItems() : [], ii: 0, item: null, streak: 0,
+      phase: mi === 6 ? 'match' : 'play', cards: mi === 6 ? this.makeCards() : [], open: [], matched: 0,
+      shipX: 50, shipTX: 50, fireT: 0.4, triple: 0, boss: null, bossDone: false, pickT: 6, bossDrop: 2.5 };
+    this.setState({ screen: 'play', mi, tool: M.tools[0] || '', result: null, count: mi === 6 ? 0 : 3 });
+    if (mi === 6) { this.last = performance.now(); this.iv = setInterval(() => this.tick(), 60); this.say('g_go', 'Ready? Go!'); return; }
+    if (mi === 2 && !(this.state.save && this.state.save.shot)) { this.say('g_shoot', 'Tap anywhere to shoot! Aim where the germ is going.'); const sv = Object.assign({}, this.state.save, { shot: 1 }); try { window.localStorage.setItem('lai_guards', JSON.stringify(sv)); } catch (e) {} this.setState({ save: sv }); } else this.say('g_go', 'Ready? Go!');
+    this.later(() => this.setState({ count: 2 }), 700); this.later(() => this.setState({ count: 1 }), 1400);
+    this.later(() => { this.setState({ count: 0 }); this.last = performance.now(); this.iv = setInterval(() => this.tick(), 60); }, 2100);
+  }
+  sortItems() { const L = []; const harm = ['pol', 'dust', 'drop'], germ = ['bac', 'vir']; for (let i = 0; i < 20; i++) L.push(Math.random() < 0.52 ? harm[Math.floor(Math.random() * 3)] : germ[Math.floor(Math.random() * 2)]); return L; }
+  makeCards() { const ks = ['bac', 'bacO', 'vir', 'virB']; const L = ks.concat(ks).map((k, i) => ({ id: i, k, up: false, done: false })); for (let i = L.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = L[i]; L[i] = L[j]; L[j] = t; } return L; }
+  spawn(k, x, y, lane) {
+    const g = this.g, R = (a, b) => a + Math.random() * (b - a), mi = g.mi; const e = { id: 'e' + (g.uid++), k, x, y, vx: 0, vy: 0, tag: 0, age: 0, split: R(4.5, 6.5), hp: 1 };
+    if (mi === 0) { e.lane = lane; e.x = [19.5, 49.5, 79.5][lane] + R(-3, 3); e.y = -5; e.vy = R(6.5, 8.5) + Math.min(3, g.t / 15); }
+    else if (mi === 2) { if (x === undefined) { const L = Math.random() < 0.5; e.x = L ? R(-3, 20) : R(80, 103); e.y = R(-4, 20); } }
+    else if (mi === 6) { e.x = Math.random() < 0.5 ? -4 : 104; e.y = R(30, 82); e.vx = (e.x < 0 ? 1 : -1) * R(4, 6); e.vy = R(-2, 2); e.hp = (k === 'bacP' || k === 'virT') ? 3 : 1; }
+    else if (mi === 7) { e.x0 = e.x; e.vy = 4.6; e.ph = Math.random() * 6.28; }
+    else { if (x === undefined) { e.x = R(12, 88); e.y = R(22, 72); } const a = Math.random() * 6.28, sp = mi === 4 ? 1.6 : 5; e.vx = Math.cos(a) * sp; e.vy = Math.sin(a) * sp; }
+    if (mi === 4 && x === undefined) e.split = R(6.5, 8.5);
+    g.ents.push(e); return e;
+  }
+  addFx(x, y, t, col, img) { const g = this.g; g.fx.push({ id: 'f' + (g.uid++), x, y, t, col: col || '#2D4A8A', img: img || '', life: 0.8 }); }
+  tick() {
+    const g = this.g; if (!g || g.over || this.dead) return;
+    const now = performance.now(); let dt = Math.min(0.1, (now - this.last) / 1000); this.last = now; g.t += dt;
+    const mi = g.mi, R = (a, b) => a + Math.random() * (b - a), AX = this.ax();
+    if (mi !== 3 && mi !== 5 && !(mi === 6 && g.phase === 'match')) while (g.pi < g.plan.length && g.plan[g.pi].t <= g.t) { const it = g.plan[g.pi]; this.spawn(it.k, it.x, it.y, it.lane); g.pi++; }
+    let sickRate = 0;
+    if (mi === 0) this.tGates(dt, R);
+    if (mi === 1) sickRate += this.tScrape(dt, R, AX);
+    if (mi === 2) sickRate += this.tCold(dt, R);
+    if (mi === 3) { this.tHeat(dt, R); if (g.over) return; }
+    if (mi === 4) sickRate += this.tTummy(dt, R);
+    if (mi === 5) this.tSort(dt, R);
+    if (mi === 6 && g.phase === 'spot') sickRate += this.tSpot(dt, R);
+    if (mi === 7) this.tBlaster(dt, R, AX);
+    if (g.shootCD > 0) g.shootCD -= dt;
+    g.shots.forEach((sh) => {
+      sh.x += sh.vx * dt; sh.y += sh.vy * dt; sh.life -= dt;
+      for (const e of g.ents) { if (e.dead || e.tag) continue; if (Math.hypot((e.x - sh.x) * AX, e.y - sh.y) < 6.5) { this.applyHit(sh.tool, e); sh.dead = true; break; } }
+      if (!sh.dead && mi === 2) for (const c of g.cells) { if (c.st === 'inf' && Math.hypot((c.x - sh.x) * AX, c.y - sh.y) < 8) { this.applyCell(sh.tool, c); sh.dead = true; break; } }
+      if (!sh.dead && g.boss && Math.hypot((g.boss.x - sh.x) * AX, g.boss.y - sh.y) < 14) { sh.dead = true;
+        if (sh.tool === 'gob') { g.boss.hp -= 1; g.boss.hit = 0.15; this.sfx('chomp'); if (g.boss.hp <= 0) { this.addFx(g.boss.x, g.boss.y, 'MEGA GERM DOWN!', '#2E9C85'); g.boss = null; g.bossDone = true; } }
+        else this.addFx(sh.x, sh.y, 'bounce!', '#6B4FB8'); }
+      if (!sh.dead && sh.life <= 0) { sh.dead = true; if (mi === 2) { g.misses = (g.misses || 0) + 1; if (g.misses === 4) this.once('miss', 'g_miss', 'Missed! Try aiming a little ahead of the germ.'); } }
+      if (sh.y < -6 || sh.y > 106 || sh.x < -6 || sh.x > 106) sh.dead = true;
+    });
+    g.shots = g.shots.filter((sh) => !sh.dead);
+    g.ents = g.ents.filter((e) => !e.dead);
+    g.fx.forEach((f) => { f.life -= dt; }); g.fx = g.fx.filter((f) => f.life > 0);
+    g.waves.forEach((w) => { w.life -= dt; }); g.waves = g.waves.filter((w) => w.life > 0);
+    if (g.redT > 0) g.redT -= dt; if (g.shiverT > 0) g.shiverT -= dt;
+    if (mi === 3) { this.setState({ n: this.state.n + 1 }); return; }
+    const germs = g.ents.filter((e) => e.k !== 'pol').length + (g.boss ? 1 : 0), sickCells = g.cells.filter((c) => c.st === 'inf').length;
+    if (mi === 7) sickRate = -0.4; else if (mi !== 0 && mi !== 5) { sickRate -= 0.9; if (germs === 0 && sickCells === 0) sickRate = -3; } else sickRate = -0.6;
+    g.sick = Math.max(0, Math.min(100, g.sick + sickRate * dt)); g.maxSick = Math.max(g.maxSick, g.sick);
+    if (g.sick >= 100) { this.finish(false); return; }
+    let won = false;
+    if (mi === 7) { if (g.pi >= g.plan.length && germs === 0 && !g.boss && !g.bossDone) { g.boss = { x: 50, y: 34, hp: 18, max: 18, dir: 1 }; this.say('m8_boss', 'Uh oh, here comes a Mega Germ! Bubbles, bubbles, bubbles!'); } won = g.bossDone && germs === 0; }
+    else if (mi === 5) won = g.ii >= g.items.length && !g.item;
+    else if (mi === 6) won = g.phase === 'spot' && g.pi >= g.plan.length && germs === 0;
+    else won = g.pi >= g.plan.length && germs === 0 && sickCells === 0 && g.t > 3;
+    if (won) { this.finish(true); return; }
+    this.setState({ n: this.state.n + 1 });
+  }
+  tGates(dt, R) {
+    const g = this.g, X = [19.5, 49.5, 79.5];
+    g.gates.forEach((gt) => { if (gt.on > 0) { gt.on -= dt; if (gt.on <= 0) gt.cd = gt.k === 'nose' ? 1.6 : 3.5; } else if (gt.cd > 0) gt.cd -= dt; });
+    g.ents.forEach((e) => {
+      const gt = g.gates[e.lane];
+      if (e.stuck) { e.stuck -= dt; if (e.stuck <= 0) { e.dead = true; this.addFx(e.x, e.y, 'trapped!', '#2E9C85'); } return; }
+      if (e.cling !== undefined) { e.cling -= dt; e.x = X[e.lane] + Math.sin(g.t * 6 + e.age) * 3; if (e.cling <= 0) { e.dead = true; g.sick += 9; this.addFx(e.x, 72, 'got in!', '#D0404E'); this.sfx('nope'); } return; }
+      e.age += dt; e.y += e.vy * dt; e.x += Math.sin(e.age * 2 + e.vy) * dt * 2;
+      if (gt.k === 'nose' && gt.on > 0 && e.y > 54 && e.y < 76) { e.stuck = 0.8; this.sfx('chomp'); return; }
+      if (gt.k === 'hands' && e.y >= 64) { e.cling = 6; e.y = 66 + R(-3, 3); this.once('soap', 'm1_soap', 'Scrub, scrub! Soap washes germs right off your hands.'); return; }
+      if (e.y >= 72) { e.dead = true; if (gt.k === 'scrape' && gt.on > 0) { this.addFx(e.x, 66, 'blocked!', '#2E9C85'); this.sfx('shield'); } else { g.sick += 9; this.addFx(e.x, 66, 'got in!', '#D0404E'); this.sfx('nope'); } }
+    });
+  }
+  gateTap(i) {
+    const g = this.g; if (!g || g.over || this.state.count) return; const gt = g.gates[i];
+    if (gt.k === 'hands') { const c = g.ents.filter((e) => e.lane === i && e.cling !== undefined); if (!c.length) { this.addFx(49.5, 62, 'scrub!', '#5FA8E3', this.IMG().bubble); return; } c[0].dead = true; this.addFx(c[0].x, 60, 'washed!', '#1E6FB0', this.IMG().bubble); this.sfx('pop'); g.ents = g.ents.filter((e) => !e.dead); return; }
+    if (gt.on > 0 || gt.cd > 0) { this.sfx('nope'); return; }
+    if (gt.k === 'nose') { gt.on = 3.2; this.sfx('whoosh'); this.once('mucus', 'm1_mucus', 'Sticky mucus traps germs in your nose!'); }
+    if (gt.k === 'scrape') { gt.on = 8; this.sfx('shield'); this.once('band', 'm1_band', "A bandage covers the scrape, so germs can't get in."); }
+    this.setState({ n: this.state.n + 1 });
+  }
+  tScrape(dt, R, AX) {
+    const g = this.g, p = g.player; let rate = 0;
+    const dx = (p.tx - p.x) * AX, dy = p.ty - p.y, d = Math.hypot(dx, dy), sp = 62 * dt;
+    if (d > 0.5) { const k = Math.min(1, sp / d); p.x += dx * k / AX; p.y += dy * k; }
+    g.ents.forEach((e) => {
+      if (Math.random() < dt * 0.6) { const a = Math.atan2(e.vy, e.vx) + R(-1.2, 1.2); e.vx = Math.cos(a) * 5; e.vy = Math.sin(a) * 5; }
+      e.x += e.vx * dt; e.y += e.vy * dt; if (e.x < 6 || e.x > 94) e.vx *= -1; if (e.y < 14 || e.y > 84) e.vy *= -1; e.x = Math.max(6, Math.min(94, e.x)); e.y = Math.max(14, Math.min(84, e.y));
+      e.split -= dt; if (e.split <= 0) { e.split = R(3.8, 5.2); if (g.ents.length < 26) { this.spawn('bac', e.x + R(-3, 3), e.y + R(-3, 3)); this.addFx(e.x, e.y, 'split!', '#5C9E1E'); } }
+      if (Math.hypot((e.x - p.x) * AX, e.y - p.y) < 7) { e.dead = true; this.addFx(e.x, e.y, 'chomp!', '#2E9C85'); this.sfx('chomp'); }
+      rate += 0.55;
+    });
+    g.helpers.forEach((h) => { h.life -= dt; const t = g.ents.filter((e) => !e.dead).sort((a, b) => Math.hypot(a.x - h.x, a.y - h.y) - Math.hypot(b.x - h.x, b.y - h.y))[0];
+      if (t) { const hx = t.x - h.x, hy = t.y - h.y, hd = Math.hypot(hx, hy) || 1; h.x += hx / hd * 26 * dt; h.y += hy / hd * 26 * dt; if (hd < 3.5) { t.dead = true; this.addFx(t.x, t.y, 'chomp!', '#2E9C85'); this.sfx('chomp'); } } });
+    g.helpers = g.helpers.filter((h) => h.life > 0); if (g.callCD > 0) g.callCD -= dt;
+    if (g.ents.length >= 8) this.once('tip', 'm2_tip', 'Too many? Press call the guards! Extra blood rushes in and brings more helpers.');
+    return rate;
+  }
+  tCold(dt, R) {
+    const g = this.g; let rate = 0; const ok = g.cells.filter((c) => c.st === 'ok');
+    g.ents.forEach((e) => {
+      if (e.tag) { e.tagT -= dt; if (e.tagT <= 0) { e.dead = true; this.addFx(e.x, e.y, 'pop!', '#D4A11E'); } return; }
+      if (e.push) { e.push -= dt; e.y -= 34 * dt; if (e.y < -6) e.dead = true; return; }
+      let tg = g.cells.find((c) => c.id === e.tg && c.st === 'ok'); if (!tg && ok.length) { tg = ok[Math.floor(Math.random() * ok.length)]; e.tg = tg.id; }
+      if (tg) { const dx = tg.x - e.x, dy = tg.y - e.y, d = Math.hypot(dx, dy) || 1; e.x += dx / d * 8.5 * dt; e.y += dy / d * 8.5 * dt; if (d < 3) { e.dead = true; tg.st = 'inf'; tg.t = 7; this.addFx(tg.x, tg.y - 8, 'virus got in!', '#6B4FB8'); this.sfx('nope'); } }
+      rate += 0.2;
+    });
+    g.cells.forEach((c) => { if (c.st === 'inf') { c.t -= dt; rate += 1.1; if (c.t <= 0) { c.st = 'sleep'; c.t = 9; for (let k = 0; k < 2; k++) this.spawn('vir', c.x + R(-4, 4), c.y - 6); g.sick += 5; this.addFx(c.x, c.y - 8, '+2 viruses', '#6B4FB8'); } } else if (c.st === 'sleep') { c.t -= dt; if (c.t <= 0) c.st = 'ok'; } });
+    if (g.sneezeCD > 0) g.sneezeCD -= dt;
+    return rate;
+  }
+  tHeat(dt, R) {
+    const g = this.g;
+    g.temp -= 2.6 * dt;
+    g.chillT -= dt; if (g.chillT <= 0) { g.chillT = R(6.5, 9.5); g.temp -= 16; g.shiverT = 0.6; this.addFx(30, 30, 'chills!', '#1E6FB0'); this.once('cold', 'm4_cold', 'Brrr, chills! Tap shiver to make heat.'); }
+    g.heatT -= dt; if (g.heatT <= 0) { g.heatT = R(8, 11); g.temp += 24; this.addFx(30, 30, 'heat wave!', '#D0404E'); }
+    g.temp = Math.max(0, Math.min(100, g.temp));
+    const zone = g.temp < 35 ? 'cold' : g.temp > 70 ? 'hot' : 'ok';
+    if (g.energy <= 0) { g.germ += 3.5 * dt; }
+    else if (zone === 'ok') { g.germ -= 4.2 * dt; g.energy -= 1.8 * dt; g.zoneT += dt; if (g.zoneT > 2) this.once('zone', 'm4_zone', 'Perfect! In the fever zone, germs slow down and your guards work faster.'); }
+    else if (zone === 'cold') { g.germ += 2.4 * dt; g.zoneT = 0; }
+    else { g.germ -= 1.2 * dt; g.energy -= 7 * dt; g.zoneT = 0; this.once('hot', 'm4_hot', 'Too hot! Tap sweat to cool down.'); }
+    g.energy = Math.max(0, Math.min(100, g.energy));
+    if (g.energy < 50) this.once('en', 'm4_energy', 'A fever uses lots of energy. Tap the water drops to keep your energy up. Rest and water help you get better.');
+    g.dropT -= dt; if (g.dropT <= 0 && g.drops.length < 3 && g.energy < 92) { g.dropT = R(2.4, 3.4); const side = Math.random() < 0.5; g.drops.push({ id: 'd' + (g.uid++), x: side ? R(8, 24) : R(64, 72), y: R(24, 78), life: 6 }); }
+    g.drops.forEach((d) => { d.life -= dt; }); g.drops = g.drops.filter((d) => d.life > 0);
+    g.fx.forEach((f) => { f.life -= dt; }); g.fx = g.fx.filter((f) => f.life > 0); if (g.shiverT > 0) g.shiverT -= dt;
+    g.germ = Math.max(0, g.germ); g.sick = g.germ; g.maxSick = Math.max(g.maxSick, g.germ);
+    if (g.germ >= 100) { this.finish(false); return; }
+    if (g.germ <= 0) { this.finish(true); return; }
+  }
+  tTummy(dt, R) {
+    const g = this.g; let rate = 0;
+    g.ents.forEach((e) => { if (Math.random() < dt * 0.4) { const a = Math.random() * 6.28; e.vx = Math.cos(a) * 1.6; e.vy = Math.sin(a) * 1.6; } e.x = Math.max(8, Math.min(92, e.x + e.vx * dt)); e.y = Math.max(20, Math.min(76, e.y + e.vy * dt));
+      e.split -= dt; if (e.split <= 0) { e.split = R(6.5, 8.5); if (g.ents.length < 24) { this.spawn('bac', e.x + R(-4, 4), e.y + R(-4, 4)); this.addFx(e.x, e.y, 'split!', '#5C9E1E'); } } rate += 0.45; });
+    g.dropT -= dt; if (g.dropT <= 0 && g.drops.length < 3) { g.dropT = R(3, 4); g.drops.push({ id: 'd' + (g.uid++), x: R(10, 90), y: R(24, 74), life: 6 }); }
+    g.drops.forEach((d) => { d.life -= dt; }); g.drops = g.drops.filter((d) => d.life > 0);
+    if (g.water < 40) this.once('water', 'm5_water', 'Flushing uses up water, so tap the water drops to fill up again. When your tummy is sick, little sips of water help.');
+    return rate;
+  }
+  swipe(x0, y0, x1, y1) {
+    const g = this.g; if (!g || g.over || g.mi !== 4 || this.state.count) return;
+    const AX = this.ax(), dx = (x1 - x0) * AX, dy = y1 - y0, L = Math.hypot(dx, dy);
+    if (L < 7) { const hit = g.ents.find((e) => Math.hypot((e.x - x1) * AX, e.y - y1) < 7); if (hit) this.once('sw', 'm5_swipe', 'Swipe across the germs to wash them away!'); return; }
+    if (g.water < 12) { this.addFx(x1, y1, 'need water!', '#1E6FB0'); this.sfx('nope'); this.once('water', 'm5_water', 'Flushing uses up water, so tap the water drops to fill up again. When your tummy is sick, little sips of water help.'); return; }
+    g.water -= 12; let n = 0;
+    g.ents.forEach((e) => { const px = (e.x - x0) * AX, py = e.y - y0; let t = (px * dx + py * dy) / (L * L); t = Math.max(0, Math.min(1, t)); const qx = px - t * dx, qy = py - t * dy; if (Math.hypot(qx, qy) < 9) { e.dead = true; n++; } });
+    g.ents = g.ents.filter((e) => !e.dead);
+    const W = (window.innerWidth || 1280), H = (window.innerHeight || 800);
+    g.waves.push({ id: 'w' + (g.uid++), x: (x0 + x1) / 2, y: (y0 + y1) / 2, len: Math.round(Math.hypot((x1 - x0) * W / 100, (y1 - y0) * H / 100)) + 'px', ang: Math.round(Math.atan2((y1 - y0) * H / 100, (x1 - x0) * W / 100) * 57.3) + 'deg', life: 0.55 });
+    this.sfx('whoosh'); this.addFx(x1, y1, n ? 'WHOOSH! ' + n + ' flushed' : 'whoosh!', '#1E6FB0');
+    if (n) this.once('fl', 'm5_flush', 'Whoosh! Throwing up, or runny poop, is your body flushing germs out fast. Yucky, but helpful!');
+    this.setState({ n: this.state.n + 1 });
+  }
+  tSort(dt, R) {
+    const g = this.g;
+    if (!g.item) { if (g.ii >= g.items.length) return; const k = g.items[g.ii++]; g.item = { k, x: -10, sp: Math.min(36, 20 + g.ii * 0.9), dec: '', t: 0 }; }
+    const it = g.item; it.t += dt;
+    if (it.dec) { it.x += (it.dec === 'attack' ? 0 : 90) * dt; it.after -= dt; if (it.after <= 0) g.item = null; return; }
+    it.x += it.sp * dt;
+    if (it.x > 108) { const germ = it.k === 'bac' || it.k === 'vir'; if (germ) { g.sick += 12; g.streak = 0; this.addFx(90, 46, 'a germ got by!', '#D0404E'); this.sfx('nope'); this.once('pass', 'm6_pass', 'Oops, a germ got by! Germs need the Attack button.'); } g.item = null; }
+  }
+  decide(d) {
+    const g = this.g; if (!g || g.over || g.mi !== 5 || !g.item || g.item.dec || this.state.count) return;
+    const it = g.item, germ = it.k === 'bac' || it.k === 'vir'; it.dec = d; it.after = d === 'attack' ? 0.7 : 0.6;
+    if (d === 'attack') { if (germ) { g.streak++; this.addFx(it.x, 40, 'Gotcha!', '#2E9C85', this.IMG().gob); this.sfx('chomp'); } else { g.sick += 12; g.streak = 0; g.shiverT = 0.8; this.addFx(it.x, 40, 'ACHOO! itchy eyes!', '#D4A11E'); this.sfx('nope'); this.once('oops', 'm6_oops', "Achoo! That was harmless pollen. When guards attack something harmless, that's called an allergy. Sneezes and itchy eyes!"); } }
+    else { if (germ) { g.sick += 12; g.streak = 0; this.addFx(it.x, 40, 'that was a germ!', '#D0404E'); this.sfx('nope'); this.once('pass', 'm6_pass', 'Oops, a germ got by! Germs need the Attack button.'); } else { g.streak++; this.addFx(it.x, 40, 'Good call!', '#2E9C85'); this.sfx('pop'); if (g.streak === 3) this.once('good', 'm6_good', 'Good call!'); } }
+    this.setState({ n: this.state.n + 1 });
+  }
+  tSpot(dt, R) {
+    const g = this.g; let rate = 0;
+    g.ents.forEach((e) => { e.x += e.vx * dt; e.y += e.vy * dt + Math.sin(g.t * 2 + e.x) * dt * 2; if (e.y < 26 || e.y > 86) e.vy *= -1; e.y = Math.max(26, Math.min(86, e.y)); if ((e.x > 104 && e.vx > 0) || (e.x < -4 && e.vx < 0)) e.vx *= -1; rate += e.hp > 1 ? 0.7 : 0.45; });
+    return rate;
+  }
+  cardTap(c) {
+    const g = this.g; if (!g || g.over || g.phase !== 'match' || c.up || c.done || g.open.length >= 2) return;
+    c.up = true; g.open.push(c); this.sfx('flip');
+    if (g.open.length === 2) { const [a, b] = g.open;
+      if (a.k === b.k) { a.done = b.done = true; g.open = []; g.matched++; this.sfx('win');
+        if (g.matched === 4) this.later(() => { this.say('m7_match', 'Memory cells are ready! Germs on the wanted posters pop with just one tap!'); this.later(() => { if (!this.g || this.g !== g) return; g.phase = 'spot'; g.t = 0; g.pi = 0; this.setState({ n: this.state.n + 1 }); }, 1600); }, 400); }
+      else { g.mistakes = (g.mistakes || 0) + 1; this.later(() => { a.up = b.up = false; g.open = []; this.setState({ n: this.state.n + 1 }); }, 800); } }
+    this.setState({ n: this.state.n + 1 });
+  }
+  spotTap(e) {
+    const g = this.g; if (!g || g.over) return; const V = this.VAR()[e.k];
+    if (e.hp <= 1) { e.dead = true; this.addFx(e.x, e.y, 'remembered! pop!', '#D4A11E'); this.sfx('pop'); }
+    else { e.hp -= 1; e.wig = (e.wig || 0) + 1; this.addFx(e.x, e.y, 'new germ! ' + e.hp + ' more', '#6B4FB8'); this.sfx('tag'); this.once('new', 'm7_new', "That's a brand new germ. New germs take more work, so keep tapping!"); }
+    g.ents = g.ents.filter((q) => !q.dead); this.setState({ n: this.state.n + 1 });
+  }
+  tBlaster(dt, R, AX) {
+    const g = this.g;
+    g.ents.forEach((e) => { if (e.tag) { e.tagT -= dt; if (e.tagT <= 0) { e.dead = true; this.addFx(e.x, e.y, 'pop!', '#D4A11E'); } return; } e.y += e.vy * dt; e.x = e.x0 + Math.sin(g.t * 1.1 + e.ph) * 7; if (e.y > 82) { e.dead = true; g.sick += 12; this.addFx(e.x, 80, 'got through!', '#D0404E'); this.sfx('nope'); } });
+    g.shipX += Math.max(-60 * dt, Math.min(60 * dt, g.shipTX - g.shipX));
+    g.fireT -= dt; if (g.fireT <= 0) { g.fireT = 0.34; const tl = this.state.tool; (g.triple > 0 ? [-0.22, 0, 0.22] : [0]).forEach((a) => g.shots.push({ id: 's' + (g.uid++), x: g.shipX, y: 80, vx: Math.sin(a) * 140 / AX, vy: -Math.cos(a) * 140, tool: tl, life: 1.2 })); }
+    if (g.triple > 0) g.triple -= dt;
+    g.pickT -= dt; if (g.pickT <= 0) { g.pickT = R(7, 10); g.picks.push({ id: 'p' + (g.uid++), k: Math.random() < 0.5 ? 'water' : 'star', x: R(12, 88), y: -4 }); }
+    g.picks.forEach((p) => { p.y += 11 * dt; if (p.y > 82 && Math.abs(p.x - g.shipX) < 7) { p.dead = true; if (p.k === 'water') { g.sick = Math.max(0, g.sick - 18); this.addFx(p.x, 78, 'gulp! less sick', '#1E6FB0'); this.sfx('drink'); } else { g.triple = 7; this.addFx(p.x, 78, 'TRIPLE SHOT!', '#D4A11E'); this.sfx('win'); this.say('m8_star', 'A memory star! Triple shots!'); } } if (p.y > 96) p.dead = true; });
+    g.picks = g.picks.filter((p) => !p.dead);
+    if (g.boss) { const b = g.boss; b.x += b.dir * 13 * dt; if (b.x > 82 || b.x < 18) b.dir *= -1; b.hit = Math.max(0, (b.hit || 0) - dt); g.bossDrop -= dt; if (g.bossDrop <= 0 && g.ents.length < 4) { g.bossDrop = R(1.6, 2.4); this.spawn(Math.random() < 0.6 ? 'bac' : 'vir', b.x, b.y + 8); } }
+  }
+  fire(x, y) {
+    const g = this.g; if (!g || g.over || this.state.count || g.mi !== 2) return; if (g.shootCD > 0) return; g.shootCD = 0.16;
+    const AX = this.ax(), ox = 50, oy = 84, dx = (x - ox) * AX, dy = y - oy, d = Math.hypot(dx, dy) || 1, sp = 150;
+    g.shots.push({ id: 's' + (g.uid++), x: ox, y: oy, vx: dx / d * sp / AX, vy: dy / d * sp, tool: this.state.tool, life: d / sp + 0.06 });
+    g.aim = { x, y }; this.sfx('pew'); this.setState({ n: this.state.n + 1 });
+  }
+  applyHit(tool, e) {
+    const g = this.g; if (!g || g.over) return; const mi = g.mi;
+    if (e.k === 'bac') { if (tool === 'gob') { e.dead = true; this.addFx(e.x, e.y, 'chomp!', '#2E9C85', this.IMG().gob); this.sfx('chomp'); } else { e.wig = (e.wig || 0) + 1; if (mi === 7) this.addFx(e.x, e.y, 'needs Gobbler!', '#5C9E1E'); else this.sfx('nope'); this.once('wb', 'g_bact', "That's a bacteria! Send Gobbler to gobble it."); } }
+    else if (e.k === 'vir') { if (tool === 'tag') { e.tag = 1; e.tagT = 0.9; this.addFx(e.x, e.y, 'tagged!', '#D4A11E'); this.sfx('tag'); } else { e.wig = (e.wig || 0) + 1; if (mi === 7) this.addFx(e.x, e.y, 'needs Tagger!', '#6B4FB8'); else this.sfx('nope'); this.once('wv', 'g_virus', "That's a virus! It's too slippery to gobble. Use Tagger."); } }
+  }
+  applyCell(tool, c) {
+    const g = this.g; if (!g || g.over || c.st !== 'inf') return;
+    if (tool === 'shield') { c.st = 'sleep'; c.t = 6; this.addFx(c.x, c.y - 6, 'factory closed!', '#D0404E', this.IMG().shield); this.sfx('shield'); }
+    else { this.sfx('nope'); this.once('wc', 'g_cell', 'That cell has a virus inside! Send Shield.'); }
+  }
+  finish(won) {
+    const g = this.g; g.over = true; this.stopLoop();
+    const M = this.MS()[g.mi];
+    if (won) {
+      let stars = g.maxSick < 35 ? 3 : g.maxSick < 65 ? 2 : 1;
+      if (g.mi === 3) stars = g.maxSick < 72 ? 3 : g.maxSick < 86 ? 2 : 1;
+      if (g.mi === 6 && (g.mistakes || 0) > 6 && stars === 3) stars = 2;
+      const save = Object.assign({}, this.state.save); save['m' + M.n] = Math.max(save['m' + M.n] || 0, stars);
+      try { window.localStorage.setItem('lai_guards', JSON.stringify(save)); } catch (e) {}
+      this.sfx('win'); this.setState({ screen: 'won', save, result: { stars } });
+      this.say(M.win, M.winT, () => { if (M.n === 8 || (M.n === 7 && save.m8)) this.later(() => this.say('g_all', "You finished every mission! You're a real Body Guard!"), 400); });
+    } else { this.sfx('lose'); this.setState({ screen: 'lost' }); this.say('g_lose', "Oh no, the germs got ahead this time. Your body needs a rest day. Let's try again!"); }
+  }
+  pt(ev) { const r = ev.currentTarget.getBoundingClientRect(); return { x: (ev.clientX - r.left) / r.width * 100, y: (ev.clientY - r.top) / r.height * 100 }; }
+  renderVals() {
+    const S = this.state, MS = this.MS(), TL = this.TOOLS(), I = this.IMG(), V = this.VAR(), g = this.g, set = (o) => this.setState(o), pct = (v) => v.toFixed(2) + '%';
+    const unlocked = (i) => i === 0 || (i === 7 ? (S.save.m2 || 0) > 0 : (S.save['m' + i] || 0) > 0);
+    const total = MS.reduce((a, m) => a + (S.save['m' + m.n] || 0), 0);
+    const M = MS[S.mi], play = S.screen === 'play' && g ? g : null, mi = play ? g.mi : -1;
+    const specials = [];
+    if (play && mi === 1) specials.push({ label: g.callCD > 0 ? 'Guards coming... ' + Math.ceil(g.callCD) : 'Call the guards!', bg: '#FF8A7A', ink: '#FFFFFF', op: g.callCD > 0 ? 0.55 : 1, cls: g.callCD > 0 ? '' : 'ready', aria: 'Call more guards',
+      tap: () => { if (g.callCD > 0 || g.over) return; g.callCD = 16; g.redT = 5; for (let k = 0; k < 3; k++) g.helpers.push({ x: [5, 95, 50][k], y: [30, 30, 95][k], life: 4.5 }); this.sfx('whoosh'); this.once('red', 'm2_red', "See how it turns red, and warm, and puffy? That's extra blood bringing guards. It means your body is working!"); } });
+    if (play && mi === 2) specials.push({ label: g.sneezeCD > 0 ? 'Achoo in ' + Math.ceil(g.sneezeCD) : 'Achoo!', bg: '#9ED9B4', ink: '#14532D', op: g.sneezeCD > 0 ? 0.55 : 1, cls: g.sneezeCD > 0 ? '' : 'ready', aria: 'Sneeze the viruses out',
+      tap: () => { if (g.sneezeCD > 0 || g.over) return; g.sneezeCD = 14; g.ents.forEach((e) => { if (e.k === 'vir' && !e.tag) e.push = 1.2; }); this.addFx(50, 40, 'ACHOO!', '#2E9C85'); this.sfx('whoosh'); this.once('sn', 'm3_sneeze', 'Achoo! Sneezes and runny noses push germs out of your body.'); } });
+    const gateIcons = [{ icon: I.drop, f: 'hue-rotate(-90deg) saturate(.8)', label: 'Nose', act: 'tap: sticky mucus' }, { icon: I.bubble, f: 'none', label: 'Hands', act: 'tap: scrub' }, { icon: I.wbc, f: 'sepia(.6)', label: 'Scrape', act: 'tap: bandage' }];
+    const zone = play && mi === 3 ? (g.temp < 35 ? 'cold' : g.temp > 70 ? 'hot' : 'ok') : 'ok';
+    const sick = play ? g.sick : 0;
+    const meterName = mi === 3 ? 'Germs' : 'Feeling sick';
+    const it = play && mi === 5 ? g.item : null, ITEM = { pol: { src: I.pol, f: 'none', name: 'pollen: harmless' }, dust: { src: I.pol, f: 'grayscale(1) brightness(1.15)', name: 'dust: harmless' }, drop: { src: I.drop, f: 'none', name: 'water: harmless' }, bac: { src: I.bac, f: 'none', name: 'bacteria: a germ!' }, vir: { src: I.vir, f: 'none', name: 'virus: a germ!' } };
+    return {
+      pageBg: S.screen === 'brief' || S.screen === 'won' || S.screen === 'lost' ? M.bg : I.sky, pageBgFilter: S.screen === 'brief' || S.screen === 'won' || S.screen === 'lost' ? M.bgf : 'none',
+      bubble: S.bubble, sayAgain: () => { if (S.voKey) this.vo(S.voKey, S.bubble); },
+      totalStars: total, showMenuBtn: S.screen !== 'menu', noMenuBtn: S.screen === 'menu', notPlay: S.screen !== 'play', fortImg: I.fort,
+      progressW: Math.round(total / 24 * 100) + '%', progressAria: 'Fort power: ' + total + ' of 24 stars',
+      toMenu: () => { this.stopLoop(); if (this.g) this.g.over = true; this.setState({ screen: 'menu' }); this.say('bg_intro', "Hey, Body Guard! I'm Coach. Germs are trying to sneak into our body, and I need your help. Pick a mission!"); },
+      isMenu: S.screen === 'menu',
+      missions: MS.map((m, i) => { const ok = unlocked(i), st = S.save['m' + m.n] || 0; return { n: m.n, name: m.name, kind: m.kind, sub: ok ? m.sub : (m.bonus ? 'Unlocks after mission 2' : 'Finish mission ' + i + ' first'), icon: m.icon, bg: m.bg, bgFilter: ok ? m.bgf : 'grayscale(.6) ' + (m.bgf === 'none' ? '' : m.bgf), op: ok ? 1 : 0.6,
+        starTxt: ok ? ('★'.repeat(st) + '☆'.repeat(3 - st)) : 'locked', ring: st ? '#FFD24A' : '#FFFFFF', aria: 'Mission ' + m.n + ', ' + m.name + ', ' + m.kind + (ok ? '' : ', locked'),
+        pick: () => { if (!ok) { this.sfx('nope'); return; } this.voStop(); set({ screen: 'brief', mi: i }); this.say(m.brief, m.briefT); } }; }),
+      team: [{ img: I.gob, name: 'Gobbler', job: 'First to arrive. Gobbles bacteria.' }, { img: I.munch, name: 'Big Munch', job: 'Eats germs and keeps the wanted posters.' }, { img: I.coach, name: 'Coach', job: 'Calls in the right teammates.' }, { img: I.tag, name: 'Tagger', job: 'Sticks antibody tags on germs.' }, { img: I.shield, name: 'Shield', job: 'Closes cells a virus took over.' }],
+      isBrief: S.screen === 'brief', cur: { n: M.n, name: M.name, goal: M.goal, kind: M.kind },
+      briefTools: (M.briefIcons || M.tools.map((k) => ({ img: TL[k].img, name: TL[k].name, job: TL[k].job, filter: 'none' }))),
+      go: () => this.start(S.mi),
+      isPlay: !!play, bg: M.bg, bgFilter: M.bgf, arenaCls: play && g.shiverT > 0 ? 'shiver' : '',
+      redOp: play && mi === 1 ? (g.redT > 0 ? 1 : 0.35) : 0,
+      tintBg: mi === 3 ? (zone === 'cold' ? 'rgba(120,180,240,.22)' : zone === 'hot' ? 'rgba(255,110,80,.22)' : 'rgba(120,220,150,.10)') : 'rgba(0,0,0,0)',
+      arenaAria: mi === 7 ? 'Tap to steer your red blood cell' : mi === 1 ? 'Tap or drag to move Gobbler' : mi === 2 ? 'Tap to shoot here' : mi === 4 ? 'Swipe to send a wave' : 'Play area',
+      arenaCursor: mi === 2 ? 'crosshair' : 'pointer',
+      arenaTap: (ev) => { if (!play || ev.clientX === undefined || (!ev.clientX && !ev.clientY)) return; const p = this.pt(ev); if (mi === 2) this.fire(p.x, p.y); if (mi === 7) g.shipTX = Math.max(8, Math.min(92, p.x)); if (mi === 1) { g.player.tx = p.x; g.player.ty = p.y; } },
+      arenaDown: (ev) => { if (!play) return; const p = this.pt(ev); this.down = p; this.dragging = true; try { ev.currentTarget.setPointerCapture(ev.pointerId); } catch (e) {} if (mi === 7) g.shipTX = Math.max(8, Math.min(92, p.x)); if (mi === 1) { g.player.tx = p.x; g.player.ty = p.y; } },
+      arenaMove: (ev) => { if (!play || !this.dragging) return; const p = this.pt(ev); if (mi === 7) g.shipTX = Math.max(8, Math.min(92, p.x)); if (mi === 1) { g.player.tx = p.x; g.player.ty = p.y; } },
+      arenaUp: (ev) => { if (play && mi === 4 && this.down && ev && ev.clientX !== undefined) { const p = this.pt(ev); this.swipe(this.down.x, this.down.y, p.x, p.y); } this.dragging = false; this.down = null; },
+      gates: play && mi === 0 ? g.gates.map((gt, i) => { const cl = g.ents.filter((e) => e.lane === i && e.cling !== undefined).length; const ready = gt.k === 'hands' ? true : !(gt.on > 0 || gt.cd > 0);
+        return { x: pct([19.5, 49.5, 79.5][i]), icon: gateIcons[i].icon, iconFilter: gateIcons[i].f, label: gateIcons[i].label, ring: gt.on > 0 ? '#62B583' : (cl ? '#F2796B' : (ready ? '#FFD24A' : '#FFFFFF')), bg: gt.on > 0 ? '#E3F6EA' : '#FFFFFF', cls: (ready && gt.k !== 'hands') || cl ? 'ready' : '',
+          state: gt.k === 'hands' ? (cl ? cl + ' germs on hands! scrub!' : 'tap to scrub') : gt.on > 0 ? (gt.k === 'nose' ? 'mucus on!' : 'bandage on!') : gt.cd > 0 ? 'ready in ' + Math.ceil(gt.cd) : gateIcons[i].act, aria: gateIcons[i].label + ' door. ' + gateIcons[i].act, tap: () => this.gateTap(i) }; }) : [],
+      blobs: play && mi === 0 ? g.gates.map((gt, i) => gt.on > 0 ? { x: pct([19.5, 49.5, 79.5][i]), y: gt.k === 'nose' ? '64%' : '62%', w: gt.k === 'nose' ? '16vmin' : '20vmin', h: gt.k === 'nose' ? '22vmin' : '9vmin', r: gt.k === 'nose' ? '40%' : '16px', bg: gt.k === 'nose' ? 'rgba(190,235,170,.75)' : 'rgba(240,205,160,.95)', ring: gt.k === 'nose' ? '#8CCB74' : '#D9A878', ink: '#5A4A2A', t: gt.k === 'nose' ? 'sticky!' : 'bandage' } : null).filter(Boolean) : [],
+      cells: play && mi === 2 ? g.cells.map((c) => ({ x: pct(c.x), y: pct(c.y), inf: c.st === 'inf', sleep: c.st === 'sleep', timer: Math.ceil(c.t), cls: c.st === 'inf' ? 'wob' : '', filter: c.st === 'inf' ? 'hue-rotate(230deg) saturate(1.4)' : c.st === 'sleep' ? 'grayscale(.7) opacity(.6)' : 'none', aria: c.st === 'inf' ? 'A cell with a virus inside. Shoot it with Shield' : 'A cell', tap: () => this.fire(c.x, c.y) })) : [],
+      drops: play ? g.drops.map((d) => ({ x: pct(d.x), y: pct(d.y), tap: () => { g.drops = g.drops.filter((q) => q.id !== d.id); if (mi === 4) g.water = Math.min(100, g.water + 22); else g.energy = Math.min(100, g.energy + 24); this.addFx(d.x, d.y, 'sip!', '#1E6FB0'); this.sfx('drink'); this.setState({ n: S.n + 1 }); } })) : [],
+      ents: play && mi !== 3 && mi !== 5 ? g.ents.map((e) => { const v = V[e.k] || V.bac; return { pe: mi === 2 || mi === 6 ? 'auto' : 'none', x: pct(e.x), y: pct(e.y), w: mi === 0 ? '8vmin' : '9vmin', src: I[v.src], tagged: !!e.tag, op: e.tag || e.stuck ? 0.75 : 1, hasHp: mi === 6 && e.hp > 1, hp: e.hp + ' taps',
+        cls: e.wig ? (e.wig % 2 ? 'wig' : 'jit') : (e.k === 'vir' || e.k === 'virB' ? 'jit' : 'wob'), filter: (e.stuck ? 'hue-rotate(60deg) saturate(.6) ' : '') + (v.f === 'none' ? '' : v.f) || 'none', aria: v.name,
+        tap: () => { if (mi === 2) this.fire(e.x, e.y); else if (mi === 6) this.spotTap(e); else if (mi === 7) g.shipTX = e.x; else if (mi === 1) { g.player.tx = e.x; g.player.ty = e.y; } } }; }) : [],
+      hasPlayer: mi === 1, player: play ? { x: pct(g.player.x), y: pct(g.player.y) } : { x: '50%', y: '50%' },
+      helpers: play ? g.helpers.map((h) => ({ x: pct(h.x), y: pct(h.y) })) : [],
+      shots: play ? g.shots.map((sh) => ({ x: pct(sh.x), y: pct(sh.y), bg: { gob: '#FFFFFF', tag: '#FFD24A', shield: '#F7A1AE' }[sh.tool] || '#FFFFFF', ring: { gob: '#7FB8E8', tag: '#C99A1E', shield: '#E2505C' }[sh.tool] || '#7FB8E8' })) : [],
+      picks: play ? g.picks.map((p) => ({ x: pct(p.x), y: pct(p.y), src: p.k === 'water' ? I.drop : I.star, filter: p.k === 'star' ? 'drop-shadow(0 0 8px #FFD24A) saturate(1.6)' : 'none' })) : [],
+      waves: play ? g.waves.map((w) => ({ x: pct(w.x), y: pct(w.y), len: w.len, ang: w.ang })) : [],
+      hasBoss: !!(play && g.boss), boss: play && g.boss ? { x: pct(g.boss.x), y: pct(g.boss.y), hpW: Math.round(g.boss.hp / g.boss.max * 100) + '%', filter: g.boss.hit > 0 ? 'brightness(1.6) saturate(.6)' : 'hue-rotate(-12deg) saturate(1.3)' } : { x: '50%', y: '20%', hpW: '0%', filter: 'none' },
+      bossAria: play && g.boss ? 'Mega Germ, ' + g.boss.hp + ' hits left' : '',
+      hasShip: mi === 7, ship: play ? { x: pct(g.shipX), guard: TL[S.tool] ? TL[S.tool].img : I.gob } : { x: '50%', guard: I.gob },
+      hasLauncher: mi === 2, launcher: play ? { img: TL[S.tool] ? TL[S.tool].img : I.tag, rot: Math.round(Math.atan2((g.aim.x - 50) * this.ax(), -(g.aim.y - 84)) * 57.3) + 'deg' } : { img: I.tag, rot: '0deg' },
+      isThermo: mi === 3, needleY: play ? Math.round(g.temp) + '%' : '20%', thermoAria: 'Body heat: ' + (zone === 'cold' ? 'chilly' : zone === 'hot' ? 'too hot' : 'in the fever zone'),
+      shiver: () => { if (!play || g.over || S.count) return; if (g.energy <= 0) { this.addFx(30, 40, 'too tired! sip water', '#1E6FB0'); this.sfx('nope'); return; } g.temp = Math.min(100, g.temp + 7); g.shiverT = 0.35; this.sfx('pop'); this.setState({ n: S.n + 1 }); },
+      sweat: () => { if (!play || g.over || S.count) return; g.temp = Math.max(0, g.temp - 7); this.addFx(62, 40, 'sweat!', '#1E6FB0', I.drop); this.sfx('drink'); this.setState({ n: S.n + 1 }); },
+      germDots: play && mi === 3 ? Array.from({ length: Math.max(0, Math.ceil(g.germ / 9)) }, (_, i) => ({ src: i % 2 ? I.vir : I.bac })) : [], germAria: play ? 'Germ level ' + Math.round(g.germ) : '',
+      zoneTxt: zone === 'cold' ? 'Too chilly: germs are growing!' : zone === 'hot' ? 'Too hot: you\'re getting tired!' : 'Fever zone: germs shrinking!', zoneCol: zone === 'ok' ? '#1F6B3A' : zone === 'cold' ? '#1E6FB0' : '#C0392B',
+      isSort: mi === 5, hasItem: !!it, item: it ? { x: pct(it.x), src: ITEM[it.k].src, filter: ITEM[it.k].f, alt: 'Something floating in', cls: it.dec === 'attack' ? 'fx' : (it.k === 'bac' || it.k === 'vir' ? 'jit' : 'bob'), showName: !!it.dec, name: ITEM[it.k].name, nameCol: it.k === 'bac' || it.k === 'vir' ? '#C0392B' : '#1F6B3A' } : { x: '0%', src: I.pol, filter: 'none', alt: '', cls: '', showName: false, name: '', nameCol: '#000' },
+      attack: () => this.decide('attack'), letPass: () => this.decide('pass'), streak: play ? g.streak : 0,
+      isMatch: !!(play && mi === 6 && g.phase === 'match'), cards: play && mi === 6 ? g.cards.map((c) => ({ up: c.up || c.done, down: !(c.up || c.done), src: I[V[c.k].src], filter: V[c.k].f, ring: c.done ? '#62B583' : c.up ? '#FFD24A' : '#FFFFFF', bg: c.up || c.done ? '#FFF6D6' : '#DCE6F7', cls: c.up || c.done ? 'flipin' : '', aria: c.up || c.done ? 'Wanted poster: ' + V[c.k].name : 'Face-down card', tap: () => this.cardTap(c) })) : [],
+      showPosters: !!(play && mi === 6 && g.phase === 'spot'), posters: ['bac', 'bacO', 'vir', 'virB'].map((k) => ({ src: I[V[k].src], filter: V[k].f })),
+      showCount: S.count > 0, countTxt: String(S.count),
+      meterName, meterW: Math.round(sick) + '%', meterCol: sick < 35 ? '#7CCB8E' : sick < 65 ? '#F5B451' : '#E8606C', meterAria: meterName + ': ' + Math.round(sick) + ' out of 100',
+      hasBar: !!play && (mi === 3 || mi === 4), barName: mi === 4 ? 'Water' : 'Energy', barW: play ? Math.round(mi === 4 ? g.water : g.energy) + '%' : '0%', barAria: play ? (mi === 4 ? 'Water ' : 'Energy ') + Math.round(mi === 4 ? g.water : g.energy) : '',
+      hasLeft: !!play && mi !== 3 && !(mi === 6 && g.phase === 'match'), left: play ? (mi === 5 ? (g.items.length - g.ii + (g.item ? 1 : 0)) : (g.plan.length - g.pi) + g.ents.filter((e) => e.k !== 'pol').length + g.cells.filter((c) => c.st === 'inf').length + (g.boss ? 1 : 0) + (mi === 7 && !g.boss && !g.bossDone ? 1 : 0)) : 0,
+      tools: play ? M.tools.map((k) => ({ name: TL[k].name, img: TL[k].img, hint: TL[k].hint, on: S.tool === k ? 'true' : 'false', ring: S.tool === k ? '#FFC21F' : '#FFFFFF', bg: S.tool === k ? '#FFF6D6' : 'rgba(255,255,255,.95)', lift: S.tool === k ? '-4px' : '0px', aria: 'Use ' + TL[k].name, pick: () => { this.sfx('tag'); set({ tool: k }); } })) : [],
+      specials,
+      isWon: S.screen === 'won', isLost: S.screen === 'lost',
+      starRow: [0, 1, 2].map((i) => { const on = S.result && i < S.result.stars; return { op: on ? 1 : 0.35, f: on ? 'none' : 'grayscale(1)' }; }), starsAria: (S.result ? S.result.stars : 0) + ' of 3 stars',
+      facts: M.facts.map((t) => ({ t })),
+      hasNext: S.mi < MS.length - 1, next: () => { const i = S.mi + 1; set({ screen: 'brief', mi: i }); this.say(MS[i].brief, MS[i].briefT); },
+      retry: () => this.start(S.mi), lostTip: M.tip
+    };
+  }
+}
+</script>
+</body>
+</html>

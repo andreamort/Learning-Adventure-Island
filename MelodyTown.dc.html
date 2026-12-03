@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Melody 3D record town</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<script src="./assets/8368cef67b5cb2009c4e4164fdfb6777.js"></script>
+<script src="./assets/f29a4733abbdd36badc741e40633cb92.js"></script>
+<script src="./assets/b69151966dad1cc480dd43e860b44a09.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;family=Nunito:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6B7B5}
+a{color:#1E3A5F}a:hover{color:#E8665A}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sr:focus-within{position:absolute;left:12px;top:80px;width:auto;height:auto;clip:auto;z-index:9;background:#FFFFFF;padding:10px;border-radius:16px;display:flex;flex-wrap:wrap;gap:6px;max-width:80vw}
+.spin{animation:spin 1.1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}}
+
+.ml-sky{background:#F6B7B5 url(./assets/959051cae1dc1ed1fce8dd22cac0dd1c.jpg) center/cover no-repeat}
+@media (max-width:640px){.ml-sheet{left:10px !important;right:10px !important;bottom:10px !important;width:auto !important}.ml-chips{display:none !important}}
+</style>
+</helmet>
+<div style="font-family: Nunito, system-ui, sans-serif; color: #1E3A5F">
+<section class="ml-sky" aria-label="{{t.title}}" style="position: relative; height: 100vh; min-height: 560px; overflow: hidden">
+<canvas ref="{{canvasRef}}" aria-label="{{t.canvas}}" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab"></canvas>
+
+<sc-if value="{{loading}}" hint-placeholder-val="{{ true }}">
+<div role="status" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: rgba(255,255,255,.95); border-radius: 26px; padding: 18px 24px; box-shadow: 0 14px 40px rgba(120,40,70,.25); display: flex; align-items: center; gap: 14px; font-weight: 700">
+<svg class="spin" width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="13" stroke="#FBE0E6" stroke-width="5" fill="none"></circle><path d="M17 4a13 13 0 0113 13" stroke="#EE8A45" stroke-width="5" fill="none" stroke-linecap="round"></path></svg>
+<span>{{t.loading}} {{pct}}</span>
+</div>
+</sc-if>
+
+<sc-if value="{{failed}}" hint-placeholder-val="{{ false }}">
+<div role="alert" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: #FFFFFF; border-radius: 26px; padding: 20px 24px; box-shadow: 0 14px 40px rgba(120,40,70,.25); text-align: center; max-width: 86vw">
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 22px; margin-bottom: 10px">{{t.fail}}</div>
+<a href="Main.dc.html" style="display: inline-block; padding: 12px 22px; border-radius: 999px; background: #FFD66B; color: #5A4300; text-decoration: none; font-weight: 700">{{t.back}}</a>
+</div>
+</sc-if>
+
+<div style="position: absolute; top: 0; left: 0; right: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 124px 14px max(2vw, 12px); pointer-events: none">
+<a href="Main.dc.html" style="pointer-events: auto; display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 999px; background: rgba(255,255,255,.95); text-decoration: none; font-weight: 700; box-shadow: 0 4px 12px rgba(120,40,70,.2)">
+<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="#1E3A5F" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>{{t.back}}</a>
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(30px, 3.6vw, 48px); color: #FFFFFF; text-shadow: 0 3px 0 #D9675A, 0 8px 18px rgba(120,40,70,.35)">{{t.title}}</div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap; pointer-events: auto">
+<button onClick="{{home}}" style="display: inline-flex; align-items: center; gap: 6px; padding: 11px 16px; min-height: 44px; border-radius: 999px; border: 0; background: rgba(255,255,255,.95); cursor: pointer; font: inherit; font-weight: 700; color: #1E3A5F; box-shadow: 0 4px 12px rgba(120,40,70,.2)">
+<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="#1E3A5F" stroke-width="2"></circle><circle cx="12" cy="12" r="5.5" fill="none" stroke="#1E3A5F" stroke-width="1.4"></circle><circle cx="12" cy="12" r="1.8" fill="#1E3A5F"></circle></svg>{{t.whole}}</button>
+<button onClick="{{toggleSound}}" aria-pressed="{{soundOn}}" style="display: inline-flex; align-items: center; gap: 6px; padding: 11px 16px; min-height: 44px; border-radius: 999px; border: 0; background: rgba(255,255,255,.95); cursor: pointer; font: inherit; font-weight: 700; color: #1E3A5F; box-shadow: 0 4px 12px rgba(60,40,20,.2)"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#1E3A5F"></path><path d="M16 8c1.5 1.2 1.5 6.8 0 8M19 5c3 2.6 3 11.4 0 14" stroke="#1E3A5F" stroke-width="2" fill="none" stroke-linecap="round" opacity="{{soundWaves}}"></path></svg>{{soundLabel}}</button>
+<button onClick="{{toggleMotion}}" aria-pressed="{{playing}}" style="display: inline-flex; align-items: center; padding: 11px 16px; min-height: 44px; border-radius: 999px; border: 0; background: rgba(255,255,255,.95); cursor: pointer; font: inherit; font-weight: 700; color: #1E3A5F; box-shadow: 0 4px 12px rgba(120,40,70,.2)">{{motionLabel}}</button>
+<a href="Create.dc.html" style="display: inline-flex; align-items: center; padding: 11px 18px; border-radius: 999px; background: #FFD66B; color: #5A4300; text-decoration: none; font-weight: 700; box-shadow: 0 4px 12px rgba(200,150,30,.3)">{{t.hero}}</a>
+</div>
+</div>
+
+<div class="sr" aria-label="{{t.title}}">
+<sc-for list="{{places}}" as="p" hint-placeholder-count="0">
+<button onClick="{{p.pick}}" style="padding: 8px 12px; border-radius: 999px; border: 2px solid #EE8A45; background: #FFFFFF; font: inherit; cursor: pointer">{{p.name}}</button>
+</sc-for>
+</div>
+
+<div class="ml-chips" style="position: absolute; left: max(2vw, 12px); bottom: 18px; display: flex; flex-wrap: wrap; gap: 8px; max-width: min(56%, 760px)">
+<sc-for list="{{chips}}" as="c" hint-placeholder-count="5">
+<button onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="display: inline-flex; align-items: center; gap: 7px; padding: 8px 12px; min-height: 40px; border-radius: 999px; border: 3px solid {{c.ring}}; background: rgba(255,255,255,.94); cursor: pointer; font: inherit; font-weight: 700; font-size: 14px; color: #1E3A5F; box-shadow: 0 4px 12px rgba(120,40,70,.2)"><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><ellipse cx="4.5" cy="12.5" rx="4" ry="3" fill="{{c.dot}}"></ellipse><rect x="7.2" y="1" width="2" height="12" rx="1" fill="{{c.dot}}"></rect></svg>{{c.name}}</button>
+</sc-for>
+</div>
+
+<sc-if value="{{showHint}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 50%; top: 84px; transform: translateX(-50%); padding: 9px 16px; border-radius: 999px; background: rgba(255,255,255,.92); font-weight: 700; font-size: 14px; pointer-events: none; white-space: nowrap; box-shadow: 0 4px 12px rgba(120,40,70,.2)">{{t.hint}}</div>
+</sc-if>
+
+<sc-if value="{{hasSel}}" hint-placeholder-val="{{ false }}">
+<div class="ml-sheet" role="dialog" aria-label="{{sel.name}}" style="position: absolute; right: max(2vw, 12px); bottom: 18px; width: min(420px, calc(100% - 24px)); background: #FFFFFF; border-radius: 26px; padding: 20px 20px 18px; box-shadow: 0 14px 40px rgba(120,40,70,.3); border-top: 8px solid {{sel.color}}; box-sizing: border-box">
+<div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; padding-right: 44px">
+<span style="padding: 4px 11px; border-radius: 999px; font-size: 13px; font-weight: 700; background: {{sel.soft}}; color: #1E3A5F">{{sel.kind}}</span>
+<span style="padding: 4px 11px; border-radius: 999px; font-size: 13px; font-weight: 700; background: {{sel.statusBg}}; color: {{sel.statusInk}}">{{sel.status}}</span>
+</div>
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 26px; line-height: 1.1; margin-bottom: 10px">{{sel.name}}</div>
+<div style="font-size: 13px; font-weight: 800; color: #6A7FA0; margin-bottom: 2px">{{t.game}}</div>
+<div style="font-size: 18px; font-family: Fredoka, sans-serif; font-weight: 600; margin-bottom: 8px">{{sel.game}}</div>
+<div style="font-size: 13px; font-weight: 800; color: #6A7FA0; margin-bottom: 2px">{{t.learn}}</div>
+<div style="font-size: 16px">{{sel.learn}}</div>
+<sc-if value="{{selPlay}}" hint-placeholder-val="{{ false }}"><a href="MelodyGames.dc.html" onClick="{{sel.go}}" style="display: inline-block; margin-top: 12px; padding: 12px 22px; border-radius: 999px; background: #FF8A7A; color: #FFFFFF; text-decoration: none; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 19px; box-shadow: 0 5px 0 #D9675A">{{t.playNow}}: {{sel.game}}</a></sc-if>
+<div style="display: flex; gap: 8px; margin-top: 14px">
+<button onClick="{{prev}}" style="flex: 1; min-height: 44px; border: 0; border-radius: 14px; background: #FDEEEF; cursor: pointer; font: inherit; font-weight: 700; color: #1E3A5F">{{t.prev}}</button>
+<button onClick="{{next}}" style="flex: 1; min-height: 44px; border: 0; border-radius: 14px; background: #FDEEEF; cursor: pointer; font: inherit; font-weight: 700; color: #1E3A5F">{{t.next}}</button>
+</div>
+<button onClick="{{close}}" aria-label="{{t.close}}" style="position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #FDEEEF; cursor: pointer">
+<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="#1E3A5F" stroke-width="2.2" stroke-linecap="round"></path></svg>
+</button>
+</div>
+</sc-if>
+</section>
+<div style="position: fixed; right: 14px; top: 12px; width: 84px; height: 110px; z-index: 40; pointer-events: none"><dc-import name="PlaytimeSun"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  /*LAI_I18N*/ L() { try { return window.localStorage.getItem('lai_lang') === 'uk' ? 'uk' : 'en'; } catch (e) { return 'en'; } }
+  VOUK() { return null; }
+  i18nInit() {
+    if (!this.i18nL) { this.i18nL = (e) => { if (!e || e.key === 'lai_lang') this.i18nApply(); }; try { window.addEventListener('storage', this.i18nL); } catch (e) {} }
+    if (this.L() === 'uk') this.i18nStart();
+  }
+  i18nApply() {
+    try { if (this.voStop) this.voStop(); } catch (e) {} this.voP = null;
+    if (this.L() === 'uk') this.i18nStart(); else this.i18nStop();
+    try { this.setState({}); } catch (e) { try { this.forceUpdate(); } catch (e2) {} }
+  }
+  i18nStart() {
+    if (this.i18nOn) return; this.i18nOn = true; this.i18nOrig = new Map();
+    try { document.documentElement.lang = 'uk'; if (!this.i18nSt) { const st = document.createElement('style'); st.textContent = '[style*="Fredoka"]{font-family:Fredoka,Nunito,system-ui,sans-serif!important}'; this.i18nSt = st; } document.head.appendChild(this.i18nSt); } catch (e) {}
+    const go = (D) => {
+      if (this.dead || !this.i18nOn) return; this.i18nD = D;
+      this.i18nWalk(document.body);
+      try { if (this.i18nMO) this.i18nMO.disconnect(); this.i18nMO = new MutationObserver((ms) => { if (!this.i18nOn) return; ms.forEach((m) => { if (m.type === 'characterData') this.i18nNode(m.target); else if (m.type === 'attributes') this.i18nAttr(m.target); else m.addedNodes.forEach((n) => this.i18nWalk(n)); }); }); this.i18nMO.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['aria-label', 'placeholder', 'alt', 'title', 'src'] }); } catch (e) {}
+    };
+    if (this.i18nD) { go(this.i18nD); return; }
+    fetch('./assets/546670153a06698ca37956119e5e25ad.json').then((r) => r.json()).then((D) => { D.rx = D.r.map((p) => [new RegExp(p[0]), p[1]]); go(D); }).catch(() => {});
+  }
+  i18nStop() {
+    if (!this.i18nOn) return; this.i18nOn = false;
+    try { if (this.i18nMO) this.i18nMO.disconnect(); } catch (e) {} this.i18nMO = null;
+    try { (this.i18nOrig || new Map()).forEach((v, n) => { try { if (n.nodeType === 3) { if (n.nodeValue === v.uk) n.nodeValue = v.en; } else Object.keys(v).forEach((a) => { if (n.getAttribute(a) === v[a].uk) n.setAttribute(a, v[a].en); }); } catch (e) {} }); } catch (e) {}
+    this.i18nOrig = new Map();
+    try { document.documentElement.lang = 'en'; if (this.i18nSt && this.i18nSt.parentNode) this.i18nSt.parentNode.removeChild(this.i18nSt); } catch (e) {}
+  }
+  i18nTx(s) {
+    const D = this.i18nD; if (!D || typeof s !== 'string') return null; const t = s.trim(); if (!t || !/[A-Za-z]/.test(t)) return null;
+    if (Object.prototype.hasOwnProperty.call(D.x, t)) return s.replace(t, D.x[t]);
+    for (const [re, tpl] of D.rx) { const m = t.match(re); if (m) { const out = tpl.replace(/\{(\d)\}/g, (_, i) => { const v = this.i18nTx(m[i] || ''); return v ? v.trim() : (m[i] || ''); }).replace(/\$(\d)/g, (_, i) => m[i] || ''); return s.replace(t, out); } }
+    let out = t, hit = false; for (const [en, uk] of D.f) { if (out.indexOf(en) >= 0) { out = out.split(en).join(uk); hit = true; } }
+    return hit ? s.replace(t, out) : null;
+  }
+  i18nNode(n) { if (!this.i18nOn || !n || n.nodeType !== 3) return; const p = n.parentNode; if (p && /^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)) return; const o = n.nodeValue; const v = this.i18nTx(o); if (v !== null && v !== o) { this.i18nOrig.set(n, { en: o, uk: v }); n.nodeValue = v; } }
+  i18nAttr(el) { if (!this.i18nOn || !el || el.nodeType !== 1) return; ['aria-label', 'placeholder', 'alt', 'title'].forEach((a) => { const o = el.getAttribute && el.getAttribute(a); if (o) { const v = this.i18nTx(o); if (v !== null && v !== o) { const r = this.i18nOrig.get(el) || {}; r[a] = { en: o, uk: v }; this.i18nOrig.set(el, r); el.setAttribute(a, v); } } }); if (el.nodeName === 'IMG' && this.i18nD && this.i18nD.img) { const o = el.getAttribute('src'); const m = o && o.match(/[0-9a-f]{32}/); if (m && this.i18nD.img[m[0]]) { const v = o.replace(m[0], this.i18nD.img[m[0]]); const r = this.i18nOrig.get(el) || {}; r.src = { en: o, uk: v }; this.i18nOrig.set(el, r); el.setAttribute('src', v); } } }
+  i18nWalk(root) {
+    if (!root) return; if (root.nodeType === 3) { this.i18nNode(root); return; } if (root.nodeType !== 1) return;
+    this.i18nAttr(root); const w = document.createTreeWalker(root, 5); let n = w.nextNode(); while (n) { if (n.nodeType === 3) this.i18nNode(n); else this.i18nAttr(n); n = w.nextNode(); }
+  }
+  constructor(props) {
+    super(props);
+    this.state = { picked: null, playing: true, loading: true, pct: 0, failed: false, touched: false, sound: false };
+    this.canvasRef = (el) => { this.canvas = el; };
+  }
+  TXT(uk) { return uk ? {
+    title: 'Мелодія', playNow: 'Грати', back: 'Усі острови', hero: 'Мій герой', whole: 'Уся платівка', game: 'Гра', learn: 'Чого навчимося',
+    prev: '← Назад', next: 'Далі →', close: 'Закрити', pause: 'Зупинити рух', play: 'Увімкнути рух', loading: 'Ставимо платівку...',
+    fail: 'Цей пристрій не зміг завантажити 3D-острів', hint: 'Тягни, щоб крутити · Зводь пальці, щоб наблизити · Торкнися будинку',
+    open: 'Можна грати', soon: 'Скоро',
+    canvas: '3D-острів Мелодія: містечко на великій платівці, що повільно обертається. Будинки схожі на музичні інструменти. Тягни, щоб крутити, зводь пальці, щоб наблизити, торкнися будинку.'
+  } : {
+    title: 'Melody', playNow: 'Play', back: 'All islands', hero: 'My hero', whole: 'Whole record', game: 'Game', learn: "What you'll learn",
+    prev: '← Back', next: 'Next →', close: 'Close', pause: 'Pause motion', play: 'Play motion', loading: 'Dropping the needle...',
+    fail: "The 3D island couldn't load on this device", hint: 'Drag to spin · Pinch to zoom · Tap a building',
+    open: 'Ready to play', soon: 'Coming soon',
+    canvas: 'The Melody island in 3D: a little town on a giant record that slowly turns. The buildings are shaped like musical instruments. Drag to spin, pinch or scroll to zoom, tap a building.'
+  }; }
+  P() { return [
+    ['piano_hall', 1, 'Piano Hall', 'Фортепіанна зала', 'Instrument', 'Інструмент', 'Piano Lessons', 'Уроки фортепіано', 'Find the keys, read notes on the staff and play real songs on a grand piano.', 'Знайди клавіші, читай ноти на нотному стані та грай справжні пісні на роялі.', '#EE8A45'],
+    ['sopilka_lighthouse', 1, 'Sopilka Lighthouse', 'Маяк-сопілка', 'Instrument', 'Інструмент', 'Sopilka Lessons', 'Уроки сопілки', 'Real fingerings: thumbs on the back, cover holes from the top. More holes covered means a lower note.', 'Справжня аплікатура: великі пальці ззаду, отвори закриваємо згори. Що більше отворів закрито, то нижча нота.', '#C0392B'],
+    ['flute_tower', 1, 'Flute Tower', 'Вежа-флейта', 'Instrument', 'Інструмент', 'Kite Breath', 'Повітряний змій', 'Long notes and short notes.', 'Довгі й короткі ноти.', '#8E9BE0'],
+    ['composer_lab', 1, 'Composer Lab', 'Лабораторія композитора', 'Place', 'Місце', 'Song Builder', 'Майстер пісень', 'Write your own tune, repeat a pattern and end on the home note.', 'Склади власну мелодію, повтори візерунок і закінчи на «домашній» ноті.', '#8E6FD8'],
+    ['concert_hall', 1, 'Concert Hall', 'Концертна зала', 'Place', 'Місце', 'Little Conductor', 'Маленький диригент', 'Tempo, loud and soft, and the instrument families.', 'Темп, голосно й тихо та родини інструментів.', '#E9805A'],
+    ['guitar_house', 0, 'Guitar House', 'Гітарний будиночок', 'Instrument', 'Інструмент', 'Strum Porch', 'Ганок для бренькання', 'Thick and thin strings, happy and sad chords.', 'Товсті й тонкі струни, веселі й сумні акорди.', '#EE8A45'],
+    ['drum_stage', 0, 'Drum Stage', 'Барабанна сцена', 'Instrument', 'Інструмент', 'Echo Drums', 'Барабанне відлуння', 'A steady beat, rhythm patterns and rests.', 'Рівний ритм, ритмічні візерунки й паузи.', '#D9583B'],
+    ['violin_house', 0, 'Violin House', 'Скрипковий будиночок', 'Instrument', 'Інструмент', 'Sleepy Bow', 'Сонний смичок', 'Loud and soft, fast and slow.', 'Голосно й тихо, швидко й повільно.', '#B5582E'],
+    ['xylophone_stairs', 0, 'Xylophone Stairs', 'Сходи-ксилофон', 'Instrument', 'Інструмент', 'Rainbow Steps', 'Веселкові сходинки', 'A bigger bar makes a lower note. Scales go up and down.', 'Більша пластинка звучить нижче. Гами йдуть угору й униз.', '#7CC36A'],
+    ['trumpet_tower', 0, 'Trumpet Tower', 'Вежа-труба', 'Instrument', 'Інструмент', 'Fanfare Gate', 'Брама фанфар', 'Remember a tune and meet the brass family.', 'Запам’ятай мелодію й познайомся з мідними духовими.', '#E7B54C'],
+    ['recording_studio', 0, 'Recording Studio', 'Студія звукозапису', 'Place', 'Місце', 'Layer Cake', 'Музичний торт', 'Stack melody, bass and beat in layers.', 'Склади мелодію, бас і ритм шарами.', '#8E6FD8'],
+    ['sing_bar', 0, 'Sing Café', 'Співоча кав’ярня', 'Place', 'Місце', 'Echo Singer', 'Співоче відлуння', 'Sing or hum the same note back.', 'Заспівай або промугикай ту саму ноту.', '#F3A066'],
+    ['echo_cave', 0, 'Echo Cave', 'Печера відлуння', 'Place', 'Місце', 'Sound Detective', 'Звуковий детектив', 'How sound shakes, travels and echoes.', 'Як звук коливається, мандрує й відлунює.', '#93C463'],
+    ['dance_plaza', 0, 'Dance Plaza', 'Танцювальний майданчик', 'Place', 'Місце', 'March or Waltz', 'Марш чи вальс', 'Feel the beat counting in 2, 3 and 4.', 'Відчуй ритм, рахуючи на 2, 3 і 4.', '#6B3E6E'],
+    ['workshop', 0, 'Instrument Workshop', 'Майстерня інструментів', 'Place', 'Місце', 'Make-a-Sound', 'Зроби звук', 'Size and tightness change how high a sound is.', 'Розмір і натяг змінюють висоту звуку.', '#8E9BE0']
+  ]; }
+  CHIPS() { return ['piano_hall', 'sopilka_lighthouse', 'flute_tower', 'composer_lab', 'concert_hall']; }
+  componentDidMount() {
+    this.i18nInit();
+    try { if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) this.setState({ playing: false }); } catch (e) {}
+    let tries = 0;
+    const go = () => {
+      if (this.dead) return;
+      if (this.canvas && window.THREE && window.THREE.GLTFLoader && window.THREE.OrbitControls) { try { this.init3d(); } catch (e) { this.setState({ failed: true, loading: false }); } return; }
+      if (++tries > 60) { this.setState({ failed: true, loading: false }); return; }
+      this.wait = setTimeout(go, 100);
+    };
+    go();
+  }
+  componentDidUpdate() { if (this.labelLang && this.labelLang !== this.L()) { try { this.makeLabels(); } catch (e) {} } }
+  componentWillUnmount() {
+    this.dead = true; clearTimeout(this.wait);
+    try { if (this.audio) { this.audio.pause(); this.audio.src = ''; } } catch (e) {}
+    if (this.raf) cancelAnimationFrame(this.raf);
+    try { this.ro && this.ro.disconnect(); } catch (e) {}
+    try { this.controls && this.controls.dispose(); } catch (e) {}
+    try { this.renderer && this.renderer.dispose(); } catch (e) {}
+    try { if (this.i18nL) window.removeEventListener('storage', this.i18nL); } catch (e) {}
+  }
+  skyTexture(T) {
+    const c = document.createElement('canvas'); c.width = 4; c.height = 256; const x = c.getContext('2d');
+    const g = x.createLinearGradient(0, 0, 0, 256);
+    g.addColorStop(0, '#F28AAE'); g.addColorStop(0.5, '#F9B3B0'); g.addColorStop(1, '#FCD3AE');
+    x.fillStyle = g; x.fillRect(0, 0, 4, 256);
+    const tx = new T.CanvasTexture(c); tx.encoding = T.sRGBEncoding; return tx;
+  }
+  setSound(on) {
+    try {
+      if (!this.audio) { this.audio = new Audio('./assets/a73aff3381acf228a3bd3e1698b46719.webm'); this.audio.loop = true; this.audio.volume = 0.45; }
+      if (on) { const p = this.audio.play(); if (p && p.catch) p.catch(() => this.setState({ sound: false })); } else this.audio.pause();
+    } catch (e) {}
+    this.setState({ sound: on });
+  }
+  init3d() {
+    const T = window.THREE, cv = this.canvas;
+    let renderer;
+    try { renderer = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); } catch (e) { this.setState({ failed: true, loading: false }); return; }
+    this.renderer = renderer;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.outputEncoding = T.sRGBEncoding; renderer.setClearColor(0x000000, 0);
+    const small = (cv.clientWidth || 800) < 700;
+    renderer.shadowMap.enabled = false;
+    const scene = new T.Scene(); this.scene = scene; scene.background = null;
+    const cam = new T.PerspectiveCamera(40, 1, 0.1, 500); this.cam = cam;
+    this.home0 = { pos: new T.Vector3(0, 21, 30), tgt: new T.Vector3(0, 0.4, 0.6) };
+    cam.position.copy(this.home0.pos);
+    scene.add(new T.HemisphereLight(0xfff6f4, 0xeeb3aa, 0.8));
+    scene.add(new T.AmbientLight(0xffffff, 0.15));
+    const sun = new T.DirectionalLight(0xfff0dc, 0.8); sun.position.set(-14, 30, 18); scene.add(sun);
+    const sc = sun.shadow.camera; sc.left = -16; sc.right = 16; sc.top = 16; sc.bottom = -16; sc.near = 1; sc.far = 80; sun.shadow.bias = -0.0008;
+    try { this.post = this.makePost(renderer); } catch (e) { this.post = null; }
+    const ctr = new T.OrbitControls(cam, cv); this.controls = ctr;
+    ctr.target.copy(this.home0.tgt); ctr.enableDamping = true; ctr.dampingFactor = 0.08;
+    ctr.minDistance = 4; ctr.maxDistance = 70; ctr.minPolarAngle = 0.1; ctr.maxPolarAngle = 1.45;
+    ctr.screenSpacePanning = false; ctr.autoRotate = false;
+    ctr.addEventListener('start', () => { this.fly = null; if (!this.state.touched) this.setState({ touched: true }); });
+    const resize = () => {
+      const w = cv.clientWidth || 1, h = cv.clientHeight || 1;
+      renderer.setSize(w, h, false); cam.aspect = w / h; cam.fov = w / h < 1 ? 62 : 40; cam.updateProjectionMatrix();
+      try { this.post && this.post.size(w, h); } catch (e) { this.post = null; }
+    };
+    resize();
+    try { this.ro = new ResizeObserver(resize); this.ro.observe(cv); } catch (e) { window.addEventListener('resize', resize); }
+    this.groups = {}; this.pickables = []; this.labels = {}; this.pins = {}; this.nodes = {};
+    const loader = new T.GLTFLoader();
+    loader.load('./assets/b4ef7b52a435b2796270b5bab1c2c880.bin', (gltf) => {
+      if (this.dead) return;
+      const root = gltf.scene; scene.add(root); this.root = root;
+      const aniso = renderer.capabilities.getMaxAnisotropy ? Math.min(8, renderer.capabilities.getMaxAnisotropy()) : 1;
+      root.traverse((o) => {
+        if (o.userData && o.userData.place) this.nodes[o.userData.place] = o;
+        if (o.name === 'ML_Island') this.island = o;
+        if (!o.isMesh) return;
+        let a = o, id = null; while (a && !id) { id = a.userData && a.userData.place; a = a.parent; }
+        if (id === 'melody' || id === 'arrival_arch' || id === 'xylophone_bridge') id = null;
+        let mt = o.material;
+        o.castShadow = false; o.receiveShadow = false;
+        if (mt && /^BAKED_/.test(mt.name || '')) {
+          // baked ground: light, soft shadows and surface detail are already painted in, so draw it unlit
+          const bm = mt; o.material = mt = new T.MeshBasicMaterial({ map: bm.map || bm.emissiveMap || null, color: 0xffffff });
+          mt.color.setScalar(1.08); if (mt.map) mt.map.anisotropy = aniso;
+        } else if (mt) {
+          if (mt.map) mt.map.anisotropy = aniso;
+          mt.metalness = Math.min(mt.metalness || 0, 0.1); mt.roughness = Math.max(/Hero/.test(o.name) ? 0.6 : 0.42, mt.roughness || 0.6);
+          if (mt.clearcoat) mt.clearcoat = Math.min(mt.clearcoat, 0.3);
+          if (mt.transmission > 0) { mt.transmission = 0; mt.transparent = true; mt.opacity = 0.55; }
+          if (mt.emissive && (mt.emissive.r + mt.emissive.g + mt.emissive.b) > 0.05) { o.castShadow = false; }
+          if (mt.transparent || (mt.opacity !== undefined && mt.opacity < 1)) mt.depthWrite = false;
+          mt.needsUpdate = true;
+        }
+        if (id) { (this.groups[id] = this.groups[id] || { meshes: [] }).meshes.push(o); o.userData.gid = id; this.pickables.push(o); }
+      });
+      // play every loop (clouds, notes, chimney smoke); the record turn is done here so it can pause
+      this.mixer = new T.AnimationMixer(root);
+      (gltf.animations || []).forEach((clip) => {
+        clip.tracks = clip.tracks.filter((tr) => tr.name.indexOf('ML_Island.') !== 0);
+        if (!clip.tracks.length) return;
+        const act = this.mixer.clipAction(clip); act.setLoop(T.LoopRepeat, Infinity); act.play();
+      });
+      root.updateMatrixWorld(true);
+      const box = new T.Box3(), wp = new T.Vector3();
+      Object.keys(this.groups).forEach((id) => {
+        const g = this.groups[id], n = this.nodes[id]; box.makeEmpty(); g.meshes.forEach((m) => { if (!/Smoke/.test(m.name)) box.expandByObject(m); });
+        if (n && !box.isEmpty()) { n.getWorldPosition(wp); g.top = box.max.y - wp.y + 0.35; g.size = Math.max(1.2, box.getSize(new T.Vector3()).length()); }
+      });
+      const mk = () => { try { this.makeLabels(); } catch (e) {} };
+      try { (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(mk, mk); } catch (e) { mk(); }
+      this.setState({ loading: false });
+    }, (x) => { if (x && x.total) { const p = Math.round(100 * x.loaded / x.total); if (p !== this.state.pct) this.setState({ pct: p }); } },
+    () => { this.setState({ failed: true, loading: false }); });
+    const ray = new T.Raycaster(), ndc = new T.Vector2();
+    const hit = (ev) => {
+      const r = cv.getBoundingClientRect();
+      ndc.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
+      ray.setFromCamera(ndc, cam);
+      const objs = this.pickables.concat(Object.values(this.pins).filter((p) => p.visible), Object.values(this.labels).filter((l) => l.visible));
+      const h = ray.intersectObjects(objs, false)[0];
+      return h ? h.object.userData.gid : null;
+    };
+    let down = null;
+    cv.addEventListener('pointerdown', (e) => { down = { x: e.clientX, y: e.clientY }; if (!this.state.sound && !this.userMuted && !this.triedSound) { this.triedSound = true; this.setSound(true); } });
+    cv.addEventListener('pointerup', (e) => {
+      if (!down) return; const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y); down = null;
+      if (moved > 7) return; const id = hit(e); if (id) this.pick(id, true);
+    });
+    cv.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; const id = hit(e); this.hoverId = id; cv.style.cursor = id ? 'pointer' : 'grab'; });
+    const clock = new T.Clock(); let spin = 0;
+    const wp = new T.Vector3();
+    const loop = () => {
+      if (this.dead) return;
+      this.raf = requestAnimationFrame(loop);
+      const dt = Math.min(0.05, clock.getDelta()), play = this.state.playing;
+      if (this.mixer && play) this.mixer.update(dt);
+      // the record turns once every two minutes, and holds still while a building is open
+      if (this.island && play && !this.state.picked) { spin += dt * Math.PI * 2 / 120; this.island.rotation.y = spin; }
+      if (this.fly) {
+        const f = this.fly, k = Math.min(1, (performance.now() - f.t0) / f.dur), e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+        cam.position.lerpVectors(f.p0, f.p1, e); ctr.target.lerpVectors(f.q0, f.q1, e); if (k >= 1) this.fly = null;
+      }
+      ctr.update();
+      const picked = this.state.picked, hv = this.hoverId, t = clock.elapsedTime;
+      Object.keys(this.labels).forEach((id, i) => {
+        const l = this.labels[id], pn = this.pins[id], n = this.nodes[id], g = this.groups[id]; if (!n || !g) return;
+        n.getWorldPosition(wp);
+        l.position.set(wp.x, wp.y + (g.top || 2) + Math.sin(t * 2 + i) * 0.06, wp.z);
+        l.visible = id === picked || id === hv;
+        if (pn) { pn.position.copy(l.position); pn.visible = !l.visible; }
+      });
+      if (this.post) { try { this.post.render(scene, cam); } catch (e) { this.post = null; renderer.setRenderTarget(null); renderer.render(scene, cam); } } else renderer.render(scene, cam);
+    };
+    loop();
+  }
+  makePost(renderer) {
+    const T = window.THREE, pr = renderer.getPixelRatio();
+    const opt = { minFilter: T.LinearFilter, magFilter: T.LinearFilter, format: T.RGBAFormat };
+    const gl2 = renderer.capabilities.isWebGL2, half = gl2 && !!renderer.extensions.get('EXT_color_buffer_float');
+    if (half) opt.type = T.HalfFloatType;
+    const rtA = new T.WebGLRenderTarget(2, 2, opt); rtA.texture.encoding = T.LinearEncoding; if (gl2) rtA.samples = 4;
+    const rtB = new T.WebGLRenderTarget(2, 2, opt), rtC = new T.WebGLRenderTarget(2, 2, opt);
+    const quad = new T.Mesh(new T.PlaneGeometry(2, 2)), qs = new T.Scene(), qc = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1); qs.add(quad);
+    const vs = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }';
+    const blurFs = 'uniform sampler2D tDiffuse; uniform vec2 dir; uniform float focus; uniform float band; varying vec2 vUv;' +
+      'void main(){ float d = clamp((abs(vUv.y - focus) - band) / 0.32, 0.0, 1.0); float r = d * d * 0.8;' +
+      ' vec4 c = texture2D(tDiffuse, vUv) * 0.2270270270;' +
+      ' c += texture2D(tDiffuse, vUv + dir * 1.3846153846 * r) * 0.3162162162; c += texture2D(tDiffuse, vUv - dir * 1.3846153846 * r) * 0.3162162162;' +
+      ' c += texture2D(tDiffuse, vUv + dir * 3.2307692308 * r) * 0.0702702703; c += texture2D(tDiffuse, vUv - dir * 3.2307692308 * r) * 0.0702702703; gl_FragColor = c; }';
+    const mkBlur = () => new T.ShaderMaterial({ uniforms: { tDiffuse: { value: null }, dir: { value: new T.Vector2() }, focus: { value: 0.5 }, band: { value: 0.22 } }, vertexShader: vs, fragmentShader: blurFs, depthTest: false, depthWrite: false });
+    const bH = mkBlur(), bV = mkBlur();
+    const comp = new T.ShaderMaterial({ uniforms: { tSharp: { value: rtA.texture }, tBlur: { value: rtC.texture }, focus: { value: 0.5 }, band: { value: 0.22 } }, vertexShader: vs, depthTest: false, depthWrite: false, transparent: true,
+      fragmentShader: 'uniform sampler2D tSharp; uniform sampler2D tBlur; uniform float focus; uniform float band; varying vec2 vUv;' +
+      'void main(){ vec4 s = texture2D(tSharp, vUv); vec4 b = texture2D(tBlur, vUv); float d = smoothstep(band, band + 0.38, abs(vUv.y - focus));' +
+      ' vec4 c = mix(s, b, d * 0.75); vec3 col = clamp(c.rgb, 0.0, 1.0); col = mix(col * 12.92, 1.055 * pow(col, vec3(1.0 / 2.4)) - 0.055, step(vec3(0.0031308), col));' +
+      ' float l = dot(col, vec3(0.299, 0.587, 0.114)); col = mix(vec3(l), col, 1.1); col = (col - 0.5) * 1.02 + 0.5; col = 1.0 - (1.0 - col) * 0.9;' +
+      ' vec2 q = vUv - 0.5; col *= mix(1.0, 0.96, smoothstep(0.35, 0.85, length(q * vec2(1.1, 1.3))));' +
+      ' gl_FragColor = vec4(clamp(col, 0.0, 1.0), c.a); }' });
+    const pass = (mat, target) => { quad.material = mat; renderer.setRenderTarget(target); renderer.clear(); renderer.render(qs, qc); };
+    let W = 2, H = 2;
+    return {
+      size: (w, h) => { W = Math.max(2, Math.round(w * pr)); H = Math.max(2, Math.round(h * pr)); rtA.setSize(W, H); rtB.setSize(Math.max(2, W >> 1), Math.max(2, H >> 1)); rtC.setSize(Math.max(2, W >> 1), Math.max(2, H >> 1)); },
+      render: (scene, cam) => {
+        const ac = renderer.autoClear; renderer.autoClear = true;
+        renderer.setRenderTarget(rtA); renderer.setClearColor(0x000000, 0); renderer.clear(); renderer.render(scene, cam);
+        const px = 2.2 / Math.max(2, W >> 1), py = 2.2 / Math.max(2, H >> 1);
+        bH.uniforms.tDiffuse.value = rtA.texture; bH.uniforms.dir.value.set(px, 0); pass(bH, rtB);
+        bV.uniforms.tDiffuse.value = rtB.texture; bV.uniforms.dir.value.set(0, py); pass(bV, rtC);
+        bH.uniforms.tDiffuse.value = rtC.texture; bH.uniforms.dir.value.set(px * 2, 0); pass(bH, rtB);
+        bV.uniforms.tDiffuse.value = rtB.texture; bV.uniforms.dir.value.set(0, py * 2); pass(bV, rtC);
+        pass(comp, null); renderer.autoClear = ac;
+      }
+    };
+  }
+  makeLabels() {
+    const T = window.THREE; if (!T || !this.scene) return;
+    const uk = this.L() === 'uk'; this.labelLang = this.L();
+    Object.values(this.labels).forEach((s) => { this.scene.remove(s); s.material.map.dispose(); s.material.dispose(); });
+    Object.values(this.pins).forEach((s) => { this.scene.remove(s); s.material.map.dispose(); s.material.dispose(); });
+    this.labels = {}; this.pins = {};
+    const LH = this.canvas && this.canvas.clientWidth < 700 ? 0.05 : 0.042;
+    this.P().forEach((p) => {
+      const id = p[0], open = !!p[1], name = uk ? p[3] : p[2], g = this.groups[id]; if (!g || !g.meshes.length) return;
+      const cv = document.createElement('canvas'), x = cv.getContext('2d'), fs = 46, font = '600 ' + fs + 'px Fredoka, Nunito, sans-serif'; x.font = font;
+      const tw = x.measureText(name).width, pad = 24, icon = 30, w = Math.ceil(tw + pad * 2 + icon + 12), h = 86;
+      cv.width = w + 12; cv.height = h + 14; x.font = font;
+      x.shadowColor = 'rgba(120,40,70,0.3)'; x.shadowBlur = 10; x.shadowOffsetY = 4;
+      const rr = (X, Y, W, Hh, R) => { x.beginPath(); x.moveTo(X + R, Y); x.arcTo(X + W, Y, X + W, Y + Hh, R); x.arcTo(X + W, Y + Hh, X, Y + Hh, R); x.arcTo(X, Y + Hh, X, Y, R); x.arcTo(X, Y, X + W, Y, R); x.closePath(); };
+      rr(6, 4, w, h, h / 2); x.fillStyle = '#FFFFFF'; x.fill(); x.shadowColor = 'transparent';
+      const cx = 6 + pad + icon / 2, cy = 4 + h / 2;
+      x.fillStyle = open ? '#EE8A45' : '#B9A7D8';
+      x.beginPath(); x.ellipse(cx - 4, cy + 8, 10, 7.5, -0.4, 0, Math.PI * 2); x.fill(); x.fillRect(cx + 4, cy - 18, 4.5, 26);
+      x.fillStyle = '#1E3A5F'; x.textBaseline = 'middle'; x.fillText(name, 6 + pad + icon + 12, cy + 2);
+      const tex = new T.CanvasTexture(cv); tex.encoding = T.sRGBEncoding;
+      const s = new T.Sprite(new T.SpriteMaterial({ map: tex, depthTest: false, transparent: true, sizeAttenuation: false }));
+      s.scale.set(LH * cv.width / cv.height, LH, 1); s.center.set(0.5, 0); s.userData = { gid: id }; s.renderOrder = 10; s.visible = false;
+      this.scene.add(s); this.labels[id] = s;
+      const pc = document.createElement('canvas'); pc.width = 64; pc.height = 64; const px = pc.getContext('2d');
+      px.beginPath(); px.arc(32, 32, 26, 0, Math.PI * 2); px.fillStyle = 'rgba(255,255,255,0.92)'; px.fill();
+      px.fillStyle = open ? '#EE8A45' : '#B9A7D8';
+      px.beginPath(); px.ellipse(27, 40, 9, 7, -0.4, 0, Math.PI * 2); px.fill(); px.fillRect(33, 16, 4.5, 25);
+      const ptex = new T.CanvasTexture(pc); ptex.encoding = T.sRGBEncoding;
+      const pin = new T.Sprite(new T.SpriteMaterial({ map: ptex, depthTest: false, transparent: true, sizeAttenuation: false }));
+      pin.scale.set(0.026, 0.026, 1); pin.center.set(0.5, 0); pin.userData = { gid: id }; pin.renderOrder = 9;
+      this.scene.add(pin); this.pins[id] = pin;
+    });
+  }
+  pick(id, fly) {
+    if (id && !this.userMuted) { try { if (!this.selSfx) { this.selSfx = new Audio('./assets/4460e8ec39a494b5e7ca28ac787b228d.webm'); this.selSfx.volume = 0.7; } this.selSfx.currentTime = 0; const q = this.selSfx.play(); if (q && q.catch) q.catch(() => {}); } catch (e) {} }
+    this.setState({ picked: id });
+    const T = window.THREE, n = this.nodes && this.nodes[id], g = this.groups && this.groups[id];
+    if (fly && T && n && this.cam) {
+      const c = new T.Vector3(); n.getWorldPosition(c); c.y += (g && g.top ? g.top * 0.4 : 1);
+      const ctr = this.controls, dir = new T.Vector3().subVectors(this.cam.position, ctr.target).normalize();
+      if (dir.y < 0.5) { dir.y = 0.5; dir.normalize(); }
+      const d = id === 'concert_hall' ? 11 : Math.min(16, Math.max(7, (g && g.size ? g.size : 3) * 2.2));
+      this.fly = { p0: this.cam.position.clone(), q0: ctr.target.clone(), p1: c.clone().add(dir.multiplyScalar(d)), q1: c.clone(), t0: performance.now(), dur: 1000 };
+    }
+  }
+  renderVals() {
+    const S = this.state, uk = this.L() === 'uk', t = this.TXT(uk), list = this.P();
+    const places = list.map((p) => ({ id: p[0], name: uk ? p[3] : p[2], pick: () => this.pick(p[0], true) }));
+    const chips = this.CHIPS().map((id) => { const p = list.find((q) => q[0] === id); const on = S.picked === id;
+      return { name: uk ? p[3] : p[2], on: on ? 'true' : 'false', ring: on ? '#EE8A45' : '#FFFFFF', dot: p[10], pick: () => this.pick(id, true) }; });
+    const i = list.findIndex((p) => p[0] === S.picked), s = i >= 0 ? list[i] : null;
+    const step = (d) => () => this.pick(list[(Math.max(0, i) + d + list.length) % list.length][0], true);
+    const sel = s ? { name: uk ? s[3] : s[2], kind: uk ? s[5] : s[4], game: uk ? s[7] : s[6], learn: uk ? s[9] : s[8],
+      color: s[10], soft: '#FDEEEF', status: s[1] ? t.open : t.soon, statusBg: s[1] ? '#E3F6EA' : '#EEF0F6', statusInk: s[1] ? '#1F6B43' : '#4A5A78',
+      go: () => { try { window.localStorage.setItem('ml_game', s[0]); } catch (e) {} } }
+      : { name: '', kind: '', game: '', learn: '', color: '#EE8A45', soft: '#FDEEEF', status: '', statusBg: '#FFFFFF', statusInk: '#1E3A5F', go: () => {} };
+    return {
+      t, places, chips, sel, hasSel: !!s, canvasRef: this.canvasRef,
+      selPlay: !!s && !!s[1],
+      loading: S.loading, failed: S.failed, pct: S.pct ? S.pct + '%' : '',
+      showHint: !S.loading && !S.failed && !S.touched && !s,
+      playing: S.playing ? 'true' : 'false', motionLabel: S.playing ? t.pause : t.play,
+      toggleMotion: () => this.setState({ playing: !S.playing }),
+      soundOn: S.sound ? 'true' : 'false', soundLabel: S.sound ? ((this.L() === 'uk') ? 'Репетиція' : 'Music practice') : ((this.L() === 'uk') ? 'Без звуку' : 'Sound off'), soundWaves: S.sound ? '1' : '0.25',
+      toggleSound: () => { const on = !S.sound; this.userMuted = !on; this.triedSound = true; this.setSound(on); },
+      prev: step(-1), next: step(1),
+      close: () => this.setState({ picked: null }),
+      home: () => { this.setState({ picked: null }); if (this.cam && this.home0) { this.fly = { p0: this.cam.position.clone(), q0: this.controls.target.clone(), p1: this.home0.pos.clone(), q1: this.home0.tgt.clone(), t0: performance.now(), dur: 1100 }; } }
+    };
+  }
+}
+</script>
+</body>
+</html>

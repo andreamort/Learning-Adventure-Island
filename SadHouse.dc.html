@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sadie Sad's House</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;family=Nunito:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#9AAAC2}
+.popin{animation:popin .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes popin{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+.bob{animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.pulse{animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.rain{animation:rain .7s linear infinite}
+@keyframes rain{from{transform:translateY(-10%)}to{transform:translateY(25%)}}
+.spin{animation:spin 12s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tool{transition:transform .12s ease}.tool:hover{transform:translateY(-3px)}
+.nosel{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+@media (prefers-reduced-motion:reduce){.popin,.bob,.pulse,.rain,.spin{animation:none}.tool{transition:none}}
+@media (max-width:760px){.hidesm{display:none !important}}
+</style>
+</helmet>
+<div class="nosel" style="position: fixed; inset: 0; overflow: hidden; font-family: Nunito, system-ui, sans-serif; color: #2A2F45; background: #9AAAC2">
+<div style="position: absolute; left: 50%; top: 50%; width: max(100vw, 177.78vh); height: max(100vh, 56.25vw); transform: translate(-50%, -50%)">
+<img src="{{bgImg}}" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: {{bgFilter}}; transition: filter .8s">
+<sc-if value="{{isGame}}" hint-placeholder-val="{{ false }}">
+<div onPointerDown="{{cDown}}" onPointerMove="{{cMove}}" onPointerUp="{{cUp}}" onPointerLeave="{{cUp}}" onPointerCancel="{{cUp}}" onContextMenu="{{noMenu}}" aria-label="Garden. Drag the cloud over the glowing soil." style="position: absolute; inset: 0; touch-action: none">
+<sc-if value="{{showSun}}" hint-placeholder-val="{{ false }}"><svg class="spin" viewBox="0 0 100 100" aria-hidden="true" style="position: absolute; right: 8%; top: 6%; width: 11%; opacity: {{sunOp}}; pointer-events: none"><g stroke="#FFC83D" stroke-width="6" stroke-linecap="round"><path d="M50 4v12M50 84v12M4 50h12M84 50h12M17 17l9 9M74 74l9 9M17 83l9-9M74 26l9-9"></path></g><circle cx="50" cy="50" r="24" fill="#FFD24A" stroke="#FFFFFF" stroke-width="3"></circle></svg></sc-if>
+<sc-for list="{{beds}}" as="bd" hint-placeholder-count="4">
+<sc-if value="{{bd.target}}" hint-placeholder-val="{{ false }}"><div class="pulse" style="position: absolute; left: {{bd.x}}; top: 84%; width: 17%; height: 9%; transform: translate(-50%, -50%); border-radius: 50%; border: 5px dashed #FFFFFF; box-shadow: 0 0 18px 6px rgba(255,255,255,.6); pointer-events: none"></div><div style="position: absolute; left: {{bd.x}}; top: 92%; width: 12%; height: 1.6%; transform: translateX(-50%); border-radius: 8px; background: rgba(255,255,255,.7); overflow: hidden; pointer-events: none"><div style="height: 100%; width: {{bd.fill}}; background: #5B7FD6"></div></div></sc-if>
+<sc-if value="{{bd.sprout}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 40 50" aria-hidden="true" style="position: absolute; left: {{bd.x}}; bottom: 15%; width: 4%; transform: translateX(-50%) scale({{bd.ss}}); transform-origin: 50% 100%; pointer-events: none"><path d="M20 50V22" stroke="#4E9A3E" stroke-width="5" stroke-linecap="round"></path><path d="M20 30C8 30 4 20 6 14c10 0 14 8 14 16zM20 24c0-10 6-16 16-16 0 10-6 16-16 16z" fill="#7CC35A"></path></svg></sc-if>
+<sc-if value="{{bd.bloom}}" hint-placeholder-val="{{ false }}"><img src="{{bd.img}}" alt="{{bd.alt}}" style="position: absolute; left: {{bd.x}}; bottom: 13%; height: 30%; width: auto; transform: translateX(-50%) scale({{bd.fs}}); transform-origin: 50% 100%; filter: drop-shadow(0 8px 6px rgba(0,0,0,.2)); pointer-events: none"></sc-if>
+</sc-for>
+<img src="{{sadImg}}" alt="Sadie Sad" style="position: absolute; left: 10%; bottom: 9%; height: 30%; width: auto; transform: translateX(-50%); filter: drop-shadow(0 8px 8px rgba(0,0,0,.25)); pointer-events: none">
+<div style="position: absolute; left: {{cloudX}}; top: {{cloudY}}; width: {{cloudW}}; transform: translate(-50%, -50%); opacity: {{cloudOp}}; cursor: grab; pointer-events: none; transition: width .5s">
+<sc-if value="{{raining}}" hint-placeholder-val="{{ false }}"><svg class="rain" viewBox="0 0 200 160" aria-hidden="true" style="position: absolute; left: 6%; top: 60%; width: 88%"><g stroke="#6FA0E8" stroke-width="7" stroke-linecap="round"><path d="M40 10v22M80 30v22M120 6v22M160 26v22M60 70v22M100 80v22M140 64v22M30 110v22M170 104v22M90 130v22"></path></g></svg></sc-if>
+<svg viewBox="0 0 200 120" aria-hidden="true" style="width: 100%; display: block"><path d="M40 100c-22 0-36-14-36-32 0-17 13-30 30-31 4-20 22-33 42-33 17 0 31 9 38 23 5-3 11-4 17-4 21 0 37 15 39 35 14 3 24 15 24 29 0 7-4 13-11 13z" fill="{{cloudFill}}" stroke="#FFFFFF" stroke-width="4"></path><circle cx="78" cy="66" r="5" fill="#3B4660"></circle><circle cx="118" cy="66" r="5" fill="#3B4660"></circle><path d="{{cloudMouth}}" stroke="#3B4660" stroke-width="4" fill="none" stroke-linecap="round"></path></svg>
+</div>
+<sc-if value="{{showCard}}" hint-placeholder-val="{{ false }}"><div class="popin" style="position: absolute; left: 50%; top: 9%; width: clamp(150px, 17%, 260px); transform: translateX(-50%); background: #FFFFFF; border-radius: 22px; padding: 8px 8px 6px; box-shadow: 0 10px 24px rgba(0,0,0,.25); text-align: center; pointer-events: none"><img src="{{cardImg}}" alt="{{cardTxt}}" style="width: 100%; border-radius: 16px; display: block"><div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(14px, 1.5vw, 19px); color: #3F5FAE; padding-top: 4px">{{cardTxt}}</div></div></sc-if>
+<sc-if value="{{showDrag}}" hint-placeholder-val="{{ false }}"><div class="pulse" aria-hidden="true" style="position: absolute; left: {{dragX}}; top: 55%; transform: translateX(-50%); white-space: nowrap; padding: 8px 18px; border-radius: 999px; background: #FFFFFF; color: #3F5FAE; font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(16px, 2vw, 24px); box-shadow: 0 4px 12px rgba(0,0,0,.2); pointer-events: none">Drag the cloud to the seed</div></sc-if>
+</div>
+</sc-if>
+</div>
+<sc-if value="{{isGame}}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{showChoices}}" hint-placeholder-val="{{ false }}">
+<div class="popin" role="group" aria-label="What helps when you feel sad?" style="position: absolute; left: 50%; bottom: 3vh; transform: translateX(-50%); display: flex; gap: clamp(8px, 1.6vw, 18px); z-index: 9">
+<sc-for list="{{choices}}" as="ch" hint-placeholder-count="3"><button class="tool" onClick="{{ch.pick}}" style="width: clamp(120px, 15vw, 180px); padding: 10px 8px 12px; border-radius: 24px; border: 4px solid {{ch.bd}}; background: #FFFFFF; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px; box-shadow: 0 8px 18px rgba(0,0,0,.22); font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(14px, 1.5vw, 18px); color: #2A2F45; line-height: 1.15">
+<svg viewBox="0 0 64 64" aria-hidden="true" style="width: clamp(54px, 6vw, 76px); height: auto"><path d="{{ch.p1}}" fill="{{ch.c1}}"></path><path d="{{ch.p2}}" fill="{{ch.c2}}"></path></svg>
+<span>{{ch.t}}</span></button></sc-for>
+</div>
+</sc-if>
+<div style="position: absolute; left: 0; right: 0; top: 0; display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding: 12px 124px 12px 14px; pointer-events: none; z-index: 10">
+<button onClick="{{toMap}}" style="pointer-events: auto; display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; border-radius: 999px; border: 0; background: rgba(255,255,255,.95); cursor: pointer; font: inherit; font-weight: 700; color: #1E3A5F; box-shadow: 0 4px 12px rgba(0,0,0,.18)"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="#1E3A5F" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>Stop</button>
+<div class="hidesm" style="display: flex; gap: 8px; align-items: center; padding: 7px 14px; border-radius: 999px; background: rgba(255,255,255,.92); box-shadow: 0 4px 12px rgba(0,0,0,.15)">
+<span style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 15px; color: #3F5FAE">{{lvlName}}</span>
+<sc-for list="{{dots}}" as="d" hint-placeholder-count="4"><span style="width: 14px; height: 14px; border-radius: 50%; background: {{d.bg}}; border: 2px solid #3F5FAE; display: inline-block"></span></sc-for>
+</div>
+<div aria-label="{{hudAria}}" style="display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,.95); border-radius: 999px; padding: 7px 12px; box-shadow: 0 4px 12px rgba(0,0,0,.15)"><span style="font-weight: 700; font-size: 14px">{{hudLabel}}</span><span style="width: clamp(80px, 12vw, 170px); height: 16px; border-radius: 8px; background: #EEF0F4; overflow: hidden; display: inline-block"><span style="display: block; height: 100%; width: {{hudW}}; background: {{hudCol}}; border-radius: 8px; transition: width .3s"></span></span></div>
+</div>
+</sc-if>
+
+<sc-if value="{{showBubble}}" hint-placeholder-val="{{ false }}">
+<div role="status" aria-live="polite" style="position: absolute; left: 14px; top: 66px; max-width: min(360px, 58vw); display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,.95); border-radius: 20px; padding: 6px 8px 6px 6px; border: 3px solid {{bubbleBd}}; box-shadow: 0 6px 16px rgba(0,0,0,.2); z-index: 11">
+<img src="{{bubbleImg}}" alt="{{bubbleWho}}" style="width: 46px; height: 46px; object-fit: contain; flex: 0 0 auto">
+<span style="font-size: 14px; font-weight: 700; line-height: 1.3">{{bubble}}</span>
+<button onClick="{{sayAgain}}" aria-label="Hear it again" style="flex: 0 0 auto; width: 36px; height: 36px; border-radius: 50%; border: 0; background: #EEF2FC; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="#3F5FAE"></path></svg></button>
+</div>
+</sc-if>
+
+<sc-if value="{{isMap}}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; left: 14px; top: 12px; z-index: 5"><a href="BrainworksTown.dc.html" style="display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 999px; background: rgba(255,255,255,.95); text-decoration: none; font-weight: 700; color: #1E3A5F"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="#1E3A5F" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>Brainworks</a></div>
+<div class="popin" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(94vw, 860px); max-height: 92vh; overflow: auto; background: rgba(255,255,255,.96); border-radius: 34px; padding: 18px 20px; box-shadow: 0 18px 40px rgba(0,0,0,.3); box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px; justify-content: space-between">
+<div style="display: flex; align-items: flex-end; gap: 10px">
+<img class="bob" src="./assets/deaacc055f076985e7ff884a99a54424.webp" alt="Sadie Sad" style="width: auto; height: clamp(64px, 10vmin, 96px)">
+<div><div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(26px, 3.4vw, 38px); color: #3F5FAE; line-height: 1.05">Sadie Sad's House</div><div style="font-size: 15px; font-weight: 700; color: #4A5470">One game. Collect all three Sad Facts!</div></div>
+</div>
+<div role="radiogroup" aria-label="Player level" style="display: flex; gap: 6px; padding: 5px; border-radius: 999px; background: #EEF2FC">
+<button onClick="{{setLittle}}" aria-pressed="{{littleOn}}" style="padding: 10px 18px; border-radius: 999px; border: 0; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 17px; background: {{littleBg}}; color: {{littleInk}}">Little Gardener</button>
+<button onClick="{{setBig}}" aria-pressed="{{bigOn}}" style="padding: 10px 18px; border-radius: 999px; border: 0; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 17px; background: {{bigBg}}; color: {{bigInk}}">Big Gardener</button>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; border-radius: 26px; overflow: hidden; background: #EEF2FC; border: 3px solid #5B7FD6">
+<div style="position: relative; flex: 1 1 300px; min-height: clamp(150px, 26vmin, 230px); background-image: url(./assets/a5af9669bc4dea4bc1394ff398a7da76.jpg); background-size: cover; background-position: center">
+<img src="./assets/deaacc055f076985e7ff884a99a54424.webp" alt="" style="position: absolute; left: 50%; bottom: 6px; height: 82%; width: auto; transform: translateX(-50%); filter: drop-shadow(0 6px 8px rgba(0,0,0,.3))">
+</div>
+<div style="flex: 1 1 280px; padding: 14px 18px; display: flex; flex-direction: column; gap: 8px">
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 28px; color: #2A2F45">Puddle Garden</div>
+<div style="font-size: 15px; line-height: 1.4; color: #4A5470; flex: 1 1 auto">Something sad happened. Drag Sadie's rain cloud over a seed to let the rain out, then pick what helps her feel better. Every comfort grows a flower!</div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+<div style="display: flex; gap: 2px" aria-label="{{bestAria}}"><sc-for list="{{bestStars}}" as="st" hint-placeholder-count="3"><img src="./assets/01f05bb20c31d09b851ef4d472c8d335.webp" alt="" style="width: 32px; height: 32px; object-fit: contain; opacity: {{st.op}}; filter: {{st.f}}"></sc-for></div>
+<button class="tool" onClick="{{play}}" style="padding: 13px 30px; border-radius: 999px; border: 0; background: #5B7FD6; color: #FFFFFF; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 21px; box-shadow: 0 5px 0 #3F5FAE">Play</button>
+</div>
+</div>
+</div>
+<div style="background: #EEF2FC; border-radius: 22px; padding: 12px 16px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 6px"><span style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 18px; color: #3F5FAE">Sad Facts</span><span style="font-weight: 800; color: #3F5FAE">{{factCount}}</span></div>
+<sc-for list="{{factRows}}" as="f" hint-placeholder-count="3"><div style="display: flex; gap: 10px; align-items: flex-start; font-size: 15px; line-height: 1.4; margin: 5px 0; opacity: {{f.op}}"><span style="flex: 0 0 auto; width: 20px; height: 20px; border-radius: 50%; background: {{f.dot}}; margin-top: 1px; color: #FFFFFF; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center">{{f.mark}}</span><span>{{f.t}}</span></div></sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isEnd}}" hint-placeholder-val="{{ false }}">
+<div class="popin" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(94vw, 740px); max-height: 94vh; overflow: auto; background: rgba(255,255,255,.97); border-radius: 32px; padding: 18px 22px; box-shadow: 0 18px 40px rgba(0,0,0,.3); box-sizing: border-box; display: flex; flex-direction: column; gap: 10px; align-items: center; text-align: center; z-index: 12">
+<img class="bob" src="./assets/deaacc055f076985e7ff884a99a54424.webp" alt="" style="height: 110px; width: auto">
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(24px, 3.2vw, 34px)">Your garden grew!</div>
+<div style="display: flex; gap: 6px" aria-label="{{starsAria}}"><sc-for list="{{starRow}}" as="st" hint-placeholder-count="3"><img src="./assets/01f05bb20c31d09b851ef4d472c8d335.webp" alt="" style="width: 48px; height: 48px; object-fit: contain; opacity: {{st.op}}; filter: {{st.f}}"></sc-for></div>
+<div style="font-weight: 700; color: #4A5470">{{scoreTxt}}</div>
+<div style="align-self: stretch; text-align: left; background: #EEF2FC; border-radius: 22px; padding: 12px 16px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 6px"><span style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 18px; color: #3F5FAE">Sad Facts</span><span style="font-weight: 800; color: #3F5FAE">{{factCount}}</span></div>
+<sc-for list="{{factRows}}" as="f" hint-placeholder-count="3"><div style="display: flex; gap: 10px; align-items: flex-start; font-size: 15px; line-height: 1.4; margin: 5px 0; opacity: {{f.op}}"><span style="flex: 0 0 auto; width: 20px; height: 20px; border-radius: 50%; background: {{f.dot}}; margin-top: 1px; color: #FFFFFF; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center">{{f.mark}}</span><span>{{f.t}}<sc-if value="{{f.isNew}}" hint-placeholder-val="{{ false }}"><span style="margin-left: 8px; padding: 2px 8px; border-radius: 999px; background: #FFD24A; color: #5A4300; font-weight: 800; font-size: 12px">NEW</span></sc-if></span></div></sc-for>
+</div>
+<div style="align-self: stretch; text-align: left; font-size: 14px; line-height: 1.45; color: #4A5470; background: #F3F5FA; border-radius: 16px; padding: 10px 14px"><b>For grown-ups:</b> when your child is sad, name it ("You're sad your balloon flew away") and stay close. Resist rushing to fix it or cheer them up; a hug and listening help the feeling pass faster than "don't be sad".</div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center">
+<button onClick="{{again}}" style="padding: 14px 22px; border-radius: 999px; border: 0; background: #5B7FD6; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 19px; color: #FFFFFF; box-shadow: 0 5px 0 #3F5FAE">Play again</button>
+<button onClick="{{toMap}}" style="padding: 14px 22px; border-radius: 999px; border: 0; background: #6EC1F2; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 19px; color: #0F2A47; box-shadow: 0 5px 0 #4E9FD0">Back to Sadie's House</button>
+<a href="BrainworksTown.dc.html" style="padding: 14px 22px; border-radius: 999px; background: #FFFFFF; border: 3px solid #C9D3E6; text-decoration: none; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 19px; color: #1E3A5F">Brainworks</a>
+</div>
+</div>
+</sc-if>
+<div style="position: fixed; right: 14px; top: 12px; width: 84px; height: 110px; z-index: 40; pointer-events: none"><dc-import name="PlaytimeSun"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  /*LAI_I18N*/ L() { try { return window.localStorage.getItem('lai_lang') === 'uk' ? 'uk' : 'en'; } catch (e) { return 'en'; } }
+  VOUK() { return ["./assets/b0435f804903b766ce74471808755807.mp4",{"s_intro":[0,8.197],"s_how":[8.497,11.013],"s_1":[19.81,3.369],"s_2":[23.479,3.161],"s_3":[26.94,3.308],"s_4":[30.548,3.124],"s_choose":[33.972,3.034],"s_good1":[37.306,3.665],"s_good2":[41.271,5.423],"s_good3":[46.994,3.603],"s_hide":[50.897,7.319],"s_rainok":[58.516,2.934],"s_win":[61.75,4.102],"ls_hello":[66.152,5.797],"ls_cry":[72.249,4.819],"ls_share":[77.368,6.638],"ls_good":[84.306,2.905]}]; }
+  i18nInit() {
+    if (!this.i18nL) { this.i18nL = (e) => { if (!e || e.key === 'lai_lang') this.i18nApply(); }; try { window.addEventListener('storage', this.i18nL); } catch (e) {} }
+    if (this.L() === 'uk') this.i18nStart();
+  }
+  i18nApply() {
+    try { if (this.voStop) this.voStop(); } catch (e) {} this.voP = null;
+    if (this.L() === 'uk') this.i18nStart(); else this.i18nStop();
+    try { this.setState({}); } catch (e) { try { this.forceUpdate(); } catch (e2) {} }
+  }
+  i18nStart() {
+    if (this.i18nOn) return; this.i18nOn = true; this.i18nOrig = new Map();
+    try { document.documentElement.lang = 'uk'; if (!this.i18nSt) { const st = document.createElement('style'); st.textContent = '[style*="Fredoka"]{font-family:Fredoka,Nunito,system-ui,sans-serif!important}'; this.i18nSt = st; } document.head.appendChild(this.i18nSt); } catch (e) {}
+    const go = (D) => {
+      if (this.dead || !this.i18nOn) return; this.i18nD = D;
+      this.i18nWalk(document.body);
+      try { if (this.i18nMO) this.i18nMO.disconnect(); this.i18nMO = new MutationObserver((ms) => { if (!this.i18nOn) return; ms.forEach((m) => { if (m.type === 'characterData') this.i18nNode(m.target); else if (m.type === 'attributes') this.i18nAttr(m.target); else m.addedNodes.forEach((n) => this.i18nWalk(n)); }); }); this.i18nMO.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['aria-label', 'placeholder', 'alt', 'title', 'src'] }); } catch (e) {}
+    };
+    if (this.i18nD) { go(this.i18nD); return; }
+    fetch('./assets/546670153a06698ca37956119e5e25ad.json').then((r) => r.json()).then((D) => { D.rx = D.r.map((p) => [new RegExp(p[0]), p[1]]); go(D); }).catch(() => {});
+  }
+  i18nStop() {
+    if (!this.i18nOn) return; this.i18nOn = false;
+    try { if (this.i18nMO) this.i18nMO.disconnect(); } catch (e) {} this.i18nMO = null;
+    try { (this.i18nOrig || new Map()).forEach((v, n) => { try { if (n.nodeType === 3) { if (n.nodeValue === v.uk) n.nodeValue = v.en; } else Object.keys(v).forEach((a) => { if (n.getAttribute(a) === v[a].uk) n.setAttribute(a, v[a].en); }); } catch (e) {} }); } catch (e) {}
+    this.i18nOrig = new Map();
+    try { document.documentElement.lang = 'en'; if (this.i18nSt && this.i18nSt.parentNode) this.i18nSt.parentNode.removeChild(this.i18nSt); } catch (e) {}
+  }
+  i18nTx(s) {
+    const D = this.i18nD; if (!D || typeof s !== 'string') return null; const t = s.trim(); if (!t || !/[A-Za-z]/.test(t)) return null;
+    if (Object.prototype.hasOwnProperty.call(D.x, t)) return s.replace(t, D.x[t]);
+    for (const [re, tpl] of D.rx) { const m = t.match(re); if (m) { const out = tpl.replace(/\{(\d)\}/g, (_, i) => { const v = this.i18nTx(m[i] || ''); return v ? v.trim() : (m[i] || ''); }).replace(/\$(\d)/g, (_, i) => m[i] || ''); return s.replace(t, out); } }
+    let out = t, hit = false; for (const [en, uk] of D.f) { if (out.indexOf(en) >= 0) { out = out.split(en).join(uk); hit = true; } }
+    return hit ? s.replace(t, out) : null;
+  }
+  i18nNode(n) { if (!this.i18nOn || !n || n.nodeType !== 3) return; const p = n.parentNode; if (p && /^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)) return; const o = n.nodeValue; const v = this.i18nTx(o); if (v !== null && v !== o) { this.i18nOrig.set(n, { en: o, uk: v }); n.nodeValue = v; } }
+  i18nAttr(el) { if (!this.i18nOn || !el || el.nodeType !== 1) return; ['aria-label', 'placeholder', 'alt', 'title'].forEach((a) => { const o = el.getAttribute && el.getAttribute(a); if (o) { const v = this.i18nTx(o); if (v !== null && v !== o) { const r = this.i18nOrig.get(el) || {}; r[a] = { en: o, uk: v }; this.i18nOrig.set(el, r); el.setAttribute(a, v); } } }); if (el.nodeName === 'IMG' && this.i18nD && this.i18nD.img) { const o = el.getAttribute('src'); const m = o && o.match(/[0-9a-f]{32}/); if (m && this.i18nD.img[m[0]]) { const v = o.replace(m[0], this.i18nD.img[m[0]]); const r = this.i18nOrig.get(el) || {}; r.src = { en: o, uk: v }; this.i18nOrig.set(el, r); el.setAttribute('src', v); } } }
+  i18nWalk(root) {
+    if (!root) return; if (root.nodeType === 3) { this.i18nNode(root); return; } if (root.nodeType !== 1) return;
+    this.i18nAttr(root); const w = document.createTreeWalker(root, 5); let n = w.nextNode(); while (n) { if (n.nodeType === 3) this.i18nNode(n); else this.i18nAttr(n); n = w.nextNode(); }
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  constructor(props) {
+    super(props);
+    let best = {};
+    try { best = JSON.parse(window.localStorage.getItem('lai_sad') || '{}') || {}; } catch (e) { best = {}; }
+    if (!best || typeof best !== 'object') best = {};
+    this.state = { screen: 'map', n: 0, best, bubble: '', voKey: '', mode: 'little', res: null };
+    this.timers = [];
+  }
+  T() { return {"s_intro": "Hi. I'm Sadie Sad. Sometimes I feel sad, and my cloud rains a little. That's okay.", "s_how": "Something sad happened. Drag my cloud over the seed to let the rain out. Then pick what helps me feel better.", "s_1": "My red balloon floated away.", "s_2": "My favorite robot broke.", "s_3": "My best friend is moving away.", "s_4": "Our picnic got rained out.", "s_choose": "What helps when you feel sad?", "s_good1": "A hug. Yes, that helps.", "s_good2": "Talking about it. Telling someone makes my heart lighter.", "s_good3": "Yes. That helps me feel cozy and close.", "s_hide": "When I hide it and pretend I'm fine, my cloud gets bigger. Let's try something else.", "s_rainok": "It's okay to let the rain out.", "s_win": "Look at my garden! When I shared my sad feelings, they helped things grow.", "ls_hello": "And I'm Captain Logic. Sadness tells you something matters to you.", "ls_cry": "Crying is okay. It helps your body let a big feeling out.", "ls_share": "When you share sadness, people can comfort you. Comfort helps sadness pass.", "ls_good": "Well done!"}; }
+  componentDidMount() { this.i18nInit(); const T = this.T(); this.voIntro('s_intro', T.s_intro); this.setState({ bubble: T.s_intro, voKey: 's_intro' }); }
+  componentWillUnmount() { this.dead = true; if (this.loop) clearInterval(this.loop); this.timers.forEach((t) => clearTimeout(t)); this.voStop(); try { this.ac && this.ac.close(); } catch (e) {} }
+  later(fn, ms) { const t = setTimeout(() => { if (!this.dead) fn(); }, ms); this.timers.push(t); return t; }
+  B(id) { return 'assets/' + id; }
+  voInit() {
+    try {
+      const A = window.AudioContext || window.webkitAudioContext; if (!A) return;
+      this.ac = this.ac || new A();
+      if (!this.voP) this.voP = fetch(this.L() === 'uk' && this.VOUK() ? this.VOUK()[0] : './assets/053d24a921af9d33d8b140a3209fb5b4.mp4').then((r) => r.arrayBuffer()).then((b) => new Promise((res, rej) => this.ac.decodeAudioData(b, res, rej))).catch(() => null);
+    } catch (e) { this.voP = null; }
+  }
+  vo(key, text, then) {
+    const M = (this.L() === 'uk' && this.VOUK()) ? this.VOUK()[1] : {"s_intro":[0,8.239],"s_how":[8.539,8.725],"s_1":[17.564,3.32],"s_2":[21.184,2.889],"s_3":[24.373,2.812],"s_4":[27.485,2.635],"s_choose":[30.42,2.502],"s_good1":[33.222,3.29],"s_good2":[36.812,4.031],"s_good3":[41.143,3.825],"s_hide":[45.268,6.317],"s_rainok":[51.885,2.231],"s_win":[54.416,4.573],"ls_hello":[59.289,6.493],"ls_cry":[66.082,5.784],"ls_share":[72.166,6.953],"ls_good":[79.419,2.378]}, m = M[key];
+    this.voStop();
+    const tok = this.voTok = (this.voTok || 0) + 1;
+    const fallback = () => { try { const s = window.speechSynthesis; if (s && text) { s.cancel(); const u = new SpeechSynthesisUtterance(text); u.rate = 0.95; u.pitch = 1.2; if (then) u.onend = () => { if (tok === this.voTok) then(); }; s.speak(u); } else if (then) then(); } catch (e) {} };
+    try {
+      this.voInit();
+      if (!this.ac || !this.voP || !m) { fallback(); return; }
+      if (this.ac.state === 'suspended') { try { this.ac.resume(); } catch (e) {} }
+      this.voP.then((buf) => {
+        if (tok !== this.voTok) return;
+        if (!buf) { fallback(); return; }
+        const s = this.ac.createBufferSource(); s.buffer = buf; s.connect(this.ac.destination);
+        s.onended = () => { if (tok === this.voTok && then) then(); };
+        s.start(0, m[0], m[1]); this.voSrc = s;
+      });
+    } catch (e) { fallback(); }
+  }
+  voStop() { try { if (this.voSrc) { this.voSrc.onended = null; this.voSrc.stop(); } } catch (e) {} this.voSrc = null; try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {} }
+  voIntro(key, text) {
+    this.voInit();
+    try { if (this.voP) this.voP.then((buf) => { if (buf && this.ac && this.ac.state === 'running' && !this.voTok) this.vo(key, text); }); } catch (e) {}
+  }
+
+  say(key, then) { const text = this.T()[key] || ''; this.voBusy = this.now() + 0.6 + text.split(' ').length * 0.34; this.setState({ bubble: text, voKey: key }); this.vo(key, text, then); }
+  seq(keys, done) { const go = (i) => { if (i >= keys.length) { if (done) done(); return; } this.say(keys[i], () => go(i + 1)); }; go(0); }
+  step(keys, done, maxMs) { const tok = this.stepTok = (this.stepTok || 0) + 1; let fired = false; const fin = () => { if (fired || tok !== this.stepTok) return; fired = true; if (done) done(); }; this.seq(keys, fin); this.later(fin, maxMs || 20000); }
+  quiet() { return !this.voBusy || this.now() > this.voBusy; }
+  now() { return (typeof performance !== 'undefined' ? performance.now() : Date.now()) / 1000; }
+  audio() { try { const A = window.AudioContext || window.webkitAudioContext; if (!A) return null; this.ac = this.ac || new A(); if (this.ac.state === 'suspended') this.ac.resume(); return this.ac; } catch (e) { return null; } }
+  blip(kind) {
+    const ac = this.audio(); if (!ac) return; const t = ac.currentTime;
+    const tone = (f, s, d, type, vol, f2) => { const o = ac.createOscillator(), gn = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f, t + s); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + s + d); gn.gain.setValueAtTime(0.0001, t + s); gn.gain.exponentialRampToValueAtTime(vol, t + s + 0.02); gn.gain.exponentialRampToValueAtTime(0.0001, t + s + d); o.connect(gn); gn.connect(ac.destination); o.start(t + s); o.stop(t + s + d + 0.02); };
+    if (kind === 'ding') tone(880, 0, 0.25, 'sine', 0.05, 1320);
+    if (kind === 'nope') tone(300, 0, 0.2, 'triangle', 0.05, 220);
+    if (kind === 'pop') { tone(620, 0, 0.08, 'square', 0.05, 200); tone(900, 0.05, 0.2, 'sine', 0.05, 1600); }
+    if (kind === 'hop') tone(330, 0, 0.16, 'sine', 0.05, 640);
+    if (kind === 'bonk') { tone(180, 0, 0.18, 'square', 0.05, 90); tone(140, 0.08, 0.25, 'triangle', 0.05, 70); }
+    if (kind === 'grow') tone(300, 0, 0.6, 'sine', 0.05, 900);
+    if (kind === 'whir') { tone(200, 0, 0.9, 'sawtooth', 0.025, 600); tone(1200, 0.85, 0.2, 'sine', 0.05, 1800); }
+    if (kind === 'win') [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.1, 0.25, 'triangle', 0.08));
+  }
+  FACTS() { return ["Sadness tells you something matters to you.", "Crying is okay. It helps your body let a big feeling out.", "Sharing sadness brings comfort, and comfort helps it pass. Hiding it makes it last longer."]; }
+  played() { const b = this.state.best || {}; return !!(b.little || b.big); }
+  saveBest(stars) { const S = this.state, best = JSON.parse(JSON.stringify(S.best || {})); const wasDone = this.played(); best[S.mode] = Math.max(best[S.mode] || 0, stars); try { window.localStorage.setItem('lai_sad', JSON.stringify(best)); } catch (e) {} return { best, isNew: !wasDone }; }
+  stopAll() { if (this.loop) clearInterval(this.loop); this.loop = null; this.stepTok = (this.stepTok || 0) + 1; this.g = null; this.voStop(); }
+  runLoop(fn) { if (this.loop) clearInterval(this.loop); this.loop = setInterval(() => { if (this.dead) return; if (fn) fn(); this.setState({ n: this.state.n + 1 }); }, 40); }
+  end(stars, extra) { const sv = this.saveBest(stars); if (this.loop) clearInterval(this.loop); this.loop = null; this.g = null; this.setState({ screen: 'end', best: sv.best, res: Object.assign({ stars, isNew: sv.isNew }, extra) }); this.blip('win'); }
+  stagePt(ev) { try { const r = ev.currentTarget.getBoundingClientRect(); return [100 * (ev.clientX - r.left) / r.width, 100 * (ev.clientY - r.top) / r.height]; } catch (e) { return [50, 50]; } }
+  PATCH() { return [20.2, 42.2, 64.3, 85.6]; }
+  OPTS() { return {
+    hug: ['Get a hug', 's_good1', 'M32 56C14 44 6 35 6 24 6 16 12 10 20 10c5 0 9 3 12 7 3-4 7-7 12-7 8 0 14 6 14 14 0 11-8 20-26 32z', '#FF6B8A', '', '#FFFFFF', '#F6A4B6'],
+    talk: ['Tell someone', 's_good2', 'M8 10h48a4 4 0 0 1 4 4v26a4 4 0 0 1-4 4H26L14 54V44H8a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4z', '#6EC1F2', 'M16 22h32v5H16zM16 31h22v5H16z', '#FFFFFF', '#9FD3F5'],
+    teddy: ['Cuddle my teddy', 's_good3', 'M18 8a8 8 0 1 1 0 16 8 8 0 0 1 0-16zM46 8a8 8 0 1 1 0 16 8 8 0 0 1 0-16zM32 12c12 0 20 9 20 20 0 13-9 24-20 24S12 45 12 32c0-11 8-20 20-20z', '#C98A55', 'M26 30a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM38 30a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM28 42h8l-4 4z', '#4A2E18', '#E3BE94'],
+    hide: ['Hide it and pretend I\'m fine', 's_hide', 'M6 24h52v34H6z', '#C9A26B', 'M20 34a4 4 0 1 1 0 8 4 4 0 0 1 0-8zM44 34a4 4 0 1 1 0 8 4 4 0 0 1 0-8zM4 18l28-12 28 12z', '#4A3A28', '#D9C3A0'] }; }
+  startGame(mode) {
+    this.stopAll(); const L = mode === 'little', t = this.now();
+    this.g = { mode, L, ri: -1, phase: 'intro', fill: 0, need: L ? 3 : 4, tol: L ? 8 : 6, cx: 15, cy: 40, tx: 15, ty: 40, down: false, hides: 0, roundHides: 0, grow: [0, 0, 0, 0], choices: [], sunT: -9, cryDone: false, shareDone: false, last: t, moved: 0 };
+    this.audio(); this.setState({ screen: 'game', mode, res: null }); this.runLoop(() => this.tick());
+    this.step(['s_how'], () => this.round(0), 16000);
+  }
+  round(i) {
+    const g = this.g; if (!g) return;
+    Object.assign(g, { ri: i, phase: 'tell', fill: 0, roundHides: 0, tx: 15, ty: 40, choices: [] });
+    this.step(['s_' + (i + 1)], () => { if (this.g === g && g.ri === i) g.phase = 'rain'; }, 8000);
+  }
+  tick() {
+    const g = this.g; if (!g) return; const t = this.now(), dt = Math.min(0.08, t - g.last); g.last = t;
+    if (g.phase === 'bloom' || g.phase === 'tell' || g.phase === 'intro') { if (!g.down) { g.tx += (15 - g.tx) * Math.min(1, dt * 1.2); g.ty += (40 - g.ty) * Math.min(1, dt * 1.2); } }
+    const k = Math.min(1, dt * 9); g.cx += (g.tx - g.cx) * k; g.cy += (g.ty - g.cy) * k;
+    if (g.phase === 'rain') {
+      const target = this.PATCH()[g.ri];
+      if (Math.abs(g.cx - target) < g.tol) { g.fill += dt / g.need; if (Math.random() < dt * 3) this.blip('ding'); }
+      if (g.fill >= 1) {
+        g.fill = 1; g.phase = 'choose';
+        const goods = [['hug', 'talk'], ['talk', 'teddy'], ['hug', 'teddy'], ['teddy', 'talk']][g.ri];
+        g.choices = goods.concat(['hide']).sort(() => Math.random() - 0.5);
+        if (!g.cryDone) { g.cryDone = true; this.seq(['s_rainok', 'ls_cry', 's_choose']); } else this.say('s_choose');
+      }
+    }
+    if (g.phase === 'bloom') g.grow[g.ri] = Math.min(1, g.grow[g.ri] + dt / 1.2);
+  }
+  cloudPt(ev, down) {
+    const g = this.g; if (!g) return;
+    if (down === true) { try { ev.preventDefault(); ev.currentTarget.setPointerCapture && ev.currentTarget.setPointerCapture(ev.pointerId); } catch (e) {} this.audio(); g.down = true; }
+    if (down === false) { g.down = false; return; }
+    if (!g.down) return;
+    if (g.phase !== 'rain' && g.phase !== 'choose') return;
+    const p = this.stagePt(ev); g.tx = Math.max(5, Math.min(95, p[0])); g.ty = Math.max(22, Math.min(55, p[1] - 12)); g.moved++;
+  }
+  pick(k) {
+    const g = this.g; if (!g || g.phase !== 'choose') return;
+    const O = this.OPTS()[k];
+    if (k === 'hide') { g.hides++; g.roundHides++; g.choices = g.choices.filter((x) => x !== 'hide'); this.blip('nope'); this.say('s_hide'); return; }
+    g.phase = 'bloom'; g.sunT = this.now(); g.choices = []; g.down = false; this.blip('grow');
+    const keys = [O[1]]; if (!g.shareDone) { g.shareDone = true; keys.push('ls_share'); }
+    this.step(keys, () => { if (this.g !== g) return; g.grow[g.ri] = 1; if (g.ri < 3) this.round(g.ri + 1); else this.finish(); }, 14000);
+  }
+  finish() {
+    const g = this.g, st = g.hides === 0 ? 3 : g.hides <= 2 ? 2 : 1;
+    this.end(st, { hides: g.hides }); this.seq(['s_win', 'ls_good']);
+  }
+  renderVals() {
+    const S = this.state, now = this.now(), set = (o) => this.setState(o), scr = S.screen, T = this.T();
+    const g = scr === 'game' ? this.g : null, best = S.best || {}, res = S.res || { stars: 0 };
+    const F = this.FACTS(), got = this.played();
+    const factRows = F.map((t) => ({ t: got ? t : 'Locked: play Puddle Garden to unlock this fact.', op: got ? 1 : 0.55, dot: got ? (scr === 'end' && res.isNew ? '#FFB020' : '#5B7FD6') : '#C9CFDA', mark: got ? '✓' : '?', isNew: !!(scr === 'end' && res.isNew) }));
+    const stars = (n) => [0, 1, 2].map((i) => ({ op: i < n ? 1 : 0.35, f: i < n ? 'none' : 'grayscale(1)' }));
+    const isL = /^l[jsb]_/.test(S.voKey || ''), mb = best[S.mode] || 0;
+    const o = {
+      isMap: scr === 'map', isEnd: scr === 'end', isGame: !!g,
+      bgImg: this.B('a5af9669bc4dea4bc1394ff398a7da76'), bgFilter: 'none',
+      factRows, factCount: (got ? 3 : 0) + ' of 3 collected',
+      bestStars: stars(mb), bestAria: mb + ' of 3 stars',
+      play: () => this.startGame(S.mode),
+      setLittle: () => set({ mode: 'little' }), setBig: () => set({ mode: 'big' }), littleOn: S.mode === 'little' ? 'true' : 'false', bigOn: S.mode === 'big' ? 'true' : 'false',
+      littleBg: S.mode === 'little' ? '#FFD24A' : 'transparent', littleInk: S.mode === 'little' ? '#5A4300' : '#6A6F80', bigBg: S.mode === 'big' ? '#3F5FAE' : 'transparent', bigInk: S.mode === 'big' ? '#FFFFFF' : '#6A6F80',
+      toMap: () => { this.stopAll(); this.say('ls_hello'); set({ screen: 'map' }); },
+      showBubble: !!g,
+      bubble: S.bubble, bubbleImg: this.B(isL ? 'f9cf7d11fe24772490e40f95d7c5774e' : 'deaacc055f076985e7ff884a99a54424'), bubbleWho: isL ? 'Captain Logic' : 'Sadie Sad', bubbleBd: isL ? '#9FC2E8' : '#B9C8EE',
+      sayAgain: () => { if (S.voKey) this.vo(S.voKey, S.bubble); },
+      starRow: stars(res.stars), starsAria: res.stars + ' of 3 stars',
+      again: () => this.startGame(S.mode),
+      lvlName: 'Puddle Garden', dots: [], hudLabel: '', hudW: '0%', hudAria: '', hudCol: 'linear-gradient(90deg, #9FB6EE, #5B7FD6)',
+      scoreTxt: ''
+    };
+    o.noMenu = (ev) => { try { ev.preventDefault(); } catch (e) {} };
+    o.cDown = (ev) => this.cloudPt(ev, true); o.cMove = (ev) => this.cloudPt(ev, null); o.cUp = (ev) => this.cloudPt(ev, false);
+    o.sadImg = this.B('deaacc055f076985e7ff884a99a54424'); o.beds = []; o.showSun = false; o.sunOp = '0'; o.cloudX = '15%'; o.cloudY = '40%'; o.cloudW = '17%'; o.cloudOp = '1'; o.raining = false; o.cloudFill = '#AEB8CC'; o.cloudMouth = 'M80 88q18-10 36 0';
+    o.showCard = false; o.cardImg = ''; o.cardTxt = ''; o.showDrag = false; o.dragX = '50%'; o.showChoices = false; o.choices = [];
+    if (g) {
+      const P = this.PATCH(), FL = [['736d922fbc07760a00724b0c5e45caf8', 'Daisy'], ['efa7ffc8cc36cd2445855ef220f69f32', 'Tulip'], ['0b2aca98ebe8185442b5bbaaed9c9242', 'Bluebell'], ['c4a7eded84cc6ecf5cb35cb4d9df5bb8', 'Poppy']];
+      const sun = g.phase === 'bloom' ? Math.min(1, (now - g.sunT) / 0.8) : 0;
+      o.bgFilter = sun > 0 ? 'brightness(' + (1 + 0.12 * sun).toFixed(2) + ') saturate(' + (1 + 0.25 * sun).toFixed(2) + ')' : 'saturate(.85) brightness(.96)';
+      o.showSun = sun > 0; o.sunOp = sun.toFixed(2);
+      o.beds = P.map((x, i) => { const done = i < g.ri || (i === g.ri && g.phase === 'bloom'), cur = i === g.ri; const gr = i < g.ri ? 1 : g.grow[i]; return { x: x + '%', target: cur && (g.phase === 'rain'), fill: (100 * g.fill).toFixed(0) + '%', sprout: cur && !done && g.fill > 0.35, ss: (0.5 + 0.5 * g.fill).toFixed(2), bloom: done, fs: Math.max(0.05, gr).toFixed(2), img: this.B(FL[i][0]), alt: FL[i][1] }; });
+      o.cloudX = g.cx.toFixed(2) + '%'; o.cloudY = g.cy.toFixed(2) + '%'; o.cloudW = (17 * (1 + 0.3 * g.roundHides)).toFixed(1) + '%';
+      o.cloudOp = g.phase === 'bloom' ? Math.max(0.15, 1 - sun * 0.85).toFixed(2) : '1';
+      o.raining = g.phase === 'rain' || g.phase === 'tell' || g.phase === 'choose';
+      o.cloudFill = g.roundHides ? '#8C95AA' : '#AEB8CC'; o.cloudMouth = g.phase === 'bloom' ? 'M80 80q18 12 36 0' : 'M80 88q18-10 36 0';
+      const CT = ['Balloon floated away', 'Robot broke', 'Friend moving away', 'Picnic rained out'], CI = ['9c54e2dc7559c764036492c2f990c7f3', '679cb5e18e19bedd4b842d163a49969a', 'f02a3e18672fefc707eade511cd9f0c9', '53d70a216817d2266020237564472dbf'];
+      o.showCard = g.ri >= 0 && (g.phase === 'tell' || g.phase === 'rain' || g.phase === 'choose'); if (g.ri >= 0) { o.cardImg = this.B(CI[g.ri]); o.cardTxt = CT[g.ri]; }
+      o.showDrag = g.phase === 'rain' && g.fill < 0.05 && !g.down; o.dragX = (g.ri >= 0 ? (g.cx + P[g.ri]) / 2 : 50).toFixed(1) + '%';
+      o.showChoices = g.phase === 'choose'; const O = this.OPTS();
+      o.choices = g.choices.map((k) => ({ t: O[k][0], p1: O[k][2], c1: O[k][3], p2: O[k][4], c2: O[k][5], bd: O[k][6], pick: () => this.pick(k) }));
+      o.lvlName = 'Puddle Garden'; o.dots = P.map((x, i) => ({ bg: i < g.ri || (i === g.ri && g.phase === 'bloom') ? '#5B7FD6' : i === g.ri ? '#FFD24A' : '#FFFFFF' }));
+      o.hudLabel = g.phase === 'rain' ? 'Rain' : 'Garden'; o.hudW = g.phase === 'rain' ? (100 * g.fill).toFixed(0) + '%' : (25 * (g.ri + (g.phase === 'bloom' ? 1 : 0))).toFixed(0) + '%'; o.hudAria = 'Garden progress';
+    }
+    o.scoreTxt = 'You grew 4 flowers. Times Sadie hid her feelings: ' + (res.hides || 0) + '.';
+    return o;
+  }
+}
+</script>
+</body>
+</html>

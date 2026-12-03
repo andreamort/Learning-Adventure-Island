@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Seed to Flower</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;family=Nunito:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#BFE3F2}
+a{color:#1E3A5F}a:hover{color:#E8665A}
+.gb:focus-visible{outline:3px solid #FFC94A;outline-offset:3px}
+@keyframes gpulse{50%{transform:scale(1.06)}}
+.gpulse{animation:gpulse 1.6s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.gpulse{animation:none}}
+@media (max-width:760px){.gpad{bottom:100px !important}}
+@media (max-width:640px){.gtitle{font-size:22px !important}.gbar{bottom:10px !important}}
+</style>
+</helmet>
+<div style="font-family: Nunito, system-ui, sans-serif; color: #1E3A5F">
+<section aria-label="{{t.title}}" style="position: relative; height: 100vh; min-height: 560px; overflow: hidden; background: #BFE3F2">
+<canvas ref="{{canvasRef}}" aria-label="{{t.canvas}}" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none"></canvas>
+
+<div style="position: absolute; top: 0; left: 0; right: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 124px 14px max(2vw, 12px); pointer-events: none">
+<a href="SproutTown.dc.html" style="pointer-events: auto; display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 999px; background: rgba(255,255,255,.95); text-decoration: none; font-weight: 700; box-shadow: 0 4px 12px rgba(0,0,0,.2)">
+<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="#1E3A5F" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>{{t.back}}</a>
+<div class="gtitle" style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(24px, 3vw, 40px); color: #FFFFFF; text-shadow: 0 3px 0 #4E9A3E, 0 8px 18px rgba(0,0,0,.35)">{{t.title}}</div>
+<div style="display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 999px; background: rgba(255,255,255,.9); font-weight: 800; font-size: 15px">{{progress}}</div>
+</div>
+
+
+
+<div class="gbar" style="position: absolute; left: max(2vw, 12px); bottom: 18px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; max-width: calc(100% - 24px); pointer-events: none">
+<button class="gb" onClick="{{showMe}}" aria-label="{{t.showMe}}" style="pointer-events: auto; display: inline-flex; align-items: center; gap: 8px; min-height: 56px; padding: 8px 18px 8px 10px; border-radius: 999px; border: 0; background: #FFF6E8; cursor: pointer; font: inherit; font-weight: 800; color: #1E3A5F; box-shadow: 0 4px 14px rgba(0,0,0,.25)">
+<svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 6c-7 0-13 7-13 15 0 4 2 8 5 10h16c3-2 5-6 5-10 0-8-6-15-13-15z" fill="#FFB6A3"></path><path d="M20 8v22M13 12l4 18M27 12l-4 18M9 19l7 11M31 19l-7 11" stroke="#E8665A" stroke-width="1.6" fill="none" stroke-linecap="round"></path><rect x="12" y="30" width="16" height="4" rx="2" fill="#E8665A"></rect></svg>{{t.showMe}}</button>
+<button class="gb" onClick="{{sayIt}}" aria-label="{{t.sayIt}}" style="pointer-events: auto; display: inline-flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 50%; border: 0; background: #FFF6E8; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.25)">
+<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#1E3A5F"></path><path d="M16 8.5a4.5 4.5 0 010 7M18.5 6a8 8 0 010 12" stroke="#1E3A5F" stroke-width="2" fill="none" stroke-linecap="round"></path></svg></button>
+<div style="padding: 10px 16px; border-radius: 18px; background: rgba(255,255,255,.95); font-weight: 800; font-size: 17px; max-width: min(560px, 70vw); box-shadow: 0 4px 14px rgba(0,0,0,.25)"><sc-if value="{{hasTurn}}" hint-placeholder-val="{{ false }}"><span style="display: inline-block; margin-right: 8px; padding: 2px 10px; border-radius: 999px; background: {{turnBg}}; font-size: 13px">{{turnLabel}}</span></sc-if>{{instruction}}</div>
+</div>
+
+<sc-if value="{{hasChoices}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 50%; bottom: 96px; transform: translateX(-50%); width: min(640px, calc(100% - 24px)); background: rgba(255,255,255,.97); border-radius: 26px; padding: 16px 18px; box-shadow: 0 14px 40px rgba(0,0,0,.3); box-sizing: border-box; text-align: center">
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 22px; line-height: 1.15; margin-bottom: 12px">{{prompt}}</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center">
+<sc-for list="{{choices}}" as="c" hint-placeholder-count="3">
+<button class="gb" onClick="{{c.pick}}" style="flex: 1 1 150px; min-height: 64px; padding: 6px 14px; border: 3px solid {{c.ring}}; border-radius: 18px; background: {{c.bg}}; cursor: pointer; font: inherit; font-weight: 800; font-size: {{c.size}}; color: #1E3A5F">{{c.label}}</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isStart}}" hint-placeholder-val="{{ true }}">
+<div role="dialog" aria-label="{{t.who}}" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(580px, calc(100% - 28px)); background: #FFFFFF; border-radius: 30px; padding: 26px 24px; box-shadow: 0 20px 50px rgba(0,0,0,.4); text-align: center; box-sizing: border-box">
+<img src="./assets/83d723a9eb411f8c25cc7385003fb85c.webp" alt="" style="height: 110px; width: auto; max-width: 70%; object-fit: contain; margin-bottom: 6px">
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 30px; line-height: 1.1; margin-bottom: 6px">{{t.title}}</div>
+<div style="font-size: 17px; margin-bottom: 18px; color: #3D5A7A">{{t.intro}}</div>
+<div style="font-weight: 800; margin-bottom: 10px">{{t.who}}</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+<button class="gb" onClick="{{pickLittle}}" style="min-height: 84px; border: 0; border-radius: 20px; background: #FFE9B8; cursor: pointer; font: inherit; font-weight: 800; font-size: 17px; color: #5A4300"><span style="display: block; font-size: 13px; opacity: .8">{{t.littleAge}}</span>{{t.little}}</button>
+<button class="gb" onClick="{{pickBig}}" style="min-height: 84px; border: 0; border-radius: 20px; background: #DDEFFB; cursor: pointer; font: inherit; font-weight: 800; font-size: 17px; color: #1E3A5F"><span style="display: block; font-size: 13px; opacity: .8">{{t.bigAge}}</span>{{t.big}}</button>
+<button class="gb" onClick="{{pickBoth}}" style="min-height: 84px; border: 0; border-radius: 20px; background: #DDF7EA; cursor: pointer; font: inherit; font-weight: 800; font-size: 17px; color: #14532D"><span style="display: block; font-size: 13px; opacity: .8">{{t.bothSub}}</span>{{t.both}}</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isCard}}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-label="{{card.title}}" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(540px, calc(100% - 28px)); max-height: calc(100% - 40px); overflow: auto; background: #FFFFFF; border-radius: 30px; padding: 22px 24px; box-shadow: 0 20px 50px rgba(0,0,0,.4); text-align: center; box-sizing: border-box; border-top: 10px solid {{card.color}}">
+<sc-if value="{{card.hasImg}}" hint-placeholder-val="{{ true }}"><img src="{{card.img}}" alt="" style="height: 130px; width: auto; max-width: 80%; object-fit: contain; margin-bottom: 4px"></sc-if>
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 30px; line-height: 1.1; margin-bottom: 8px">{{card.title}}</div>
+<div style="font-size: 18px; line-height: 1.45; margin-bottom: 16px">{{card.body}}</div>
+<button class="gb gpulse" onClick="{{cardNext}}" style="min-height: 56px; padding: 0 30px; border: 0; border-radius: 999px; background: #FF8A7A; color: #FFFFFF; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 21px; box-shadow: 0 5px 0 #D9675A">{{card.next}}</button>
+</div>
+</sc-if>
+
+<sc-if value="{{isRecap}}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-label="{{t.grownups}}" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(560px, calc(100% - 28px)); background: #FFFFFF; border-radius: 30px; padding: 24px; box-shadow: 0 20px 50px rgba(0,0,0,.4); box-sizing: border-box">
+<div style="font-size: 13px; font-weight: 800; color: #6A7FA0; margin-bottom: 4px">{{t.grownups}}</div>
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 24px; line-height: 1.2; margin-bottom: 12px">{{recapSeen}}</div>
+<div style="padding: 14px 16px; border-radius: 18px; background: #FFF1C9; font-size: 17px; margin-bottom: 16px"><span style="font-weight: 800">{{t.ask}} </span>{{t.question}}</div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap">
+<button class="gb" onClick="{{again}}" style="min-height: 52px; padding: 0 22px; border: 0; border-radius: 999px; background: #FF8A7A; color: #FFFFFF; cursor: pointer; font: inherit; font-weight: 800; font-size: 17px">{{t.again}}</button>
+<a href="SproutTown.dc.html" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 22px; border-radius: 999px; background: #EEF6FC; text-decoration: none; font-weight: 800; font-size: 17px">{{t.back}}</a>
+</div>
+</div>
+</sc-if>
+</section>
+<div style="position: fixed; right: 14px; top: 12px; width: 84px; height: 110px; z-index: 40; pointer-events: none"><dc-import name="PlaytimeSun"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  /*LAI_I18N*/ L() { try { return window.localStorage.getItem('lai_lang') === 'uk' ? 'uk' : 'en'; } catch (e) { return 'en'; } }
+  VOUK() { return null; }
+  i18nInit() {
+    if (!this.i18nL) { this.i18nL = (e) => { if (!e || e.key === 'lai_lang') { try { this.setState({}); } catch (e2) {} } }; try { window.addEventListener('storage', this.i18nL); } catch (e) {} }
+  }
+  BASE(uk) { return uk ? {
+    showMe: 'Покажи', sayIt: 'Скажи ще раз', who: 'Хто грає?', little: 'Малюк', big: 'Старший', both: 'Граємо разом',
+    littleAge: '4–5 років', bigAge: '6–8 років', bothSub: 'По черзі', grownups: 'Для дорослих', ask: 'Спитайте вдома:', again: 'Грати знову',
+    turnLittle: 'Хід малюка', turnBig: 'Хід старшого', chooseWho: 'Обери, хто грає: малюк, старший чи разом.'
+  } : {
+    showMe: 'Show me', sayIt: 'Say it again', who: "Who's playing?", little: 'Little player', big: 'Big player', both: 'Play together',
+    littleAge: 'Ages 4–5', bigAge: 'Ages 6–8', bothSub: 'Take turns', grownups: 'For grown-ups', ask: 'Ask at home:', again: 'Play again',
+    turnLittle: "Little player's turn", turnBig: "Big player's turn", chooseWho: 'Choose who is playing: little, big or together.'
+  }; }
+  T() { const uk = this.L() === 'uk'; return Object.assign({}, this.BASE(uk), this.TXT(uk)); }
+  uk() { return this.L() === 'uk'; }
+  tr(en, uk) { return this.uk() ? uk : en; }
+  // ElevenLabs voice: one recorded take per language, cut into clips; falls back to the browser voice for any line not recorded
+  voInit() {
+    if (this.vo0) return; this.vo0 = true;
+    try { const AC = window.AudioContext || window.webkitAudioContext; if (AC) this.ac = new AC(); } catch (e) {}
+    this.voBuf = {};
+  }
+  voLoad(lang) {
+    const V = this.VO()[lang]; if (!V || !this.ac) return null;
+    if (!this.voBuf[lang]) this.voBuf[lang] = fetch('assets/' + V[0]).then((r) => r.arrayBuffer()).then((b) => new Promise((res, rej) => this.ac.decodeAudioData(b, res, rej))).catch(() => null);
+    return this.voBuf[lang];
+  }
+  voStop() { try { if (this.voSrc) { this.voSrc.onended = null; this.voSrc.stop(); } } catch (e) {} this.voSrc = null; try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {} }
+  speak(text) {
+    if (!text) return; text = String(text); this.voInit(); this.voStop();
+    const lang = this.uk() ? 'uk' : 'en', V = this.VO()[lang], seg = V && V[1][text], tok = this.voTok = (this.voTok || 0) + 1;
+    const tts = () => { try { const ss = window.speechSynthesis; if (!ss) return; const u = new SpeechSynthesisUtterance(text); u.lang = lang === 'uk' ? 'uk-UA' : 'en-US'; u.rate = 0.92; u.pitch = 1.05; ss.speak(u); } catch (e) {} };
+    const p = seg ? this.voLoad(lang) : null;
+    if (!p) { tts(); return; }
+    try { if (this.ac.state === 'suspended') this.ac.resume(); } catch (e) {}
+    p.then((buf) => { if (tok !== this.voTok) return; if (!buf) { tts(); return; }
+      try { const s = this.ac.createBufferSource(); s.buffer = buf; s.connect(this.ac.destination); s.start(0, seg[0], Math.max(0.05, seg[1] - seg[0])); this.voSrc = s; } catch (e) { tts(); } });
+  }
+  constructor(props) {
+    super(props);
+    this.state = Object.assign({ screen: 'start', mode: 'little', turn: 0, choices: null, prompt: '', card: null, msg: '' }, this.init0());
+    this.canvasRef = (el) => { this.canvas = el; };
+    this.img = {};
+    const A = this.ASSETS();
+    Object.keys(A).forEach((k) => { try { const im = new Image(); im.decoding = 'async'; im.src = 'assets/' + A[k]; this.img[k] = im; } catch (e) {} });
+  }
+  role() { const S = this.state; return S.mode === 'both' ? (S.turn % 2 ? 'big' : 'little') : S.mode; }
+  big() { return this.role() === 'big'; }
+  componentDidMount() {
+    this.i18nInit();
+    this.reduce = false; try { this.reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    this.fit = () => { const c = this.canvas; if (!c) return; this.dpr = Math.min(window.devicePixelRatio || 1, 2); this.W = c.clientWidth; this.H = c.clientHeight; c.width = Math.max(1, this.W * this.dpr); c.height = Math.max(1, this.H * this.dpr); if (this.onResize) this.onResize(); };
+    try { this.ro = new ResizeObserver(this.fit); if (this.canvas) this.ro.observe(this.canvas); } catch (e) {}
+    this.fit();
+    const c = this.canvas;
+    if (c) {
+      const pos = (e) => { const r = c.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+      this.hD = (e) => { this.voInit(); try { if (this.ac && this.ac.state === 'suspended') this.ac.resume(); } catch (e2) {} this.down = true; const p = pos(e); this.px = p[0]; this.py = p[1]; this.demoT = 0; if (this.state.screen === 'play' && this.pDown) this.pDown(p[0], p[1]); };
+      this.hM = (e) => { const p = pos(e); this.px = p[0]; this.py = p[1]; if (this.state.screen === 'play' && this.pMove) this.pMove(p[0], p[1], this.down); };
+      this.hU = (e) => { if (!this.down) return; this.down = false; const p = pos(e); if (this.state.screen === 'play' && this.pUp) this.pUp(p[0], p[1]); };
+      c.addEventListener('pointerdown', this.hD); c.addEventListener('pointermove', this.hM); window.addEventListener('pointerup', this.hU);
+    }
+    this.hG = () => { this.voInit(); try { if (this.ac && this.ac.state === 'suspended') this.ac.resume(); } catch (e) {} }; try { window.addEventListener('pointerdown', this.hG, true); } catch (e) {}
+    this.last = performance.now(); this.tt = 0;
+    const loop = (now) => { if (this.dead) return; const dt = Math.min(0.05, (now - this.last) / 1000); this.last = now; this.tt += dt; this.draw(dt, this.tt); this.raf = requestAnimationFrame(loop); };
+    this.raf = requestAnimationFrame(loop);
+    setTimeout(() => { if (!this.dead) this.speak(this.T().chooseWho); }, 700);
+  }
+  componentWillUnmount() {
+    this.dead = true; if (this.raf) cancelAnimationFrame(this.raf);
+    try { this.ro && this.ro.disconnect(); } catch (e) {}
+    try { window.removeEventListener('pointerup', this.hU); } catch (e) {}
+    this.voStop();
+    try { window.removeEventListener('pointerdown', this.hG, true); } catch (e) {}
+    try { if (this.ac) this.ac.close(); } catch (e) {}
+    try { if (this.i18nL) window.removeEventListener('storage', this.i18nL); } catch (e) {}
+  }
+  draw(dt, now) {
+    const c = this.canvas; if (!c) return; if (c.clientWidth !== this.W || c.clientHeight !== this.H) this.fit();
+    const x = c.getContext('2d'); if (!x) return;
+    x.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+    try { this.frame(x, this.W, this.H, dt, now); } catch (e) { if (!this.errOnce) { this.errOnce = true; try { console.error(e); } catch (e2) {} } }
+    if (this.demoT > 0) { this.demoT -= dt; if (this.demoP) { x.save(); x.globalAlpha = 0.85; x.fillStyle = '#FFFFFF'; x.strokeStyle = '#E8665A'; x.lineWidth = 4; x.beginPath(); x.arc(this.demoP[0], this.demoP[1], 18, 0, 6.283); x.fill(); x.stroke(); x.restore(); } }
+  }
+  // background drawn to cover the screen; returns a mapper from image (0..1) to screen
+  cover(x, key, W, H, color) {
+    const im = this.img[key]; let s = 1, ox = 0, oy = 0, iw = 1920, ih = 1072;
+    if (im && im.complete && im.naturalWidth) { iw = im.naturalWidth; ih = im.naturalHeight; }
+    s = Math.max(W / iw, H / ih); ox = (W - iw * s) / 2; oy = (H - ih * s) / 2;
+    x.fillStyle = color || '#CFE6F2'; x.fillRect(0, 0, W, H);
+    if (im && im.complete && im.naturalWidth) x.drawImage(im, ox, oy, iw * s, ih * s);
+    this.map = { s, ox, oy, iw, ih, X: (u) => ox + u * iw * s, Y: (v) => oy + v * ih * s };
+    return this.map;
+  }
+  // draw sprite with its height h (px), centred at cx,cy; anchor 'bottom' puts its base at cy
+  spr(x, key, cx, cy, h, o) {
+    o = o || {}; const im = this.img[key]; if (!im || !im.complete || !im.naturalWidth) return 0;
+    const w = h * im.naturalWidth / im.naturalHeight, ay = o.bottom ? 1 : 0.5;
+    x.save(); x.translate(cx, cy); if (o.rot) x.rotate(o.rot); if (o.a != null) x.globalAlpha = o.a; if (o.sx) x.scale(o.sx, 1);
+    if (o.shadow) { x.shadowColor = 'rgba(40,30,20,.3)'; x.shadowBlur = 14; x.shadowOffsetY = 6; }
+    x.drawImage(im, -w / 2, -h * ay, w, h); x.restore(); return w;
+  }
+  label(x, text, cx, cy, size, fill, bg) {
+    x.save(); x.font = '800 ' + size + 'px Fredoka, Nunito, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
+    if (bg) { const w = x.measureText(text).width + size; x.fillStyle = bg; x.beginPath(); if (x.roundRect) x.roundRect(cx - w / 2, cy - size * 0.75, w, size * 1.5, size * 0.75); else x.rect(cx - w / 2, cy - size * 0.75, w, size * 1.5); x.fill(); }
+    x.fillStyle = fill || '#1E3A5F'; x.fillText(text, cx, cy); x.restore();
+  }
+  say(msg) { this.setState({ msg }); this.speak(msg); }
+  ask(prompt, opts, cb) { this.askCb = cb; this.setState({ prompt, choices: opts.map((o) => Object.assign({ state: '' }, o)) }, () => this.speak(prompt)); }
+  clearAsk() { this.askCb = null; this.setState({ choices: null, prompt: '' }); }
+  showCard(card, cb) { this.cardCb = cb; this.setState({ screen: 'card', card, choices: null }, () => this.speak(card.title + '. ' + card.body)); }
+  play(extra, cb) { this.setState(Object.assign({ screen: 'play', msg: '' }, extra || {}), () => { this.speak(this.instruction()); if (cb) cb(); }); }
+  begin(mode) { this.setState({ mode, turn: 0, choices: null, card: null }, () => this.start()); }
+  nextTurn() { this.setState({ turn: this.state.turn + 1 }); }
+  finish() { this.setState({ screen: 'recap', choices: null }, () => this.speak(this.T().question)); }
+  instruction() { const S = this.state; if (S.screen === 'start') return this.T().chooseWho; if (S.msg) return S.msg; return this.say0 ? this.say0() : ''; }
+  renderVals() {
+    const S = this.state, t = this.T(), uk = this.uk();
+    const choices = (S.choices || []).map((c, i) => ({ label: c.label, size: c.size || '19px',
+      bg: c.state === 'right' ? '#DDF7EA' : c.state === 'wrong' ? '#FFE3DD' : c.glow ? '#FFF1C9' : '#F4F7FB',
+      ring: c.state === 'right' ? '#2F9E5B' : c.state === 'wrong' ? '#E8665A' : c.glow ? '#FFC94A' : '#DCE6F0',
+      pick: () => { if (this.askCb) this.askCb(c, i); } }));
+    const card = S.card ? Object.assign({ color: '#FF8A7A', next: t.next || 'Next', hasImg: !!S.card.img, img: S.card.img ? 'assets/' + S.card.img : '' }, S.card)
+      : { title: '', body: '', next: '', color: '#FF8A7A', hasImg: false, img: '' };
+    const r = this.role();
+    const base = {
+      t, canvasRef: this.canvasRef, instruction: this.instruction(),
+      isStart: S.screen === 'start', isCard: S.screen === 'card', isRecap: S.screen === 'recap',
+      hasChoices: S.screen === 'play' && !!S.choices && S.choices.length > 0, choices, prompt: S.prompt,
+      card, cardNext: () => { const cb = this.cardCb; this.cardCb = null; if (cb) cb(); },
+      hasTurn: S.screen === 'play' && S.mode === 'both', turnLabel: r === 'big' ? t.turnBig : t.turnLittle, turnBg: r === 'big' ? '#DDEFFB' : '#FFE9B8',
+      pickLittle: () => this.begin('little'), pickBig: () => this.begin('big'), pickBoth: () => this.begin('both'),
+      again: () => this.setState({ screen: 'start', choices: null, card: null, msg: '' }, () => this.speak(t.chooseWho)),
+      sayIt: () => this.speak(this.instruction()),
+      showMe: () => { if (S.screen === 'play' && this.onShowMe) this.onShowMe(); else this.speak(this.instruction()); },
+      progress: this.progressText ? this.progressText() : '', recapSeen: this.recapText ? this.recapText() : ''
+    };
+    return Object.assign(base, this.extraVals ? this.extraVals() : {});
+  }
+  VO() { return {"en": ["0b2e7a79fa083217fb9d702796d2f16b", {"Bud. More water travels up the stem, all the way to the leaves. Now a bud is growing at the top.": [0.0, 7.042], "Choose who is playing: little, big or together.": [7.292, 10.988], "Flower!. Sunflower heads follow the sun across the sky while they are young. The bright petals call the bees.": [11.238, 18.991], "In it goes!": [19.241, 20.35], "It has plenty of light. What else does it need?": [20.6, 23.79], "It just had a drink. What else does it need?": [24.04, 27.226], "Seedling. Leaves catch sunlight. The plant uses light, water and air to make its own food.": [27.476, 34.436], "Seeds!. The bee carried pollen from flower to flower. Now the flower makes hundreds of seeds, and each one can grow a new sunflower.": [34.686, 44.542], "Sprout!. The seed drank water and split open. A root went down and a tiny sprout came up.": [44.792, 52.885], "Tap the seed to plant it in the soil.": [53.135, 55.753], "The flower is open! Tap the bee to bring it over.": [56.003, 60.025], "The plant is thirsty! Tap the watering can.": [60.275, 63.638], "The plant needs light! Tap the sun.": [63.888, 66.709], "Watch: I tap what the plant needs.": [66.959, 69.416], "What comes after the sprout?": [69.666, 71.374], "What do plants need to grow? (Water, light, soil and air.)": [71.624, 76.091], "What does the plant need now? Pick the watering can or the sun.": [76.341, 80.703], "Where do new sunflowers come from?": [80.953, 83.288], "Yes!": [83.538, 84.295]}], "uk": ["342b99459902016d696a362997c8fc0f", {"Бутон. Вода піднімається стеблом аж до листочків. А нагорі виріс бутон.": [0.0, 5.588], "Вона вже напилася. Що ще їй потрібно?": [5.838, 8.707], "Дивись: торкаюся того, що потрібно рослинці.": [8.957, 12.076], "Звідки беруться нові соняшники?": [12.326, 14.2], "Квітка розквітла! Торкнися бджілки, щоб вона прилетіла.": [14.45, 18.051], "Квітка!. Молоді соняшники повертають голівку за сонцем. Яскраві пелюстки кличуть бджіл.": [18.301, 24.587], "Насіння!. Бджілка переносила пилок із квітки на квітку. Тепер квітка робить сотні насінин, і з кожної може вирости новий соняшник.": [24.837, 34.192], "Обери, хто грає: малюк, старший чи разом.": [34.442, 37.395], "Ось так, у землю!": [37.645, 39.163], "Паросток!. Насінинка напилася води й тріснула. Корінчик пішов униз, а маленький паросток — угору.": [39.413, 45.851], "Рослинка хоче пити! Торкнися лійки.": [46.101, 48.258], "Рослинці потрібне світло! Торкнися сонечка.": [48.508, 50.887], "Світла вже вдосталь. Що ще їй потрібно?": [51.137, 53.697], "Сіянець. Листочки ловлять сонячне світло. Рослина робить собі їжу зі світла, води й повітря.": [53.947, 59.458], "Так!": [59.708, 60.411], "Торкнися насінинки, щоб посадити її в землю.": [60.661, 63.317], "Що буває після паростка?": [63.567, 65.25], "Що зараз потрібно рослинці? Обери лійку або сонечко.": [65.5, 69.973], "Що потрібно рослинам, щоб рости? (Вода, світло, ґрунт і повітря.)": [70.223, 76.36]}]}; }
+  ASSETS() { return {"bg_garden": "49c116f3696aa16d9a8ab7f043fa8f8c", "p_seed": "dac59e019b381cd0a1a58f9be565ee27", "p_sprout": "19e2f6f15ec900cd6109cfc58f82fb21", "p_seedling": "8b1dffa0ac0b3f57251388d0ab8c018e", "p_bud": "2deb878823f36e067c67730cf1dd534d", "p_flower": "83d723a9eb411f8c25cc7385003fb85c", "p_seeds": "e85ff88dfa48f9a1dd7ddb1510af3aa6", "p_can": "e119dd455f6e7c9d2eadd614a25c1c14", "p_sun": "8df3e5d92377a2b03c4372864c50e650", "p_bee": "322be787181c6ff028d0b5178703bc99"}; }
+  TXT(uk) { return uk ? {
+    title: 'Від насінинки до квітки', back: 'До Паростка', next: 'Далі',
+    intro: 'Посади насінинку соняшника й допоможи їй вирости. Що потрібно рослинці?',
+    plant: 'Торкнися насінинки, щоб посадити її в землю.', water: 'Рослинка хоче пити! Торкнися лійки.', sun: 'Рослинці потрібне світло! Торкнися сонечка.',
+    needWhat: 'Що зараз потрібно рослинці? Обери лійку або сонечко.', bee: 'Квітка розквітла! Торкнися бджілки, щоб вона прилетіла.',
+    noWater: 'Вона вже напилася. Що ще їй потрібно?', noSun: 'Світла вже вдосталь. Що ще їй потрібно?',
+    demo: 'Дивись: торкаюся того, що потрібно рослинці.', again: 'Грати знову',
+    order: 'Що буває після паростка?', order2: 'Звідки беруться нові соняшники?',
+    question: 'Що потрібно рослинам, щоб рости? (Вода, світло, ґрунт і повітря.)',
+    canvas: 'Садок із вазоном. У вазоні росте соняшник: від насінинки до квітки.'
+  } : {
+    title: 'Seed to Flower', back: 'Back to Sprout', next: 'Next',
+    intro: 'Plant a sunflower seed and help it grow. What does a plant need?',
+    plant: 'Tap the seed to plant it in the soil.', water: 'The plant is thirsty! Tap the watering can.', sun: 'The plant needs light! Tap the sun.',
+    needWhat: 'What does the plant need now? Pick the watering can or the sun.', bee: 'The flower is open! Tap the bee to bring it over.',
+    noWater: 'It just had a drink. What else does it need?', noSun: 'It has plenty of light. What else does it need?',
+    demo: 'Watch: I tap what the plant needs.', again: 'Play again',
+    order: 'What comes after the sprout?', order2: 'Where do new sunflowers come from?',
+    question: 'What do plants need to grow? (Water, light, soil and air.)',
+    canvas: 'A garden with a flower pot. A sunflower grows in the pot, from seed to flower.'
+  }; }
+  STAGES() { return [
+    { k: null, need: 'plant' }, { k: null, need: 'water', seed: true }, { k: 'p_sprout', h: 0.09, need: 'sun' }, { k: 'p_seedling', h: 0.27, need: 'water' },
+    { k: 'p_bud', h: 0.42, need: 'sun' }, { k: 'p_flower', h: 0.47, need: 'bee' }, { k: 'p_seeds', h: 0.47, need: 'done' }
+  ]; }
+  CARDS() { return {
+    2: ['Sprout!', 'Паросток!', 'The seed drank water and split open. A root went down and a tiny sprout came up.', 'Насінинка напилася води й тріснула. Корінчик пішов униз, а маленький паросток — угору.', 'p_sprout'],
+    3: ['Seedling', 'Сіянець', 'Leaves catch sunlight. The plant uses light, water and air to make its own food.', 'Листочки ловлять сонячне світло. Рослина робить собі їжу зі світла, води й повітря.', 'p_seedling'],
+    4: ['Bud', 'Бутон', 'More water travels up the stem, all the way to the leaves. Now a bud is growing at the top.', 'Вода піднімається стеблом аж до листочків. А нагорі виріс бутон.', 'p_bud'],
+    5: ['Flower!', 'Квітка!', 'Sunflower heads follow the sun across the sky while they are young. The bright petals call the bees.', 'Молоді соняшники повертають голівку за сонцем. Яскраві пелюстки кличуть бджіл.', 'p_flower'],
+    6: ['Seeds!', 'Насіння!', 'The bee carried pollen from flower to flower. Now the flower makes hundreds of seeds, and each one can grow a new sunflower.', 'Бджілка переносила пилок із квітки на квітку. Тепер квітка робить сотні насінин, і з кожної може вирости новий соняшник.', 'p_seeds']
+  }; }
+  init0() { return { stage: 0, cycles: 0, q: 0 }; }
+  progressText() { return (this.uk() ? 'Крок ' : 'Step ') + Math.min(7, this.state.stage + 1) + ' / 7'; }
+  say0() { const S = this.state, t = this.T(), st = this.STAGES()[S.stage]; if (S.screen !== 'play') return '';
+    if (st.need === 'plant') return t.plant; if (st.need === 'bee') return t.bee; if (st.need === 'done') return '';
+    return this.big() ? t.needWhat : st.need === 'water' ? t.water : t.sun; }
+  start() { this.grow = 1; this.drops = []; this.rays = 0; this.beeT = -1; this.seedFly = -1; this.setState({ stage: 0, q: 0 }, () => this.play()); }
+  pot() { const m = this.map; return m ? { x: m.X(0.495), y: m.Y(0.57) } : { x: 0, y: 0 }; }
+  tools() { const W = this.W, H = this.H, s = Math.min(H * 0.17, W * 0.14); return { can: { x: W * 0.2, y: H * 0.42, s }, sun: { x: W * 0.8, y: H * 0.24, s }, seed: { x: W * 0.3, y: H * 0.82, s: s * 0.5 }, bee: { x: W * 0.84, y: H * 0.55, s: s * 0.8 } }; }
+  hit(p, px, py) { return Math.hypot(px - p.x, py - p.y) < p.s * 0.65; }
+  pDown(px, py) {
+    const S = this.state, st = this.STAGES()[S.stage], T = this.tools(), t = this.T();
+    if (this.busy) return;
+    if (st.need === 'plant') { if (this.hit(T.seed, px, py) || this.hit({ x: this.pot().x, y: this.pot().y, s: T.can.s }, px, py)) this.doPlant(); return; }
+    if (st.need === 'bee') { if (this.hit(T.bee, px, py) || this.hit({ x: this.pot().x, y: this.pot().y - this.H * 0.4, s: T.can.s }, px, py)) this.doBee(); return; }
+    if (this.hit(T.can, px, py)) { if (st.need === 'water') this.doWater(); else this.say(t.noWater); return; }
+    if (this.hit(T.sun, px, py)) { if (st.need === 'sun') this.doSun(); else this.say(t.noSun); }
+  }
+  doPlant() { this.busy = true; this.seedFly = 0; this.speak(this.uk() ? 'Ось так, у землю!' : 'In it goes!'); setTimeout(() => { this.busy = false; this.seedFly = -1; this.advance(); }, 900); }
+  doWater() { this.busy = true; this.pour = 1.4; setTimeout(() => { this.busy = false; this.advance(); }, 1500); }
+  doSun() { this.busy = true; this.rays = 1.4; setTimeout(() => { this.busy = false; this.advance(); }, 1500); }
+  doBee() { this.busy = true; this.beeT = 0; setTimeout(() => { this.busy = false; this.advance(); }, 2400); }
+  advance() {
+    const S = this.state, next = S.stage + 1, cd = this.CARDS()[next], uk = this.uk();
+    this.grow = 0; this.setState({ stage: next, msg: '' });
+    const go = () => { if (next >= 6) this.quiz(); else this.setState({ turn: S.turn + 1 }, () => this.play()); };
+    if (cd) setTimeout(() => { if (!this.dead) this.showCard({ title: uk ? cd[1] : cd[0], body: uk ? cd[3] : cd[2], img: this.ASSETS()[cd[4]], color: '#6BAE5A' }, go); }, 900);
+    else go();
+  }
+  quiz() {
+    const uk = this.uk(), t = this.T();
+    if (!this.big()) { this.finish(); return; }
+    this.setState({ screen: 'play' });
+    const q1 = [{ label: uk ? 'Сіянець з листочками' : 'A seedling with leaves', ok: 1 }, { label: uk ? 'Насіння' : 'Seeds', ok: 0 }, { label: uk ? 'Квітка' : 'A flower', ok: 0 }];
+    const q2 = [{ label: uk ? 'З насінин квітки' : "From the flower's seeds", ok: 1 }, { label: uk ? 'З листочків' : 'From the leaves', ok: 0 }, { label: uk ? 'З бджілки' : 'From the bee', ok: 0 }];
+    const run = (q, opts, then) => this.ask(q, opts, (c) => { if (c.ok) { this.clearAsk(); this.speak(uk ? 'Так!' : 'Yes!'); setTimeout(then, 700); } else { this.setState({ choices: this.state.choices.map((o) => o.label === c.label ? Object.assign({}, o, { state: 'wrong' }) : o) }); } });
+    run(t.order, q1, () => run(t.order2, q2, () => this.finish()));
+  }
+  onShowMe() {
+    const S = this.state, st = this.STAGES()[S.stage], T = this.tools(); if (this.busy) return;
+    const tgt = st.need === 'plant' ? T.seed : st.need === 'bee' ? T.bee : st.need === 'water' ? T.can : st.need === 'sun' ? T.sun : null; if (!tgt) return;
+    this.speak(this.T().demo); this.demoP = [tgt.x, tgt.y]; this.demoT = 1.2; this.hintT = 2.5;
+    setTimeout(() => { if (!this.dead && this.state.stage === S.stage) this.pDown(tgt.x, tgt.y); }, 1300);
+  }
+  frame(x, W, H, dt, now) {
+    this.cover(x, 'bg_garden', W, H, '#BFE3F2'); this.drops = this.drops || [];
+    const S = this.state, ST = this.STAGES(), st = ST[S.stage], T = this.tools(), P = this.pot();
+    this.grow = Math.min(1, (this.grow == null ? 1 : this.grow) + dt * 1.2); if (this.hintT > 0) this.hintT -= dt;
+    const play = S.screen === 'play', bob = Math.sin(now * 2) * 4;
+    // sun
+    const sunGlow = (play && st.need === 'sun' && (!this.big() || this.hintT > 0)) || this.rays > 0;
+    if (this.rays > 0) { this.rays -= dt; x.save(); x.globalAlpha = Math.min(0.5, this.rays); x.strokeStyle = '#FFE27A'; x.lineWidth = 10; x.lineCap = 'round';
+      for (let i = 0; i < 6; i++) { const k = (now * 2 + i / 6) % 1; x.beginPath(); x.moveTo(T.sun.x + (P.x - T.sun.x) * k, T.sun.y + (P.y - H * 0.25 - T.sun.y) * k); x.lineTo(T.sun.x + (P.x - T.sun.x) * (k + 0.08), T.sun.y + (P.y - H * 0.25 - T.sun.y) * (k + 0.08)); x.stroke(); } x.restore(); }
+    if (sunGlow) { const g = x.createRadialGradient(T.sun.x, T.sun.y, 5, T.sun.x, T.sun.y, T.sun.s); g.addColorStop(0, 'rgba(255,230,120,.8)'); g.addColorStop(1, 'rgba(255,230,120,0)'); x.fillStyle = g; x.beginPath(); x.arc(T.sun.x, T.sun.y, T.sun.s, 0, 6.283); x.fill(); }
+    this.spr(x, 'p_sun', T.sun.x, T.sun.y + bob * 0.5, T.sun.s * (sunGlow ? 1.05 + 0.04 * Math.sin(now * 5) : 1), { rot: Math.sin(now * 0.7) * 0.08 });
+    // plant
+    const g = this.grow, e = 1 - Math.pow(1 - g, 3);
+    if (st.seed || S.stage === 1) { x.fillStyle = 'rgba(60,40,30,.5)'; x.beginPath(); x.ellipse(P.x, P.y, 16, 6, 0, 0, 6.283); x.fill(); this.spr(x, 'p_seed', P.x, P.y - 4, 22 * e + 4, { rot: 0.4 }); }
+    if (st.k) { const prev = ST[S.stage - 1] && ST[S.stage - 1].k; const h = H * st.h * (0.6 + 0.4 * e);
+      if (prev && g < 1) this.spr(x, prev, P.x, P.y + 4, H * ST[S.stage - 1].h, { bottom: true, a: 1 - e });
+      this.spr(x, st.k, P.x, P.y + 4, h, { bottom: true, a: Math.min(1, 0.2 + e), rot: Math.sin(now * 1.3) * 0.02 }); }
+    // water
+    const canGlow = play && st.need === 'water' && (!this.big() || this.hintT > 0);
+    let cx = T.can.x, cy = T.can.y, rot = 0;
+    if (this.pour > 0) { this.pour -= dt; const k = Math.min(1, (1.4 - this.pour) * 3); cx = T.can.x + (P.x - T.can.s * 0.6 - T.can.x) * k; cy = T.can.y + (P.y - H * 0.28 - T.can.y) * k; rot = 0.5 * k;
+      if (k >= 1) for (let i = 0; i < 3; i++) this.drops.push({ x: cx + T.can.s * 0.45, y: cy + T.can.s * 0.1, vx: 20 + Math.random() * 30, vy: 40, life: 1 }); }
+    if (canGlow) { x.save(); x.fillStyle = 'rgba(255,241,201,.85)'; x.beginPath(); x.arc(cx, cy, T.can.s * 0.62, 0, 6.283); x.fill(); x.restore(); }
+    this.spr(x, 'p_can', cx, cy + (canGlow ? bob : 0), T.can.s * 0.75, { rot });
+    this.drops = this.drops.filter((d) => (d.life -= dt) > 0 && d.y < P.y); this.drops.forEach((d) => { d.x += d.vx * dt; d.vy += 600 * dt; d.y += d.vy * dt; x.fillStyle = '#6FC3F0'; x.beginPath(); x.ellipse(d.x, d.y, 4, 6, 0, 0, 6.283); x.fill(); });
+    // seed waiting / flying
+    if (st.need === 'plant') { let sx = T.seed.x, sy = T.seed.y + bob; if (this.seedFly >= 0) { this.seedFly = Math.min(1, this.seedFly + dt * 1.3); const k = this.seedFly; sx = T.seed.x + (P.x - T.seed.x) * k; sy = T.seed.y + (P.y - T.seed.y) * k - Math.sin(k * 3.14) * H * 0.2; }
+      if (play && this.seedFly < 0) { x.save(); x.fillStyle = 'rgba(255,241,201,.85)'; x.beginPath(); x.arc(sx, sy, T.seed.s * 0.9, 0, 6.283); x.fill(); x.restore(); }
+      this.spr(x, 'p_seed', sx, sy, T.seed.s, { rot: 0.4 }); }
+    // bee
+    if (st.need === 'bee' || this.beeT >= 0) { let bx = T.bee.x + Math.sin(now * 3) * 10, by = T.bee.y + Math.cos(now * 4) * 8;
+      if (this.beeT >= 0) { this.beeT += dt; const head = { x: P.x, y: P.y - H * 0.43 }; const k = Math.min(1, this.beeT / 0.9); bx = T.bee.x + (head.x + 30 - T.bee.x) * k + (k >= 1 ? Math.cos(this.beeT * 6) * 30 : 0); by = T.bee.y + (head.y - T.bee.y) * k + (k >= 1 ? Math.sin(this.beeT * 6) * 14 : 0);
+        if (this.beeT > 1) for (let i = 0; i < 1; i++) this.drops.push({ x: bx, y: by, vx: (Math.random() - 0.5) * 40, vy: -20, life: 0.5 }); if (this.beeT > 2.4) this.beeT = -1; }
+      if (play && this.beeT < 0) { x.save(); x.fillStyle = 'rgba(255,241,201,.8)'; x.beginPath(); x.arc(bx, by, T.bee.s * 0.6, 0, 6.283); x.fill(); x.restore(); }
+      this.spr(x, 'p_bee', bx, by, T.bee.s * 0.7, { sx: -1, rot: Math.sin(now * 8) * 0.06 }); }
+  }
+  recapText() { const uk = this.uk(); return uk ? 'Ваша дитина виростила соняшник від насінинки до нового насіння: посадила, полила, дала світла й покликала бджілку.' : 'Your child grew a sunflower from a seed all the way to new seeds: planting, watering, giving it light and calling a bee.'; }
+
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Worry Murray's House</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;family=Nunito:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#3B2A5A}
+.popin{animation:popin .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes popin{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+.bob{animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.tool{transition:transform .12s ease}.tool:hover{transform:translateY(-3px)}
+.nosel{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+@media (prefers-reduced-motion:reduce){.popin,.bob{animation:none}.tool{transition:none}}
+@media (max-width:760px){.hidesm{display:none !important}}
+</style>
+</helmet>
+<div class="nosel" style="position: fixed; inset: 0; overflow: hidden; font-family: Nunito, system-ui, sans-serif; color: #2A2F45; background: #3B2A5A">
+<img src="{{bgImg}}" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: {{bgFilter}}">
+
+<sc-if value="{{isL1}}" hint-placeholder-val="{{ false }}">
+<img src="./assets/cacd956c4a4d739e61a9f1260500415e.webp" alt="Worry Murray" style="position: absolute; left: 50%; bottom: 3%; height: 60vmin; width: auto; transform: translateX(-50%) translateX({{murX}}) scale({{murS}}); transform-origin: 50% 100%; filter: drop-shadow(0 12px 14px rgba(40,10,60,.3)); z-index: 2">
+<sc-if value="{{hasBall}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: {{ballX}}; top: {{ballY}}; transform: translate(-50%, -50%) scale({{ballS}}); z-index: 5; display: flex; align-items: center; gap: 10px; padding: 12px 18px 12px 12px; border-radius: 40px; background: rgba(255,255,255,.97); border: 4px solid #B79BE3; box-shadow: 0 10px 24px rgba(40,10,60,.25); max-width: min(520px, 70vw); opacity: {{ballO}}">
+<svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true" style="flex: 0 0 auto"><circle cx="32" cy="32" r="28" fill="#9B7BD6"></circle><path d="M8 26c14-8 34-8 48 4M10 40c12-10 32-12 46-2M18 12c6 14 8 30 2 44M38 6c-4 16-2 34 8 52M14 50c16-4 30-18 36-38" stroke="#7653B8" stroke-width="3.5" fill="none" stroke-linecap="round"></path><text x="32" y="42" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="600" font-size="30" fill="#FFFFFF">?</text></svg>
+<span style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(18px, 2.8vmin, 26px); line-height: 1.2; color: #4B2E83">{{ballTxt}}</span>
+<sc-if value="{{hasStamp}}" hint-placeholder-val="{{ false }}"><span class="popin" style="position: absolute; right: -10px; top: -18px; padding: 6px 12px; border-radius: 14px; background: {{stampBg}}; color: #FFFFFF; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 18px; transform: rotate(6deg)">{{stampTxt}}</span></sc-if>
+</div>
+</sc-if>
+<button class="tool" onClick="{{pickPlan}}" aria-label="Make a plan" style="position: absolute; left: 3%; bottom: 5%; width: clamp(170px, 26vmin, 250px); padding: 14px 12px; border-radius: 28px; border: 0; background: {{planBg}}; cursor: pointer; box-shadow: 0 7px 0 #2E7A44; display: flex; flex-direction: column; align-items: center; gap: 6px; z-index: 4; opacity: {{binOp}}">
+<svg width="74" height="74" viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="8" width="40" height="50" rx="7" fill="#FFFFFF"></rect><rect x="22" y="4" width="20" height="10" rx="4" fill="#F5C451"></rect><path d="M19 24l4 4 7-8M19 38l4 4 7-8" stroke="#3E9A55" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path><path d="M35 26h11M35 40h11" stroke="#9AA3B8" stroke-width="4" stroke-linecap="round"></path></svg>
+<span style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(19px, 2.9vmin, 26px); color: #FFFFFF">Make a plan</span>
+<span style="font-weight: 800; font-size: 13px; color: #E6F6EA">I can do something!</span>
+<span style="display: flex; gap: 4px; min-height: 14px"><sc-for list="{{planDots}}" as="d" hint-placeholder-count="0"><span style="width: 14px; height: 14px; border-radius: 50%; background: #9B7BD6; border: 2px solid #FFFFFF"></span></sc-for></span>
+</button>
+<button class="tool" onClick="{{pickStash}}" aria-label="Stash it for worry time" style="position: absolute; right: 3%; bottom: 5%; width: clamp(170px, 26vmin, 250px); padding: 14px 12px; border-radius: 28px; border: 0; background: {{stashBg}}; cursor: pointer; box-shadow: 0 7px 0 #5B3E98; display: flex; flex-direction: column; align-items: center; gap: 6px; z-index: 4; opacity: {{binOp}}">
+<svg width="74" height="74" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="26" width="48" height="30" rx="6" fill="#F3C892"></rect><rect x="5" y="17" width="54" height="13" rx="5" fill="#E0A866" transform="rotate({{lidRot}} 8 30)"></rect><rect x="26" y="36" width="12" height="6" rx="3" fill="#B97A3A"></rect></svg>
+<span style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(19px, 2.9vmin, 26px); color: #FFFFFF">Stash it</span>
+<span style="font-weight: 800; font-size: 13px; color: #EEE6FB">Save it for worry time</span>
+<span style="display: flex; gap: 4px; min-height: 14px"><sc-for list="{{stashDots}}" as="d" hint-placeholder-count="0"><span style="width: 14px; height: 14px; border-radius: 50%; background: #9B7BD6; border: 2px solid #FFFFFF"></span></sc-for></span>
+</button>
+</sc-if>
+
+<sc-if value="{{isL2}}" hint-placeholder-val="{{ false }}">
+<div onPointerDown="{{shine}}" onPointerMove="{{shine}}" style="position: absolute; left: 40%; top: 54%; width: min(66vmin, 56vw); aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 30px; overflow: hidden; border: 8px solid #FFF6E6; box-shadow: 0 16px 36px rgba(0,0,0,.45); cursor: none; touch-action: none; z-index: 3" role="img" aria-label="{{sceneAria}}">
+<img src="{{realImg}}" alt="" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none">
+<sc-for list="{{cells}}" as="c" hint-placeholder-count="0"><div style="position: absolute; left: {{c.l}}; top: {{c.t}}; width: 12.6%; height: 12.6%; background-image: url({{darkImg}}); background-size: 800% 800%; background-position: {{c.bp}}; opacity: {{c.o}}; transition: opacity .35s; pointer-events: none"></div></sc-for>
+<sc-if value="{{showLight}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; left: {{fx}}; top: {{fy}}; width: {{fr}}; height: {{fr}}; transform: translate(-50%, -50%); border-radius: 50%; border: 4px solid rgba(255,236,150,.95); box-shadow: 0 0 30px 10px rgba(255,230,140,.55), inset 0 0 26px rgba(255,240,180,.5); pointer-events: none"></div></sc-if>
+<sc-if value="{{showHint}}" hint-placeholder-val="{{ false }}"><div class="bob" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 12px 18px; border-radius: 999px; background: rgba(255,240,180,.95); font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(16px, 2.6vmin, 22px); color: #4B2E83; pointer-events: none">Drag the flashlight here</div></sc-if>
+<sc-if value="{{showReal}}" hint-placeholder-val="{{ false }}"><div class="popin" style="position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); width: 86%; padding: 10px 14px; border-radius: 18px; background: rgba(255,255,255,.96); text-align: center; font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(16px, 2.4vmin, 21px); color: #2E7A44; pointer-events: none">{{realTxt}}</div></sc-if>
+</div>
+<div aria-hidden="true" style="position: absolute; left: 80%; bottom: 4%; width: 30vmin; height: 74vmin; transform: translateX(-50%); z-index: 2; pointer-events: none">
+<div style="position: absolute; left: 50%; bottom: 36vmin; width: {{balD}}; height: {{balD}}; transform: translateX(-50%) scale({{balPop}}); border-radius: 50%; background: radial-gradient(circle at 35% 30%, #D8C4F5, #9B7BD6 55%, #6E4BB0); box-shadow: 0 10px 24px rgba(40,10,60,.3); display: flex; align-items: center; justify-content: center; font-family: Fredoka, sans-serif; font-weight: 600; color: #FFFFFF; font-size: {{balFont}}; opacity: {{balO}}; transition: width .3s, height .3s">?</div>
+<div style="position: absolute; left: 50%; bottom: 33vmin; width: 2px; height: {{strH}}; background: #6E4BB0; transform: translateX(-50%); opacity: {{balO}}"></div>
+<img src="./assets/cacd956c4a4d739e61a9f1260500415e.webp" alt="" style="position: absolute; left: 50%; bottom: 0; height: 38vmin; width: auto; transform: translateX(-50%); filter: drop-shadow(0 10px 12px rgba(0,0,0,.35))">
+</div>
+<sc-if value="{{showPopTxt}}" hint-placeholder-val="{{ false }}"><div class="popin" aria-hidden="true" style="position: absolute; left: 80%; top: 28%; transform: translate(-50%, -50%); padding: 10px 22px; border-radius: 40px; background: #FFF4D6; border: 5px solid #9B7BD6; font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(30px, 6vmin, 60px); color: #6E4BB0; z-index: 6">POP!</div></sc-if>
+</sc-if>
+
+<sc-if value="{{isL3}}" hint-placeholder-val="{{ false }}">
+<sc-for list="{{stones}}" as="s" hint-placeholder-count="0"><div aria-hidden="true" style="position: absolute; left: {{s.x}}; top: {{s.y}}; width: {{s.w}}; height: {{s.h}}; transform: translate(-50%, -50%); border-radius: 50%; background: {{s.bg}}; box-shadow: 0 6px 0 {{s.sh}}, inset 0 -4px 0 rgba(0,0,0,.08); z-index: 1"></div></sc-for>
+<sc-if value="{{hasGoal}}" hint-placeholder-val="{{ false }}"><div class="popin" style="position: absolute; left: 50%; top: 40%; transform: translate(-50%, -50%); width: clamp(200px, 34vmin, 320px); padding: 10px; border-radius: 26px; background: #FFFFFF; box-shadow: 0 14px 30px rgba(0,0,0,.3); z-index: 9; text-align: center"><img src="./assets/d53bde42ea1f6489aa9552b14617249c.jpg" alt="Swim class with a friendly teacher" style="width: 100%; border-radius: 18px; display: block"><div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 20px; padding-top: 8px; color: #2E7A44">We made it to swim class!</div></div></sc-if>
+<img src="./assets/cacd956c4a4d739e61a9f1260500415e.webp" alt="Worry Murray" style="position: absolute; left: {{m3x}}; top: {{m3y}}; height: {{m3h}}; width: auto; transform: translate(-80%, -96%); filter: drop-shadow(0 8px 10px rgba(0,0,0,.3)); z-index: 3; transition: height .5s cubic-bezier(.3,1.5,.5,1)">
+<img src="./assets/ab8f4553d619158e16df47d11c660d8d.webp" alt="You" style="position: absolute; left: {{k3x}}; top: {{k3y}}; height: 21vmin; width: auto; transform: translate(-20%, -94%); filter: drop-shadow(0 8px 10px rgba(0,0,0,.3)); z-index: 4">
+<sc-if value="{{hasWi}}" hint-placeholder-val="{{ false }}"><div class="popin" style="position: absolute; left: {{wiX}}; top: {{wiY}}; transform: translate(-50%, -100%); max-width: min(300px, 40vw); padding: 10px 14px; border-radius: 20px; background: #FFFFFF; border: 3px solid #B79BE3; font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(15px, 2.3vmin, 20px); color: #4B2E83; z-index: 6; box-shadow: 0 6px 14px rgba(0,0,0,.2)">{{wiTxt}}</div></sc-if>
+<sc-for list="{{sparks}}" as="sp" hint-placeholder-count="0"><button onClick="{{sp.tap}}" aria-label="{{sp.aria}}" style="position: absolute; left: {{sp.x}}; top: {{sp.y}}; width: clamp(56px, 10vmin, 86px); height: clamp(56px, 10vmin, 86px); transform: translate(-50%, -50%) scale({{sp.sc}}); border-radius: 50%; border: 4px solid #FFE27A; background: rgba(255,240,170,.35); box-shadow: 0 0 22px rgba(255,220,90,.95); cursor: pointer; z-index: 7; padding: 0"></button></sc-for>
+<sc-for list="{{seen}}" as="sn" hint-placeholder-count="0"><div class="popin" aria-hidden="true" style="position: absolute; left: {{sn.x}}; top: {{sn.y}}; transform: translate(-50%, -50%); padding: 5px 12px; border-radius: 999px; background: rgba(255,255,255,.96); font-weight: 800; font-size: 14px; color: #2E7A44; z-index: 7; white-space: nowrap">{{sn.t}}</div></sc-for>
+<sc-if value="{{isBreath}}" hint-placeholder-val="{{ false }}">
+<div class="popin" style="position: absolute; left: 50%; bottom: 4%; transform: translateX(-50%); z-index: 8">
+<button onPointerDown="{{holdOn}}" onPointerUp="{{holdOff}}" onPointerLeave="{{holdOff}}" onPointerCancel="{{holdOff}}" onContextMenu="{{noMenu}}" aria-label="Hold to take a slow brave breath" style="position: relative; width: clamp(140px, 24vmin, 210px); height: clamp(140px, 24vmin, 210px); border-radius: 50%; border: 0; padding: 0; background: transparent; cursor: pointer; touch-action: none">
+<svg viewBox="0 0 120 120" style="position: absolute; inset: 0; width: 100%; height: 100%" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="rgba(255,255,255,.55)"></circle><circle cx="60" cy="60" r="50" fill="none" stroke="#FFFFFF" stroke-width="8"></circle><circle cx="60" cy="60" r="50" fill="none" stroke="#9B7BD6" stroke-width="8" stroke-linecap="round" pathLength="100" stroke-dasharray="{{brDash}} 100" transform="rotate(-90 60 60)"></circle><circle cx="60" cy="60" r="{{brR}}" fill="#7EC4EE"></circle></svg>
+<span style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 74%; font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(15px, 2.3vmin, 20px); line-height: 1.15; color: #FFFFFF; text-shadow: 0 2px 3px rgba(0,0,0,.3); pointer-events: none">{{brTxt}}</span>
+</button>
+</div>
+</sc-if>
+<sc-if value="{{isThink}}" hint-placeholder-val="{{ false }}">
+<div class="popin" style="position: absolute; left: 50%; bottom: 4%; transform: translateX(-50%); display: flex; gap: 12px; z-index: 8; width: min(92vw, 640px)">
+<sc-for list="{{thinkOpts}}" as="o" hint-placeholder-count="2"><button class="tool" onClick="{{o.pick}}" style="flex: 1 1 0; padding: 16px; border-radius: 24px; border: 4px solid #D9CBF3; background: #FFFFFF; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(18px, 2.7vmin, 24px); color: #4B2E83; box-shadow: 0 6px 0 rgba(0,0,0,.15)">{{o.t}}</button></sc-for>
+</div>
+</sc-if>
+<sc-if value="{{showBack}}" hint-placeholder-val="{{ false }}"><button onClick="{{turnBack}}" style="position: absolute; left: 2%; bottom: 4%; padding: 12px 18px; border-radius: 999px; border: 0; background: rgba(255,255,255,.9); cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 17px; color: #8A6FB0; box-shadow: 0 5px 0 rgba(0,0,0,.12); z-index: 8">Turn back</button></sc-if>
+</sc-if>
+
+<sc-if value="{{isGame}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 0; right: 0; top: 0; display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding: 12px 124px 12px 14px; pointer-events: none; z-index: 10">
+<button onClick="{{toMap}}" style="pointer-events: auto; display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; border-radius: 999px; border: 0; background: rgba(255,255,255,.95); cursor: pointer; font: inherit; font-weight: 700; color: #1E3A5F; box-shadow: 0 4px 12px rgba(0,0,0,.18)"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="#1E3A5F" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>Levels</button>
+<div class="hidesm" style="display: flex; gap: 8px; align-items: center; padding: 7px 14px; border-radius: 999px; background: rgba(255,255,255,.92); box-shadow: 0 4px 12px rgba(0,0,0,.15)">
+<span style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 15px; color: #6E4BB0">{{lvlName}}</span>
+<sc-for list="{{dots}}" as="d" hint-placeholder-count="5"><span style="width: 14px; height: 14px; border-radius: 50%; background: {{d.bg}}; border: 2px solid #9B7BD6; display: inline-block"></span></sc-for>
+</div>
+<div aria-label="{{hudAria}}" style="display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,.95); border-radius: 999px; padding: 7px 12px; box-shadow: 0 4px 12px rgba(0,0,0,.15)"><span style="font-weight: 700; font-size: 14px">{{hudLabel}}</span><span style="width: clamp(80px, 12vw, 170px); height: 16px; border-radius: 8px; background: #EEE8F7; overflow: hidden; display: inline-block"><span style="display: block; height: 100%; width: {{hudW}}; background: linear-gradient(90deg, #B79BE3, #7CCB8E); border-radius: 8px; transition: width .4s"></span></span></div>
+</div>
+</sc-if>
+
+<sc-if value="{{showBubble}}" hint-placeholder-val="{{ false }}">
+<div role="status" aria-live="polite" style="position: absolute; left: 14px; top: {{bubbleTop}}; bottom: {{bubbleBottom}}; max-width: min(380px, 60vw); display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,.95); border-radius: 20px; padding: 6px 8px 6px 6px; border: 3px solid {{bubbleBd}}; box-shadow: 0 6px 16px rgba(0,0,0,.2); z-index: 11">
+<img src="{{bubbleImg}}" alt="{{bubbleWho}}" style="width: 46px; height: 46px; object-fit: contain; flex: 0 0 auto">
+<span style="font-size: 14px; font-weight: 700; line-height: 1.3">{{bubble}}</span>
+<button onClick="{{sayAgain}}" aria-label="Hear it again" style="flex: 0 0 auto; width: 36px; height: 36px; border-radius: 50%; border: 0; background: #EFE7FB; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="#6E4BB0"></path></svg></button>
+</div>
+</sc-if>
+
+<sc-if value="{{isMap}}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; left: 14px; top: 12px; z-index: 5"><a href="BrainworksTown.dc.html" style="display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 999px; background: rgba(255,255,255,.95); text-decoration: none; font-weight: 700; color: #1E3A5F"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="#1E3A5F" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>Brainworks</a></div>
+<div class="popin" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(95vw, 1040px); max-height: 92vh; overflow: auto; background: rgba(255,255,255,.96); border-radius: 34px; padding: 18px 20px; box-shadow: 0 18px 40px rgba(0,0,0,.3); box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px; justify-content: space-between">
+<div style="display: flex; align-items: flex-end; gap: 8px">
+<img class="bob" src="./assets/cacd956c4a4d739e61a9f1260500415e.webp" alt="Worry Murray" style="width: clamp(60px, 9vmin, 90px); height: auto">
+<div><div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(26px, 3.4vw, 38px); color: #6E4BB0; line-height: 1.05">Worry Murray's House</div><div style="font-size: 15px; font-weight: 700; color: #4A5470">Three levels. Collect all five Worry Facts!</div></div>
+</div>
+<div role="radiogroup" aria-label="Player level" style="display: flex; gap: 6px; padding: 5px; border-radius: 999px; background: #F1ECF8">
+<button onClick="{{setLittle}}" aria-pressed="{{littleOn}}" style="padding: 10px 18px; border-radius: 999px; border: 0; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 17px; background: {{littleBg}}; color: {{littleInk}}">Little Helper</button>
+<button onClick="{{setBig}}" aria-pressed="{{bigOn}}" style="padding: 10px 18px; border-radius: 999px; border: 0; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 17px; background: {{bigBg}}; color: {{bigInk}}">Big Helper</button>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 14px">
+<sc-for list="{{levels}}" as="lv" hint-placeholder-count="3">
+<div style="flex: 1 1 260px; display: flex; flex-direction: column; border-radius: 26px; overflow: hidden; background: {{lv.soft}}; border: 3px solid {{lv.col}}">
+<div style="position: relative; height: clamp(110px, 18vmin, 160px); background-image: url({{lv.bg}}); background-size: cover; background-position: center">
+<img src="{{lv.img}}" alt="" style="position: absolute; left: 50%; bottom: 4px; height: 90%; width: auto; transform: translateX(-50%); filter: drop-shadow(0 6px 8px rgba(0,0,0,.3)); border-radius: {{lv.imgR}}">
+<span style="position: absolute; left: 10px; top: 10px; width: 34px; height: 34px; border-radius: 50%; background: {{lv.col}}; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 19px">{{lv.n}}</span>
+</div>
+<div style="padding: 10px 14px 14px; display: flex; flex-direction: column; gap: 6px; flex: 1 1 auto">
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 22px; color: #2A2F45">{{lv.name}}</div>
+<div style="font-size: 14px; line-height: 1.35; color: #4A5470; flex: 1 1 auto">{{lv.desc}}</div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+<div style="display: flex; gap: 2px" aria-label="{{lv.starsAria}}"><sc-for list="{{lv.stars}}" as="st" hint-placeholder-count="3"><img src="./assets/01f05bb20c31d09b851ef4d472c8d335.webp" alt="" style="width: 28px; height: 28px; object-fit: contain; opacity: {{st.op}}; filter: {{st.f}}"></sc-for></div>
+<button class="tool" onClick="{{lv.play}}" style="padding: 11px 22px; border-radius: 999px; border: 0; background: {{lv.col}}; color: #FFFFFF; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 18px; box-shadow: 0 4px 0 rgba(0,0,0,.18)">Play</button>
+</div>
+</div>
+</div>
+</sc-for>
+</div>
+<div style="background: #F3EEFB; border-radius: 22px; padding: 12px 16px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 6px"><span style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 18px; color: #6E4BB0">Worry Facts</span><span style="font-weight: 800; color: #6E4BB0">{{factCount}}</span></div>
+<sc-for list="{{factRows}}" as="f" hint-placeholder-count="5"><div style="display: flex; gap: 10px; align-items: flex-start; font-size: 15px; line-height: 1.4; margin: 5px 0; opacity: {{f.op}}"><span style="flex: 0 0 auto; width: 20px; height: 20px; border-radius: 50%; background: {{f.dot}}; margin-top: 1px; color: #FFFFFF; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center">{{f.mark}}</span><span>{{f.t}}</span></div></sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isEnd}}" hint-placeholder-val="{{ false }}">
+<div class="popin" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(94vw, 740px); max-height: 94vh; overflow: auto; background: rgba(255,255,255,.97); border-radius: 32px; padding: 18px 22px; box-shadow: 0 18px 40px rgba(0,0,0,.3); box-sizing: border-box; display: flex; flex-direction: column; gap: 10px; align-items: center; text-align: center; z-index: 12">
+<img class="bob" src="./assets/cacd956c4a4d739e61a9f1260500415e.webp" alt="" style="height: {{endMurH}}; width: auto">
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(24px, 3.2vw, 34px)">{{endTitle}}</div>
+<div style="display: flex; gap: 6px" aria-label="{{starsAria}}"><sc-for list="{{starRow}}" as="st" hint-placeholder-count="3"><img src="./assets/01f05bb20c31d09b851ef4d472c8d335.webp" alt="" style="width: 48px; height: 48px; object-fit: contain; opacity: {{st.op}}; filter: {{st.f}}"></sc-for></div>
+<div style="font-weight: 700; color: #4A5470">{{scoreTxt}}</div>
+<div style="align-self: stretch; text-align: left; background: #F3EEFB; border-radius: 22px; padding: 12px 16px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 6px"><span style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 18px; color: #6E4BB0">Worry Facts</span><span style="font-weight: 800; color: #6E4BB0">{{factCount}}</span></div>
+<sc-for list="{{factRows}}" as="f" hint-placeholder-count="5"><div style="display: flex; gap: 10px; align-items: flex-start; font-size: 15px; line-height: 1.4; margin: 5px 0; opacity: {{f.op}}"><span style="flex: 0 0 auto; width: 20px; height: 20px; border-radius: 50%; background: {{f.dot}}; margin-top: 1px; color: #FFFFFF; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center">{{f.mark}}</span><span>{{f.t}}<sc-if value="{{f.isNew}}" hint-placeholder-val="{{ false }}"><span style="margin-left: 8px; padding: 2px 8px; border-radius: 999px; background: #FFD24A; color: #5A4300; font-weight: 800; font-size: 12px">NEW</span></sc-if></span></div></sc-for>
+</div>
+<div style="align-self: stretch; text-align: left; font-size: 14px; line-height: 1.45; color: #4A5470; background: #F3F5FA; border-radius: 16px; padding: 10px 14px"><b>For grown-ups:</b> {{tipTxt}}</div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center">
+<button onClick="{{again}}" style="padding: 14px 22px; border-radius: 999px; border: 0; background: #FFD24A; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 19px; color: #5A4300; box-shadow: 0 5px 0 #D9AE3C">Play again</button>
+<sc-if value="{{hasNext}}" hint-placeholder-val="{{ true }}"><button onClick="{{nextLevel}}" style="padding: 14px 22px; border-radius: 999px; border: 0; background: #9B7BD6; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 19px; color: #FFFFFF; box-shadow: 0 5px 0 #6E4BB0">{{nextTxt}}</button></sc-if>
+<button onClick="{{toMap}}" style="padding: 14px 22px; border-radius: 999px; border: 0; background: #6EC1F2; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 19px; color: #0F2A47; box-shadow: 0 5px 0 #4E9FD0">All levels</button>
+</div>
+</div>
+</sc-if>
+<div style="position: fixed; right: 14px; top: 12px; width: 84px; height: 110px; z-index: 40; pointer-events: none"><dc-import name="PlaytimeSun"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  /*LAI_I18N*/ L() { try { return window.localStorage.getItem('lai_lang') === 'uk' ? 'uk' : 'en'; } catch (e) { return 'en'; } }
+  VOUK() { return ["./assets/82cad9741c61ed2f99fa68c5fece9bcf.mp4",{"w_intro":[0,16.299],"w1_intro":[16.599,13.671],"w1_ask":[30.57,6.34],"w1_q1":[37.21,3.939],"w1_q2":[41.449,3.432],"w1_q3":[45.181,3.713],"w1_q4":[49.194,2.337],"w1_q5":[51.831,3.009],"w1_q6":[55.14,2.954],"w1_a1":[58.394,6.368],"w1_a2":[65.062,7.188],"w1_a3":[72.55,5.78],"w1_a4":[78.63,6.359],"w1_a5":[85.289,4.665],"w1_a6":[90.254,6.556],"w1_wplan":[97.11,4.942],"w1_wstash":[102.352,5.789],"w1_win":[108.441,4.553],"w2_intro":[113.294,13.271],"w2_s1":[126.865,4.917],"w2_s2":[132.082,4.082],"w2_s3":[136.464,4.029],"w2_s4":[140.793,3.849],"w2_s5":[144.942,4.17],"w2_shine":[149.412,2.65],"w2_r1":[152.362,3.472],"w2_r2":[156.134,4.56],"w2_r3":[160.994,5.619],"w2_r4":[166.913,4.669],"w2_r5":[171.882,4.134],"w2_win":[176.316,5.705],"w3_intro":[182.321,12.876],"w3_wi1":[195.497,2.351],"w3_wi2":[198.148,2.465],"w3_wi3":[200.913,2.052],"w3_wi4":[203.265,3.113],"w3_wi5":[206.678,3.182],"w3_breath":[210.16,6.626],"w3_senses":[217.086,6.103],"w3_think":[223.489,7.981],"w3_step1":[231.77,3.543],"w3_step2":[235.613,4.466],"w3_step3":[240.378,4.966],"w3_back":[245.644,6.499],"w3_win":[252.443,5.908],"lw_hello":[258.651,6.698],"lw_plan":[265.649,5.106],"lw_stash":[271.055,6.699],"lw_check":[278.054,5.012],"lw_likely":[283.366,6.575],"lw_senses":[290.241,5.197],"lw_brave":[295.738,5.226],"lw_back":[301.264,5.249],"lw_good":[306.813,2.292]}]; }
+  i18nInit() {
+    if (!this.i18nL) { this.i18nL = (e) => { if (!e || e.key === 'lai_lang') this.i18nApply(); }; try { window.addEventListener('storage', this.i18nL); } catch (e) {} }
+    if (this.L() === 'uk') this.i18nStart();
+  }
+  i18nApply() {
+    try { if (this.voStop) this.voStop(); } catch (e) {} this.voP = null;
+    if (this.L() === 'uk') this.i18nStart(); else this.i18nStop();
+    try { this.setState({}); } catch (e) { try { this.forceUpdate(); } catch (e2) {} }
+  }
+  i18nStart() {
+    if (this.i18nOn) return; this.i18nOn = true; this.i18nOrig = new Map();
+    try { document.documentElement.lang = 'uk'; if (!this.i18nSt) { const st = document.createElement('style'); st.textContent = '[style*="Fredoka"]{font-family:Fredoka,Nunito,system-ui,sans-serif!important}'; this.i18nSt = st; } document.head.appendChild(this.i18nSt); } catch (e) {}
+    const go = (D) => {
+      if (this.dead || !this.i18nOn) return; this.i18nD = D;
+      this.i18nWalk(document.body);
+      try { if (this.i18nMO) this.i18nMO.disconnect(); this.i18nMO = new MutationObserver((ms) => { if (!this.i18nOn) return; ms.forEach((m) => { if (m.type === 'characterData') this.i18nNode(m.target); else if (m.type === 'attributes') this.i18nAttr(m.target); else m.addedNodes.forEach((n) => this.i18nWalk(n)); }); }); this.i18nMO.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['aria-label', 'placeholder', 'alt', 'title', 'src'] }); } catch (e) {}
+    };
+    if (this.i18nD) { go(this.i18nD); return; }
+    fetch('./assets/546670153a06698ca37956119e5e25ad.json').then((r) => r.json()).then((D) => { D.rx = D.r.map((p) => [new RegExp(p[0]), p[1]]); go(D); }).catch(() => {});
+  }
+  i18nStop() {
+    if (!this.i18nOn) return; this.i18nOn = false;
+    try { if (this.i18nMO) this.i18nMO.disconnect(); } catch (e) {} this.i18nMO = null;
+    try { (this.i18nOrig || new Map()).forEach((v, n) => { try { if (n.nodeType === 3) { if (n.nodeValue === v.uk) n.nodeValue = v.en; } else Object.keys(v).forEach((a) => { if (n.getAttribute(a) === v[a].uk) n.setAttribute(a, v[a].en); }); } catch (e) {} }); } catch (e) {}
+    this.i18nOrig = new Map();
+    try { document.documentElement.lang = 'en'; if (this.i18nSt && this.i18nSt.parentNode) this.i18nSt.parentNode.removeChild(this.i18nSt); } catch (e) {}
+  }
+  i18nTx(s) {
+    const D = this.i18nD; if (!D || typeof s !== 'string') return null; const t = s.trim(); if (!t || !/[A-Za-z]/.test(t)) return null;
+    if (Object.prototype.hasOwnProperty.call(D.x, t)) return s.replace(t, D.x[t]);
+    for (const [re, tpl] of D.rx) { const m = t.match(re); if (m) { const out = tpl.replace(/\{(\d)\}/g, (_, i) => { const v = this.i18nTx(m[i] || ''); return v ? v.trim() : (m[i] || ''); }).replace(/\$(\d)/g, (_, i) => m[i] || ''); return s.replace(t, out); } }
+    let out = t, hit = false; for (const [en, uk] of D.f) { if (out.indexOf(en) >= 0) { out = out.split(en).join(uk); hit = true; } }
+    return hit ? s.replace(t, out) : null;
+  }
+  i18nNode(n) { if (!this.i18nOn || !n || n.nodeType !== 3) return; const p = n.parentNode; if (p && /^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)) return; const o = n.nodeValue; const v = this.i18nTx(o); if (v !== null && v !== o) { this.i18nOrig.set(n, { en: o, uk: v }); n.nodeValue = v; } }
+  i18nAttr(el) { if (!this.i18nOn || !el || el.nodeType !== 1) return; ['aria-label', 'placeholder', 'alt', 'title'].forEach((a) => { const o = el.getAttribute && el.getAttribute(a); if (o) { const v = this.i18nTx(o); if (v !== null && v !== o) { const r = this.i18nOrig.get(el) || {}; r[a] = { en: o, uk: v }; this.i18nOrig.set(el, r); el.setAttribute(a, v); } } }); if (el.nodeName === 'IMG' && this.i18nD && this.i18nD.img) { const o = el.getAttribute('src'); const m = o && o.match(/[0-9a-f]{32}/); if (m && this.i18nD.img[m[0]]) { const v = o.replace(m[0], this.i18nD.img[m[0]]); const r = this.i18nOrig.get(el) || {}; r.src = { en: o, uk: v }; this.i18nOrig.set(el, r); el.setAttribute('src', v); } } }
+  i18nWalk(root) {
+    if (!root) return; if (root.nodeType === 3) { this.i18nNode(root); return; } if (root.nodeType !== 1) return;
+    this.i18nAttr(root); const w = document.createTreeWalker(root, 5); let n = w.nextNode(); while (n) { if (n.nodeType === 3) this.i18nNode(n); else this.i18nAttr(n); n = w.nextNode(); }
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  constructor(props) {
+    super(props);
+    let best = {};
+    try { best = JSON.parse(window.localStorage.getItem('lai_worry') || '{}') || {}; } catch (e) { best = {}; }
+    ['little', 'big'].forEach((m) => { if (!best[m] || typeof best[m] !== 'object') best[m] = {}; });
+    this.state = { screen: 'map', n: 0, best, bubble: '', voKey: '', mode: 'little', res: null };
+    this.timers = [];
+  }
+  T() { return {"w_intro": "Oh! Hi! I'm Worry Murray. My job is to think ahead and keep you safe. What if? What if? What if! But sometimes my what-ifs get all tangled up, and way too big. Can you help me?", "w1_intro": "Level one: Worry Stash! Some worries, we can fix with a plan. Some worries, we can't control. So we stash them for worry time, and let them go.", "w1_ask": "Can we do something about this one? Make a plan, or stash it?", "w1_q1": "What if I forget my words at the school show?", "w1_q2": "What if it rains on my birthday?", "w1_q3": "What if nobody plays with me at recess?", "w1_q4": "What if the airplane is bumpy?", "w1_q5": "What if I lose my lunchbox?", "w1_q6": "What if my friend moves away one day?", "w1_a1": "Plan! We can practice our words at home. And it's okay to peek at our card.", "w1_a2": "We can't control the rain. Stash it, and let it go. The party will still be fun inside!", "w1_a3": "Plan! We can ask someone, do you want to play? Or tell our teacher.", "w1_a4": "The pilot knows how to fly through bumps. Stash it, and enjoy the clouds!", "w1_a5": "Plan! Put our name on the lunchbox, and check our bag before we leave.", "w1_a6": "That's not happening now. Stash it for worry time, and enjoy our friend today!", "w1_wplan": "Hmm, wait. We can do something about this one!", "w1_wstash": "Hmm, wait. We can't control this one. Planning won't fix it.", "w1_win": "Ahh! My pockets feel so much lighter!", "w2_intro": "Level two: Worry Flashlight! When I worry, I make things look bigger and scarier than they really are. Shine the flashlight, and let's see what's really there!", "w2_s1": "There's a big scary shape in my room! What if it's a monster?", "w2_s2": "A dog is barking! What if it gets me?", "w2_s3": "Thunder! What if the storm knocks our house down?", "w2_s4": "A new school! What if everyone is mean?", "w2_s5": "Something is tapping on my window! What if it's a monster?", "w2_shine": "Drag the flashlight all over it!", "w2_r1": "It's just my laundry pile!", "w2_r2": "Oh! The dog is behind a fence. And it's wagging its tail!", "w2_r3": "Our house is strong and cozy. Thunder is just a loud noise.", "w2_r4": "Oh! The kids are waving. They want to play too!", "w2_r5": "It's just a tree branch, tapping in the wind.", "w2_win": "Checking what's really there made my balloon so small!", "w3_intro": "Level three: Brave Steps! Today we're going to swim class. I really, really want to run away. But every brave step makes me smaller!", "w3_wi1": "What if the water is cold?", "w3_wi2": "What if I don't know anyone?", "w3_wi3": "What if I sink?", "w3_wi4": "What if I need my grown-up?", "w3_wi5": "What if everyone watches me?", "w3_breath": "Let's take a slow, brave breath together. Hold the button, and breathe out.", "w3_senses": "Let's notice right now. Tap three sparkly things you can see!", "w3_think": "Which brave thought helps? I can do hard things? Or, I can't, let's go home?", "w3_step1": "One brave step! I feel smaller already.", "w3_step2": "Another brave step! Look how small I'm getting!", "w3_step3": "Brave step! The what-ifs are getting quieter.", "w3_back": "Oh no! Running away made me bigger! Let's try again.", "w3_win": "We made it to swim class! One small brave step at a time made me tiny!", "lw_hello": "And I'm Captain Logic. Worry and I make a fine team, when we think things through.", "lw_plan": "If you can do something about a worry, make a small plan.", "lw_stash": "If you can't control it, save it for worry time with a grown-up, and get back to playing.", "lw_check": "Worry puffs things up. Let's check what's really there.", "lw_likely": "Ask yourself: what is most likely to happen? Usually, it's okay.", "lw_senses": "Your senses bring you back to right now, where you are safe.", "lw_brave": "Small brave steps teach your brain: I can handle this.", "lw_back": "Running away feels better for a moment. But it makes Worry grow.", "lw_good": "Splendid thinking!"}; }
+  componentDidMount() { this.i18nInit(); const T = this.T(); this.voIntro('w_intro', T.w_intro); this.setState({ bubble: T.w_intro, voKey: 'w_intro' }); }
+  componentWillUnmount() { this.dead = true; if (this.loop) clearInterval(this.loop); this.timers.forEach((t) => clearTimeout(t)); this.voStop(); try { this.ac && this.ac.close(); } catch (e) {} }
+  later(fn, ms) { const t = setTimeout(() => { if (!this.dead) fn(); }, ms); this.timers.push(t); return t; }
+  B(id) { return 'assets/' + id; }
+  voInit() {
+    try {
+      const A = window.AudioContext || window.webkitAudioContext; if (!A) return;
+      this.ac = this.ac || new A();
+      if (!this.voP) this.voP = fetch(this.L() === 'uk' && this.VOUK() ? this.VOUK()[0] : './assets/82ef764afd07a065249bac7612ca97db.mp4').then((r) => r.arrayBuffer()).then((b) => new Promise((res, rej) => this.ac.decodeAudioData(b, res, rej))).catch(() => null);
+    } catch (e) { this.voP = null; }
+  }
+  vo(key, text, then) {
+    const M = (this.L() === 'uk' && this.VOUK()) ? this.VOUK()[1] : {"w_intro":[0,14.277],"w1_intro":[14.577,10.927],"w1_ask":[25.804,4.843],"w1_q1":[30.947,3.722],"w1_q2":[34.969,2.939],"w1_q3":[38.208,3.404],"w1_q4":[41.912,2.738],"w1_q5":[44.95,2.845],"w1_q6":[48.095,3.198],"w1_a1":[51.593,5.578],"w1_a2":[57.471,6.126],"w1_a3":[63.897,5.06],"w1_a4":[69.257,4.962],"w1_a5":[74.519,4.826],"w1_a6":[79.645,5.136],"w1_wplan":[85.081,4.342],"w1_wstash":[89.723,5.296],"w1_win":[95.319,3.796],"w2_intro":[99.415,10.31],"w2_s1":[110.025,4.373],"w2_s2":[114.698,3.068],"w2_s3":[118.066,3.585],"w2_s4":[121.951,3.635],"w2_s5":[125.886,4.181],"w2_shine":[130.367,2.702],"w2_r1":[133.369,3.048],"w2_r2":[136.717,4.441],"w2_r3":[141.458,4.685],"w2_r4":[146.443,3.509],"w2_r5":[150.252,3.959],"w2_win":[154.511,3.751],"w3_intro":[158.562,10.726],"w3_wi1":[169.588,2.501],"w3_wi2":[172.389,2.274],"w3_wi3":[174.963,2.105],"w3_wi4":[177.368,2.27],"w3_wi5":[179.938,2.549],"w3_breath":[182.787,5.94],"w3_senses":[189.027,4.493],"w3_think":[193.82,6.057],"w3_step1":[200.177,3.607],"w3_step2":[204.084,3.363],"w3_step3":[207.747,3.414],"w3_back":[211.461,4.303],"w3_win":[216.064,4.875],"lw_hello":[221.239,6.384],"lw_plan":[227.923,5.07],"lw_stash":[233.293,6.467],"lw_check":[240.06,5.051],"lw_likely":[245.411,6.581],"lw_senses":[252.292,5.103],"lw_brave":[257.695,5.423],"lw_back":[263.418,5.645],"lw_good":[269.363,2.366]}, m = M[key];
+    this.voStop();
+    const tok = this.voTok = (this.voTok || 0) + 1;
+    const fallback = () => { try { const s = window.speechSynthesis; if (s && text) { s.cancel(); const u = new SpeechSynthesisUtterance(text); u.rate = 0.95; u.pitch = 1.2; if (then) u.onend = () => { if (tok === this.voTok) then(); }; s.speak(u); } else if (then) then(); } catch (e) {} };
+    try {
+      this.voInit();
+      if (!this.ac || !this.voP || !m) { fallback(); return; }
+      if (this.ac.state === 'suspended') { try { this.ac.resume(); } catch (e) {} }
+      this.voP.then((buf) => {
+        if (tok !== this.voTok) return;
+        if (!buf) { fallback(); return; }
+        const s = this.ac.createBufferSource(); s.buffer = buf; s.connect(this.ac.destination);
+        s.onended = () => { if (tok === this.voTok && then) then(); };
+        s.start(0, m[0], m[1]); this.voSrc = s;
+      });
+    } catch (e) { fallback(); }
+  }
+  voStop() { try { if (this.voSrc) { this.voSrc.onended = null; this.voSrc.stop(); } } catch (e) {} this.voSrc = null; try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {} }
+  voIntro(key, text) {
+    this.voInit();
+    try { if (this.voP) this.voP.then((buf) => { if (buf && this.ac && this.ac.state === 'running' && !this.voTok) this.vo(key, text); }); } catch (e) {}
+  }
+
+  say(key, then) { const text = this.T()[key] || ''; this.voBusy = this.now() + 0.6 + text.split(' ').length * 0.34; this.setState({ bubble: text, voKey: key }); this.vo(key, text, then); }
+  seq(keys, done) { const go = (i) => { if (i >= keys.length) { if (done) done(); return; } this.say(keys[i], () => go(i + 1)); }; go(0); }
+  step(keys, done, maxMs) { const tok = this.stepTok = (this.stepTok || 0) + 1; let fired = false; const fin = () => { if (fired || tok !== this.stepTok) return; fired = true; if (done) done(); }; this.seq(keys, fin); this.later(fin, maxMs || 20000); }
+  quiet() { return !this.voBusy || this.now() > this.voBusy; }
+  now() { return (typeof performance !== 'undefined' ? performance.now() : Date.now()) / 1000; }
+  audio() { try { const A = window.AudioContext || window.webkitAudioContext; if (!A) return null; this.ac = this.ac || new A(); if (this.ac.state === 'suspended') this.ac.resume(); return this.ac; } catch (e) { return null; } }
+  blip(kind) {
+    const ac = this.audio(); if (!ac) return; const t = ac.currentTime;
+    const tone = (f, s, d, type, vol, f2) => { const o = ac.createOscillator(), gn = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f, t + s); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + s + d); gn.gain.setValueAtTime(0.0001, t + s); gn.gain.exponentialRampToValueAtTime(vol, t + s + 0.02); gn.gain.exponentialRampToValueAtTime(0.0001, t + s + d); o.connect(gn); gn.connect(ac.destination); o.start(t + s); o.stop(t + s + d + 0.02); };
+    if (kind === 'ding') tone(880, 0, 0.25, 'sine', 0.06, 1320);
+    if (kind === 'nope') tone(300, 0, 0.2, 'triangle', 0.05, 220);
+    if (kind === 'whoosh') tone(500, 0, 0.35, 'sine', 0.04, 1200);
+    if (kind === 'pop') { tone(620, 0, 0.08, 'square', 0.06, 200); tone(900, 0.05, 0.2, 'sine', 0.05, 1600); }
+    if (kind === 'hop') tone(420, 0, 0.18, 'sine', 0.06, 760);
+    if (kind === 'grow') tone(200, 0, 0.45, 'triangle', 0.05, 110);
+    if (kind === 'win') [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.1, 0.25, 'triangle', 0.08));
+  }
+  FACTS() { return [
+    { t: 'Worry is your brain\'s "what if" machine. It thinks ahead to keep you safe.', lv: 1 },
+    { t: 'Some worries you can fix with a plan. Others you can stash for worry time, and let go.', lv: 1 },
+    { t: 'Worry makes things look bigger and scarier than they really are. Checking what\'s really there shrinks it.', lv: 2 },
+    { t: 'Slow breaths and your senses bring you back to right now, where you are safe.', lv: 3 },
+    { t: 'Small brave steps make Worry smaller. Running away makes it grow.', lv: 3 } ]; }
+  done(lv) { const b = this.state.best || {}; return !!((b.little && b.little[lv]) || (b.big && b.big[lv])); }
+  saveBest(lv, stars) { const S = this.state, best = JSON.parse(JSON.stringify(S.best || {})); const m = S.mode; best[m] = best[m] || {}; const wasDone = this.done(lv); best[m][lv] = Math.max(best[m][lv] || 0, stars); try { window.localStorage.setItem('lai_worry', JSON.stringify(best)); } catch (e) {} return { best, isNew: !wasDone }; }
+  stopAll() { if (this.loop) clearInterval(this.loop); this.loop = null; this.stepTok = (this.stepTok || 0) + 1; this.g1 = null; this.g2 = null; this.g3 = null; this.voStop(); }
+  runLoop(fn) { if (this.loop) clearInterval(this.loop); this.loop = setInterval(() => { if (this.dead) return; if (fn) fn(); this.setState({ n: this.state.n + 1 }); }, 40); }
+  // ---------- Level 1: Worry Stash ----------
+  W1() { return [
+    { q: 'w1_q1', a: 'w1_a1', t: 'What if I forget my words at the school show?', plan: true },
+    { q: 'w1_q2', a: 'w1_a2', t: 'What if it rains on my birthday?', plan: false },
+    { q: 'w1_q3', a: 'w1_a3', t: 'What if nobody plays with me at recess?', plan: true },
+    { q: 'w1_q4', a: 'w1_a4', t: 'What if the airplane is bumpy?', plan: false },
+    { q: 'w1_q5', a: 'w1_a5', t: 'What if I lose my lunchbox?', plan: true },
+    { q: 'w1_q6', a: 'w1_a6', t: 'What if my friend moves away one day?', plan: false } ]; }
+  startL1(mode) {
+    this.stopAll(); const L = mode === 'little', all = this.W1();
+    this.g1 = { mode, L, rounds: (L ? [0, 1, 2, 3] : [0, 1, 2, 3, 4, 5]).map((i) => all[i]), ri: -1, phase: 'intro', plans: 0, stashes: 0, wrong: 0, flyT: -9, flyTo: '', ok: null, said: {} };
+    this.audio(); this.setState({ screen: 'l1', mode, res: null }); this.runLoop();
+    this.step(['w1_intro'], () => this.next1(), 16000);
+  }
+  next1() {
+    const g = this.g1; if (!g || this.dead) return; g.ri++; g.ok = null; g.flyTo = '';
+    if (g.ri >= g.rounds.length) { this.finish1(); return; }
+    const r = g.rounds[g.ri]; g.phase = 'ask'; g.askT = this.now(); this.blip('whoosh');
+    const keys = [r.q]; if (g.ri < 2) keys.push('w1_ask');
+    this.seq(keys);
+  }
+  pick1(plan) {
+    const g = this.g1; if (!g || g.phase !== 'ask') return; const r = g.rounds[g.ri], ok = plan === r.plan;
+    g.ok = ok; g.phase = 'fly'; g.flyT = this.now(); g.flyTo = r.plan ? 'plan' : 'stash';
+    if (ok) this.blip('ding'); else { this.blip('nope'); g.wrong++; }
+    const keys = []; if (!ok) keys.push(r.plan ? 'w1_wplan' : 'w1_wstash'); keys.push(r.a);
+    if (r.plan && !g.said.lplan) { g.said.lplan = 1; keys.push('lw_plan'); } else if (!r.plan && !g.said.lstash) { g.said.lstash = 1; keys.push('lw_stash'); }
+    this.later(() => { if (g === this.g1) { if (r.plan) g.plans++; else g.stashes++; this.blip('pop'); } }, 650);
+    this.step(keys, () => { if (g === this.g1) this.next1(); }, 22000);
+  }
+  finish1() {
+    const g = this.g1; const stars = g.wrong === 0 ? 3 : g.wrong <= (g.L ? 1 : 2) ? 2 : 1; const sv = this.saveBest(1, stars);
+    if (this.loop) clearInterval(this.loop); this.loop = null;
+    this.setState({ screen: 'end', best: sv.best, res: { level: 1, stars, isNew: sv.isNew, right: g.rounds.length - g.wrong, n: g.rounds.length } });
+    this.blip('win'); this.say('w1_win');
+  }
+  // ---------- Level 2: Worry Flashlight ----------
+  W2() { return [
+    { s: 'w2_s1', r: 'w2_r1', real: '43dfb7e3fc9a6cc9a948b5176a23c379', dark: '570501a1c08583d6a038060af9551a4b', txt: "It's just a laundry pile!" },
+    { s: 'w2_s2', r: 'w2_r2', real: '40067a4da1669116b84876909c62a745', dark: 'd773c02d3790c15843a976ba205719ee', txt: 'A friendly dog behind a fence.' },
+    { s: 'w2_s3', r: 'w2_r3', real: '7602de5209e693962911440afa7ad440', dark: 'cfb3e5b363fd833681a993e1f93edcae', txt: 'A strong, cozy house. Thunder is just noise.' },
+    { s: 'w2_s4', r: 'w2_r4', real: '18ee70767e614181864fcd37204059eb', dark: '841485f1e90c18fbb29db350cb74a8ba', txt: 'Kids waving hello!' },
+    { s: 'w2_s5', r: 'w2_r5', real: 'a379766a24edcb7cfd2b603e922c2337', dark: 'e6733218fe41f442005769c96eeb0b13', txt: 'Just a branch tapping in the wind.' } ]; }
+  startL2(mode) {
+    this.stopAll(); const L = mode === 'little', all = this.W2();
+    this.g2 = { mode, L, rounds: (L ? [0, 1, 4] : [0, 1, 2, 3, 4]).map((i) => all[i]), ri: -1, phase: 'intro', cells: [], fx: 50, fy: 50, lit: false, rad: L ? 19 : 13, need: L ? 0.66 : 0.8, popT: -9, t0: 0, times: [], said: {} };
+    this.audio(); this.setState({ screen: 'l2', mode, res: null }); this.runLoop();
+    this.step(['w2_intro'], () => this.next2(), 16000);
+  }
+  next2() {
+    const g = this.g2; if (!g || this.dead) return; g.ri++;
+    if (g.ri >= g.rounds.length) { this.finish2(); return; }
+    const r = g.rounds[g.ri]; g.cells = new Array(64).fill(0); g.phase = 'shine'; g.lit = false; g.t0 = this.now();
+    const keys = [r.s]; if (g.ri === 0) keys.push('lw_check', 'w2_shine'); this.seq(keys);
+  }
+  shine(ev) {
+    const g = this.g2; if (!g || g.phase !== 'shine') return;
+    let rc; try { rc = ev.currentTarget.getBoundingClientRect(); } catch (e) { return; }
+    const x = (ev.clientX - rc.left) / rc.width * 100, y = (ev.clientY - rc.top) / rc.height * 100; if (!(x >= -5 && x <= 105 && y >= -5 && y <= 105)) return;
+    g.fx = x; g.fy = y; g.lit = true; this.audio();
+    let changed = 0; for (let i = 0; i < 64; i++) { if (g.cells[i]) continue; const cx = (i % 8 + 0.5) * 12.5, cy = (Math.floor(i / 8) + 0.5) * 12.5; if (Math.hypot(cx - x, cy - y) < g.rad) { g.cells[i] = 1; changed++; } }
+    if (changed && Math.random() < 0.3) this.blip('ding');
+    const frac = g.cells.reduce((a, b) => a + b, 0) / 64;
+    if (frac >= g.need) { g.phase = 'pop'; g.popT = this.now(); g.cells = g.cells.map(() => 1); g.times.push(this.now() - g.t0); this.blip('pop'); const r = g.rounds[g.ri];
+      const keys = [r.r]; if (g.ri === 1 && !g.said.likely) { g.said.likely = 1; keys.push('lw_likely'); }
+      this.step(keys, () => { if (g === this.g2) this.later(() => this.next2(), 400); }, 14000); }
+  }
+  finish2() {
+    const g = this.g2; const avg = g.times.reduce((a, b) => a + b, 0) / Math.max(1, g.times.length), par = g.L ? 14 : 12;
+    const stars = avg <= par ? 3 : avg <= par * 2 ? 2 : 1; const sv = this.saveBest(2, stars);
+    if (this.loop) clearInterval(this.loop); this.loop = null;
+    this.setState({ screen: 'end', best: sv.best, res: { level: 2, stars, isNew: sv.isNew, n: g.rounds.length, avg } });
+    this.blip('win'); this.say('w2_win');
+  }
+  // ---------- Level 3: Brave Steps ----------
+  startL3(mode) {
+    this.stopAll(); const L = mode === 'little', N = L ? 4 : 5;
+    this.g3 = { mode, L, N, pos: 0, vis: 0, phase: 'intro', tools: L ? ['breath', 'senses', 'think', 'breath'] : ['breath', 'senses', 'think', 'senses', 'breath'], backs: 0, size: 1, hold: false, ex: 0, sparks: [], seen: [], hopT: -9, said: {}, wi: '' };
+    this.audio(); this.setState({ screen: 'l3', mode, res: null }); this.runLoop(() => this.tick3());
+    this.step(['w3_intro'], () => this.station(), 14000);
+  }
+  stonePos(i, N) { const x = 10 + i * (62 / N); return { x, y: 87 - 0.63 * (x - 6) }; }
+  SPOTS() { return [{ x: 26, y: 13, t: 'I see a fluffy cloud!' }, { x: 47, y: 30, t: 'I see a round tree!' }, { x: 58, y: 72, t: 'I see green grass!' }, { x: 87, y: 12, t: 'I see a little cloud!' }, { x: 84, y: 34, t: 'I see the swim house!' }, { x: 62, y: 14, t: 'I see the blue sky!' }]; }
+  station() {
+    const g = this.g3; if (!g || this.dead) return;
+    if (g.pos >= g.N) { this.finish3(); return; }
+    const k = Math.min(5, g.pos + 1); g.wi = 'w3_wi' + k; g.phase = 'wi'; g.ex = 0; g.hold = false; g.sparks = []; g.seen = [];
+    const tool = g.tools[g.pos], keys = [g.wi];
+    if (tool === 'breath') keys.push('w3_breath'); if (tool === 'senses') keys.push('w3_senses'); if (tool === 'think') keys.push('w3_think');
+    this.step(keys, () => { if (g !== this.g3) return; this.openTool(tool); }, 16000);
+    if (tool === 'senses') this.later(() => { if (g === this.g3 && g.phase === 'wi') this.openTool('senses'); }, 2200);
+  }
+  openTool(tool) {
+    const g = this.g3; if (g.phase !== 'wi') return; g.phase = tool;
+    g.flip = Math.random() < 0.5;
+    if (tool === 'senses') { const sp = this.SPOTS().sort(() => Math.random() - 0.5).slice(0, 3); g.sparks = sp.map((s) => Object.assign({ on: true }, s)); }
+  }
+  toolDone() {
+    const g = this.g3; g.phase = 'hop'; g.hopT = this.now(); g.from = g.pos; g.pos++; g.size = Math.max(0.42, g.size - (g.L ? 0.15 : 0.12)); this.blip('hop');
+    const k = 'w3_step' + (((g.pos - 1) % 3) + 1), keys = [k]; if (g.pos === 2 && !g.said.brave) { g.said.brave = 1; keys.push('lw_brave'); }
+    if (g.tools[g.pos - 1] === 'senses' && !g.said.senses) { g.said.senses = 1; keys.unshift('lw_senses'); }
+    this.step(keys, () => { if (g === this.g3) this.station(); }, 16000);
+  }
+  turnBack() {
+    const g = this.g3; if (!g || ['hop', 'back', 'goal', 'intro'].indexOf(g.phase) >= 0) return;
+    g.backs++; g.phase = 'back'; g.hopT = this.now(); g.from = g.pos; g.pos = Math.max(0, g.pos - 1); g.size = Math.min(1.5, g.size + 0.25); this.blip('grow');
+    const keys = ['w3_back']; if (!g.said.back) { g.said.back = 1; keys.push('lw_back'); }
+    this.step(keys, () => { if (g === this.g3) this.station(); }, 16000);
+  }
+  tapSpark(i) { const g = this.g3; if (!g || g.phase !== 'senses' || !g.sparks[i] || !g.sparks[i].on) return; const s = g.sparks[i]; s.on = false; g.seen.push({ x: s.x, y: s.y, t: s.t }); this.blip('ding'); if (g.sparks.every((q) => !q.on)) this.later(() => { if (g === this.g3 && g.phase === 'senses') this.toolDone(); }, 600); }
+  think(good) { const g = this.g3; if (!g || g.phase !== 'think') return; if (good) { this.blip('ding'); this.toolDone(); } else this.turnBack(); }
+  hold(on) {
+    const g = this.g3; if (!g) return;
+    if (on) { this.audio(); if (g.phase === 'breath') g.hold = true; return; }
+    if (g.hold) { g.hold = false; if (g.phase === 'breath' && g.ex < 1) g.ex = Math.max(0, g.ex - 0.5); }
+  }
+  tick3() {
+    const g = this.g3; if (!g) return; const t = this.now(), dt = Math.min(0.1, t - (g.last || t)); g.last = t;
+    if (g.phase === 'breath' && g.hold) { g.ex = Math.min(1, g.ex + dt / (g.L ? 2.6 : 3.2)); if (g.ex >= 1) { g.hold = false; this.blip('ding'); this.toolDone(); } }
+    if ((g.phase === 'hop' || g.phase === 'back')) { const a = Math.min(1, (t - g.hopT) / 0.55); g.vis = g.from + (g.pos - g.from) * a; } else g.vis = g.pos;
+  }
+  finish3() {
+    const g = this.g3; g.phase = 'goal'; this.blip('win');
+    this.step(['w3_win'], () => { if (g !== this.g3) return; const stars = g.backs <= 1 ? 3 : g.backs <= 3 ? 2 : 1; const sv = this.saveBest(3, stars); if (this.loop) clearInterval(this.loop); this.loop = null; this.setState({ screen: 'end', best: sv.best, res: { level: 3, stars, isNew: sv.isNew, backs: g.backs, n: g.N, size: g.size } }); this.say('lw_good'); }, 12000);
+  }
+  renderVals() {
+    const S = this.state, now = this.now(), set = (o) => this.setState(o), scr = S.screen, T = this.T();
+    const g1 = scr === 'l1' ? this.g1 : null, g2 = scr === 'l2' ? this.g2 : null, g3 = scr === 'l3' ? this.g3 : null;
+    const best = S.best || {}, mb = best[S.mode] || {}, res = S.res || { level: 1, stars: 0 };
+    const F = this.FACTS(), doneN = F.filter((f) => this.done(f.lv)).length;
+    const factRows = F.map((f) => { const d = this.done(f.lv), nw = scr === 'end' && res.level === f.lv; return { t: d ? f.t : 'Locked: play Level ' + f.lv + ' to unlock this fact.', op: d ? 1 : 0.55, dot: d ? (nw ? '#FFB020' : '#9B7BD6') : '#C9C2D6', mark: d ? '✓' : '?', isNew: !!(nw && res.isNew) }; });
+    const stars = (n) => [0, 1, 2].map((i) => ({ op: i < n ? 1 : 0.35, f: i < n ? 'none' : 'grayscale(1)' }));
+    const LV = [
+      { n: 1, name: 'Worry Stash', desc: 'What-ifs pop out of Murray\'s pockets! Sort each one: make a plan, or stash it for worry time.', col: '#9B7BD6', soft: '#F6F1FD', bg: 'b08574d09923d3d29ec5f5de006b5a66', img: 'cacd956c4a4d739e61a9f1260500415e', r: '0', go: () => this.startL1(S.mode) },
+      { n: 2, name: 'Worry Flashlight', desc: 'Worry makes things look big and scary. Shine the flashlight to see what is really there.', col: '#4E7FC4', soft: '#EEF4FC', bg: '570501a1c08583d6a038060af9551a4b', img: '43dfb7e3fc9a6cc9a948b5176a23c379', r: '18px', go: () => this.startL2(S.mode) },
+      { n: 3, name: 'Brave Steps', desc: 'Walk to swim class one stone at a time. Breathe, notice, think brave, and watch Worry shrink!', col: '#3E9A55', soft: '#EEF8EF', bg: '882aae11564eca9287ec733e219884e7', img: 'ab8f4553d619158e16df47d11c660d8d', r: '0', go: () => this.startL3(S.mode) } ];
+    const isL = /^lw_/.test(S.voKey || '');
+    const o = {
+      isMap: scr === 'map', isEnd: scr === 'end', isL1: !!g1, isL2: !!g2, isL3: !!g3, isGame: !!(g1 || g2 || g3),
+      bgImg: this.B(g2 ? '570501a1c08583d6a038060af9551a4b' : g3 ? '882aae11564eca9287ec733e219884e7' : 'b08574d09923d3d29ec5f5de006b5a66'), bgFilter: g2 ? 'blur(14px) brightness(.55)' : 'none',
+      levels: LV.map((l) => ({ n: String(l.n), name: l.name, desc: l.desc, col: l.col, soft: l.soft, bg: this.B(l.bg), img: this.B(l.img), imgR: l.r, stars: stars(mb[l.n] || 0), starsAria: (mb[l.n] || 0) + ' of 3 stars', play: l.go })),
+      factRows, factCount: doneN + ' of 5 collected',
+      setLittle: () => set({ mode: 'little' }), setBig: () => set({ mode: 'big' }), littleOn: S.mode === 'little' ? 'true' : 'false', bigOn: S.mode === 'big' ? 'true' : 'false',
+      littleBg: S.mode === 'little' ? '#FFD24A' : 'transparent', littleInk: S.mode === 'little' ? '#5A4300' : '#6A6F80', bigBg: S.mode === 'big' ? '#9B7BD6' : 'transparent', bigInk: S.mode === 'big' ? '#FFFFFF' : '#6A6F80',
+      toMap: () => { this.stopAll(); set({ screen: 'map', bubble: T.lw_hello, voKey: 'lw_hello' }); },
+      showBubble: scr !== 'end' && scr !== 'map', bubbleTop: g2 || g3 ? '66px' : 'auto', bubbleBottom: g2 || g3 ? 'auto' : (g1 ? 'calc(5% + clamp(190px, 30vmin, 270px))' : '14px'),
+      bubble: S.bubble, bubbleImg: this.B(isL ? 'f9cf7d11fe24772490e40f95d7c5774e' : 'cacd956c4a4d739e61a9f1260500415e'), bubbleWho: isL ? 'Captain Logic' : 'Worry Murray', bubbleBd: isL ? '#9FC2E8' : '#C9B3EE',
+      sayAgain: () => { if (S.voKey) this.vo(S.voKey, S.bubble); },
+      starRow: stars(res.stars), starsAria: res.stars + ' of 3 stars',
+      again: () => { const l = res.level; if (l === 2) this.startL2(S.mode); else if (l === 3) this.startL3(S.mode); else this.startL1(S.mode); },
+      hasNext: res.level < 3, nextTxt: res.level === 1 ? 'Next: Worry Flashlight' : 'Next: Brave Steps', nextLevel: () => { if (res.level === 1) this.startL2(S.mode); else this.startL3(S.mode); },
+      endTitle: res.level === 2 ? 'Worries checked!' : res.level === 3 ? 'So brave!' : 'Pockets lighter!', endMurH: res.level === 3 ? '60px' : '96px',
+      scoreTxt: res.level === 2 ? 'You shone the light on ' + res.n + ' big worries and found what was really there.' : res.level === 3 ? 'You took ' + res.n + ' brave steps. Turned back: ' + (res.backs || 0) + '. Look how small Worry got!' : 'You sorted ' + res.right + ' of ' + res.n + ' worries the right way.',
+      tipTxt: res.level === 2 ? 'instead of "don\'t worry," get curious together: "What do we really see? What\'s most likely to happen?" Checking the facts teaches kids to shrink worries themselves.' : res.level === 3 ? 'avoiding scary things brings quick relief but makes worry grow. Break a fear into tiny steps, practice slow breaths and "5 things I can see," and praise each brave try, not just the finish.' : 'try a daily 10-minute "worry time." When a worry pops up, save it for worry time, then sort it together: can we make a plan, or can we let it go?',
+      lvlName: g2 ? 'Worry Flashlight' : g3 ? 'Brave Steps' : 'Worry Stash',
+      holdOn: (ev) => { try { ev.preventDefault(); ev.currentTarget.setPointerCapture && ev.currentTarget.setPointerCapture(ev.pointerId); } catch (e) {} this.hold(true); }, holdOff: () => this.hold(false), noMenu: (ev) => { try { ev.preventDefault(); } catch (e) {} },
+      dots: [], hudLabel: '', hudW: '0%', hudAria: '',
+      hasBall: false, binOp: '1', planDots: [], stashDots: [], planBg: '#3E9A55', stashBg: '#7E5CC0', lidRot: '0', murX: '0px', murS: '1',
+      cells: [], showLight: false, showHint: false, showReal: false, showPopTxt: false, stones: [], sparks: [], seen: [], hasWi: false, isBreath: false, isThink: false, showBack: false, hasGoal: false
+    };
+    if (g1) {
+      const r = g1.ri >= 0 && g1.ri < g1.rounds.length ? g1.rounds[g1.ri] : null, ph = g1.phase;
+      o.dots = g1.rounds.map((x, i) => ({ bg: i < g1.ri ? '#9B7BD6' : i === g1.ri ? '#FFD24A' : '#FFFFFF' })); o.hudLabel = 'Pockets'; o.hudW = (100 * (1 - (g1.plans + g1.stashes) / g1.rounds.length)).toFixed(0) + '%'; o.hudAria = 'Worries left in pockets';
+      o.hasBall = !!r && (ph === 'ask' || (ph === 'fly' && now - g1.flyT < 0.7));
+      const ag = ph === 'ask' ? Math.min(1, (now - g1.askT) / 0.5) : 1, fa = ph === 'fly' ? Math.min(1, (now - g1.flyT) / 0.6) : 0;
+      const tx = g1.flyTo === 'plan' ? 14 : 86, sx = 50, sy = 32 - (1 - ag) * -20;
+      o.ballX = (sx + (tx - sx) * fa).toFixed(1) + '%'; o.ballY = (sy + (86 - sy) * fa * fa).toFixed(1) + '%'; o.ballS = (ag * (1 - 0.8 * fa) + 0.0001).toFixed(3); o.ballO = (1 - fa * 0.6).toFixed(2); o.ballTxt = r ? r.t : '';
+      o.hasStamp = ph === 'fly' && g1.ok !== null; o.stampTxt = g1.ok ? 'Yes!' : 'Hmm...'; o.stampBg = g1.ok ? '#3E9A55' : '#8A8FA3';
+      o.binOp = ph === 'ask' ? '1' : '0.85';
+      o.planDots = new Array(g1.plans).fill(0).map(() => ({})); o.stashDots = new Array(g1.stashes).fill(0).map(() => ({}));
+      o.lidRot = g1.flyTo === 'stash' && ph === 'fly' ? (-30 * Math.sin(Math.min(1, (now - g1.flyT) / 0.9) * Math.PI)).toFixed(1) : '0';
+      const left = g1.rounds.length - g1.plans - g1.stashes; o.murS = (0.88 + 0.03 * left).toFixed(3); o.murX = ph === 'ask' ? (Math.sin(now * 9) * 2).toFixed(1) + 'px' : '0px';
+    }
+    if (g2) {
+      const r = g2.ri >= 0 && g2.ri < g2.rounds.length ? g2.rounds[g2.ri] : null, ph = g2.phase, frac = g2.cells.length ? g2.cells.reduce((a, b) => a + b, 0) / 64 : 0;
+      o.dots = g2.rounds.map((x, i) => ({ bg: i < g2.ri ? '#9B7BD6' : i === g2.ri ? '#FFD24A' : '#FFFFFF' })); o.hudLabel = 'Checked'; o.hudW = (100 * Math.min(1, frac / g2.need)).toFixed(0) + '%'; o.hudAria = 'How much of the worry you checked';
+      o.realImg = r ? this.B(r.real) : this.B(g2.rounds[0].real); o.darkImg = r ? this.B(r.dark) : ''; o.sceneAria = r ? 'A scary-looking dark scene. Drag to shine the flashlight.' : '';
+      o.cells = r && ph !== 'intro' ? g2.cells.map((v, i) => ({ l: ((i % 8) * 12.5 - 0.05) + '%', t: (Math.floor(i / 8) * 12.5 - 0.05) + '%', bp: ((i % 8) / 7 * 100).toFixed(2) + '% ' + (Math.floor(i / 8) / 7 * 100).toFixed(2) + '%', o: v ? '0' : '1' })) : new Array(64).fill(0).map((v, i) => ({ l: ((i % 8) * 12.5) + '%', t: (Math.floor(i / 8) * 12.5) + '%', bp: ((i % 8) / 7 * 100).toFixed(2) + '% ' + (Math.floor(i / 8) / 7 * 100).toFixed(2) + '%', o: '1' }));
+      if (!r) o.darkImg = this.B(g2.rounds[0].dark);
+      o.showLight = ph === 'shine' && g2.lit; o.fx = g2.fx.toFixed(1) + '%'; o.fy = g2.fy.toFixed(1) + '%'; o.fr = (g2.rad * 2) + '%';
+      o.showHint = ph === 'shine' && !g2.lit; o.showReal = ph === 'pop' && !!r; o.realTxt = r ? r.txt : '';
+      const pa = now - g2.popT, sz = ph === 'pop' ? 0 : (1 - frac / g2.need);
+      o.balD = 'calc(' + (8 + 22 * Math.max(0, sz)).toFixed(1) + 'vmin)'; o.balFont = (4 + 10 * Math.max(0, sz)).toFixed(1) + 'vmin'; o.strH = '6vmin';
+      o.balPop = ph === 'pop' ? (pa < 0.25 ? (1 + pa * 2).toFixed(2) : '0') : '1'; o.balO = ph === 'pop' && pa > 0.25 ? '0' : '1'; o.showPopTxt = ph === 'pop' && pa < 1.2;
+      o.shine = (ev) => this.shine(ev);
+    }
+    if (g3) {
+      const N = g3.N, ph = g3.phase;
+      o.dots = new Array(N).fill(0).map((x, i) => ({ bg: i < g3.pos ? '#3E9A55' : i === g3.pos ? '#FFD24A' : '#FFFFFF' })); o.hudLabel = 'Worry size'; o.hudW = (100 * g3.size / 1.5).toFixed(0) + '%'; o.hudAria = 'Worry size';
+      o.stones = new Array(N + 1).fill(0).map((x, i) => { const p = this.stonePos(i, N); return { x: p.x + '%', y: (p.y + 1.5) + '%', w: i === N ? '13vmin' : '11vmin', h: i === N ? '4.6vmin' : '4vmin', bg: i < g3.pos ? '#BFE3C4' : i === g3.pos ? '#FFF1C2' : '#E9E1D6', sh: i < g3.pos ? '#8CC79A' : '#C9BBA8' }; });
+      const vi = Math.max(0, Math.min(N, g3.vis)), a = Math.floor(vi), f = vi - a, p0 = this.stonePos(a, N), p1 = this.stonePos(Math.min(N, a + 1), N);
+      const hopA = ph === 'hop' || ph === 'back' ? Math.min(1, (now - g3.hopT) / 0.55) : 1, arc = Math.sin(hopA * Math.PI) * 7;
+      const kx = p0.x + (p1.x - p0.x) * f, ky = p0.y + (p1.y - p0.y) * f - arc;
+      o.k3x = kx.toFixed(2) + '%'; o.k3y = (ky + 1.5).toFixed(2) + '%'; o.m3x = kx.toFixed(2) + '%'; o.m3y = (ky + 1.2).toFixed(2) + '%'; o.m3h = (24 * g3.size).toFixed(1) + 'vmin';
+      o.hasWi = ['wi', 'breath', 'senses', 'think'].indexOf(ph) >= 0 && !!g3.wi; o.wiTxt = T[g3.wi] || ''; o.wiX = Math.min(70, kx + 8).toFixed(1) + '%'; o.wiY = (ky - 24 * g3.size - 6).toFixed(1) + '%';
+      o.sparks = ph === 'senses' ? g3.sparks.map((s, i) => ({ x: s.x + '%', y: s.y + '%', on: s.on, sc: s.on ? (1 + 0.12 * Math.sin(now * 6 + i)).toFixed(3) : '0', aria: 'Something you can see', tap: () => this.tapSpark(i) })).filter((s) => s.on) : [];
+      o.seen = ph === 'senses' || ph === 'hop' ? g3.seen.map((s) => ({ x: s.x + '%', y: (s.y + 7) + '%', t: s.t })) : [];
+      o.isBreath = ph === 'breath'; o.brDash = (g3.ex * 100).toFixed(1); o.brR = (30 + (g3.hold ? -6 * g3.ex : 0)).toFixed(1); o.brTxt = g3.hold ? 'Breathe out... slowly' : 'Hold to breathe';
+      o.isThink = ph === 'think'; o.thinkOpts = [{ t: 'I can do hard things!', pick: () => this.think(true) }, { t: 'I can\'t! Let\'s go home.', pick: () => this.think(false) }];
+      if (g3.flip) o.thinkOpts.reverse();
+      o.showBack = ['wi', 'breath', 'senses', 'think'].indexOf(ph) >= 0 && g3.pos > 0; o.turnBack = () => this.turnBack();
+      o.hasGoal = ph === 'goal';
+    }
+    return o;
+  }
+}
+</script>
+</body>
+</html>

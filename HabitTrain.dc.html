@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Habit Train</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;family=Nunito:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#BFE6FF}
+.popin{animation:popin .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes popin{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+.bob{animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.pulse{animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+.tool{transition:transform .12s ease}.tool:hover{transform:translateY(-3px)}
+.card{transition:transform .1s ease}.card:active{transform:scale(.94)}
+.nosel{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.mat{transition:opacity 1.2s ease}
+@media (prefers-reduced-motion:reduce){.popin,.bob,.pulse{animation:none}.tool,.card,.mat{transition:none}}
+@media (max-width:760px){.hidesm{display:none !important}}
+</style>
+</helmet>
+<div class="nosel" style="position: fixed; inset: 0; overflow: hidden; font-family: Nunito, system-ui, sans-serif; color: #2A2F45; background: linear-gradient(180deg, #A9DCFF 0%, #DDF1FF 34%, #9ED27A 34%, #84C266 100%)">
+<img src="./assets/6d821f7c9479f8f891d3bf5d6835e54f.webp" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%">
+
+<sc-if value="{{isGame}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 0; right: 0; top: 0; display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding: 12px 124px 12px 14px; pointer-events: none; z-index: 10">
+<button onClick="{{toMap}}" style="pointer-events: auto; display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; border-radius: 999px; border: 0; background: rgba(255,255,255,.95); cursor: pointer; font: inherit; font-weight: 700; color: #1E3A5F; box-shadow: 0 4px 12px rgba(0,0,0,.18)"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="#1E3A5F" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>Stop</button>
+<div style="display: flex; gap: 8px; align-items: center; padding: 7px 14px; border-radius: 999px; background: rgba(255,255,255,.92); box-shadow: 0 4px 12px rgba(0,0,0,.15)">
+<span style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 15px; color: #2E5FA8">{{lapTxt}}</span>
+<span class="hidesm" style="padding: 2px 10px; border-radius: 999px; background: {{pathBg}}; color: {{pathInk}}; font-weight: 800; font-size: 13px">{{pathName}}</span>
+</div>
+</div>
+
+<div style="position: absolute; left: 0; right: 0; top: 60px; bottom: 132px; display: flex; align-items: center; justify-content: center">
+<div style="position: relative; width: min(88vw, calc((100vh - 200px) * 1.786)); aspect-ratio: 1000 / 560">
+<svg viewBox="0 0 1000 560" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible">
+<ellipse cx="500" cy="285" rx="372" ry="172" fill="#B9D85E" stroke="#9DBE45" stroke-width="3"></ellipse>
+<g class="mat" style="opacity: {{opDirt}}"><ellipse cx="500" cy="285" rx="400" ry="200" fill="none" stroke="#C49466" stroke-width="46"></ellipse><ellipse cx="500" cy="285" rx="400" ry="200" fill="none" stroke="#8A5F38" stroke-width="40" stroke-dasharray="5 23" opacity=".55"></ellipse><ellipse cx="500" cy="285" rx="388" ry="188" fill="none" stroke="#9A6E45" stroke-width="3" stroke-dasharray="14 30"></ellipse></g>
+<g class="mat" style="opacity: {{opGravel}}"><ellipse cx="500" cy="285" rx="400" ry="200" fill="none" stroke="#B9BDC4" stroke-width="46"></ellipse><ellipse cx="500" cy="285" rx="400" ry="200" fill="none" stroke="#8C9099" stroke-width="40" stroke-dasharray="2 8"></ellipse></g>
+<g class="mat" style="opacity: {{opRails}}"><ellipse cx="500" cy="285" rx="400" ry="200" fill="none" stroke="#B9BDC4" stroke-width="46"></ellipse><ellipse cx="500" cy="285" rx="400" ry="200" fill="none" stroke="#8B5A2B" stroke-width="40" stroke-dasharray="9 15"></ellipse><ellipse cx="500" cy="285" rx="388" ry="188" fill="none" stroke="#E6EDF7" stroke-width="6"></ellipse><ellipse cx="500" cy="285" rx="412" ry="212" fill="none" stroke="#E6EDF7" stroke-width="6"></ellipse></g>
+<g class="mat" style="opacity: {{opHigh}}"><ellipse cx="500" cy="285" rx="400" ry="200" fill="none" stroke="#8FD3FF" stroke-width="72" opacity=".55"></ellipse><ellipse cx="500" cy="285" rx="400" ry="200" fill="none" stroke="#3A4A6B" stroke-width="48"></ellipse><ellipse cx="500" cy="285" rx="400" ry="200" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-dasharray="24 18"></ellipse><ellipse cx="500" cy="285" rx="378" ry="178" fill="none" stroke="#FFD24A" stroke-width="4"></ellipse><ellipse cx="500" cy="285" rx="422" ry="222" fill="none" stroke="#FF8FA3" stroke-width="4"></ellipse></g>
+<g transform="translate(500 85)"><rect x="-6" y="-58" width="12" height="58" fill="#8B5A2B"></rect><rect x="-46" y="-80" width="92" height="30" rx="10" fill="#FFFFFF" stroke="#2E5FA8" stroke-width="4"></rect><text x="0" y="-59" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="600" font-size="20" fill="#2E5FA8">START</text></g>
+<g transform="{{car2.tf}}"><rect x="-26" y="-17" width="52" height="34" rx="8" fill="#7CC062" stroke="#3E7A2E" stroke-width="3"></rect><circle cx="-14" cy="18" r="7" fill="#2A2F45"></circle><circle cx="14" cy="18" r="7" fill="#2A2F45"></circle></g>
+<g transform="{{car1.tf}}"><rect x="-26" y="-17" width="52" height="34" rx="8" fill="#5BA8E8" stroke="#2E5FA8" stroke-width="3"></rect><circle cx="-14" cy="18" r="7" fill="#2A2F45"></circle><circle cx="14" cy="18" r="7" fill="#2A2F45"></circle></g>
+<g transform="{{eng.tf}}"><rect x="-32" y="-18" width="58" height="36" rx="9" fill="#E8604A" stroke="#A8362A" stroke-width="3"></rect><rect x="-30" y="-34" width="24" height="20" rx="4" fill="#E8604A" stroke="#A8362A" stroke-width="3"></rect><rect x="10" y="-32" width="10" height="16" rx="3" fill="#2A2F45"></rect><circle cx="30" cy="0" r="9" fill="#FFD24A" stroke="#A8362A" stroke-width="3"></circle><circle cx="-18" cy="19" r="8" fill="#2A2F45"></circle><circle cx="12" cy="19" r="8" fill="#2A2F45"></circle><circle cx="{{eng.smx}}" cy="-44" r="{{eng.smr}}" fill="#FFFFFF" opacity="{{eng.smo}}"></circle></g>
+</svg>
+<div style="position: absolute; left: 50%; top: 51%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 4px; pointer-events: none">
+<img class="bob hidesm" src="./assets/f9cf7d11fe24772490e40f95d7c5774e.webp" alt="Captain Logic" style="height: clamp(70px, 17vh, 150px); width: auto; filter: drop-shadow(0 6px 6px rgba(0,0,0,.2))">
+<div style="padding: 5px 14px; border-radius: 999px; background: rgba(255,255,255,.95); font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(14px, 1.7vw, 20px); color: #2E5FA8; white-space: nowrap; box-shadow: 0 3px 8px rgba(0,0,0,.12)">{{centerTxt}}</div>
+</div>
+<sc-for list="{{stations}}" as="st" hint-placeholder-count="4">
+<div style="position: absolute; left: {{st.x}}; top: {{st.y}}; width: 10.5%; aspect-ratio: 1 / 1; transform: translate(-50%, -50%)">
+<sc-if value="{{st.cur}}" hint-placeholder-val="{{ false }}"><span class="pulse" style="position: absolute; inset: -12%; border-radius: 50%; border: 5px solid #FFD24A; background: rgba(255,230,120,.35); box-shadow: 0 0 22px 6px rgba(255,214,74,.8)"></span></sc-if>
+<div style="position: absolute; inset: 0; border-radius: 50%; background: {{st.bg}}; border: 4px {{st.bs}} {{st.bd}}; box-shadow: 0 4px 10px rgba(0,0,0,.15); display: flex; align-items: center; justify-content: center; font-size: clamp(22px, 3.6vw, 46px); line-height: 1; color: #9AA3B5; font-family: Fredoka, sans-serif; font-weight: 600; box-sizing: border-box">
+<span style="opacity: {{st.op}}; filter: {{st.flt}}">{{st.icon}}</span>
+</div>
+<div style="position: absolute; left: 50%; top: 104%; transform: translateX(-50%); white-space: nowrap; padding: 2px 8px; border-radius: 999px; background: rgba(255,255,255,.92); font-weight: 800; font-size: clamp(10px, 1.1vw, 13px); color: #4A5470; opacity: {{st.lop}}">{{st.label}}</div>
+</div>
+</sc-for>
+</div>
+</div>
+
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 132px; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 8px 12px; box-sizing: border-box; background: rgba(255,255,255,.88); border-top: 4px solid #FFFFFF; box-shadow: 0 -6px 18px rgba(0,0,0,.12); z-index: 9">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 2px; margin-right: 4px" class="hidesm"><span style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 16px; color: #2E5FA8">{{trayTitle}}</span><span style="font-size: 13px; font-weight: 700; color: #6A6F80">{{trayHint}}</span></div>
+<div role="group" aria-label="{{trayTitle}}" style="display: flex; gap: 8px; overflow-x: auto; padding: 4px">
+<sc-for list="{{cards}}" as="c" hint-placeholder-count="4"><button class="card" onClick="{{c.tap}}" aria-label="{{c.name}}" aria-disabled="{{c.dis}}" style="flex: 0 0 auto; width: clamp(74px, 11vw, 104px); height: 100px; border-radius: 20px; border: 4px solid {{c.bd}}; background: {{c.bg}}; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 4px; opacity: {{c.op}}; box-shadow: 0 4px 0 {{c.sh}}"><span style="font-size: 38px; line-height: 1">{{c.icon}}</span><span style="font-size: 12px; font-weight: 800; color: #2A2F45; line-height: 1.1; text-align: center">{{c.name}}</span></button></sc-for>
+</div>
+<sc-if value="{{showUndo}}" hint-placeholder-val="{{ false }}"><button onClick="{{undo}}" style="flex: 0 0 auto; padding: 10px 14px; border-radius: 999px; border: 3px solid #C9D3E6; background: #FFFFFF; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 16px; color: #1E3A5F">Undo</button></sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{showBubble}}" hint-placeholder-val="{{ false }}">
+<div role="status" aria-live="polite" style="position: absolute; left: 118px; top: 8px; max-width: min(430px, calc(100vw - 360px)); min-width: 180px; display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,.96); border-radius: 20px; padding: 6px 8px 6px 6px; border: 3px solid #9FC2E8; box-shadow: 0 6px 16px rgba(0,0,0,.2); z-index: 11">
+<img src="./assets/f9cf7d11fe24772490e40f95d7c5774e.webp" alt="Captain Logic" style="width: 46px; height: 46px; object-fit: contain; flex: 0 0 auto">
+<span style="font-size: 14px; font-weight: 700; line-height: 1.3">{{bubble}}</span>
+<button onClick="{{sayAgain}}" aria-label="Hear it again" style="flex: 0 0 auto; width: 36px; height: 36px; border-radius: 50%; border: 0; background: #EAF2FC; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="#2E5FA8"></path></svg></button>
+</div>
+</sc-if>
+
+<sc-if value="{{isMap}}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; left: 14px; top: 12px; z-index: 5"><a href="BrainworksTown.dc.html" style="display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 999px; background: rgba(255,255,255,.95); text-decoration: none; font-weight: 700; color: #1E3A5F"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="#1E3A5F" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>Brainworks</a></div>
+<div class="popin" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(94vw, 860px); max-height: 92vh; overflow: auto; background: rgba(255,255,255,.96); border-radius: 34px; padding: 18px 20px; box-shadow: 0 18px 40px rgba(0,0,0,.3); box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px; justify-content: space-between">
+<div style="display: flex; align-items: flex-end; gap: 10px">
+<img class="bob" src="./assets/f9cf7d11fe24772490e40f95d7c5774e.webp" alt="Captain Logic" style="width: auto; height: clamp(64px, 10vmin, 96px)">
+<div><div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(26px, 3.4vw, 38px); color: #2E5FA8; line-height: 1.05">Habit Train</div><div style="font-size: 15px; font-weight: 700; color: #4A5470">Practice turns a bumpy path into a super highway!</div></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px; align-items: flex-end">
+<div role="radiogroup" aria-label="Player level" style="display: flex; gap: 6px; padding: 5px; border-radius: 999px; background: #EAF2FC">
+<button onClick="{{setLittle}}" aria-pressed="{{littleOn}}" style="padding: 9px 16px; border-radius: 999px; border: 0; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 16px; background: {{littleBg}}; color: {{littleInk}}">Little Riders</button>
+<button onClick="{{setBig}}" aria-pressed="{{bigOn}}" style="padding: 9px 16px; border-radius: 999px; border: 0; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 16px; background: {{bigBg}}; color: {{bigInk}}">Big Riders</button>
+</div>
+<div role="radiogroup" aria-label="Routine" style="display: flex; gap: 6px; padding: 5px; border-radius: 999px; background: #FFF4DA">
+<button onClick="{{setMorning}}" aria-pressed="{{mornOn}}" style="padding: 9px 16px; border-radius: 999px; border: 0; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 16px; background: {{mornBg}}; color: {{mornInk}}">☀️ Morning</button>
+<button onClick="{{setBed}}" aria-pressed="{{bedOn}}" style="padding: 9px 16px; border-radius: 999px; border: 0; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 16px; background: {{bedBg}}; color: {{bedInk}}">🌙 Bedtime</button>
+</div>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; border-radius: 26px; overflow: hidden; background: #EAF2FC; border: 3px solid #9FC2E8">
+<div style="position: relative; flex: 1 1 300px; height: clamp(150px, 26vmin, 230px); overflow: hidden; background: url(./assets/6d821f7c9479f8f891d3bf5d6835e54f.webp) center 60% / cover; display: flex; align-items: center; justify-content: center">
+<img src="./assets/1a4d19a6e77342d4cd867df6b3ca2822.webp" alt="The Habit Train loop" style="height: 96%; max-width: 100%; width: auto; object-fit: contain; filter: drop-shadow(0 5px 6px rgba(0,0,0,.2))">
+</div>
+<div style="flex: 1 1 280px; padding: 14px 18px; display: flex; flex-direction: column; gap: 8px">
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 28px; color: #2A2F45">Brain-path routine</div>
+<div style="font-size: 15px; line-height: 1.4; color: #4A5470; flex: 1 1 auto">{{modeBlurb}}</div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+<div style="display: flex; gap: 2px" aria-label="{{bestAria}}"><sc-for list="{{bestStars}}" as="st" hint-placeholder-count="3"><img src="./assets/01f05bb20c31d09b851ef4d472c8d335.webp" alt="" style="width: 32px; height: 32px; object-fit: contain; opacity: {{st.op}}; filter: {{st.f}}"></sc-for></div>
+<button class="tool" onClick="{{play}}" style="padding: 13px 30px; border-radius: 999px; border: 0; background: #FFC83D; color: #5A3B00; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 21px; box-shadow: 0 5px 0 #D9A21E">Play</button>
+</div>
+</div>
+</div>
+<div style="background: #EAF2FC; border-radius: 22px; padding: 12px 16px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 6px"><span style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 18px; color: #2E5FA8">Habit Facts</span><span style="font-weight: 800; color: #2E5FA8">{{factCount}}</span></div>
+<sc-for list="{{factRows}}" as="f" hint-placeholder-count="3"><div style="display: flex; gap: 10px; align-items: flex-start; font-size: 15px; line-height: 1.4; margin: 5px 0; opacity: {{f.op}}"><span style="flex: 0 0 auto; width: 20px; height: 20px; border-radius: 50%; background: {{f.dot}}; margin-top: 1px; color: #FFFFFF; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center">{{f.mark}}</span><span>{{f.t}}</span></div></sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isEnd}}" hint-placeholder-val="{{ false }}">
+<div class="popin" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(94vw, 740px); max-height: 94vh; overflow: auto; background: rgba(255,255,255,.97); border-radius: 32px; padding: 18px 22px; box-shadow: 0 18px 40px rgba(0,0,0,.3); box-sizing: border-box; display: flex; flex-direction: column; gap: 10px; align-items: center; text-align: center; z-index: 12">
+<img class="bob" src="./assets/f9cf7d11fe24772490e40f95d7c5774e.webp" alt="" style="height: 110px; width: auto">
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(24px, 3.2vw, 34px)">Super highway!</div>
+<div style="display: flex; gap: 6px" aria-label="{{starsAria}}"><sc-for list="{{starRow}}" as="st" hint-placeholder-count="3"><img src="./assets/01f05bb20c31d09b851ef4d472c8d335.webp" alt="" style="width: 48px; height: 48px; object-fit: contain; opacity: {{st.op}}; filter: {{st.f}}"></sc-for></div>
+<div style="font-weight: 700; color: #4A5470">{{scoreTxt}}</div>
+<div style="align-self: stretch; text-align: left; background: #EAF2FC; border-radius: 22px; padding: 12px 16px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 6px"><span style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 18px; color: #2E5FA8">Habit Facts</span><span style="font-weight: 800; color: #2E5FA8">{{factCount}}</span></div>
+<sc-for list="{{factRows}}" as="f" hint-placeholder-count="3"><div style="display: flex; gap: 10px; align-items: flex-start; font-size: 15px; line-height: 1.4; margin: 5px 0; opacity: {{f.op}}"><span style="flex: 0 0 auto; width: 20px; height: 20px; border-radius: 50%; background: {{f.dot}}; margin-top: 1px; color: #FFFFFF; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center">{{f.mark}}</span><span>{{f.t}}<sc-if value="{{f.isNew}}" hint-placeholder-val="{{ false }}"><span style="margin-left: 8px; padding: 2px 8px; border-radius: 999px; background: #FFD24A; color: #5A4300; font-weight: 800; font-size: 12px">NEW</span></sc-if></span></div></sc-for>
+</div>
+<div style="align-self: stretch; text-align: left; font-size: 14px; line-height: 1.45; color: #4A5470; background: #F3F5FA; border-radius: 16px; padding: 10px 14px"><b>For grown-ups:</b> keep the routine in the same order every day and let your child lead it (a picture chart on the wall helps). It feels slow at first. After a couple of weeks of repeats, it starts running on its own.</div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center">
+<button onClick="{{again}}" style="padding: 14px 22px; border-radius: 999px; border: 0; background: #FFC83D; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 19px; color: #5A3B00; box-shadow: 0 5px 0 #D9A21E">Play again</button>
+<button onClick="{{toMap}}" style="padding: 14px 22px; border-radius: 999px; border: 0; background: #6EC1F2; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 19px; color: #0F2A47; box-shadow: 0 5px 0 #4E9FD0">Back to the station</button>
+<a href="BrainworksTown.dc.html" style="padding: 14px 22px; border-radius: 999px; background: #FFFFFF; border: 3px solid #C9D3E6; text-decoration: none; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 19px; color: #1E3A5F">Brainworks</a>
+</div>
+</div>
+</sc-if>
+<div style="position: fixed; right: 14px; top: 12px; width: 84px; height: 110px; z-index: 40; pointer-events: none"><dc-import name="PlaytimeSun"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  /*LAI_I18N*/ L() { try { return window.localStorage.getItem('lai_lang') === 'uk' ? 'uk' : 'en'; } catch (e) { return 'en'; } }
+  VOUK() { return ["./assets/4790c31605a824ac1154cba118a157ab.mp4",{"ht_intro":[0,5.171],"ht_why":[5.471,13.351],"ht_build":[19.122,6.507],"ht_built":[25.929,7.251],"ht_lap1":[33.48,5.656],"ht_lap2":[39.436,5.957],"ht_lap3":[45.693,6.809],"ht_lap4":[52.802,5.264],"ht_ok1":[58.366,2.159],"ht_ok2":[60.825,1.905],"ht_ok3":[63.03,1.918],"ht_bump":[65.248,3.354],"ht_win":[68.902,10.04],"ht_good":[79.242,2.37],"s_dress":[81.912,1.921],"s_eat":[84.133,1.797],"s_teeth":[86.23,2.057],"s_shoes":[88.587,2.155],"s_face":[91.042,1.724],"s_bag":[93.066,2.053],"s_bath":[95.419,1.865],"s_pjs":[97.584,2.199],"s_book":[100.083,2.103],"s_potty":[102.486,2.128],"s_hug":[104.914,1.902]}]; }
+  i18nInit() {
+    if (!this.i18nL) { this.i18nL = (e) => { if (!e || e.key === 'lai_lang') this.i18nApply(); }; try { window.addEventListener('storage', this.i18nL); } catch (e) {} }
+    if (this.L() === 'uk') this.i18nStart();
+  }
+  i18nApply() {
+    try { if (this.voStop) this.voStop(); } catch (e) {} this.voP = null;
+    if (this.L() === 'uk') this.i18nStart(); else this.i18nStop();
+    try { this.setState({}); } catch (e) { try { this.forceUpdate(); } catch (e2) {} }
+  }
+  i18nStart() {
+    if (this.i18nOn) return; this.i18nOn = true; this.i18nOrig = new Map();
+    try { document.documentElement.lang = 'uk'; if (!this.i18nSt) { const st = document.createElement('style'); st.textContent = '[style*="Fredoka"]{font-family:Fredoka,Nunito,system-ui,sans-serif!important}'; this.i18nSt = st; } document.head.appendChild(this.i18nSt); } catch (e) {}
+    const go = (D) => {
+      if (this.dead || !this.i18nOn) return; this.i18nD = D;
+      this.i18nWalk(document.body);
+      try { if (this.i18nMO) this.i18nMO.disconnect(); this.i18nMO = new MutationObserver((ms) => { if (!this.i18nOn) return; ms.forEach((m) => { if (m.type === 'characterData') this.i18nNode(m.target); else if (m.type === 'attributes') this.i18nAttr(m.target); else m.addedNodes.forEach((n) => this.i18nWalk(n)); }); }); this.i18nMO.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['aria-label', 'placeholder', 'alt', 'title', 'src'] }); } catch (e) {}
+    };
+    if (this.i18nD) { go(this.i18nD); return; }
+    fetch('./assets/546670153a06698ca37956119e5e25ad.json').then((r) => r.json()).then((D) => { D.rx = D.r.map((p) => [new RegExp(p[0]), p[1]]); go(D); }).catch(() => {});
+  }
+  i18nStop() {
+    if (!this.i18nOn) return; this.i18nOn = false;
+    try { if (this.i18nMO) this.i18nMO.disconnect(); } catch (e) {} this.i18nMO = null;
+    try { (this.i18nOrig || new Map()).forEach((v, n) => { try { if (n.nodeType === 3) { if (n.nodeValue === v.uk) n.nodeValue = v.en; } else Object.keys(v).forEach((a) => { if (n.getAttribute(a) === v[a].uk) n.setAttribute(a, v[a].en); }); } catch (e) {} }); } catch (e) {}
+    this.i18nOrig = new Map();
+    try { document.documentElement.lang = 'en'; if (this.i18nSt && this.i18nSt.parentNode) this.i18nSt.parentNode.removeChild(this.i18nSt); } catch (e) {}
+  }
+  i18nTx(s) {
+    const D = this.i18nD; if (!D || typeof s !== 'string') return null; const t = s.trim(); if (!t || !/[A-Za-z]/.test(t)) return null;
+    if (Object.prototype.hasOwnProperty.call(D.x, t)) return s.replace(t, D.x[t]);
+    for (const [re, tpl] of D.rx) { const m = t.match(re); if (m) { const out = tpl.replace(/\{(\d)\}/g, (_, i) => { const v = this.i18nTx(m[i] || ''); return v ? v.trim() : (m[i] || ''); }).replace(/\$(\d)/g, (_, i) => m[i] || ''); return s.replace(t, out); } }
+    let out = t, hit = false; for (const [en, uk] of D.f) { if (out.indexOf(en) >= 0) { out = out.split(en).join(uk); hit = true; } }
+    return hit ? s.replace(t, out) : null;
+  }
+  i18nNode(n) { if (!this.i18nOn || !n || n.nodeType !== 3) return; const p = n.parentNode; if (p && /^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)) return; const o = n.nodeValue; const v = this.i18nTx(o); if (v !== null && v !== o) { this.i18nOrig.set(n, { en: o, uk: v }); n.nodeValue = v; } }
+  i18nAttr(el) { if (!this.i18nOn || !el || el.nodeType !== 1) return; ['aria-label', 'placeholder', 'alt', 'title'].forEach((a) => { const o = el.getAttribute && el.getAttribute(a); if (o) { const v = this.i18nTx(o); if (v !== null && v !== o) { const r = this.i18nOrig.get(el) || {}; r[a] = { en: o, uk: v }; this.i18nOrig.set(el, r); el.setAttribute(a, v); } } }); if (el.nodeName === 'IMG' && this.i18nD && this.i18nD.img) { const o = el.getAttribute('src'); const m = o && o.match(/[0-9a-f]{32}/); if (m && this.i18nD.img[m[0]]) { const v = o.replace(m[0], this.i18nD.img[m[0]]); const r = this.i18nOrig.get(el) || {}; r.src = { en: o, uk: v }; this.i18nOrig.set(el, r); el.setAttribute('src', v); } } }
+  i18nWalk(root) {
+    if (!root) return; if (root.nodeType === 3) { this.i18nNode(root); return; } if (root.nodeType !== 1) return;
+    this.i18nAttr(root); const w = document.createTreeWalker(root, 5); let n = w.nextNode(); while (n) { if (n.nodeType === 3) this.i18nNode(n); else this.i18nAttr(n); n = w.nextNode(); }
+  }
+
+
+  constructor(props) {
+    super(props);
+    let best = {};
+    try { best = JSON.parse(window.localStorage.getItem('lai_train') || '{}') || {}; } catch (e) { best = {}; }
+    if (!best || typeof best !== 'object') best = {};
+    this.state = { screen: 'map', n: 0, best, bubble: '', voKey: '', mode: 'little', routine: 'morning', res: null };
+    this.timers = [];
+  }
+  T() { return {"ht_intro": "All aboard the Habit Train! I'm Captain Logic, your conductor.", "ht_why": "Here's a brain secret. Every time you do something, your brain lays down a little track. Do it again and again, and the track gets smoother and faster. That's a habit!", "ht_build": "First, build your routine. Tap the steps in the order you do them.", "ht_built": "Splendid track! Now let's ride. When the train stops, tap the step that goes there.", "ht_lap1": "Lap one. A bumpy dirt path. Slow and careful!", "ht_lap2": "Lap two! Practice made the path smoother. Can you remember the steps?", "ht_lap3": "Lap three! Shiny rails. The pictures are hidden now. Your brain remembers!", "ht_lap4": "Final lap! The super highway! That's a real habit!", "ht_ok1": "Right on track!", "ht_ok2": "Choo choo!", "ht_ok3": "Smooth!", "ht_bump": "Bump! Let's peek at the map.", "ht_win": "You did it! Practice turned your bumpy path into a super highway. Now your routine is easy, and your brain has room for fun ideas!", "ht_good": "Excellent riding!", "s_dress": "Get dressed.", "s_eat": "Eat breakfast.", "s_teeth": "Brush teeth.", "s_shoes": "Put on shoes.", "s_face": "Wash your face.", "s_bag": "Pack your bag.", "s_bath": "Take a bath.", "s_pjs": "Put on pajamas.", "s_book": "Read a book.", "s_potty": "Go potty.", "s_hug": "Hug goodnight."}; }
+  componentDidMount() { this.i18nInit(); const T = this.T(); this.voIntro('ht_intro', T.ht_intro); this.setState({ bubble: T.ht_intro, voKey: 'ht_intro' }); }
+  componentWillUnmount() { this.dead = true; if (this.loop) clearInterval(this.loop); this.timers.forEach((t) => clearTimeout(t)); this.voStop(); try { this.ac && this.ac.close(); } catch (e) {} }
+  later(fn, ms) { const t = setTimeout(() => { if (!this.dead) fn(); }, ms); this.timers.push(t); return t; }
+  B(id) { return 'assets/' + id; }
+  voInit() {
+    try {
+      const A = window.AudioContext || window.webkitAudioContext; if (!A) return;
+      this.ac = this.ac || new A();
+      if (!this.voP) this.voP = fetch(this.L() === 'uk' && this.VOUK() ? this.VOUK()[0] : './assets/436ad1bf56216ab87aa1f2bd4e2e6d31.mp4').then((r) => r.arrayBuffer()).then((b) => new Promise((res, rej) => this.ac.decodeAudioData(b, res, rej))).catch(() => null);
+    } catch (e) { this.voP = null; }
+  }
+  vo(key, text, then) {
+    const M = (this.L() === 'uk' && this.VOUK()) ? this.VOUK()[1] : {"ht_intro":[0,5.472],"ht_why":[5.772,13.144],"ht_build":[19.216,5.792],"ht_built":[25.308,7.259],"ht_lap1":[32.867,5.611],"ht_lap2":[38.778,5.97],"ht_lap3":[45.048,7.037],"ht_lap4":[52.385,5.442],"ht_ok1":[58.127,2.532],"ht_ok2":[60.959,2.316],"ht_ok3":[63.575,2.43],"ht_bump":[66.305,3.218],"ht_win":[69.823,10.249],"ht_good":[80.372,2.411],"s_dress":[83.083,1.911],"s_eat":[85.294,1.917],"s_teeth":[87.511,1.869],"s_shoes":[89.68,2.027],"s_face":[92.007,2.034],"s_bag":[94.341,1.89],"s_bath":[96.531,1.877],"s_pjs":[98.708,2.147],"s_book":[101.155,1.697],"s_potty":[103.152,1.776],"s_hug":[105.228,1.562]}, m = M[key];
+    this.voStop();
+    const tok = this.voTok = (this.voTok || 0) + 1;
+    const fallback = () => { try { const s = window.speechSynthesis; if (s && text) { s.cancel(); const u = new SpeechSynthesisUtterance(text); u.rate = 0.95; if (then) u.onend = () => { if (tok === this.voTok) then(); }; s.speak(u); } else if (then) then(); } catch (e) {} };
+    try {
+      this.voInit();
+      if (!this.ac || !this.voP || !m) { fallback(); return; }
+      if (this.ac.state === 'suspended') { try { this.ac.resume(); } catch (e) {} }
+      this.voP.then((buf) => {
+        if (tok !== this.voTok) return;
+        if (!buf) { fallback(); return; }
+        const s = this.ac.createBufferSource(); s.buffer = buf; s.connect(this.ac.destination);
+        s.onended = () => { if (tok === this.voTok && then) then(); };
+        s.start(0, m[0], m[1]); this.voSrc = s;
+      });
+    } catch (e) { fallback(); }
+  }
+  voStop() { try { if (this.voSrc) { this.voSrc.onended = null; this.voSrc.stop(); } } catch (e) {} this.voSrc = null; try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {} }
+  voIntro(key, text) {
+    this.voInit();
+    try { if (this.voP) this.voP.then((buf) => { if (buf && this.ac && this.ac.state === 'running' && !this.voTok) this.vo(key, text); }); } catch (e) {}
+  }
+  say(key, then) { const text = this.T()[key] || ''; this.voBusy = this.now() + 0.6 + text.split(' ').length * 0.34; this.setState({ bubble: text, voKey: key }); this.vo(key, text, then); }
+  seq(keys, done) { const go = (i) => { if (i >= keys.length) { if (done) done(); return; } this.say(keys[i], () => go(i + 1)); }; go(0); }
+  step(keys, done, maxMs) { const tok = this.stepTok = (this.stepTok || 0) + 1; let fired = false; const fin = () => { if (fired || tok !== this.stepTok) return; fired = true; if (done) done(); }; this.seq(keys, fin); this.later(fin, maxMs || 20000); }
+  quiet() { return !this.voBusy || this.now() > this.voBusy; }
+  now() { return (typeof performance !== 'undefined' ? performance.now() : Date.now()) / 1000; }
+  audio() { try { const A = window.AudioContext || window.webkitAudioContext; if (!A) return null; this.ac = this.ac || new A(); if (this.ac.state === 'suspended') this.ac.resume(); return this.ac; } catch (e) { return null; } }
+  blip(kind) {
+    const ac = this.audio(); if (!ac) return; const t = ac.currentTime;
+    const tone = (f, s, d, type, vol, f2) => { const o = ac.createOscillator(), gn = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f, t + s); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + s + d); gn.gain.setValueAtTime(0.0001, t + s); gn.gain.exponentialRampToValueAtTime(vol, t + s + 0.02); gn.gain.exponentialRampToValueAtTime(0.0001, t + s + d); o.connect(gn); gn.connect(ac.destination); o.start(t + s); o.stop(t + s + d + 0.02); };
+    if (kind === 'ding') tone(880, 0, 0.25, 'sine', 0.05, 1320);
+    if (kind === 'place') tone(520, 0, 0.12, 'triangle', 0.05, 780);
+    if (kind === 'bump') { tone(160, 0, 0.18, 'square', 0.05, 90); tone(120, 0.08, 0.22, 'triangle', 0.05, 70); }
+    if (kind === 'toot') { tone(587, 0, 0.18, 'square', 0.035); tone(740, 0.2, 0.3, 'square', 0.035); }
+    if (kind === 'win') [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.1, 0.25, 'triangle', 0.08));
+  }
+  STEPS() {
+    return {
+      dress: ['👕', 'Get dressed', 's_dress'], eat: ['🥣', 'Eat breakfast', 's_eat'], teeth: ['🪥', 'Brush teeth', 's_teeth'], shoes: ['👟', 'Put on shoes', 's_shoes'], face: ['🧼', 'Wash your face', 's_face'], bag: ['🎒', 'Pack your bag', 's_bag'],
+      bath: ['🛁', 'Take a bath', 's_bath'], pjs: ['🌙', 'Put on pajamas', 's_pjs'], book: ['📖', 'Read a book', 's_book'], potty: ['🚽', 'Go potty', 's_potty'], hug: ['🤗', 'Hug goodnight', 's_hug']
+    };
+  }
+  SET(routine, L) {
+    if (routine === 'morning') return L ? ['dress', 'eat', 'teeth', 'shoes'] : ['face', 'dress', 'eat', 'teeth', 'bag', 'shoes'];
+    return L ? ['bath', 'pjs', 'teeth', 'book'] : ['bath', 'pjs', 'teeth', 'potty', 'book', 'hug'];
+  }
+  PATHS() { return [['Dirt path', '#C49466', '#FFFFFF'], ['Gravel path', '#8C9099', '#FFFFFF'], ['Shiny rails', '#D9E2EE', '#1E3A5F'], ['Super highway', '#3A4A6B', '#FFD24A']]; }
+  FACTS() { return ['Every time you do something, your brain lays down a little path.', 'Doing it again and again makes the path smooth and fast. That is a habit!', 'Habits make routines easy, so your brain has more room for fun ideas.']; }
+  got(i) { const b = this.state.best || {}; return i < 2 ? !!(b.little || b.big) : !!b.big; }
+  saveBest(stars) { const S = this.state, best = JSON.parse(JSON.stringify(S.best || {})); const before = [0, 1, 2].map((i) => this.got(i)); best[S.mode] = Math.max(best[S.mode] || 0, stars); try { window.localStorage.setItem('lai_train', JSON.stringify(best)); } catch (e) {} return { best, before }; }
+  shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  stopAll() { if (this.loop) clearInterval(this.loop); this.loop = null; this.stepTok = (this.stepTok || 0) + 1; this.g = null; this.voStop(); }
+  runLoop() { if (this.loop) clearInterval(this.loop); this.loop = setInterval(() => { if (this.dead) return; this.tick(); this.setState({ n: this.state.n + 1 }); }, 40); }
+  startGame(mode) {
+    this.stopAll(); const L = mode === 'little', set = this.SET(this.state.routine, L);
+    this.g = { mode, L, set, N: set.length, tray: this.shuffle(set), order: [], phase: 'build', laps: L ? 3 : 4, lap: 0, s: 0, next: 0, lit: [], peek: {}, miss: 0, bumpT: -9, waitT: 0, streak: 0, toldBump: false, last: this.now() };
+    this.audio(); this.setState({ screen: 'game', mode, res: null }); this.runLoop();
+    this.step(['ht_why', 'ht_build'], null, 25000);
+  }
+  st(i) { return (i + 0.5) / this.g.N; }
+  pt(s) { const th = -Math.PI / 2 + 2 * Math.PI * s; return [500 + 400 * Math.cos(th), 285 + 200 * Math.sin(th), Math.atan2(200 * Math.cos(th), -400 * Math.sin(th)) * 180 / Math.PI]; }
+  tick() {
+    const g = this.g; if (!g) return; const t = this.now(), dt = Math.min(0.08, t - g.last); g.last = t;
+    if (g.phase === 'run') {
+      const v = [0.05, 0.068, 0.088, 0.115][g.lap] || 0.1;
+      g.s += v * dt;
+      if (g.next < g.N && g.s >= this.st(g.next)) { g.s = this.st(g.next); g.phase = 'wait'; g.waitT = t; }
+      else if (g.next >= g.N && g.s >= 1) this.lapDone();
+    } else if (g.phase === 'wait') {
+      if (g.lap > 0 && t - g.waitT > 7 && !g.peek[g.next]) { g.peek[g.next] = t; if (this.quiet()) this.say(this.STEPS()[g.order[g.next]][2]); }
+    }
+  }
+  lapDone() {
+    const g = this.g; g.lap++;
+    if (g.lap >= g.laps) { this.finish(); return; }
+    g.s = 0; g.next = 0; g.lit = []; g.peek = {}; g.phase = 'intro'; this.blip('toot');
+    if (!g.L) g.tray = this.shuffle(g.set);
+    this.step(['ht_lap' + (g.lap + 1)], () => { if (this.g === g) { g.phase = 'run'; g.last = this.now(); } }, 9000);
+  }
+  tapCard(id) {
+    const g = this.g; if (!g) return; const SP = this.STEPS();
+    if (g.phase === 'build') {
+      if (g.order.includes(id)) return;
+      g.order.push(id); this.blip('place'); this.stepTok = (this.stepTok || 0) + 1; this.say(SP[id][2]);
+      if (g.order.length === g.N) { g.phase = 'intro'; this.later(() => { if (this.g === g) this.step(['ht_built', 'ht_lap1'], () => { if (this.g === g) { g.phase = 'run'; g.last = this.now(); this.blip('toot'); } }, 20000); }, 900); }
+      return;
+    }
+    if (g.phase !== 'wait') return;
+    if (id === g.order[g.next]) {
+      g.lit[g.next] = true; g.next++; g.streak++; g.phase = 'run'; g.last = this.now(); this.blip('ding');
+      if (g.streak % 3 === 0) this.say(['ht_ok1', 'ht_ok2', 'ht_ok3'][(g.streak / 3) % 3]); else this.say(SP[id][2]);
+    } else {
+      g.miss++; g.streak = 0; g.bumpT = this.now(); g.peek[g.next] = this.now(); this.blip('bump');
+      if (!g.toldBump) { g.toldBump = true; this.say('ht_bump'); } else this.say(SP[g.order[g.next]][2]);
+    }
+  }
+  undo() { const g = this.g; if (!g || g.phase !== 'build' || !g.order.length) return; g.order.pop(); this.blip('place'); }
+  finish() {
+    const g = this.g, st = g.miss <= 1 ? 3 : g.miss <= 3 ? 2 : 1;
+    const sv = this.saveBest(st); if (this.loop) clearInterval(this.loop); this.loop = null; this.g = null;
+    this.setState({ screen: 'end', best: sv.best, res: { stars: st, miss: g.miss, laps: g.laps, before: sv.before } }); this.blip('win');
+    this.seq(['ht_win', 'ht_good']);
+  }
+  renderVals() {
+    const S = this.state, now = this.now(), set = (o) => this.setState(o), scr = S.screen;
+    const g = scr === 'game' ? this.g : null, best = S.best || {}, res = S.res || { stars: 0 }, SP = this.STEPS(), PA = this.PATHS();
+    const F = this.FACTS(), gotN = [0, 1, 2].filter((i) => this.got(i)).length;
+    const factRows = F.map((t, i) => { const got = this.got(i), isNew = !!(scr === 'end' && res.before && got && !res.before[i]); return { t: got ? t : (i < 2 ? 'Locked: play Habit Train to unlock this fact.' : 'Locked: play Big Riders to unlock this fact.'), op: got ? 1 : 0.55, dot: got ? (isNew ? '#FFB020' : '#4E7FC4') : '#C9CFDA', mark: got ? '✓' : '?', isNew }; });
+    const stars = (n) => [0, 1, 2].map((i) => ({ op: i < n ? 1 : 0.35, f: i < n ? 'none' : 'grayscale(1)' }));
+    const mb = best[S.mode] || 0, M = S.routine === 'morning';
+    const o = {
+      isMap: scr === 'map', isEnd: scr === 'end', isGame: !!g,
+      factRows, factCount: gotN + ' of 3 collected',
+      bestStars: stars(mb), bestAria: mb + ' of 3 stars',
+      modeBlurb: S.mode === 'little' ? 'Build your routine with 4 steps, then ride 3 laps. Each lap the path gets smoother, and the pictures fade. Can your brain remember?' : 'Six steps and four laps, all the way to the super highway. The steps mix up every lap!',
+      play: () => this.startGame(S.mode),
+      setLittle: () => set({ mode: 'little' }), setBig: () => set({ mode: 'big' }), littleOn: S.mode === 'little' ? 'true' : 'false', bigOn: S.mode === 'big' ? 'true' : 'false',
+      littleBg: S.mode === 'little' ? '#9FC2E8' : 'transparent', littleInk: S.mode === 'little' ? '#0F2A47' : '#6A6F80', bigBg: S.mode === 'big' ? '#2E5FA8' : 'transparent', bigInk: S.mode === 'big' ? '#FFFFFF' : '#6A6F80',
+      setMorning: () => set({ routine: 'morning' }), setBed: () => set({ routine: 'bed' }), mornOn: M ? 'true' : 'false', bedOn: M ? 'false' : 'true',
+      mornBg: M ? '#FFD24A' : 'transparent', mornInk: M ? '#5A4300' : '#6A6F80', bedBg: M ? 'transparent' : '#3A4A6B', bedInk: M ? '#6A6F80' : '#FFFFFF',
+      toMap: () => { this.stopAll(); set({ screen: 'map' }); this.say('ht_intro'); },
+      showBubble: !!g, bubble: S.bubble,
+      sayAgain: () => { if (S.voKey) this.vo(S.voKey, S.bubble); },
+      starRow: stars(res.stars), starsAria: res.stars + ' of 3 stars',
+      again: () => this.startGame(S.mode),
+      scoreTxt: 'Laps ridden: ' + (res.laps || 0) + ' · Bumps: ' + (res.miss || 0) + '.',
+      lapTxt: '', pathName: '', pathBg: '#FFFFFF', pathInk: '#1E3A5F', centerTxt: '', stations: [], cards: [], showUndo: false, undo: () => this.undo(), trayTitle: '', trayHint: '',
+      opDirt: '1', opGravel: '0', opRails: '0', opHigh: '0',
+      eng: { tf: 'translate(-200 -200)', smx: 0, smr: 0, smo: 0 }, car1: { tf: 'translate(-200 -200)' }, car2: { tf: 'translate(-200 -200)' }
+    };
+    if (g) {
+      const lapI = Math.min(g.lap, 3), P = PA[lapI], building = g.phase === 'build' || (g.phase === 'intro' && g.lap === 0 && g.order.length < g.N);
+      o.lapTxt = g.phase === 'build' ? 'Build your track' : 'Lap ' + (g.lap + 1) + ' of ' + g.laps;
+      o.pathName = P[0]; o.pathBg = P[1]; o.pathInk = P[2];
+      o.opDirt = lapI === 0 ? (g.phase === 'build' ? '0.55' : '1') : '0'; o.opGravel = lapI === 1 ? '1' : '0'; o.opRails = lapI === 2 ? '1' : '0'; o.opHigh = lapI === 3 ? '1' : '0';
+      o.centerTxt = g.phase === 'build' ? 'Build your routine!' : P[0];
+      const wob = [7, 3.5, 1, 0][lapI], bump = now - g.bumpT < 0.5 ? Math.sin(now * 60) * 8 : 0, moving = g.phase === 'run';
+      const place = (s) => { const p = this.pt(((s % 1) + 1) % 1); const dy = (moving ? Math.sin(now * 18 + s * 40) * wob : 0) + bump; return 'translate(' + p[0].toFixed(1) + ' ' + (p[1] + dy).toFixed(1) + ') rotate(' + p[2].toFixed(1) + ')'; };
+      const gap = 0.045;
+      o.eng = { tf: place(g.s), smx: (-18 + ((now * 30) % 20)).toFixed(1), smr: moving ? (6 + ((now * 8) % 6)).toFixed(1) : 0, smo: moving ? (0.9 - ((now * 8) % 6) / 8).toFixed(2) : 0 };
+      o.car1 = { tf: place(g.s - gap) }; o.car2 = { tf: place(g.s - gap * 2) };
+      o.stations = Array.from({ length: g.N }, (_, i) => {
+        const th = -Math.PI / 2 + 2 * Math.PI * this.st(i), x = 500 + 478 * Math.cos(th), y = 285 + 250 * Math.sin(th);
+        const id = g.order[i], has = !!id, lit = !!g.lit[i], cur = g.phase === 'wait' && g.next === i, pk = g.peek[i] && now - g.peek[i] < 1.8;
+        let icon = has ? SP[id][0] : String(i + 1), op = 1, flt = 'none', label = has ? SP[id][1] : '', lop = has ? 1 : 0;
+        if (!building && has && !lit && !pk) { if (g.lap === 1) { op = 0.3; flt = 'grayscale(1)'; lop = 0.4; } else if (g.lap >= 2) { icon = '?'; lop = 0; } }
+        return { x: (x / 10).toFixed(2) + '%', y: (y / 5.6).toFixed(2) + '%', icon, op, flt, label, lop, cur, bg: lit ? '#E3F6E8' : has ? '#FFFFFF' : 'rgba(255,255,255,.6)', bd: lit ? '#3E9A55' : cur ? '#FFC83D' : has ? '#9FC2E8' : '#FFFFFF', bs: has ? 'solid' : 'dashed' };
+      });
+      const inBuild = g.phase === 'build';
+      o.trayTitle = inBuild ? 'Your routine' : 'Which step?'; o.trayHint = inBuild ? 'Tap in your order' : (g.phase === 'wait' ? 'Tap the next stop' : 'Choo choo...');
+      o.cards = g.tray.map((id) => { const used = inBuild && g.order.includes(id), dis = used || (!inBuild && g.phase !== 'wait'); return { icon: SP[id][0], name: SP[id][1], op: used ? 0.25 : (dis ? 0.6 : 1), dis: dis ? 'true' : 'false', bd: g.phase === 'wait' ? '#FFC83D' : '#E3E7EF', bg: '#FFFFFF', sh: g.phase === 'wait' ? '#D9A21E' : '#C9D3E6', tap: () => this.tapCard(id) }; });
+      o.showUndo = inBuild && g.order.length > 0;
+    }
+    return o;
+  }
+}
+</script>
+</body>
+</html>

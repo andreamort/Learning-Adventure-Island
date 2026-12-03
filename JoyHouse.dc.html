@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Joyce Joy's House</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;family=Nunito:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#7FC4F0}
+.popin{animation:popin .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes popin{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+.bob{animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.pulse{animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.rain{animation:rain .7s linear infinite}
+@keyframes rain{from{transform:translateY(-10%)}to{transform:translateY(25%)}}
+.spin{animation:spin 12s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tool{transition:transform .12s ease}.tool:hover{transform:translateY(-3px)}
+.nosel{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+@media (prefers-reduced-motion:reduce){.popin,.bob,.pulse,.rain,.spin{animation:none}.tool{transition:none}}
+@media (max-width:760px){.hidesm{display:none !important}}
+</style>
+</helmet>
+<div class="nosel" style="position: fixed; inset: 0; overflow: hidden; font-family: Nunito, system-ui, sans-serif; color: #2A2F45; background: #7FC4F0">
+<div style="position: absolute; left: 50%; top: 50%; width: max(100vw, 177.78vh); height: max(100vh, 56.25vw); transform: translate(-50%, -50%)">
+<img src="{{bgImg}}" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: {{bgFilter}}; transition: filter .8s">
+<sc-if value="{{isGame}}" hint-placeholder-val="{{ false }}">
+<div onPointerDown="{{bounce}}" onContextMenu="{{noMenu}}" aria-label="Bounce area. Tap to bounce Joyce." style="position: absolute; inset: 0; cursor: pointer; touch-action: none">
+<div style="position: absolute; left: 37%; width: 24%; top: {{zoneTop}}; height: {{zoneH}}; border-radius: 22px; background: {{zoneBg}}; border: 4px dashed #3E9A55; box-sizing: border-box; pointer-events: none"><span style="position: absolute; right: calc(100% + 8px); top: 50%; transform: translateY(-50%); white-space: nowrap; padding: 4px 12px; border-radius: 999px; background: #3E9A55; color: #FFFFFF; font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(13px, 1.4vw, 18px)">Happy zone</span></div>
+<div style="position: absolute; left: 34%; width: 30%; top: {{wigTop}}; border-top: 4px dashed #E8604A; pointer-events: none"><span style="position: absolute; left: calc(100% + 8px); top: -16px; white-space: nowrap; padding: 4px 12px; border-radius: 999px; background: #E8604A; color: #FFFFFF; font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(13px, 1.4vw, 18px)">Too wiggly!</span></div>
+<img src="{{joyImg}}" alt="Joyce Joy" style="position: absolute; left: 49%; bottom: {{joyBottom}}; height: 22%; width: auto; transform: translateX(-50%) rotate({{joyRot}}) scale({{joySx}}, {{joySy}}); transform-origin: 50% 100%; filter: drop-shadow(0 10px 8px rgba(0,0,0,.25)); pointer-events: none">
+<div style="position: absolute; left: 49%; bottom: 19%; width: {{shadowW}}; height: 2.4%; transform: translateX(-50%); border-radius: 50%; background: rgba(90,40,0,.25); pointer-events: none"></div>
+<sc-for list="{{friends}}" as="f" hint-placeholder-count="4">
+<button onPointerDown="{{f.tap}}" aria-label="{{f.aria}}" style="position: absolute; left: {{f.x}}; top: 77%; width: 6.5%; height: 18%; transform: translateX(-50%); border: 0; padding: 0; background: transparent; cursor: pointer; touch-action: none">
+<sc-if value="{{f.on}}" hint-placeholder-val="{{ false }}"><span class="pulse" style="position: absolute; inset: -8%; border-radius: 40%; border: 5px solid #FFD24A; background: rgba(255,230,120,.35); box-shadow: 0 0 24px 8px rgba(255,214,74,.8)"></span><span style="position: absolute; left: 50%; bottom: 104%; transform: translateX(-50%); white-space: nowrap; padding: 3px 10px; border-radius: 999px; background: #FFD24A; color: #5A3B00; font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(12px, 1.3vw, 17px)">Share!</span></sc-if>
+<sc-if value="{{f.heart}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 40 36" aria-hidden="true" style="position: absolute; left: 50%; bottom: {{f.hy}}; width: 70%; transform: translateX(-50%); opacity: {{f.hop}}"><path d="M20 34C6 24 1 17 1 10 1 5 5 1 10 1c4 0 7 2 10 6 3-4 6-6 10-6 5 0 9 4 9 9 0 7-5 14-19 24z" fill="#FF6B8A" stroke="#FFFFFF" stroke-width="2"></path></svg></sc-if>
+</button>
+</sc-for>
+<sc-if value="{{showBonk}}" hint-placeholder-val="{{ false }}"><div class="popin" aria-hidden="true" style="position: absolute; left: 87%; top: 52%; transform: translate(-50%, -50%) rotate(-12deg); padding: 8px 16px; border-radius: 18px; background: #FFFFFF; border: 5px solid #E8604A; font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(22px, 3vw, 40px); color: #E8604A; pointer-events: none">BONK!</div></sc-if>
+<sc-if value="{{showTap}}" hint-placeholder-val="{{ false }}"><div class="pulse" aria-hidden="true" style="position: absolute; left: 49%; top: 86%; transform: translateX(-50%); padding: 8px 18px; border-radius: 999px; background: #FFFFFF; color: #B8730A; font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(16px, 2vw, 24px); box-shadow: 0 4px 12px rgba(0,0,0,.2); pointer-events: none">Tap to bounce!</div></sc-if>
+</div>
+</sc-if>
+</div>
+<sc-if value="{{isGame}}" hint-placeholder-val="{{ false }}">
+
+<div style="position: absolute; left: 0; right: 0; top: 0; display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding: 12px 124px 12px 14px; pointer-events: none; z-index: 10">
+<button onClick="{{toMap}}" style="pointer-events: auto; display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; border-radius: 999px; border: 0; background: rgba(255,255,255,.95); cursor: pointer; font: inherit; font-weight: 700; color: #1E3A5F; box-shadow: 0 4px 12px rgba(0,0,0,.18)"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="#1E3A5F" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>Stop</button>
+<div class="hidesm" style="display: flex; gap: 8px; align-items: center; padding: 7px 14px; border-radius: 999px; background: rgba(255,255,255,.92); box-shadow: 0 4px 12px rgba(0,0,0,.15)">
+<span style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 15px; color: #B8730A">{{lvlName}}</span>
+<sc-for list="{{dots}}" as="d" hint-placeholder-count="4"><span style="width: 14px; height: 14px; border-radius: 50%; background: {{d.bg}}; border: 2px solid #B8730A; display: inline-block"></span></sc-for>
+</div>
+<div aria-label="{{hudAria}}" style="display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,.95); border-radius: 999px; padding: 7px 12px; box-shadow: 0 4px 12px rgba(0,0,0,.15)"><span style="font-weight: 700; font-size: 14px">{{hudLabel}}</span><span style="width: clamp(80px, 12vw, 170px); height: 16px; border-radius: 8px; background: #EEF0F4; overflow: hidden; display: inline-block"><span style="display: block; height: 100%; width: {{hudW}}; background: {{hudCol}}; border-radius: 8px; transition: width .3s"></span></span></div>
+</div>
+</sc-if>
+
+<sc-if value="{{showBubble}}" hint-placeholder-val="{{ false }}">
+<div role="status" aria-live="polite" style="position: absolute; left: 14px; top: 66px; max-width: min(360px, 58vw); display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,.95); border-radius: 20px; padding: 6px 8px 6px 6px; border: 3px solid {{bubbleBd}}; box-shadow: 0 6px 16px rgba(0,0,0,.2); z-index: 11">
+<img src="{{bubbleImg}}" alt="{{bubbleWho}}" style="width: 46px; height: 46px; object-fit: contain; flex: 0 0 auto">
+<span style="font-size: 14px; font-weight: 700; line-height: 1.3">{{bubble}}</span>
+<button onClick="{{sayAgain}}" aria-label="Hear it again" style="flex: 0 0 auto; width: 36px; height: 36px; border-radius: 50%; border: 0; background: #FFF7E2; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="#B8730A"></path></svg></button>
+</div>
+</sc-if>
+
+<sc-if value="{{isMap}}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; left: 14px; top: 12px; z-index: 5"><a href="BrainworksTown.dc.html" style="display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 999px; background: rgba(255,255,255,.95); text-decoration: none; font-weight: 700; color: #1E3A5F"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="#1E3A5F" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>Brainworks</a></div>
+<div class="popin" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(94vw, 860px); max-height: 92vh; overflow: auto; background: rgba(255,255,255,.96); border-radius: 34px; padding: 18px 20px; box-shadow: 0 18px 40px rgba(0,0,0,.3); box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px; justify-content: space-between">
+<div style="display: flex; align-items: flex-end; gap: 10px">
+<img class="bob" src="./assets/05420aae76258180422936c4247506be.webp" alt="Joyce Joy" style="width: auto; height: clamp(64px, 10vmin, 96px)">
+<div><div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(26px, 3.4vw, 38px); color: #B8730A; line-height: 1.05">Joyce Joy's House</div><div style="font-size: 15px; font-weight: 700; color: #4A5470">One game. Collect all three Joy Facts!</div></div>
+</div>
+<div role="radiogroup" aria-label="Player level" style="display: flex; gap: 6px; padding: 5px; border-radius: 999px; background: #FFF7E2">
+<button onClick="{{setLittle}}" aria-pressed="{{littleOn}}" style="padding: 10px 18px; border-radius: 999px; border: 0; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 17px; background: {{littleBg}}; color: {{littleInk}}">Little Bouncer</button>
+<button onClick="{{setBig}}" aria-pressed="{{bigOn}}" style="padding: 10px 18px; border-radius: 999px; border: 0; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 17px; background: {{bigBg}}; color: {{bigInk}}">Big Bouncer</button>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; border-radius: 26px; overflow: hidden; background: #FFF7E2; border: 3px solid #FFC83D">
+<div style="position: relative; flex: 1 1 300px; min-height: clamp(150px, 26vmin, 230px); background-image: url(./assets/ac0511e5d469f23f89ee14f378d084a9.jpg); background-size: cover; background-position: center">
+<img src="./assets/05420aae76258180422936c4247506be.webp" alt="" style="position: absolute; left: 50%; bottom: 6px; height: 82%; width: auto; transform: translateX(-50%); filter: drop-shadow(0 6px 8px rgba(0,0,0,.3))">
+</div>
+<div style="flex: 1 1 280px; padding: 14px 18px; display: flex; flex-direction: column; gap: 8px">
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 28px; color: #2A2F45">Bounce House</div>
+<div style="font-size: 15px; line-height: 1.4; color: #4A5470; flex: 1 1 auto">Tap to bounce Joyce and keep her in the green happy zone. When a friend sparkles, tap them to share the joy! Bounce too wild and she bonks the blocks.</div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+<div style="display: flex; gap: 2px" aria-label="{{bestAria}}"><sc-for list="{{bestStars}}" as="st" hint-placeholder-count="3"><img src="./assets/01f05bb20c31d09b851ef4d472c8d335.webp" alt="" style="width: 32px; height: 32px; object-fit: contain; opacity: {{st.op}}; filter: {{st.f}}"></sc-for></div>
+<button class="tool" onClick="{{play}}" style="padding: 13px 30px; border-radius: 999px; border: 0; background: #FFC83D; color: #5A3B00; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 21px; box-shadow: 0 5px 0 #D9A21E">Play</button>
+</div>
+</div>
+</div>
+<div style="background: #FFF7E2; border-radius: 22px; padding: 12px 16px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 6px"><span style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 18px; color: #B8730A">Joy Facts</span><span style="font-weight: 800; color: #B8730A">{{factCount}}</span></div>
+<sc-for list="{{factRows}}" as="f" hint-placeholder-count="3"><div style="display: flex; gap: 10px; align-items: flex-start; font-size: 15px; line-height: 1.4; margin: 5px 0; opacity: {{f.op}}"><span style="flex: 0 0 auto; width: 20px; height: 20px; border-radius: 50%; background: {{f.dot}}; margin-top: 1px; color: #FFFFFF; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center">{{f.mark}}</span><span>{{f.t}}</span></div></sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isEnd}}" hint-placeholder-val="{{ false }}">
+<div class="popin" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(94vw, 740px); max-height: 94vh; overflow: auto; background: rgba(255,255,255,.97); border-radius: 32px; padding: 18px 22px; box-shadow: 0 18px 40px rgba(0,0,0,.3); box-sizing: border-box; display: flex; flex-direction: column; gap: 10px; align-items: center; text-align: center; z-index: 12">
+<img class="bob" src="./assets/05420aae76258180422936c4247506be.webp" alt="" style="height: 110px; width: auto">
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(24px, 3.2vw, 34px)">What a party!</div>
+<div style="display: flex; gap: 6px" aria-label="{{starsAria}}"><sc-for list="{{starRow}}" as="st" hint-placeholder-count="3"><img src="./assets/01f05bb20c31d09b851ef4d472c8d335.webp" alt="" style="width: 48px; height: 48px; object-fit: contain; opacity: {{st.op}}; filter: {{st.f}}"></sc-for></div>
+<div style="font-weight: 700; color: #4A5470">{{scoreTxt}}</div>
+<div style="align-self: stretch; text-align: left; background: #FFF7E2; border-radius: 22px; padding: 12px 16px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 6px"><span style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 18px; color: #B8730A">Joy Facts</span><span style="font-weight: 800; color: #B8730A">{{factCount}}</span></div>
+<sc-for list="{{factRows}}" as="f" hint-placeholder-count="3"><div style="display: flex; gap: 10px; align-items: flex-start; font-size: 15px; line-height: 1.4; margin: 5px 0; opacity: {{f.op}}"><span style="flex: 0 0 auto; width: 20px; height: 20px; border-radius: 50%; background: {{f.dot}}; margin-top: 1px; color: #FFFFFF; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center">{{f.mark}}</span><span>{{f.t}}<sc-if value="{{f.isNew}}" hint-placeholder-val="{{ false }}"><span style="margin-left: 8px; padding: 2px 8px; border-radius: 999px; background: #FFD24A; color: #5A4300; font-weight: 800; font-size: 12px">NEW</span></sc-if></span></div></sc-for>
+</div>
+<div style="align-self: stretch; text-align: left; font-size: 14px; line-height: 1.45; color: #4A5470; background: #F3F5FA; border-radius: 16px; padding: 10px 14px"><b>For grown-ups:</b> name joy out loud and savor it ("You love this! Let's remember it."). When excitement tips into too wild, help slow the body with a big breath together, without shutting the joy down.</div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center">
+<button onClick="{{again}}" style="padding: 14px 22px; border-radius: 999px; border: 0; background: #FFC83D; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 19px; color: #5A3B00; box-shadow: 0 5px 0 #D9A21E">Play again</button>
+<button onClick="{{toMap}}" style="padding: 14px 22px; border-radius: 999px; border: 0; background: #6EC1F2; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 19px; color: #0F2A47; box-shadow: 0 5px 0 #4E9FD0">Back to Joyce's House</button>
+<a href="BrainworksTown.dc.html" style="padding: 14px 22px; border-radius: 999px; background: #FFFFFF; border: 3px solid #C9D3E6; text-decoration: none; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 19px; color: #1E3A5F">Brainworks</a>
+</div>
+</div>
+</sc-if>
+<div style="position: fixed; right: 14px; top: 12px; width: 84px; height: 110px; z-index: 40; pointer-events: none"><dc-import name="PlaytimeSun"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  /*LAI_I18N*/ L() { try { return window.localStorage.getItem('lai_lang') === 'uk' ? 'uk' : 'en'; } catch (e) { return 'en'; } }
+  VOUK() { return ["./assets/c063c42d72d5d0d18d12d85a3c665cac.mp4",{"j_intro":[0,7.076],"j_how":[7.376,9.639],"j_share1":[17.315,4.371],"j_share2":[21.986,2.291],"j_share3":[24.577,2.976],"j_wild":[27.853,5.937],"j_wild2":[34.09,5.858],"j_calm":[40.248,6.308],"j_low":[46.856,3.005],"j_win":[50.161,6.792],"lj_hello":[57.253,7.353],"lj_share":[64.906,5.944],"lj_wild":[71.15,7.62],"lj_good":[79.07,2.524]}]; }
+  i18nInit() {
+    if (!this.i18nL) { this.i18nL = (e) => { if (!e || e.key === 'lai_lang') this.i18nApply(); }; try { window.addEventListener('storage', this.i18nL); } catch (e) {} }
+    if (this.L() === 'uk') this.i18nStart();
+  }
+  i18nApply() {
+    try { if (this.voStop) this.voStop(); } catch (e) {} this.voP = null;
+    if (this.L() === 'uk') this.i18nStart(); else this.i18nStop();
+    try { this.setState({}); } catch (e) { try { this.forceUpdate(); } catch (e2) {} }
+  }
+  i18nStart() {
+    if (this.i18nOn) return; this.i18nOn = true; this.i18nOrig = new Map();
+    try { document.documentElement.lang = 'uk'; if (!this.i18nSt) { const st = document.createElement('style'); st.textContent = '[style*="Fredoka"]{font-family:Fredoka,Nunito,system-ui,sans-serif!important}'; this.i18nSt = st; } document.head.appendChild(this.i18nSt); } catch (e) {}
+    const go = (D) => {
+      if (this.dead || !this.i18nOn) return; this.i18nD = D;
+      this.i18nWalk(document.body);
+      try { if (this.i18nMO) this.i18nMO.disconnect(); this.i18nMO = new MutationObserver((ms) => { if (!this.i18nOn) return; ms.forEach((m) => { if (m.type === 'characterData') this.i18nNode(m.target); else if (m.type === 'attributes') this.i18nAttr(m.target); else m.addedNodes.forEach((n) => this.i18nWalk(n)); }); }); this.i18nMO.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['aria-label', 'placeholder', 'alt', 'title', 'src'] }); } catch (e) {}
+    };
+    if (this.i18nD) { go(this.i18nD); return; }
+    fetch('./assets/546670153a06698ca37956119e5e25ad.json').then((r) => r.json()).then((D) => { D.rx = D.r.map((p) => [new RegExp(p[0]), p[1]]); go(D); }).catch(() => {});
+  }
+  i18nStop() {
+    if (!this.i18nOn) return; this.i18nOn = false;
+    try { if (this.i18nMO) this.i18nMO.disconnect(); } catch (e) {} this.i18nMO = null;
+    try { (this.i18nOrig || new Map()).forEach((v, n) => { try { if (n.nodeType === 3) { if (n.nodeValue === v.uk) n.nodeValue = v.en; } else Object.keys(v).forEach((a) => { if (n.getAttribute(a) === v[a].uk) n.setAttribute(a, v[a].en); }); } catch (e) {} }); } catch (e) {}
+    this.i18nOrig = new Map();
+    try { document.documentElement.lang = 'en'; if (this.i18nSt && this.i18nSt.parentNode) this.i18nSt.parentNode.removeChild(this.i18nSt); } catch (e) {}
+  }
+  i18nTx(s) {
+    const D = this.i18nD; if (!D || typeof s !== 'string') return null; const t = s.trim(); if (!t || !/[A-Za-z]/.test(t)) return null;
+    if (Object.prototype.hasOwnProperty.call(D.x, t)) return s.replace(t, D.x[t]);
+    for (const [re, tpl] of D.rx) { const m = t.match(re); if (m) { const out = tpl.replace(/\{(\d)\}/g, (_, i) => { const v = this.i18nTx(m[i] || ''); return v ? v.trim() : (m[i] || ''); }).replace(/\$(\d)/g, (_, i) => m[i] || ''); return s.replace(t, out); } }
+    let out = t, hit = false; for (const [en, uk] of D.f) { if (out.indexOf(en) >= 0) { out = out.split(en).join(uk); hit = true; } }
+    return hit ? s.replace(t, out) : null;
+  }
+  i18nNode(n) { if (!this.i18nOn || !n || n.nodeType !== 3) return; const p = n.parentNode; if (p && /^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)) return; const o = n.nodeValue; const v = this.i18nTx(o); if (v !== null && v !== o) { this.i18nOrig.set(n, { en: o, uk: v }); n.nodeValue = v; } }
+  i18nAttr(el) { if (!this.i18nOn || !el || el.nodeType !== 1) return; ['aria-label', 'placeholder', 'alt', 'title'].forEach((a) => { const o = el.getAttribute && el.getAttribute(a); if (o) { const v = this.i18nTx(o); if (v !== null && v !== o) { const r = this.i18nOrig.get(el) || {}; r[a] = { en: o, uk: v }; this.i18nOrig.set(el, r); el.setAttribute(a, v); } } }); if (el.nodeName === 'IMG' && this.i18nD && this.i18nD.img) { const o = el.getAttribute('src'); const m = o && o.match(/[0-9a-f]{32}/); if (m && this.i18nD.img[m[0]]) { const v = o.replace(m[0], this.i18nD.img[m[0]]); const r = this.i18nOrig.get(el) || {}; r.src = { en: o, uk: v }; this.i18nOrig.set(el, r); el.setAttribute('src', v); } } }
+  i18nWalk(root) {
+    if (!root) return; if (root.nodeType === 3) { this.i18nNode(root); return; } if (root.nodeType !== 1) return;
+    this.i18nAttr(root); const w = document.createTreeWalker(root, 5); let n = w.nextNode(); while (n) { if (n.nodeType === 3) this.i18nNode(n); else this.i18nAttr(n); n = w.nextNode(); }
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  constructor(props) {
+    super(props);
+    let best = {};
+    try { best = JSON.parse(window.localStorage.getItem('lai_joy') || '{}') || {}; } catch (e) { best = {}; }
+    if (!best || typeof best !== 'object') best = {};
+    this.state = { screen: 'map', n: 0, best, bubble: '', voKey: '', mode: 'little', res: null };
+    this.timers = [];
+  }
+  T() { return {"j_intro": "Hi hi hi! I'm Joyce Joy! When something is fun, I just have to bounce!", "j_how": "Tap to bounce me! Keep me in the green happy zone. And when a friend sparkles, tap them to share the joy!", "j_share1": "Wheee! Sharing joy makes it bigger!", "j_share2": "Your turn to bounce with me!", "j_share3": "Joy is catching!", "j_wild": "Whoa! Too wiggly! I bumped the block tower!", "j_wild2": "Oops, too wild! Let's take a big breath and bounce smaller.", "j_calm": "Big breath in, and out. I'm still happy, just calmer!", "j_low": "Bounce me! I want to play!", "j_win": "That was the best! Joy feels great, and it's even better when we share it!", "lj_hello": "And I'm Captain Logic. Joy is your brain saying: this is good, let's do it again!", "lj_share": "Sharing joy makes it grow. Your friends catch it, like a yawn!", "lj_wild": "When excitement gets too wild, a big breath slows your body down. The joy stays.", "lj_good": "Brilliant bouncing!"}; }
+  componentDidMount() { this.i18nInit(); const T = this.T(); this.voIntro('j_intro', T.j_intro); this.setState({ bubble: T.j_intro, voKey: 'j_intro' }); }
+  componentWillUnmount() { this.dead = true; if (this.loop) clearInterval(this.loop); this.timers.forEach((t) => clearTimeout(t)); this.voStop(); try { this.ac && this.ac.close(); } catch (e) {} }
+  later(fn, ms) { const t = setTimeout(() => { if (!this.dead) fn(); }, ms); this.timers.push(t); return t; }
+  B(id) { return 'assets/' + id; }
+  voInit() {
+    try {
+      const A = window.AudioContext || window.webkitAudioContext; if (!A) return;
+      this.ac = this.ac || new A();
+      if (!this.voP) this.voP = fetch(this.L() === 'uk' && this.VOUK() ? this.VOUK()[0] : './assets/87ef7d3cd85a3f9a7f820185c0e7b94b.mp4').then((r) => r.arrayBuffer()).then((b) => new Promise((res, rej) => this.ac.decodeAudioData(b, res, rej))).catch(() => null);
+    } catch (e) { this.voP = null; }
+  }
+  vo(key, text, then) {
+    const M = (this.L() === 'uk' && this.VOUK()) ? this.VOUK()[1] : {"j_intro":[0,6.595],"j_how":[6.895,7.978],"j_share1":[15.173,4.434],"j_share2":[19.907,2.887],"j_share3":[23.094,3.451],"j_wild":[26.845,5.408],"j_wild2":[32.553,6.144],"j_calm":[38.997,6.546],"j_low":[45.843,3.354],"j_win":[49.497,5.725],"lj_hello":[55.522,7.04],"lj_share":[62.862,6.366],"lj_wild":[69.528,8.073],"lj_good":[77.901,2.982]}, m = M[key];
+    this.voStop();
+    const tok = this.voTok = (this.voTok || 0) + 1;
+    const fallback = () => { try { const s = window.speechSynthesis; if (s && text) { s.cancel(); const u = new SpeechSynthesisUtterance(text); u.rate = 0.95; u.pitch = 1.2; if (then) u.onend = () => { if (tok === this.voTok) then(); }; s.speak(u); } else if (then) then(); } catch (e) {} };
+    try {
+      this.voInit();
+      if (!this.ac || !this.voP || !m) { fallback(); return; }
+      if (this.ac.state === 'suspended') { try { this.ac.resume(); } catch (e) {} }
+      this.voP.then((buf) => {
+        if (tok !== this.voTok) return;
+        if (!buf) { fallback(); return; }
+        const s = this.ac.createBufferSource(); s.buffer = buf; s.connect(this.ac.destination);
+        s.onended = () => { if (tok === this.voTok && then) then(); };
+        s.start(0, m[0], m[1]); this.voSrc = s;
+      });
+    } catch (e) { fallback(); }
+  }
+  voStop() { try { if (this.voSrc) { this.voSrc.onended = null; this.voSrc.stop(); } } catch (e) {} this.voSrc = null; try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {} }
+  voIntro(key, text) {
+    this.voInit();
+    try { if (this.voP) this.voP.then((buf) => { if (buf && this.ac && this.ac.state === 'running' && !this.voTok) this.vo(key, text); }); } catch (e) {}
+  }
+
+  say(key, then) { const text = this.T()[key] || ''; this.voBusy = this.now() + 0.6 + text.split(' ').length * 0.34; this.setState({ bubble: text, voKey: key }); this.vo(key, text, then); }
+  seq(keys, done) { const go = (i) => { if (i >= keys.length) { if (done) done(); return; } this.say(keys[i], () => go(i + 1)); }; go(0); }
+  step(keys, done, maxMs) { const tok = this.stepTok = (this.stepTok || 0) + 1; let fired = false; const fin = () => { if (fired || tok !== this.stepTok) return; fired = true; if (done) done(); }; this.seq(keys, fin); this.later(fin, maxMs || 20000); }
+  quiet() { return !this.voBusy || this.now() > this.voBusy; }
+  now() { return (typeof performance !== 'undefined' ? performance.now() : Date.now()) / 1000; }
+  audio() { try { const A = window.AudioContext || window.webkitAudioContext; if (!A) return null; this.ac = this.ac || new A(); if (this.ac.state === 'suspended') this.ac.resume(); return this.ac; } catch (e) { return null; } }
+  blip(kind) {
+    const ac = this.audio(); if (!ac) return; const t = ac.currentTime;
+    const tone = (f, s, d, type, vol, f2) => { const o = ac.createOscillator(), gn = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f, t + s); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + s + d); gn.gain.setValueAtTime(0.0001, t + s); gn.gain.exponentialRampToValueAtTime(vol, t + s + 0.02); gn.gain.exponentialRampToValueAtTime(0.0001, t + s + d); o.connect(gn); gn.connect(ac.destination); o.start(t + s); o.stop(t + s + d + 0.02); };
+    if (kind === 'ding') tone(880, 0, 0.25, 'sine', 0.05, 1320);
+    if (kind === 'nope') tone(300, 0, 0.2, 'triangle', 0.05, 220);
+    if (kind === 'pop') { tone(620, 0, 0.08, 'square', 0.05, 200); tone(900, 0.05, 0.2, 'sine', 0.05, 1600); }
+    if (kind === 'hop') tone(330, 0, 0.16, 'sine', 0.05, 640);
+    if (kind === 'bonk') { tone(180, 0, 0.18, 'square', 0.05, 90); tone(140, 0.08, 0.25, 'triangle', 0.05, 70); }
+    if (kind === 'grow') tone(300, 0, 0.6, 'sine', 0.05, 900);
+    if (kind === 'whir') { tone(200, 0, 0.9, 'sawtooth', 0.025, 600); tone(1200, 0.85, 0.2, 'sine', 0.05, 1800); }
+    if (kind === 'win') [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.1, 0.25, 'triangle', 0.08));
+  }
+  FACTS() { return ["Joy feels so good that your brain wants to do it again. That is how you learn what you love.", "Joy is catching! When you share it, it grows bigger, like a yawn going around.", "When excitement gets too wild, a big breath slows your body down, and the joy stays."]; }
+  played() { const b = this.state.best || {}; return !!(b.little || b.big); }
+  saveBest(stars) { const S = this.state, best = JSON.parse(JSON.stringify(S.best || {})); const wasDone = this.played(); best[S.mode] = Math.max(best[S.mode] || 0, stars); try { window.localStorage.setItem('lai_joy', JSON.stringify(best)); } catch (e) {} return { best, isNew: !wasDone }; }
+  stopAll() { if (this.loop) clearInterval(this.loop); this.loop = null; this.stepTok = (this.stepTok || 0) + 1; this.g = null; this.voStop(); }
+  runLoop(fn) { if (this.loop) clearInterval(this.loop); this.loop = setInterval(() => { if (this.dead) return; if (fn) fn(); this.setState({ n: this.state.n + 1 }); }, 40); }
+  end(stars, extra) { const sv = this.saveBest(stars); if (this.loop) clearInterval(this.loop); this.loop = null; this.g = null; this.setState({ screen: 'end', best: sv.best, res: Object.assign({ stars, isNew: sv.isNew }, extra) }); this.blip('win'); }
+  stagePt(ev) { try { const r = ev.currentTarget.getBoundingClientRect(); return [100 * (ev.clientX - r.left) / r.width, 100 * (ev.clientY - r.top) / r.height]; } catch (e) { return [50, 50]; } }
+  startGame(mode) {
+    this.stopAll(); const L = mode === 'little', t = this.now();
+    this.g = { mode, L, h: 0, v: 0, T: 0, dur: L ? 40 : 50, grav: L ? 115 : 150, imp: L ? 92 : 100, phase: 'intro', wilds: 0, shares: 0, missed: 0, spark: [null, null, null, null], shareT: [-9, -9, -9, -9], nextSpark: 3, lowT: 0, lastLow: t, needCalm: false, calmT: 0, wildT: -9, landT: -9, taps: 0, last: t };
+    this.audio(); this.setState({ screen: 'game', mode, res: null }); this.runLoop(() => this.tick());
+    this.step(['j_how'], () => { if (this.g) { this.g.phase = 'play'; this.g.last = this.now(); } }, 14000);
+  }
+  tick() {
+    const g = this.g; if (!g) return; const t = this.now(), dt = Math.min(0.08, t - g.last); g.last = t;
+    g.v -= g.grav * dt; g.h += g.v * dt;
+    if (g.h <= 0) { if (g.v < -40) g.landT = t; g.h = 0; g.v = 0; }
+    if (g.h > 100) { g.h = 100; g.v = Math.min(g.v, 0); }
+    if (g.phase !== 'play') return;
+    g.T += dt;
+    if (g.h > 85 && t - g.wildT > 2) { g.wilds++; g.wildT = t; g.v = Math.min(g.v, -40); this.blip('bonk'); g.needCalm = true; g.calmT = 0; if (g.wilds === 1) this.seq(['j_wild', 'lj_wild']); else if (this.quiet()) this.say(g.wilds % 2 ? 'j_wild2' : 'j_wild'); }
+    const inZone = g.h >= 35 && g.h <= 70;
+    if (g.needCalm && t - g.wildT > 2) { g.calmT = inZone || g.h > 15 && g.h < 80 ? g.calmT + dt : 0; if (g.calmT > 3) { g.needCalm = false; if (this.quiet()) this.say('j_calm'); } }
+    if (g.h < 6) g.lowT += dt; else g.lowT = 0;
+    if (g.lowT > 5 && t - g.lastLow > 10 && this.quiet()) { g.lastLow = t; this.say('j_low'); }
+    g.nextSpark -= dt;
+    if (g.nextSpark <= 0) { const free = [0, 1, 2, 3].filter((i) => !g.spark[i] && t - g.shareT[i] > 1.5); if (free.length) { const i = free[Math.floor(Math.random() * free.length)]; g.spark[i] = { until: t + (g.L ? 4 : 3.2) }; this.blip('ding'); } g.nextSpark = g.L ? 5.2 : 4.2; }
+    g.spark.forEach((s, i) => { if (s && t > s.until) { g.spark[i] = null; g.missed++; } });
+    if (g.T >= g.dur) this.finish();
+  }
+  bounce(ev) {
+    const g = this.g; if (!g) return; try { ev.preventDefault(); } catch (e) {}
+    this.audio(); g.taps++; g.v = Math.max(g.v, 0) * 0.55 + g.imp; if (g.v > 230) g.v = 230; this.blip('hop');
+  }
+  tapFriend(i, ev) {
+    try { ev.stopPropagation(); ev.preventDefault(); } catch (e) {}
+    const g = this.g; if (!g || g.phase !== 'play' || !g.spark[i]) return;
+    g.spark[i] = null; g.shares++; g.shareT[i] = this.now(); this.blip('pop');
+    if (g.shares === 1) this.seq(['j_share1', 'lj_share']); else if (this.quiet()) this.say(['j_share3', 'j_share2', 'j_share1'][g.shares % 3]);
+  }
+  finish() {
+    const g = this.g, tot = g.shares + g.missed, r = tot ? g.shares / tot : 1;
+    const st = g.wilds <= 1 && r >= 0.6 ? 3 : g.wilds <= 3 && r >= 0.3 ? 2 : 1;
+    this.end(st, { shares: g.shares, wilds: g.wilds }); this.seq(['j_win', 'lj_good']);
+  }
+  renderVals() {
+    const S = this.state, now = this.now(), set = (o) => this.setState(o), scr = S.screen, T = this.T();
+    const g = scr === 'game' ? this.g : null, best = S.best || {}, res = S.res || { stars: 0 };
+    const F = this.FACTS(), got = this.played();
+    const factRows = F.map((t) => ({ t: got ? t : 'Locked: play Bounce House to unlock this fact.', op: got ? 1 : 0.55, dot: got ? (scr === 'end' && res.isNew ? '#FFB020' : '#E0A020') : '#C9CFDA', mark: got ? '✓' : '?', isNew: !!(scr === 'end' && res.isNew) }));
+    const stars = (n) => [0, 1, 2].map((i) => ({ op: i < n ? 1 : 0.35, f: i < n ? 'none' : 'grayscale(1)' }));
+    const isL = /^l[jsb]_/.test(S.voKey || ''), mb = best[S.mode] || 0;
+    const o = {
+      isMap: scr === 'map', isEnd: scr === 'end', isGame: !!g,
+      bgImg: this.B('ac0511e5d469f23f89ee14f378d084a9'), bgFilter: 'none',
+      factRows, factCount: (got ? 3 : 0) + ' of 3 collected',
+      bestStars: stars(mb), bestAria: mb + ' of 3 stars',
+      play: () => this.startGame(S.mode),
+      setLittle: () => set({ mode: 'little' }), setBig: () => set({ mode: 'big' }), littleOn: S.mode === 'little' ? 'true' : 'false', bigOn: S.mode === 'big' ? 'true' : 'false',
+      littleBg: S.mode === 'little' ? '#FFD24A' : 'transparent', littleInk: S.mode === 'little' ? '#5A4300' : '#6A6F80', bigBg: S.mode === 'big' ? '#E08A00' : 'transparent', bigInk: S.mode === 'big' ? '#FFFFFF' : '#6A6F80',
+      toMap: () => { this.stopAll(); this.say('lj_hello'); set({ screen: 'map' }); },
+      showBubble: !!g,
+      bubble: S.bubble, bubbleImg: this.B(isL ? 'f9cf7d11fe24772490e40f95d7c5774e' : '05420aae76258180422936c4247506be'), bubbleWho: isL ? 'Captain Logic' : 'Joyce Joy', bubbleBd: isL ? '#9FC2E8' : '#FFD98A',
+      sayAgain: () => { if (S.voKey) this.vo(S.voKey, S.bubble); },
+      starRow: stars(res.stars), starsAria: res.stars + ' of 3 stars',
+      again: () => this.startGame(S.mode),
+      lvlName: 'Bounce House', dots: [], hudLabel: '', hudW: '0%', hudAria: '', hudCol: 'linear-gradient(90deg, #FFD24A, #FF9F43)',
+      scoreTxt: ''
+    };
+    const yOf = (h) => 78 - 0.62 * h;
+    o.noMenu = (ev) => { try { ev.preventDefault(); } catch (e) {} };
+    o.bounce = (ev) => this.bounce(ev); o.joyImg = this.B('05420aae76258180422936c4247506be');
+    o.zoneTop = yOf(70).toFixed(1) + '%'; o.zoneH = (yOf(35) - yOf(70)).toFixed(1) + '%'; o.wigTop = yOf(85).toFixed(1) + '%';
+    o.friends = []; o.showBonk = false; o.showTap = false; o.joyBottom = '22%'; o.joyRot = '0deg'; o.joySx = '1'; o.joySy = '1'; o.shadowW = '10%'; o.zoneBg = 'rgba(124,203,142,.22)';
+    if (g) {
+      const inZone = g.h >= 35 && g.h <= 70, land = now - g.landT;
+      o.zoneBg = inZone ? 'rgba(124,203,142,.45)' : 'rgba(124,203,142,.18)';
+      o.joyBottom = (100 - yOf(g.h)).toFixed(2) + '%';
+      const wild = now - g.wildT < 1.2;
+      o.joyRot = wild ? (Math.sin(now * 30) * 14).toFixed(1) + 'deg' : (g.v * 0.04).toFixed(1) + 'deg';
+      const sq = land < 0.18 ? 1 - 0.18 * (1 - land / 0.18) : 1; o.joySy = sq.toFixed(3); o.joySx = (2 - sq).toFixed(3);
+      o.shadowW = Math.max(3, 11 - g.h * 0.07).toFixed(1) + '%';
+      o.showBonk = wild; o.showTap = g.taps < 2;
+      const X = ['13.5%', '21%', '76.5%', '84%'];
+      o.friends = X.map((x, i) => { const s = g.spark[i], ht = now - g.shareT[i]; return { x, on: !!s, heart: ht < 1.2, hy: (100 + ht * 90).toFixed(0) + '%', hop: Math.max(0, 1 - ht / 1.2).toFixed(2), aria: s ? 'Friend is sparkling. Tap to share joy!' : 'Friend', tap: (ev) => this.tapFriend(i, ev) }; });
+      o.lvlName = 'Shared: ' + g.shares; o.hudLabel = 'Party'; o.hudW = (100 * Math.min(1, g.T / g.dur)).toFixed(0) + '%'; o.hudAria = 'Party time left';
+    }
+    o.scoreTxt = 'Joy shared with friends: ' + (res.shares || 0) + ' · Too-wiggly bonks: ' + (res.wilds || 0) + '.';
+    return o;
+  }
+}
+</script>
+</body>
+</html>

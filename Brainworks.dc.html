@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Brainworks</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;family=Nunito:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F6D2BE}
+a{color:#1E3A5F}a:hover{color:#E8665A}
+.hero{position:relative;height:100vh;min-height:560px;overflow:hidden;background:#F6D2BE}
+.scroller{position:absolute;inset:0;overflow:hidden}
+.stage{position:absolute;left:50%;top:50%;width:max(100vw,calc(100vh * 1.792));aspect-ratio:2752/1536;transform:translate(-50%,-50%)}
+.spot{position:absolute;transform:translate(-50%,-50%);border:0;padding:0;cursor:pointer;border-radius:40%;background:transparent;transition:background .2s ease}
+.spot:hover,.spot:focus-visible,.spot.on,.spot.lit{background:radial-gradient(closest-side,rgba(255,255,255,.42),rgba(255,255,255,0))}
+.spot:focus-visible{outline:none}
+.tag{position:absolute;left:50%;top:0;pointer-events:none;opacity:0;white-space:nowrap;transform:translate(-50%,-40%) scale(.85);transition:opacity .2s ease,transform .2s ease;padding:7px 14px;border-radius:999px;background:#FFFFFF;font-family:Fredoka,sans-serif;font-weight:600;font-size:16px;color:#1E3A5F;box-shadow:0 6px 16px rgba(30,58,95,.25)}
+.spot:hover .tag,.spot:focus-visible .tag,.spot.on .tag,.spot.lit .tag{opacity:1;transform:translate(-50%,-80%) scale(1)}
+@media (hover:none){.tag{font-size:12px;padding:5px 10px}}
+@media (prefers-reduced-motion:reduce){.tag,.spot{transition:none}}
+@media (max-aspect-ratio:1/1){.scroller{overflow-x:auto;overflow-y:hidden}.stage{position:relative;left:0;top:0;transform:none;height:100%;width:auto}}
+@media (max-width:640px){.legend{display:none !important}.sheet{left:10px !important;right:10px !important;bottom:10px !important;transform:none !important;width:auto !important}}
+</style>
+</helmet>
+<div style="font-family: Nunito, system-ui, sans-serif; color: #1E3A5F">
+<section class="hero" aria-label="Brainworks town map">
+<div class="scroller">
+<div class="stage">
+<img src="./assets/eea159488b09cd8219eea196bc2577c5.webp" alt="A cozy town inside a giant plush brain, with colorful neighborhoods joined by glowing paths" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block">
+<sc-for list="{{games}}" as="g" hint-placeholder-count="15">
+<button class="{{g.cls}}" onClick="{{g.pick}}" aria-label="{{g.name}}" style="left: {{g.x}}; top: {{g.y}}; width: {{g.w}}; height: {{g.h}}">
+<span class="tag"><span style="display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; background: {{g.color}}"></span>{{g.name}}</span>
+</button>
+</sc-for>
+</div>
+</div>
+
+<div style="position: absolute; top: 0; left: 0; right: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 124px 14px max(2vw, 12px); pointer-events: none">
+<a href="Main.dc.html" style="pointer-events: auto; display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 999px; background: rgba(255,255,255,.95); text-decoration: none; font-weight: 700; box-shadow: 0 4px 12px rgba(30,58,95,.15)">
+<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="#1E3A5F" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>All islands</a>
+<img src="./assets/ed5a214341004ae03e0e393f11faf4e7.webp" alt="Brainworks" style="width: clamp(170px, 18vw, 280px); height: auto; filter: drop-shadow(0 6px 10px rgba(30,58,95,.25))">
+<a href="Create.dc.html" style="pointer-events: auto; display: inline-flex; align-items: center; padding: 11px 18px; border-radius: 999px; background: #FFD66B; color: #5A4300; text-decoration: none; font-weight: 700; box-shadow: 0 4px 12px rgba(200,150,30,.3)">My hero</a>
+</div>
+
+<div class="legend" style="position: absolute; left: max(2vw, 12px); bottom: 18px; display: flex; flex-wrap: wrap; gap: 8px; max-width: 60%">
+<sc-for list="{{hoods}}" as="h" hint-placeholder-count="5">
+<button onClick="{{h.pick}}" aria-pressed="{{h.on}}" style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; min-height: 44px; border-radius: 999px; border: 3px solid {{h.ring}}; background: rgba(255,255,255,.95); cursor: pointer; font: inherit; font-weight: 700; font-size: 14px; color: #1E3A5F; box-shadow: 0 4px 12px rgba(30,58,95,.15)"><span style="width: 16px; height: 16px; border-radius: 50%; background: {{h.color}}"></span>{{h.name}}</button>
+</sc-for>
+</div>
+
+<sc-if value="{{hasSel}}" hint-placeholder-val="{{ false }}">
+<div class="sheet" role="dialog" aria-label="{{sel.name}}" style="position: absolute; right: max(2vw, 12px); bottom: 18px; width: min(440px, calc(100% - 24px)); background: #FFFFFF; border-radius: 26px; padding: 20px 20px 18px; box-shadow: 0 14px 40px rgba(30,58,95,.3); border-top: 8px solid {{sel.color}}">
+<div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; padding-right: 44px">
+<span style="padding: 4px 11px; border-radius: 999px; font-size: 13px; font-weight: 700; background: {{sel.soft}}; color: #1E3A5F">{{sel.hood}}</span>
+<span style="padding: 4px 11px; border-radius: 999px; font-size: 13px; font-weight: 700; background: {{sel.badgeBg}}; color: {{sel.badgeInk}}">{{sel.status}}</span>
+</div>
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 26px; line-height: 1.1; margin-bottom: 8px">{{sel.name}}</div>
+<div style="font-size: 17px; font-style: italic; margin-bottom: 8px">“{{sel.quote}}”</div>
+<div style="font-size: 15px; color: #3D5A7A"><span style="font-weight: 700; color: #1E3A5F">Practices: </span>{{sel.skill}}</div>
+<sc-if value="{{selPlayable}}" hint-placeholder-val="{{ false }}"><a href="{{selHref}}" style="display: inline-block; margin-top: 12px; padding: 12px 22px; border-radius: 999px; background: #FF8A7A; color: #FFFFFF; text-decoration: none; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 19px; box-shadow: 0 5px 0 #D9675A">Play now</a></sc-if>
+<button onClick="{{close}}" aria-label="Close" style="position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #EEF6FC; cursor: pointer">
+<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="#1E3A5F" stroke-width="2.2" stroke-linecap="round"></path></svg>
+</button>
+</div>
+</sc-if>
+</section>
+<div style="position: fixed; right: 14px; top: 12px; width: 84px; height: 110px; z-index: 40; pointer-events: none"><dc-import name="PlaytimeSun"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  /*LAI_I18N*/ L() { try { return window.localStorage.getItem('lai_lang') === 'uk' ? 'uk' : 'en'; } catch (e) { return 'en'; } }
+  VOUK() { return null; }
+  i18nInit() {
+    if (!this.i18nL) { this.i18nL = (e) => { if (!e || e.key === 'lai_lang') this.i18nApply(); }; try { window.addEventListener('storage', this.i18nL); } catch (e) {} }
+    if (this.L() === 'uk') this.i18nStart();
+  }
+  i18nApply() {
+    try { if (this.voStop) this.voStop(); } catch (e) {} this.voP = null;
+    if (this.L() === 'uk') this.i18nStart(); else this.i18nStop();
+    try { this.setState({}); } catch (e) { try { this.forceUpdate(); } catch (e2) {} }
+  }
+  i18nStart() {
+    if (this.i18nOn) return; this.i18nOn = true; this.i18nOrig = new Map();
+    try { document.documentElement.lang = 'uk'; if (!this.i18nSt) { const st = document.createElement('style'); st.textContent = '[style*="Fredoka"]{font-family:Fredoka,Nunito,system-ui,sans-serif!important}'; this.i18nSt = st; } document.head.appendChild(this.i18nSt); } catch (e) {}
+    const go = (D) => {
+      if (this.dead || !this.i18nOn) return; this.i18nD = D;
+      this.i18nWalk(document.body);
+      try { if (this.i18nMO) this.i18nMO.disconnect(); this.i18nMO = new MutationObserver((ms) => { if (!this.i18nOn) return; ms.forEach((m) => { if (m.type === 'characterData') this.i18nNode(m.target); else if (m.type === 'attributes') this.i18nAttr(m.target); else m.addedNodes.forEach((n) => this.i18nWalk(n)); }); }); this.i18nMO.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['aria-label', 'placeholder', 'alt', 'title', 'src'] }); } catch (e) {}
+    };
+    if (this.i18nD) { go(this.i18nD); return; }
+    fetch('./assets/546670153a06698ca37956119e5e25ad.json').then((r) => r.json()).then((D) => { D.rx = D.r.map((p) => [new RegExp(p[0]), p[1]]); go(D); }).catch(() => {});
+  }
+  i18nStop() {
+    if (!this.i18nOn) return; this.i18nOn = false;
+    try { if (this.i18nMO) this.i18nMO.disconnect(); } catch (e) {} this.i18nMO = null;
+    try { (this.i18nOrig || new Map()).forEach((v, n) => { try { if (n.nodeType === 3) { if (n.nodeValue === v.uk) n.nodeValue = v.en; } else Object.keys(v).forEach((a) => { if (n.getAttribute(a) === v[a].uk) n.setAttribute(a, v[a].en); }); } catch (e) {} }); } catch (e) {}
+    this.i18nOrig = new Map();
+    try { document.documentElement.lang = 'en'; if (this.i18nSt && this.i18nSt.parentNode) this.i18nSt.parentNode.removeChild(this.i18nSt); } catch (e) {}
+  }
+  i18nTx(s) {
+    const D = this.i18nD; if (!D || typeof s !== 'string') return null; const t = s.trim(); if (!t || !/[A-Za-z]/.test(t)) return null;
+    if (Object.prototype.hasOwnProperty.call(D.x, t)) return s.replace(t, D.x[t]);
+    for (const [re, tpl] of D.rx) { const m = t.match(re); if (m) { const out = tpl.replace(/\{(\d)\}/g, (_, i) => { const v = this.i18nTx(m[i] || ''); return v ? v.trim() : (m[i] || ''); }).replace(/\$(\d)/g, (_, i) => m[i] || ''); return s.replace(t, out); } }
+    let out = t, hit = false; for (const [en, uk] of D.f) { if (out.indexOf(en) >= 0) { out = out.split(en).join(uk); hit = true; } }
+    return hit ? s.replace(t, out) : null;
+  }
+  i18nNode(n) { if (!this.i18nOn || !n || n.nodeType !== 3) return; const p = n.parentNode; if (p && /^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)) return; const o = n.nodeValue; const v = this.i18nTx(o); if (v !== null && v !== o) { this.i18nOrig.set(n, { en: o, uk: v }); n.nodeValue = v; } }
+  i18nAttr(el) { if (!this.i18nOn || !el || el.nodeType !== 1) return; ['aria-label', 'placeholder', 'alt', 'title'].forEach((a) => { const o = el.getAttribute && el.getAttribute(a); if (o) { const v = this.i18nTx(o); if (v !== null && v !== o) { const r = this.i18nOrig.get(el) || {}; r[a] = { en: o, uk: v }; this.i18nOrig.set(el, r); el.setAttribute(a, v); } } }); if (el.nodeName === 'IMG' && this.i18nD && this.i18nD.img) { const o = el.getAttribute('src'); const m = o && o.match(/[0-9a-f]{32}/); if (m && this.i18nD.img[m[0]]) { const v = o.replace(m[0], this.i18nD.img[m[0]]); const r = this.i18nOrig.get(el) || {}; r.src = { en: o, uk: v }; this.i18nOrig.set(el, r); el.setAttribute('src', v); } } }
+  i18nWalk(root) {
+    if (!root) return; if (root.nodeType === 3) { this.i18nNode(root); return; } if (root.nodeType !== 1) return;
+    this.i18nAttr(root); const w = document.createTreeWalker(root, 5); let n = w.nextNode(); while (n) { if (n.nodeType === 3) this.i18nNode(n); else this.i18nAttr(n); n = w.nextNode(); }
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  constructor(props) { super(props); this.state = { picked: null, hood: null }; }
+  componentDidMount() { this.i18nInit();
+    try { const s = document.querySelector('.scroller'); if (s && s.scrollWidth > s.clientWidth) s.scrollLeft = (s.scrollWidth - s.clientWidth) / 2; } catch (e) {}
+  }
+  renderVals() {
+    const S = this.state;
+    const H = {
+      red: { name: 'Big Feelings Bay', color: '#F2765B', soft: '#FDE1D9' },
+      yellow: { name: 'Clock Corner', color: '#F5C242', soft: '#FFF1C9' },
+      blue: { name: 'Calm Meadow', color: '#6EB6E8', soft: '#DDEFFB' },
+      green: { name: 'Thinking Park', color: '#79C46B', soft: '#E1F4DC' },
+      teal: { name: 'Friends Square', color: '#3FB7AE', soft: '#D6F2EF' }
+    };
+    const G = [
+      ['dragon', 'Dragon Has a Tell', 'red', [20.7, 26.2, 21.4, 24.3], 'I get to decorate cakes with a dragon!', 'Noticing the early signs of frustration, and asking for help', 'play'],
+      ['giant', "The Giant's Sandcastle", 'red', [12.5, 49.9, 14.3, 23], "I'm a giant with huge hands!", 'Feeling furious safely and saying what hurt', false],
+      ['face', 'Face Maker', 'red', [25, 44.2, 8.6, 16.6], 'I made a super silly face!', 'Exploring feelings and the faces that go with them', 'play'],
+      ['bus', "Who's Driving This Thing?!", 'yellow', [45, 17.3, 16.4, 23], "I drive the bus and there's an eject button!", 'Making a plan for when to stop', 'play'],
+      ['saturday', 'The Too-Short Saturday', 'yellow', [60.4, 14.1, 12.1, 25.6], 'The raccoon took a picture of a frog in a hat!', 'Choosing how to spend a limited amount of time', false],
+      ['train', 'Habit Train', 'yellow', [58.2, 31.4, 16.4, 9], 'I build the tracks and the train goes!', 'Routines get easier with practice', 'play'],
+      ['calm', 'Can I Borrow Your Calm?', 'blue', [76.8, 21.8, 13.6, 28.2], 'I helped the little firefly feel better.', 'Helping someone through a big feeling', false],
+      ['pajama', 'Midnight Pajama Caper', 'blue', [87.5, 33.9, 14.3, 25.6], 'I made the monsters a funny lullaby!', 'Winding down at bedtime', true],
+      ['brain', 'Brain Builder', 'green', [50.4, 49.3, 14.3, 20.5], 'I put the brain together and it lit up!', 'How different parts of the brain help us', 'play'],
+      ['words', 'Word Workshop', 'green', [72.5, 54.4, 14.3, 21.8], 'I read the clues and found the cake!', 'What your brain learns when you read', 'play'],
+      ['parade', 'The Pop-Up Parade', 'green', [61.8, 73.6, 12.9, 29.4], 'A goose ran off with my band!', 'Noticing where attention went', false],
+      ['box', 'The Unboring Box', 'green', [86.8, 61.5, 14.3, 21.8], 'My box turned into a pirate ship!', 'Turning boredom into ideas', false],
+      ['rewind', 'The Great Sibling Rewind', 'teal', [22.9, 64.7, 10.7, 25.6], 'We fixed the marble run together.', 'Seeing both sides and making a repair', false],
+      ['pigs', 'The Wobbly Pig Race', 'teal', [35.7, 83.9, 21.4, 17.9], 'My pig went the wrong way, so I tried again!', 'Handling a loss and deciding what to try next', false],
+      ['post', 'Kindness Post Office', 'teal', [40.4, 64.7, 12.1, 20.5], 'I delivered a surprise to a sad friend.', 'Noticing what a friend needs', false]
+    ];
+    const games = G.map(([id, name, hood, r, quote, skill, proto]) => ({
+      id, name, quote, skill, hood: H[hood].name, color: H[hood].color, soft: H[hood].soft,
+      status: proto === 'play' ? 'Play now' : proto ? 'Prototype first' : 'Coming soon',
+      badgeBg: proto === 'play' ? '#8ED9A8' : proto ? '#FFD66B' : '#EEF2F6', badgeInk: proto === 'play' ? '#14532D' : proto ? '#5A4300' : '#1E3A5F',
+      x: r[0] + '%', y: r[1] + '%', w: r[2] + '%', h: r[3] + '%',
+      cls: 'spot' + (S.picked === id ? ' on' : '') + (S.hood === hood ? ' lit' : ''),
+      pick: () => this.setState({ picked: id })
+    }));
+    const hoods = Object.keys(H).map((k) => ({ name: H[k].name, color: H[k].color, on: S.hood === k ? 'true' : 'false',
+      ring: S.hood === k ? H[k].color : '#FFFFFF', pick: () => this.setState({ hood: S.hood === k ? null : k }) }));
+    const sel = games.find((g) => g.id === S.picked);
+    return { games, hoods, hasSel: !!sel, selPlayable: !!sel && ['brain', 'bus', 'dragon', 'words', 'face', 'train'].includes(sel.id), selHref: sel ? ({ bus: 'WhosDriving.dc.html', dragon: 'DragonTell.dc.html', words: 'WordWorkshop.dc.html', face: 'FaceMaker.dc.html', train: 'HabitTrain.dc.html' }[sel.id] || 'BrainBuilder.dc.html') : 'BrainBuilder.dc.html',
+      sel: sel || { name: '', quote: '', skill: '', hood: '', color: '#FFFFFF', soft: '#FFFFFF', status: '', badgeBg: '#FFFFFF', badgeInk: '#1E3A5F' },
+      close: () => this.setState({ picked: null }) };
+  }
+}
+</script>
+</body>
+</html>

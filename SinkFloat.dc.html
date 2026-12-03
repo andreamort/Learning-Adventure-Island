@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sink or Float?</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;family=Nunito:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#CFEDE2}
+a{color:#1E3A5F}a:hover{color:#E8665A}
+.gb:focus-visible{outline:3px solid #FFC94A;outline-offset:3px}
+@keyframes gpulse{50%{transform:scale(1.06)}}
+.gpulse{animation:gpulse 1.6s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.gpulse{animation:none}}
+@media (max-width:760px){.gpad{bottom:100px !important}}
+@media (max-width:640px){.gtitle{font-size:22px !important}.gbar{bottom:10px !important}}
+</style>
+</helmet>
+<div style="font-family: Nunito, system-ui, sans-serif; color: #1E3A5F">
+<section aria-label="{{t.title}}" style="position: relative; height: 100vh; min-height: 560px; overflow: hidden; background: #CFEDE2">
+<canvas ref="{{canvasRef}}" aria-label="{{t.canvas}}" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none"></canvas>
+
+<div style="position: absolute; top: 0; left: 0; right: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 124px 14px max(2vw, 12px); pointer-events: none">
+<a href="Main.dc.html" style="pointer-events: auto; display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 999px; background: rgba(255,255,255,.95); text-decoration: none; font-weight: 700; box-shadow: 0 4px 12px rgba(0,0,0,.2)">
+<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="#1E3A5F" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>{{t.back}}</a>
+<div class="gtitle" style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(24px, 3vw, 40px); color: #FFFFFF; text-shadow: 0 3px 0 #3C8FB8, 0 8px 18px rgba(0,0,0,.35)">{{t.title}}</div>
+<div style="display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 999px; background: rgba(255,255,255,.9); font-weight: 800; font-size: 15px">{{progress}}</div>
+</div>
+
+
+
+<div class="gbar" style="position: absolute; left: max(2vw, 12px); bottom: 18px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; max-width: calc(100% - 24px); pointer-events: none">
+<button class="gb" onClick="{{showMe}}" aria-label="{{t.showMe}}" style="pointer-events: auto; display: inline-flex; align-items: center; gap: 8px; min-height: 56px; padding: 8px 18px 8px 10px; border-radius: 999px; border: 0; background: #FFF6E8; cursor: pointer; font: inherit; font-weight: 800; color: #1E3A5F; box-shadow: 0 4px 14px rgba(0,0,0,.25)">
+<svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 6c-7 0-13 7-13 15 0 4 2 8 5 10h16c3-2 5-6 5-10 0-8-6-15-13-15z" fill="#FFB6A3"></path><path d="M20 8v22M13 12l4 18M27 12l-4 18M9 19l7 11M31 19l-7 11" stroke="#E8665A" stroke-width="1.6" fill="none" stroke-linecap="round"></path><rect x="12" y="30" width="16" height="4" rx="2" fill="#E8665A"></rect></svg>{{t.showMe}}</button>
+<button class="gb" onClick="{{sayIt}}" aria-label="{{t.sayIt}}" style="pointer-events: auto; display: inline-flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 50%; border: 0; background: #FFF6E8; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.25)">
+<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#1E3A5F"></path><path d="M16 8.5a4.5 4.5 0 010 7M18.5 6a8 8 0 010 12" stroke="#1E3A5F" stroke-width="2" fill="none" stroke-linecap="round"></path></svg></button>
+<div style="padding: 10px 16px; border-radius: 18px; background: rgba(255,255,255,.95); font-weight: 800; font-size: 17px; max-width: min(560px, 70vw); box-shadow: 0 4px 14px rgba(0,0,0,.25)"><sc-if value="{{hasTurn}}" hint-placeholder-val="{{ false }}"><span style="display: inline-block; margin-right: 8px; padding: 2px 10px; border-radius: 999px; background: {{turnBg}}; font-size: 13px">{{turnLabel}}</span></sc-if>{{instruction}}</div>
+</div>
+
+<sc-if value="{{hasChoices}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 50%; bottom: 96px; transform: translateX(-50%); width: min(640px, calc(100% - 24px)); background: rgba(255,255,255,.97); border-radius: 26px; padding: 16px 18px; box-shadow: 0 14px 40px rgba(0,0,0,.3); box-sizing: border-box; text-align: center">
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 22px; line-height: 1.15; margin-bottom: 12px">{{prompt}}</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center">
+<sc-for list="{{choices}}" as="c" hint-placeholder-count="3">
+<button class="gb" onClick="{{c.pick}}" style="flex: 1 1 150px; min-height: 64px; padding: 6px 14px; border: 3px solid {{c.ring}}; border-radius: 18px; background: {{c.bg}}; cursor: pointer; font: inherit; font-weight: 800; font-size: {{c.size}}; color: #1E3A5F">{{c.label}}</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isStart}}" hint-placeholder-val="{{ true }}">
+<div role="dialog" aria-label="{{t.who}}" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(580px, calc(100% - 28px)); background: #FFFFFF; border-radius: 30px; padding: 26px 24px; box-shadow: 0 20px 50px rgba(0,0,0,.4); text-align: center; box-sizing: border-box">
+<img src="./assets/783d69da7e61c9579b7c28cfd157e736.webp" alt="" style="height: 110px; width: auto; max-width: 70%; object-fit: contain; margin-bottom: 6px">
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 30px; line-height: 1.1; margin-bottom: 6px">{{t.title}}</div>
+<div style="font-size: 17px; margin-bottom: 18px; color: #3D5A7A">{{t.intro}}</div>
+<div style="font-weight: 800; margin-bottom: 10px">{{t.who}}</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+<button class="gb" onClick="{{pickLittle}}" style="min-height: 84px; border: 0; border-radius: 20px; background: #FFE9B8; cursor: pointer; font: inherit; font-weight: 800; font-size: 17px; color: #5A4300"><span style="display: block; font-size: 13px; opacity: .8">{{t.littleAge}}</span>{{t.little}}</button>
+<button class="gb" onClick="{{pickBig}}" style="min-height: 84px; border: 0; border-radius: 20px; background: #DDEFFB; cursor: pointer; font: inherit; font-weight: 800; font-size: 17px; color: #1E3A5F"><span style="display: block; font-size: 13px; opacity: .8">{{t.bigAge}}</span>{{t.big}}</button>
+<button class="gb" onClick="{{pickBoth}}" style="min-height: 84px; border: 0; border-radius: 20px; background: #DDF7EA; cursor: pointer; font: inherit; font-weight: 800; font-size: 17px; color: #14532D"><span style="display: block; font-size: 13px; opacity: .8">{{t.bothSub}}</span>{{t.both}}</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isCard}}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-label="{{card.title}}" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(540px, calc(100% - 28px)); max-height: calc(100% - 40px); overflow: auto; background: #FFFFFF; border-radius: 30px; padding: 22px 24px; box-shadow: 0 20px 50px rgba(0,0,0,.4); text-align: center; box-sizing: border-box; border-top: 10px solid {{card.color}}">
+<sc-if value="{{card.hasImg}}" hint-placeholder-val="{{ true }}"><img src="{{card.img}}" alt="" style="height: 130px; width: auto; max-width: 80%; object-fit: contain; margin-bottom: 4px"></sc-if>
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 30px; line-height: 1.1; margin-bottom: 8px">{{card.title}}</div>
+<div style="font-size: 18px; line-height: 1.45; margin-bottom: 16px">{{card.body}}</div>
+<button class="gb gpulse" onClick="{{cardNext}}" style="min-height: 56px; padding: 0 30px; border: 0; border-radius: 999px; background: #FF8A7A; color: #FFFFFF; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 21px; box-shadow: 0 5px 0 #D9675A">{{card.next}}</button>
+</div>
+</sc-if>
+
+<sc-if value="{{isRecap}}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-label="{{t.grownups}}" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(560px, calc(100% - 28px)); background: #FFFFFF; border-radius: 30px; padding: 24px; box-shadow: 0 20px 50px rgba(0,0,0,.4); box-sizing: border-box">
+<div style="font-size: 13px; font-weight: 800; color: #6A7FA0; margin-bottom: 4px">{{t.grownups}}</div>
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 24px; line-height: 1.2; margin-bottom: 12px">{{recapSeen}}</div>
+<div style="padding: 14px 16px; border-radius: 18px; background: #FFF1C9; font-size: 17px; margin-bottom: 16px"><span style="font-weight: 800">{{t.ask}} </span>{{t.question}}</div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap">
+<button class="gb" onClick="{{again}}" style="min-height: 52px; padding: 0 22px; border: 0; border-radius: 999px; background: #FF8A7A; color: #FFFFFF; cursor: pointer; font: inherit; font-weight: 800; font-size: 17px">{{t.again}}</button>
+<a href="Main.dc.html" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 22px; border-radius: 999px; background: #EEF6FC; text-decoration: none; font-weight: 800; font-size: 17px">{{t.back}}</a>
+</div>
+</div>
+</sc-if>
+</section>
+<div style="position: fixed; right: 14px; top: 12px; width: 84px; height: 110px; z-index: 40; pointer-events: none"><dc-import name="PlaytimeSun"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  /*LAI_I18N*/ L() { try { return window.localStorage.getItem('lai_lang') === 'uk' ? 'uk' : 'en'; } catch (e) { return 'en'; } }
+  VOUK() { return null; }
+  i18nInit() {
+    if (!this.i18nL) { this.i18nL = (e) => { if (!e || e.key === 'lai_lang') { try { this.setState({}); } catch (e2) {} } }; try { window.addEventListener('storage', this.i18nL); } catch (e) {} }
+  }
+  BASE(uk) { return uk ? {
+    showMe: 'Покажи', sayIt: 'Скажи ще раз', who: 'Хто грає?', little: 'Малюк', big: 'Старший', both: 'Граємо разом',
+    littleAge: '4–5 років', bigAge: '6–8 років', bothSub: 'По черзі', grownups: 'Для дорослих', ask: 'Спитайте вдома:', again: 'Грати знову',
+    turnLittle: 'Хід малюка', turnBig: 'Хід старшого', chooseWho: 'Обери, хто грає: малюк, старший чи разом.'
+  } : {
+    showMe: 'Show me', sayIt: 'Say it again', who: "Who's playing?", little: 'Little player', big: 'Big player', both: 'Play together',
+    littleAge: 'Ages 4–5', bigAge: 'Ages 6–8', bothSub: 'Take turns', grownups: 'For grown-ups', ask: 'Ask at home:', again: 'Play again',
+    turnLittle: "Little player's turn", turnBig: "Big player's turn", chooseWho: 'Choose who is playing: little, big or together.'
+  }; }
+  T() { const uk = this.L() === 'uk'; return Object.assign({}, this.BASE(uk), this.TXT(uk)); }
+  uk() { return this.L() === 'uk'; }
+  tr(en, uk) { return this.uk() ? uk : en; }
+  // ElevenLabs voice: one recorded take per language, cut into clips; falls back to the browser voice for any line not recorded
+  voInit() {
+    if (this.vo0) return; this.vo0 = true;
+    try { const AC = window.AudioContext || window.webkitAudioContext; if (AC) this.ac = new AC(); } catch (e) {}
+    this.voBuf = {};
+  }
+  voLoad(lang) {
+    const V = this.VO()[lang]; if (!V || !this.ac) return null;
+    if (!this.voBuf[lang]) this.voBuf[lang] = fetch('assets/' + V[0]).then((r) => r.arrayBuffer()).then((b) => new Promise((res, rej) => this.ac.decodeAudioData(b, res, rej))).catch(() => null);
+    return this.voBuf[lang];
+  }
+  voStop() { try { if (this.voSrc) { this.voSrc.onended = null; this.voSrc.stop(); } } catch (e) {} this.voSrc = null; try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {} }
+  speak(text) {
+    if (!text) return; text = String(text); this.voInit(); this.voStop();
+    const lang = this.uk() ? 'uk' : 'en', V = this.VO()[lang], seg = V && V[1][text], tok = this.voTok = (this.voTok || 0) + 1;
+    const tts = () => { try { const ss = window.speechSynthesis; if (!ss) return; const u = new SpeechSynthesisUtterance(text); u.lang = lang === 'uk' ? 'uk-UA' : 'en-US'; u.rate = 0.92; u.pitch = 1.05; ss.speak(u); } catch (e) {} };
+    const p = seg ? this.voLoad(lang) : null;
+    if (!p) { tts(); return; }
+    try { if (this.ac.state === 'suspended') this.ac.resume(); } catch (e) {}
+    p.then((buf) => { if (tok !== this.voTok) return; if (!buf) { tts(); return; }
+      try { const s = this.ac.createBufferSource(); s.buffer = buf; s.connect(this.ac.destination); s.start(0, seg[0], Math.max(0.05, seg[1] - seg[0])); this.voSrc = s; } catch (e) { tts(); } });
+  }
+  constructor(props) {
+    super(props);
+    this.state = Object.assign({ screen: 'start', mode: 'little', turn: 0, choices: null, prompt: '', card: null, msg: '' }, this.init0());
+    this.canvasRef = (el) => { this.canvas = el; };
+    this.img = {};
+    const A = this.ASSETS();
+    Object.keys(A).forEach((k) => { try { const im = new Image(); im.decoding = 'async'; im.src = 'assets/' + A[k]; this.img[k] = im; } catch (e) {} });
+  }
+  role() { const S = this.state; return S.mode === 'both' ? (S.turn % 2 ? 'big' : 'little') : S.mode; }
+  big() { return this.role() === 'big'; }
+  componentDidMount() {
+    this.i18nInit();
+    this.reduce = false; try { this.reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    this.fit = () => { const c = this.canvas; if (!c) return; this.dpr = Math.min(window.devicePixelRatio || 1, 2); this.W = c.clientWidth; this.H = c.clientHeight; c.width = Math.max(1, this.W * this.dpr); c.height = Math.max(1, this.H * this.dpr); if (this.onResize) this.onResize(); };
+    try { this.ro = new ResizeObserver(this.fit); if (this.canvas) this.ro.observe(this.canvas); } catch (e) {}
+    this.fit();
+    const c = this.canvas;
+    if (c) {
+      const pos = (e) => { const r = c.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+      this.hD = (e) => { this.voInit(); try { if (this.ac && this.ac.state === 'suspended') this.ac.resume(); } catch (e2) {} this.down = true; const p = pos(e); this.px = p[0]; this.py = p[1]; this.demoT = 0; if (this.state.screen === 'play' && this.pDown) this.pDown(p[0], p[1]); };
+      this.hM = (e) => { const p = pos(e); this.px = p[0]; this.py = p[1]; if (this.state.screen === 'play' && this.pMove) this.pMove(p[0], p[1], this.down); };
+      this.hU = (e) => { if (!this.down) return; this.down = false; const p = pos(e); if (this.state.screen === 'play' && this.pUp) this.pUp(p[0], p[1]); };
+      c.addEventListener('pointerdown', this.hD); c.addEventListener('pointermove', this.hM); window.addEventListener('pointerup', this.hU);
+    }
+    this.hG = () => { this.voInit(); try { if (this.ac && this.ac.state === 'suspended') this.ac.resume(); } catch (e) {} }; try { window.addEventListener('pointerdown', this.hG, true); } catch (e) {}
+    this.last = performance.now(); this.tt = 0;
+    const loop = (now) => { if (this.dead) return; const dt = Math.min(0.05, (now - this.last) / 1000); this.last = now; this.tt += dt; this.draw(dt, this.tt); this.raf = requestAnimationFrame(loop); };
+    this.raf = requestAnimationFrame(loop);
+    setTimeout(() => { if (!this.dead) this.speak(this.T().chooseWho); }, 700);
+  }
+  componentWillUnmount() {
+    this.dead = true; if (this.raf) cancelAnimationFrame(this.raf);
+    try { this.ro && this.ro.disconnect(); } catch (e) {}
+    try { window.removeEventListener('pointerup', this.hU); } catch (e) {}
+    this.voStop();
+    try { window.removeEventListener('pointerdown', this.hG, true); } catch (e) {}
+    try { if (this.ac) this.ac.close(); } catch (e) {}
+    try { if (this.i18nL) window.removeEventListener('storage', this.i18nL); } catch (e) {}
+  }
+  draw(dt, now) {
+    const c = this.canvas; if (!c) return; if (c.clientWidth !== this.W || c.clientHeight !== this.H) this.fit();
+    const x = c.getContext('2d'); if (!x) return;
+    x.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+    try { this.frame(x, this.W, this.H, dt, now); } catch (e) { if (!this.errOnce) { this.errOnce = true; try { console.error(e); } catch (e2) {} } }
+    if (this.demoT > 0) { this.demoT -= dt; if (this.demoP) { x.save(); x.globalAlpha = 0.85; x.fillStyle = '#FFFFFF'; x.strokeStyle = '#E8665A'; x.lineWidth = 4; x.beginPath(); x.arc(this.demoP[0], this.demoP[1], 18, 0, 6.283); x.fill(); x.stroke(); x.restore(); } }
+  }
+  // background drawn to cover the screen; returns a mapper from image (0..1) to screen
+  cover(x, key, W, H, color) {
+    const im = this.img[key]; let s = 1, ox = 0, oy = 0, iw = 1920, ih = 1072;
+    if (im && im.complete && im.naturalWidth) { iw = im.naturalWidth; ih = im.naturalHeight; }
+    s = Math.max(W / iw, H / ih); ox = (W - iw * s) / 2; oy = (H - ih * s) / 2;
+    x.fillStyle = color || '#CFE6F2'; x.fillRect(0, 0, W, H);
+    if (im && im.complete && im.naturalWidth) x.drawImage(im, ox, oy, iw * s, ih * s);
+    this.map = { s, ox, oy, iw, ih, X: (u) => ox + u * iw * s, Y: (v) => oy + v * ih * s };
+    return this.map;
+  }
+  // draw sprite with its height h (px), centred at cx,cy; anchor 'bottom' puts its base at cy
+  spr(x, key, cx, cy, h, o) {
+    o = o || {}; const im = this.img[key]; if (!im || !im.complete || !im.naturalWidth) return 0;
+    const w = h * im.naturalWidth / im.naturalHeight, ay = o.bottom ? 1 : 0.5;
+    x.save(); x.translate(cx, cy); if (o.rot) x.rotate(o.rot); if (o.a != null) x.globalAlpha = o.a; if (o.sx) x.scale(o.sx, 1);
+    if (o.shadow) { x.shadowColor = 'rgba(40,30,20,.3)'; x.shadowBlur = 14; x.shadowOffsetY = 6; }
+    x.drawImage(im, -w / 2, -h * ay, w, h); x.restore(); return w;
+  }
+  label(x, text, cx, cy, size, fill, bg) {
+    x.save(); x.font = '800 ' + size + 'px Fredoka, Nunito, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
+    if (bg) { const w = x.measureText(text).width + size; x.fillStyle = bg; x.beginPath(); if (x.roundRect) x.roundRect(cx - w / 2, cy - size * 0.75, w, size * 1.5, size * 0.75); else x.rect(cx - w / 2, cy - size * 0.75, w, size * 1.5); x.fill(); }
+    x.fillStyle = fill || '#1E3A5F'; x.fillText(text, cx, cy); x.restore();
+  }
+  say(msg) { this.setState({ msg }); this.speak(msg); }
+  ask(prompt, opts, cb) { this.askCb = cb; this.setState({ prompt, choices: opts.map((o) => Object.assign({ state: '' }, o)) }, () => this.speak(prompt)); }
+  clearAsk() { this.askCb = null; this.setState({ choices: null, prompt: '' }); }
+  showCard(card, cb) { this.cardCb = cb; this.setState({ screen: 'card', card, choices: null }, () => this.speak(card.title + '. ' + card.body)); }
+  play(extra, cb) { this.setState(Object.assign({ screen: 'play', msg: '' }, extra || {}), () => { this.speak(this.instruction()); if (cb) cb(); }); }
+  begin(mode) { this.setState({ mode, turn: 0, choices: null, card: null }, () => this.start()); }
+  nextTurn() { this.setState({ turn: this.state.turn + 1 }); }
+  finish() { this.setState({ screen: 'recap', choices: null }, () => this.speak(this.T().question)); }
+  instruction() { const S = this.state; if (S.screen === 'start') return this.T().chooseWho; if (S.msg) return S.msg; return this.say0 ? this.say0() : ''; }
+  renderVals() {
+    const S = this.state, t = this.T(), uk = this.uk();
+    const choices = (S.choices || []).map((c, i) => ({ label: c.label, size: c.size || '19px',
+      bg: c.state === 'right' ? '#DDF7EA' : c.state === 'wrong' ? '#FFE3DD' : c.glow ? '#FFF1C9' : '#F4F7FB',
+      ring: c.state === 'right' ? '#2F9E5B' : c.state === 'wrong' ? '#E8665A' : c.glow ? '#FFC94A' : '#DCE6F0',
+      pick: () => { if (this.askCb) this.askCb(c, i); } }));
+    const card = S.card ? Object.assign({ color: '#FF8A7A', next: t.next || 'Next', hasImg: !!S.card.img, img: S.card.img ? 'assets/' + S.card.img : '' }, S.card)
+      : { title: '', body: '', next: '', color: '#FF8A7A', hasImg: false, img: '' };
+    const r = this.role();
+    const base = {
+      t, canvasRef: this.canvasRef, instruction: this.instruction(),
+      isStart: S.screen === 'start', isCard: S.screen === 'card', isRecap: S.screen === 'recap',
+      hasChoices: S.screen === 'play' && !!S.choices && S.choices.length > 0, choices, prompt: S.prompt,
+      card, cardNext: () => { const cb = this.cardCb; this.cardCb = null; if (cb) cb(); },
+      hasTurn: S.screen === 'play' && S.mode === 'both', turnLabel: r === 'big' ? t.turnBig : t.turnLittle, turnBg: r === 'big' ? '#DDEFFB' : '#FFE9B8',
+      pickLittle: () => this.begin('little'), pickBig: () => this.begin('big'), pickBoth: () => this.begin('both'),
+      again: () => this.setState({ screen: 'start', choices: null, card: null, msg: '' }, () => this.speak(t.chooseWho)),
+      sayIt: () => this.speak(this.instruction()),
+      showMe: () => { if (S.screen === 'play' && this.onShowMe) this.onShowMe(); else this.speak(this.instruction()); },
+      progress: this.progressText ? this.progressText() : '', recapSeen: this.recapText ? this.recapText() : ''
+    };
+    return Object.assign(base, this.extraVals ? this.extraVals() : {});
+  }
+  VO() { return {"en": ["5318cf839ddd438d83a18e12ea27323f", {"At bath time, grab a toy or a spoon: guess first whether it sinks or floats, then test it!": [0.0, 5.972], "Choose who is playing: little, big or together.": [6.222, 9.312], "Ooh, a surprise! It floats!. Apples float! About a quarter of an apple is air.": [9.562, 14.655], "Ooh, a surprise! It floats!. Cork is full of tiny air pockets, so it floats.": [14.905, 19.963], "Ooh, a surprise! It floats!. Ice floats! When water freezes it gets a little lighter for its size.": [20.213, 26.308], "Ooh, a surprise! It floats!. Leaves are light and flat, so they float on top.": [26.558, 31.197], "Ooh, a surprise! It floats!. The rubber duck is hollow and full of air, so it floats.": [31.447, 36.502], "Ooh, a surprise! It sinks!. A metal spoon sinks to the bottom.": [36.752, 40.545], "Ooh, a surprise! It sinks!. Coins sink. Metal is heavy for its size.": [40.795, 44.987], "Ooh, a surprise! It sinks!. Glass marbles sink. They are small but heavy for their size.": [45.237, 50.241], "Ooh, a surprise! It sinks!. Keys are metal, so they sink.": [50.491, 54.204], "Ooh, a surprise! It sinks!. Rocks sink. They are heavy for their size.": [54.454, 58.906], "Watch: first I guess, then I drop it in and look.": [59.156, 61.553], "Will the apple sink or float?": [61.803, 63.124], "Will the coin sink or float?": [63.374, 64.564], "Will the cork sink or float?": [64.814, 65.958], "Will the ice cube sink or float?": [66.208, 67.607], "Will the key sink or float?": [67.857, 69.021], "Will the leaf sink or float?": [69.271, 70.365], "Will the marble sink or float?": [70.615, 72.04], "Will the metal spoon sink or float?": [72.29, 74.03], "Will the rock sink or float?": [74.28, 75.889], "Will the rubber duck sink or float?": [76.139, 77.878], "You guessed it! It floats!. Apples float! About a quarter of an apple is air.": [78.128, 82.3], "You guessed it! It floats!. Cork is full of tiny air pockets, so it floats.": [82.55, 87.25], "You guessed it! It floats!. Ice floats! When water freezes it gets a little lighter for its size.": [87.5, 93.195], "You guessed it! It floats!. Leaves are light and flat, so they float on top.": [93.445, 97.866], "You guessed it! It floats!. The rubber duck is hollow and full of air, so it floats.": [98.116, 102.765], "You guessed it! It sinks!. A metal spoon sinks to the bottom.": [103.015, 106.715], "You guessed it! It sinks!. Coins sink. Metal is heavy for its size.": [106.965, 111.416], "You guessed it! It sinks!. Glass marbles sink. They are small but heavy for their size.": [111.666, 117.444], "You guessed it! It sinks!. Keys are metal, so they sink.": [117.694, 121.509], "You guessed it! It sinks!. Rocks sink. They are heavy for their size.": [121.759, 126.881]}], "uk": ["8b837de53997db2d7858c69df919030b", {"Дивись: спершу вгадую, потім кидаю у воду й дивлюся.": [0.0, 4.511], "Обери, хто грає: малюк, старший чи разом.": [4.761, 8.089], "Ого, несподіванка! Плаває!. Гумова качечка порожня всередині й повна повітря, тому плаває.": [8.339, 14.489], "Ого, несподіванка! Плаває!. Корок повний крихітних повітряних кишеньок, тому плаває.": [14.739, 19.588], "Ого, несподіванка! Плаває!. Листочки легкі й пласкі, тому лежать на воді.": [19.838, 24.768], "Ого, несподіванка! Плаває!. Лід плаває! Коли вода замерзає, вона стає трохи легшою як на свій розмір.": [25.018, 33.373], "Ого, несподіванка! Плаває!. Яблука плавають! Приблизно чверть яблука — це повітря.": [33.623, 39.424], "Ого, несподіванка! Тоне!. Камінці тонуть. Вони важкі як на свій розмір.": [39.674, 44.756], "Ого, несподіванка! Тоне!. Ключі металеві, тому тонуть.": [45.006, 48.59], "Ого, несподіванка! Тоне!. Металева ложка тоне й лягає на дно.": [48.84, 52.297], "Ого, несподіванка! Тоне!. Монетки тонуть. Метал важкий як на свій розмір.": [52.547, 57.268], "Ого, несподіванка! Тоне!. Скляні кульки тонуть. Вони маленькі, але важкі як на свій розмір.": [57.518, 64.805], "Під час купання візьміть іграшку чи ложку: спершу вгадайте, тоне вона чи плаває, а потім перевірте!": [65.055, 69.881], "Ти вгадав! Плаває!. Гумова качечка порожня всередині й повна повітря, тому плаває.": [70.131, 75.967], "Ти вгадав! Плаває!. Корок повний крихітних повітряних кишеньок, тому плаває.": [76.217, 81.438], "Ти вгадав! Плаває!. Листочки легкі й пласкі, тому лежать на воді.": [81.688, 86.003], "Ти вгадав! Плаває!. Лід плаває! Коли вода замерзає, вона стає трохи легшою як на свій розмір.": [86.253, 92.704], "Ти вгадав! Плаває!. Яблука плавають! Приблизно чверть яблука — це повітря.": [92.954, 98.523], "Ти вгадав! Тоне!. Камінці тонуть. Вони важкі як на свій розмір.": [98.773, 103.03], "Ти вгадав! Тоне!. Ключі металеві, тому тонуть.": [103.28, 106.492], "Ти вгадав! Тоне!. Металева ложка тоне й лягає на дно.": [106.742, 110.047], "Ти вгадав! Тоне!. Монетки тонуть. Метал важкий як на свій розмір.": [110.297, 114.972], "Ти вгадав! Тоне!. Скляні кульки тонуть. Вони маленькі, але важкі як на свій розмір.": [115.222, 121.185], "Чи потоне гумова качечка, чи плаватиме?": [121.435, 123.556], "Чи потоне камінець, чи плаватиме?": [123.806, 125.416], "Чи потоне ключ, чи плаватиме?": [125.666, 127.113], "Чи потоне корок, чи плаватиме?": [127.363, 128.834], "Чи потоне кубик льоду, чи плаватиме?": [129.084, 130.88], "Чи потоне листочок, чи плаватиме?": [131.13, 132.763], "Чи потоне металева ложка, чи плаватиме?": [133.013, 135.192], "Чи потоне монетка, чи плаватиме?": [135.442, 137.226], "Чи потоне скляна кулька, чи плаватиме?": [137.476, 139.55], "Чи потоне яблуко, чи плаватиме?": [139.8, 141.753]}]}; }
+  ASSETS() { return {"bg_lab": "ca8771167c56a80e94f598998c459efb", "s_apple": "410680693052c98cbfb7d34c53e92618", "s_rock": "809083599d543a6d7a0092906a4a46ee", "s_duck": "783d69da7e61c9579b7c28cfd157e736", "s_coin": "331f35f7f63058420ba0743b286ac9fc", "s_cork": "869372cfcf4b4ee8dd3c85621b8ab193", "s_key": "f400cdbcde8774a8de49df34ee7c6ca8", "s_leaf": "fd83009ca4b9df71b2ae3641bb08eb52", "s_spoon": "cb5c5cf94a0584c311e139fd8a96ed5d", "s_ice": "ad6900376bd635cc843d0e85e480803a", "s_marble": "af4eacf914aed8bbce613256a38284a3"}; }
+  TXT(uk) { return uk ? {
+    title: 'Тоне чи плаває?', back: 'Усі острови', next: 'Далі',
+    intro: 'Науковці спершу вгадують, а потім перевіряють! Чи потоне цей предмет, чи плаватиме?',
+    guess: 'Як думаєш?', float: 'Плаватиме', sink: 'Потоне', drop: 'Кидай у воду!', right: 'Ти вгадав!', surprise: 'Ого, несподіванка!',
+    demo: 'Дивись: спершу вгадую, потім кидаю у воду й дивлюся.', done: 'Усе перевірили!',
+    question: 'Під час купання візьміть іграшку чи ложку: спершу вгадайте, тоне вона чи плаває, а потім перевірте!',
+    canvas: 'Лабораторія з великим акваріумом. Предмети падають у воду: одні плавають, інші тонуть.'
+  } : {
+    title: 'Sink or Float?', back: 'All islands', next: 'Next',
+    intro: 'Scientists guess first, then test! Will this thing sink to the bottom or float on top?',
+    guess: 'What do you think?', float: 'It will float', sink: 'It will sink', drop: 'Drop it in!', right: 'You guessed it!', surprise: 'Ooh, a surprise!',
+    demo: 'Watch: first I guess, then I drop it in and look.', done: 'All tested!',
+    question: 'At bath time, grab a toy or a spoon: guess first whether it sinks or floats, then test it!',
+    canvas: 'A science lab with a big water tank. Objects drop into the water: some float, some sink.'
+  }; }
+  ITEMS() { return [
+    { k: 's_apple', en: 'apple', uk: 'яблуко', f: 1, w_en: 'Apples float! About a quarter of an apple is air.', w_uk: 'Яблука плавають! Приблизно чверть яблука — це повітря.' },
+    { k: 's_rock', en: 'rock', uk: 'камінець', f: 0, w_en: 'Rocks sink. They are heavy for their size.', w_uk: 'Камінці тонуть. Вони важкі як на свій розмір.' },
+    { k: 's_duck', en: 'rubber duck', uk: 'гумова качечка', f: 1, w_en: 'The rubber duck is hollow and full of air, so it floats.', w_uk: 'Гумова качечка порожня всередині й повна повітря, тому плаває.' },
+    { k: 's_coin', en: 'coin', uk: 'монетка', f: 0, w_en: 'Coins sink. Metal is heavy for its size.', w_uk: 'Монетки тонуть. Метал важкий як на свій розмір.' },
+    { k: 's_cork', en: 'cork', uk: 'корок', f: 1, w_en: 'Cork is full of tiny air pockets, so it floats.', w_uk: 'Корок повний крихітних повітряних кишеньок, тому плаває.' },
+    { k: 's_marble', en: 'marble', uk: 'скляна кулька', f: 0, w_en: 'Glass marbles sink. They are small but heavy for their size.', w_uk: 'Скляні кульки тонуть. Вони маленькі, але важкі як на свій розмір.' },
+    { k: 's_ice', en: 'ice cube', uk: 'кубик льоду', f: 1, w_en: 'Ice floats! When water freezes it gets a little lighter for its size.', w_uk: 'Лід плаває! Коли вода замерзає, вона стає трохи легшою як на свій розмір.' },
+    { k: 's_key', en: 'key', uk: 'ключ', f: 0, w_en: 'Keys are metal, so they sink.', w_uk: 'Ключі металеві, тому тонуть.' },
+    { k: 's_leaf', en: 'leaf', uk: 'листочок', f: 1, w_en: 'Leaves are light and flat, so they float on top.', w_uk: 'Листочки легкі й пласкі, тому лежать на воді.' },
+    { k: 's_spoon', en: 'metal spoon', uk: 'металева ложка', f: 0, w_en: 'A metal spoon sinks to the bottom.', w_uk: 'Металева ложка тоне й лягає на дно.' }
+  ]; }
+  LIST() { return this.state.mode !== 'little' ? this.ITEMS() : this.ITEMS().slice(0, 6); }
+  init0() { return { idx: 0, tested: [], right: 0 }; }
+  progressText() { return (this.uk() ? 'Перевірено: ' : 'Tested: ') + this.state.tested.length + ' / ' + this.LIST().length; }
+  say0() { const S = this.state, it = this.LIST()[S.idx], uk = this.uk(); if (S.screen !== 'play' || !it) return ''; return uk ? 'Чи потоне ' + it.uk + ', чи плаватиме?' : 'Will the ' + it.en + ' sink or float?'; }
+  start() { this.drop = null; this.placed = []; this.setState({ idx: 0, tested: [], right: 0 }, () => this.newItem()); }
+  newItem() { this.drop = null; this.play({}, () => this.askGuess()); }
+  askGuess() { const t = this.T(); this.guessGlow = null;
+    this.ask(this.instruction(), [{ label: t.float, v: 1, size: '21px' }, { label: t.sink, v: 0, size: '21px' }], (c) => { this.clearAsk(); this.dropIt(c.v); }); }
+  tank() { const m = this.map; return m ? { x0: m.X(0.325), x1: m.X(0.675), top: m.Y(0.52), bot: m.Y(0.805) } : null; }
+  dropIt(guess) {
+    const S = this.state, it = this.LIST()[S.idx], tk = this.tank(); if (!tk) return;
+    const n = S.tested.length, slot = (n % 5 + 0.7) / 5.4;
+    this.drop = { k: it.k, f: it.f, x: tk.x0 + (tk.x1 - tk.x0) * slot, y: tk.top - (tk.bot - tk.top) * 0.75, vy: 0, done: false, guess, splash: 0 };
+  }
+  landed() {
+    const S = this.state, it = this.LIST()[S.idx], t = this.T(), uk = this.uk(), d = this.drop; const ok = d.guess === it.f;
+    this.placed.push({ k: d.k, x: d.x, y: d.y, f: d.f, ph: Math.random() * 6 });
+    const tested = S.tested.concat([it.k]), right = S.right + (ok ? 1 : 0), last = S.idx >= this.LIST().length - 1;
+    this.setState({ tested, right });
+    setTimeout(() => { if (this.dead) return;
+      this.showCard({ title: (ok ? t.right : t.surprise) + ' ' + (uk ? (it.f ? 'Плаває!' : 'Тоне!') : (it.f ? 'It floats!' : 'It sinks!')), body: uk ? it.w_uk : it.w_en, img: this.ASSETS()[it.k], color: it.f ? '#4FA3C7' : '#8E6FD8', next: last ? t.done : t.next }, () => {
+        if (last) { this.finish(); return; } this.drop = null; this.setState({ idx: S.idx + 1, turn: S.turn + 1 }, () => this.newItem()); }); }, 900);
+  }
+  onShowMe() { const S = this.state, it = this.LIST()[S.idx]; if (!it || this.drop) return; this.speak(this.T().demo); }
+  frame(x, W, H, dt, now) {
+    this.cover(x, 'bg_lab', W, H, '#CFEDE2');
+    const S = this.state, tk = this.tank(); if (!tk) return; const it = this.LIST()[S.idx];
+    const sz = (tk.bot - tk.top) * 0.32;
+    // objects already tested
+    (this.placed || []).forEach((p) => { const bob = p.f ? Math.sin(now * 2 + p.ph) * 3 : 0; this.spr(x, p.k, p.x, p.y + bob, sz * 0.85, { rot: p.f ? Math.sin(now + p.ph) * 0.08 : 0.1 }); });
+    // waiting object above the tank
+    if (S.screen === 'play' && it && !this.drop) { const cx = (tk.x0 + tk.x1) / 2, cy = tk.top - (tk.bot - tk.top) * 0.62 + Math.sin(now * 2) * 6;
+      x.save(); x.fillStyle = 'rgba(255,255,255,.75)'; x.beginPath(); x.arc(cx, cy, sz * 0.75, 0, 6.283); x.fill(); x.restore(); this.spr(x, it.k, cx, cy, sz, { rot: Math.sin(now) * 0.06 }); }
+    const d = this.drop;
+    if (d && !d.done) {
+      const target = d.f ? tk.top + sz * 0.12 : tk.bot - sz * 0.42; const inW = d.y > tk.top;
+      d.vy += (inW ? (d.f ? -500 : 260) : 900) * dt; if (inW) d.vy *= Math.pow(d.f ? 0.05 : 0.3, dt);
+      d.y += d.vy * dt;
+      if (inW && !d.splash) { d.splash = 1; this.ripples = [{ x: d.x, r: 4, a: 1 }, { x: d.x, r: 14, a: 0.8 }]; for (let i = 0; i < 10; i++) (this.sp = this.sp || []).push({ x: d.x, y: tk.top, vx: (Math.random() - 0.5) * 160, vy: -120 - Math.random() * 120, life: 0.7 }); }
+      if (d.f && inW && ((d.y < target && d.vy < 0) || (Math.abs(d.y - target) < 3 && Math.abs(d.vy) < 20))) { d.y = target; d.vy = 0; d.done = true; this.landed(); }
+      else if (!d.f && d.y > target) { d.y = target; d.done = true; this.landed(); }
+      this.spr(x, d.k, d.x, d.y, sz * 0.85);
+      if (inW && !d.f) { x.fillStyle = 'rgba(255,255,255,.7)'; for (let i = 0; i < 3; i++) { x.beginPath(); x.arc(d.x + (i - 1) * 8, d.y - sz * 0.5 - ((now * 60 + i * 20) % 50), 3, 0, 6.283); x.fill(); } }
+    }
+    (this.ripples || []).forEach((r) => { r.r += dt * 60; r.a -= dt * 0.8; if (r.a > 0) { x.strokeStyle = 'rgba(255,255,255,' + r.a + ')'; x.lineWidth = 3; x.beginPath(); x.ellipse(r.x, tk.top, r.r, r.r * 0.25, 0, 0, 6.283); x.stroke(); } });
+    this.sp = (this.sp || []).filter((p) => (p.life -= dt) > 0); this.sp.forEach((p) => { p.x += p.vx * dt; p.vy += 600 * dt; p.y += p.vy * dt; x.fillStyle = 'rgba(160,220,255,' + p.life + ')'; x.beginPath(); x.arc(p.x, p.y, 4, 0, 6.283); x.fill(); });
+    // little float / sink labels on the tank
+    this.label(x, this.uk() ? 'Плавають' : 'Float', tk.x1 + 70, tk.top + 6, 16, '#1E3A5F', 'rgba(255,255,255,.9)');
+    this.label(x, this.uk() ? 'Тонуть' : 'Sink', tk.x1 + 70, tk.bot - 14, 16, '#1E3A5F', 'rgba(255,255,255,.9)');
+  }
+  recapText() { const uk = this.uk(), S = this.state, n = S.tested.length; const fl = this.LIST().slice(0, n).filter((i) => i.f).length;
+    return uk ? 'Ваша дитина перевірила ' + n + ' предметів як справжній науковець: спершу вгадувала, а потім перевіряла. Плавало: ' + fl + ', потонуло: ' + (n - fl) + '.' : 'Your child tested ' + n + ' objects like a real scientist: guess first, then check. ' + fl + ' floated and ' + (n - fl) + ' sank.'; }
+
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,727 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Anger Ranger's House</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;family=Nunito:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#5A1E14}
+.popin{animation:popin .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes popin{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+.bob{animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.breathe{animation:breathe 4s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+.tool{transition:transform .12s ease}.tool:hover{transform:translateY(-3px)}
+.nosel{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+@media (prefers-reduced-motion:reduce){.popin,.bob,.breathe{animation:none}.tool{transition:none}}
+@media (max-width:760px){.hidesm{display:none !important}}
+</style>
+</helmet>
+<div class="nosel" style="position: fixed; inset: 0; overflow: hidden; font-family: Nunito, system-ui, sans-serif; color: #2A2F45; background: #5A1E14">
+<img src="{{bgImg}}" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: translate({{shakeX}}, {{shakeY}})">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: {{tint}}; pointer-events: none; transition: background .4s"></div>
+
+<sc-if value="{{isPlay}}" hint-placeholder-val="{{ false }}">
+<div aria-hidden="true" style="position: absolute; left: 43%; bottom: 5%; width: 48vmin; height: 64vmin; transform: translateX(-50%) translate({{angX}}, {{angY}}) rotate({{angRot}}); transform-origin: 50% 90%; pointer-events: none; z-index: 2">
+<sc-for list="{{puffs}}" as="p" hint-placeholder-count="0">
+<div style="position: absolute; left: {{p.x}}; top: {{p.y}}; width: {{p.s}}; height: {{p.s}}; border-radius: 50%; background: #FFFFFF; opacity: {{p.o}}; transform: translate(-50%, -50%); filter: blur(2px)"></div>
+</sc-for>
+<img src="./assets/503fa36cc1d1e1621b29d37bbc0667ff.webp" alt="" style="position: absolute; left: 50%; bottom: 0; height: 84%; width: auto; transform: translateX(-50%) scale({{angSX}}, {{angSY}}); transform-origin: 50% 100%; filter: drop-shadow(0 12px 14px rgba(60,10,0,.35)) {{angGlow}}">
+</div>
+<sc-if value="{{showBoom}}" hint-placeholder-val="{{ false }}"><div class="popin" aria-hidden="true" style="position: absolute; left: 43%; top: 26%; transform: translate(-50%, -50%); padding: 18px 34px; border-radius: 60px; background: #FFF4D6; border: 6px solid #E8472E; font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(40px, 9vmin, 96px); color: #E8472E; box-shadow: 0 10px 0 #B8321C; z-index: 8">KABOOM!</div></sc-if>
+
+<sc-if value="{{hasCard}}" hint-placeholder-val="{{ false }}">
+<div class="popin" style="position: absolute; left: 3%; top: 13%; width: clamp(150px, 26vmin, 260px); background: rgba(255,255,255,.96); border-radius: 26px; padding: 10px; box-shadow: 0 10px 24px rgba(0,0,0,.25); z-index: 3">
+<img src="{{cardImg}}" alt="" style="width: 100%; height: auto; border-radius: 18px; display: block">
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(14px, 2vmin, 19px); line-height: 1.25; padding: 8px 4px 2px; color: #8E2A18">{{cardTxt}}</div>
+</div>
+</sc-if>
+
+<div aria-label="{{gaugeAria}}" role="img" style="position: absolute; left: 80%; top: 30%; width: clamp(170px, 30vmin, 300px); transform: translate(-50%, -50%); background: rgba(255,248,236,.95); border-radius: 30px; padding: 10px 12px 6px; box-shadow: 0 10px 24px rgba(0,0,0,.22); z-index: 3; text-align: center">
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(16px, 2.4vmin, 22px); color: #8E2A18">Steam</div>
+<svg viewBox="0 0 200 118" style="width: 100%; height: auto; display: block" aria-hidden="true">
+<path d="M20 100 A80 80 0 0 1 180 100" pathLength="100" fill="none" stroke="#7CCB8E" stroke-width="22" stroke-dasharray="35 200"></path>
+<path d="M20 100 A80 80 0 0 1 180 100" pathLength="100" fill="none" stroke="#F5C451" stroke-width="22" stroke-dasharray="0 35 40 200"></path>
+<path d="M20 100 A80 80 0 0 1 180 100" pathLength="100" fill="none" stroke="#E8604A" stroke-width="22" stroke-dasharray="0 75 25 200"></path>
+<line x1="100" y1="100" x2="100" y2="34" stroke="#3B2A26" stroke-width="7" stroke-linecap="round" transform="rotate({{needleDeg}} 100 100)"></line>
+<circle cx="100" cy="100" r="11" fill="#3B2A26"></circle>
+</svg>
+<div style="font-weight: 700; font-size: clamp(13px, 1.9vmin, 16px); color: {{zoneCol}}">{{zoneTxt}}</div>
+</div>
+
+<div style="position: absolute; left: 80%; top: 72%; transform: translate(-50%, -50%); z-index: 4; opacity: {{valveOp}}; transition: opacity .3s">
+<button onPointerDown="{{holdOn}}" onPointerUp="{{holdOff}}" onPointerLeave="{{holdOff}}" onPointerCancel="{{holdOff}}" onContextMenu="{{noMenu}}" aria-label="{{valveAria}}" style="position: relative; width: clamp(150px, 27vmin, 250px); height: clamp(150px, 27vmin, 250px); border-radius: 50%; border: 0; padding: 0; background: transparent; cursor: pointer; touch-action: none">
+<svg viewBox="0 0 120 120" style="position: absolute; inset: 0; width: 100%; height: 100%" aria-hidden="true">
+<circle cx="60" cy="60" r="56" fill="rgba(255,255,255,.35)"></circle>
+<circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="8"></circle>
+<circle cx="60" cy="60" r="50" fill="none" stroke="{{ringCol}}" stroke-width="8" stroke-linecap="round" pathLength="100" stroke-dasharray="{{ringDash}} 100" transform="rotate(-90 60 60)"></circle>
+<circle cx="60" cy="60" r="{{valveR}}" fill="{{valveCol}}"></circle>
+</svg>
+<span style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 70%; font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(15px, 2.3vmin, 21px); line-height: 1.15; color: #FFFFFF; text-shadow: 0 2px 3px rgba(0,0,0,.3); pointer-events: none">{{valveTxt}}</span>
+</button>
+</div>
+
+<sc-if value="{{isName}}" hint-placeholder-val="{{ false }}">
+<div class="popin" style="position: absolute; left: 50%; bottom: 4%; transform: translateX(-50%); display: flex; gap: clamp(8px, 2vmin, 18px); padding: 12px 16px; border-radius: 30px; background: rgba(255,255,255,.95); box-shadow: 0 12px 28px rgba(0,0,0,.25); z-index: 6; align-items: flex-end">
+<sc-for list="{{nameOpts}}" as="o" hint-placeholder-count="3">
+<button class="tool" onClick="{{o.pick}}" aria-label="{{o.aria}}" style="display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 22px; border: 3px solid {{o.bd}}; background: {{o.bg}}; cursor: pointer; transform: translateX({{o.wig}}); min-width: clamp(90px, 14vmin, 140px)">
+<sc-if value="{{o.hasImg}}" hint-placeholder-val="{{ true }}"><img src="{{o.img}}" alt="" style="height: clamp(70px, 13vmin, 120px); width: auto"></sc-if>
+<span style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(17px, 2.6vmin, 24px); color: {{o.ink}}">{{o.t}}</span>
+</button>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{isChoose}}" hint-placeholder-val="{{ false }}">
+<div class="popin" style="position: absolute; left: 50%; bottom: 4%; transform: translateX(-50%); width: min(94vw, 900px); display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; z-index: 6">
+<sc-for list="{{chOpts}}" as="o" hint-placeholder-count="3">
+<button class="tool" onClick="{{o.pick}}" style="flex: 1 1 220px; max-width: 290px; padding: 14px 16px; border-radius: 24px; border: 4px solid {{o.bd}}; background: {{o.bg}}; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(17px, 2.5vmin, 22px); line-height: 1.25; color: {{o.ink}}; box-shadow: 0 6px 0 rgba(0,0,0,.15); opacity: {{o.op}}; text-decoration: {{o.dec}}">{{o.t}}</button>
+</sc-for>
+</div>
+</sc-if>
+
+</sc-if>
+
+<sc-if value="{{isAlarm}}" hint-placeholder-val="{{ false }}">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(255,40,30,{{alarmFlash}}); pointer-events: none; z-index: 1"></div>
+<div style="position: absolute; left: 33%; bottom: 3%; height: 76vmin; width: 39.5vmin; transform: translateX(-50%); z-index: 2">
+<div aria-hidden="true" style="position: absolute; left: 50%; top: 45%; width: 150%; height: 110%; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(closest-side, rgba(255,70,40,{{kidGlow}}), rgba(255,70,40,0)); pointer-events: none"></div>
+<img src="./assets/ab8f4553d619158e16df47d11c660d8d.webp" alt="A felt child figure" style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 10px 12px rgba(0,0,0,.25)); transform: translateX({{kidShake}})">
+<sc-for list="{{foundClues}}" as="c" hint-placeholder-count="0">
+<div style="position: absolute; left: {{c.x}}; top: {{c.y}}; width: 0; height: 0; z-index: 3">
+<span style="position: absolute; left: -9px; top: -9px; width: 18px; height: 18px; border-radius: 50%; background: #E8604A; border: 3px solid #FFFFFF; box-shadow: 0 2px 6px rgba(0,0,0,.3)"></span>
+<span style="position: absolute; top: -14px; {{c.side}}: 16px; white-space: nowrap; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,.96); font-weight: 700; font-size: clamp(12px, 1.8vmin, 15px); color: #8E2A18; box-shadow: 0 3px 8px rgba(0,0,0,.18)">{{c.t}}</span>
+</div>
+</sc-for>
+<sc-if value="{{hasSpot}}" hint-placeholder-val="{{ false }}">
+<button onClick="{{tapSpot}}" aria-label="Tap the glowing spot" style="position: absolute; left: {{spotX}}; top: {{spotY}}; width: clamp(64px, 11vmin, 100px); height: clamp(64px, 11vmin, 100px); transform: translate(-50%, -50%) scale({{spotScale}}); border-radius: 50%; border: 5px solid #FFD24A; background: rgba(255,210,74,.35); box-shadow: 0 0 22px rgba(255,200,60,.95); cursor: pointer; z-index: 4; padding: 0"></button>
+</sc-if>
+</div>
+<sc-if value="{{hasAlCard}}" hint-placeholder-val="{{ false }}">
+<div class="popin" style="position: absolute; left: 52%; top: 12%; width: clamp(160px, 27vmin, 260px); background: rgba(255,255,255,.96); border-radius: 26px; padding: 10px; box-shadow: 0 10px 24px rgba(0,0,0,.25); z-index: 3">
+<img src="{{alCardImg}}" alt="" style="width: 100%; height: auto; border-radius: 18px; display: block">
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(14px, 2vmin, 19px); line-height: 1.25; padding: 8px 4px 2px; color: #8E2A18">{{alCardTxt}}</div>
+<sc-if value="{{hasStamp}}" hint-placeholder-val="{{ false }}"><div class="popin" style="position: absolute; right: -14px; top: -14px; padding: 8px 14px; border-radius: 16px; background: {{stampBg}}; color: #FFFFFF; font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(16px, 2.6vmin, 24px); transform: rotate(8deg); box-shadow: 0 4px 10px rgba(0,0,0,.25)">{{stampTxt}}</div></sc-if>
+</div>
+</sc-if>
+<sc-if value="{{isSort}}" hint-placeholder-val="{{ false }}">
+<div class="popin" style="position: absolute; left: 51%; right: 2%; bottom: 4%; display: flex; gap: 12px; z-index: 6">
+<button class="tool" onClick="{{pickReal}}" style="flex: 1 1 0; display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-radius: 26px; border: 0; background: #E8604A; color: #FFFFFF; cursor: pointer; box-shadow: 0 6px 0 #B8432F; text-align: left">
+<svg width="46" height="46" viewBox="0 0 48 48" aria-hidden="true" style="flex: 0 0 auto"><circle cx="24" cy="24" r="22" fill="#FFFFFF" opacity=".25"></circle><path d="M24 10c-6 0-10 4.5-10 10v7l-3 4h26l-3-4v-7c0-5.5-4-10-10-10z" fill="#FFFFFF"></path><circle cx="24" cy="36" r="3.5" fill="#FFFFFF"></circle></svg>
+<span><span style="display: block; font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(18px, 2.8vmin, 26px)">Real problem</span><span style="display: block; font-weight: 700; font-size: clamp(12px, 1.8vmin, 15px); opacity: .9">It was on purpose</span></span>
+</button>
+<button class="tool" onClick="{{pickFalse}}" style="flex: 1 1 0; display: flex; align-items: center; gap: 10px; padding: 14px 16px; border-radius: 26px; border: 0; background: #4E9FD0; color: #FFFFFF; cursor: pointer; box-shadow: 0 6px 0 #367AA6; text-align: left">
+<svg width="46" height="46" viewBox="0 0 48 48" aria-hidden="true" style="flex: 0 0 auto"><circle cx="24" cy="24" r="22" fill="#FFFFFF" opacity=".25"></circle><path d="M24 10c-6 0-10 4.5-10 10v7l-3 4h26l-3-4v-7c0-5.5-4-10-10-10z" fill="#FFFFFF"></path><circle cx="24" cy="36" r="3.5" fill="#FFFFFF"></circle><path d="M10 38L38 10" stroke="#4E9FD0" stroke-width="7" stroke-linecap="round"></path><path d="M10 38L38 10" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"></path></svg>
+<span><span style="display: block; font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(18px, 2.8vmin, 26px)">False alarm</span><span style="display: block; font-weight: 700; font-size: clamp(12px, 1.8vmin, 15px); opacity: .9">It was an accident</span></span>
+</button>
+</div>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{isKart}}" hint-placeholder-val="{{ false }}">
+<sc-for list="{{lanes}}" as="ln" hint-placeholder-count="3">
+<button onPointerDown="{{ln.go}}" aria-label="{{ln.aria}}" style="position: absolute; left: 0; right: 0; top: {{ln.top}}; height: {{ln.h}}; border: 0; padding: 0; cursor: pointer; background-color: {{ln.bg}}; background-image: repeating-linear-gradient(90deg, rgba(255,255,255,.85) 0 34px, rgba(255,255,255,0) 34px 78px); background-size: 100% 4px; background-repeat: repeat-x; background-position: {{ln.off}} 50%; box-shadow: inset 0 5px 0 rgba(0,0,0,.08), inset 0 -5px 0 rgba(0,0,0,.08); z-index: 1; touch-action: manipulation"></button>
+</sc-for>
+<sc-for list="{{kItems}}" as="it" hint-placeholder-count="0">
+<div aria-hidden="true" style="position: absolute; left: {{it.x}}; top: {{it.y}}; width: {{it.s}}; transform: translate(-50%, -64%) translateY({{it.dy}}) scale({{it.sc}}); opacity: {{it.op}}; pointer-events: none; z-index: {{it.z}}">
+<div style="position: relative; width: 100%; aspect-ratio: 1; border-radius: 50%; background: #FFFDF7; border: 6px solid {{it.bd}}; box-shadow: 0 6px 12px rgba(0,0,0,.25); overflow: hidden; box-sizing: border-box">
+<img src="{{it.img}}" alt="" style="position: absolute; inset: 8%; width: 84%; height: 84%; object-fit: contain">
+<sc-if value="{{it.bad}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 100 100" style="position: absolute; inset: 0; width: 100%; height: 100%"><path d="M18 18L82 82" stroke="#E8604A" stroke-width="9" stroke-linecap="round" opacity=".85"></path></svg></sc-if>
+</div>
+<div style="margin: 4px auto 0; width: max-content; max-width: 160%; padding: 3px 9px; border-radius: 999px; background: {{it.bd}}; color: #FFFFFF; font-weight: 800; font-size: clamp(11px, 1.7vmin, 15px); text-align: center; white-space: nowrap; transform: translateX(-0%)">{{it.t}}</div>
+</div>
+</sc-for>
+<div aria-hidden="true" style="position: absolute; left: 17%; top: {{kartY}}; width: {{kartW}}; transform: translate(-50%, -80%) rotate({{kartRot}}) translateY({{kartBob}}); pointer-events: none; z-index: {{kartZ}}">
+<sc-for list="{{kPuffs}}" as="p" hint-placeholder-count="0"><div style="position: absolute; left: {{p.x}}; top: {{p.y}}; width: {{p.s}}; height: {{p.s}}; border-radius: 50%; background: #FFFFFF; opacity: {{p.o}}; transform: translate(-50%, -50%); filter: blur(2px)"></div></sc-for>
+<img src="./assets/c9508a36e22cc387d11cf8bb09533c4e.webp" alt="" style="width: 100%; height: auto; display: block; filter: drop-shadow(0 8px 8px rgba(0,0,0,.25)) {{kartGlow}}">
+</div>
+<sc-for list="{{kPops}}" as="pp" hint-placeholder-count="0"><div aria-hidden="true" style="position: absolute; left: 22%; top: {{pp.y}}; transform: translate(-50%, -100%); padding: 6px 14px; border-radius: 999px; background: {{pp.bg}}; color: #FFFFFF; font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(18px, 3vmin, 28px); opacity: {{pp.o}}; z-index: 8; pointer-events: none">{{pp.t}}</div></sc-for>
+<div style="position: absolute; right: 2%; top: 50%; display: flex; flex-direction: column; gap: 14px; transform: translateY(-20%); z-index: 7">
+<button onPointerDown="{{laneUp}}" aria-label="Steer up" style="width: clamp(70px, 12vmin, 110px); height: clamp(70px, 12vmin, 110px); border-radius: 50%; border: 0; background: rgba(255,255,255,.95); cursor: pointer; box-shadow: 0 6px 0 rgba(0,0,0,.18); touch-action: manipulation"><svg width="50%" height="50%" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7" stroke="#2D4A8A" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+<button onPointerDown="{{laneDown}}" aria-label="Steer down" style="width: clamp(70px, 12vmin, 110px); height: clamp(70px, 12vmin, 110px); border-radius: 50%; border: 0; background: rgba(255,255,255,.95); cursor: pointer; box-shadow: 0 6px 0 rgba(0,0,0,.18); touch-action: manipulation"><svg width="50%" height="50%" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7" stroke="#2D4A8A" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+</div>
+<sc-if value="{{showKCount}}" hint-placeholder-val="{{ false }}"><div class="popin" aria-hidden="true" style="position: absolute; left: 50%; top: 32%; transform: translate(-50%, -50%); font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(60px, 13vmin, 130px); color: #FFFFFF; text-shadow: 0 6px 0 #2D7A3E; z-index: 9">{{kCountTxt}}</div></sc-if>
+</sc-if>
+
+<sc-if value="{{isGame}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 0; right: 0; top: 0; display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding: 12px 124px 12px 14px; pointer-events: none; z-index: 10">
+<button onClick="{{toMap}}" style="pointer-events: auto; display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; border-radius: 999px; border: 0; background: rgba(255,255,255,.95); cursor: pointer; font: inherit; font-weight: 700; color: #1E3A5F; box-shadow: 0 4px 12px rgba(0,0,0,.18)"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="#1E3A5F" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>Levels</button>
+<div class="hidesm" style="display: flex; gap: 8px; align-items: center; padding: 7px 14px; border-radius: 999px; background: rgba(255,255,255,.92); box-shadow: 0 4px 12px rgba(0,0,0,.15)">
+<span style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 15px; color: #C0402A">{{lvlName}}</span>
+<sc-for list="{{dots}}" as="d" hint-placeholder-count="5"><span style="width: 14px; height: 14px; border-radius: 50%; background: {{d.bg}}; border: 2px solid #E8604A; display: inline-block"></span></sc-for>
+</div>
+<div aria-label="{{hudAria}}" style="display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,.95); border-radius: 999px; padding: 7px 12px; box-shadow: 0 4px 12px rgba(0,0,0,.15)"><span style="font-weight: 700; font-size: 14px">{{hudLabel}}</span><span style="width: clamp(80px, 12vw, 170px); height: 16px; border-radius: 8px; background: #F1E6E2; overflow: hidden; display: inline-block"><span style="display: block; height: 100%; width: {{hudW}}; background: linear-gradient(90deg, #F5C451, #7CCB8E); border-radius: 8px; transition: width .4s"></span></span><sc-if value="{{hasChips}}" hint-placeholder-val="{{ false }}"><span style="font-weight: 800; font-size: 14px; color: #2D7A3E">{{chipGood}}</span><span style="font-weight: 800; font-size: 14px; color: #C0402A">{{chipBad}}</span></sc-if></div>
+</div>
+</sc-if>
+
+<sc-if value="{{showBubble}}" hint-placeholder-val="{{ true }}">
+<div role="status" aria-live="polite" style="position: absolute; left: 14px; bottom: {{bubbleBottom}}; top: {{bubbleTop}}; max-width: min(360px, 60vw); display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,.95); border-radius: 20px; padding: 6px 8px 6px 6px; border: 3px solid {{bubbleBd}}; box-shadow: 0 6px 16px rgba(0,0,0,.2); z-index: 9">
+<img src="{{bubbleImg}}" alt="{{bubbleWho}}" style="width: 46px; height: 46px; object-fit: contain; flex: 0 0 auto">
+<span style="font-size: 14px; font-weight: 700; line-height: 1.3">{{bubble}}</span>
+<button onClick="{{sayAgain}}" aria-label="Hear it again" style="flex: 0 0 auto; width: 36px; height: 36px; border-radius: 50%; border: 0; background: #FDE6DE; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="#C0402A"></path></svg></button>
+</div>
+</sc-if>
+
+<sc-if value="{{isMap}}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; left: 14px; top: 12px; z-index: 5"><a href="BrainworksTown.dc.html" style="display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 999px; background: rgba(255,255,255,.95); text-decoration: none; font-weight: 700; color: #1E3A5F"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="#1E3A5F" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>Brainworks</a></div>
+<div class="popin" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(95vw, 1040px); max-height: 92vh; overflow: auto; background: rgba(255,255,255,.96); border-radius: 34px; padding: 18px 20px; box-shadow: 0 18px 40px rgba(0,0,0,.3); box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px; justify-content: space-between">
+<div style="display: flex; align-items: flex-end; gap: 8px">
+<img class="breathe" src="./assets/503fa36cc1d1e1621b29d37bbc0667ff.webp" alt="Anger Ranger" style="width: clamp(70px, 10vmin, 100px); height: auto">
+<div><div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(26px, 3.4vw, 38px); color: #C0402A; line-height: 1.05">Anger Ranger's House</div><div style="font-size: 15px; font-weight: 700; color: #4A5470">Three levels. Collect all five Anger Facts!</div></div>
+</div>
+<div role="radiogroup" aria-label="Player level" style="display: flex; gap: 6px; padding: 5px; border-radius: 999px; background: #F6EEE9">
+<button onClick="{{setLittle}}" aria-pressed="{{littleOn}}" style="padding: 10px 18px; border-radius: 999px; border: 0; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 17px; background: {{littleBg}}; color: {{littleInk}}">Little Ranger</button>
+<button onClick="{{setBig}}" aria-pressed="{{bigOn}}" style="padding: 10px 18px; border-radius: 999px; border: 0; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 17px; background: {{bigBg}}; color: {{bigInk}}">Big Ranger</button>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 14px">
+<sc-for list="{{levels}}" as="lv" hint-placeholder-count="3">
+<div style="flex: 1 1 260px; display: flex; flex-direction: column; border-radius: 26px; overflow: hidden; background: {{lv.soft}}; border: 3px solid {{lv.col}}">
+<div style="position: relative; height: clamp(110px, 18vmin, 160px); background-image: url({{lv.bg}}); background-size: cover; background-position: center">
+<img src="{{lv.img}}" alt="" style="position: absolute; left: 50%; bottom: 4px; height: 92%; width: auto; transform: translateX(-50%); filter: drop-shadow(0 6px 8px rgba(0,0,0,.3))">
+<span style="position: absolute; left: 10px; top: 10px; width: 34px; height: 34px; border-radius: 50%; background: {{lv.col}}; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 19px">{{lv.n}}</span>
+</div>
+<div style="padding: 10px 14px 14px; display: flex; flex-direction: column; gap: 6px; flex: 1 1 auto">
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 22px; color: #2A2F45">{{lv.name}}</div>
+<div style="font-size: 14px; line-height: 1.35; color: #4A5470; flex: 1 1 auto">{{lv.desc}}</div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+<div style="display: flex; gap: 2px" aria-label="{{lv.starsAria}}"><sc-for list="{{lv.stars}}" as="st" hint-placeholder-count="3"><img src="./assets/01f05bb20c31d09b851ef4d472c8d335.webp" alt="" style="width: 28px; height: 28px; object-fit: contain; opacity: {{st.op}}; filter: {{st.f}}"></sc-for></div>
+<button class="tool" onClick="{{lv.play}}" style="padding: 11px 22px; border-radius: 999px; border: 0; background: {{lv.col}}; color: #FFFFFF; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 18px; box-shadow: 0 4px 0 rgba(0,0,0,.18)">Play</button>
+</div>
+</div>
+</div>
+</sc-for>
+</div>
+<div style="background: #FDEDE7; border-radius: 22px; padding: 12px 16px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 6px"><span style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 18px; color: #C0402A">Anger Facts</span><span style="font-weight: 800; color: #C0402A">{{factCount}}</span></div>
+<sc-for list="{{factRows}}" as="f" hint-placeholder-count="5"><div style="display: flex; gap: 10px; align-items: flex-start; font-size: 15px; line-height: 1.4; margin: 5px 0; opacity: {{f.op}}"><span style="flex: 0 0 auto; width: 20px; height: 20px; border-radius: 50%; background: {{f.dot}}; margin-top: 1px; color: #FFFFFF; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center">{{f.mark}}</span><span>{{f.t}}</span></div></sc-for>
+</div>
+</div>
+</sc-if>
+
+
+<sc-if value="{{isEnd}}" hint-placeholder-val="{{ false }}">
+<div class="popin" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(94vw, 740px); max-height: 94vh; overflow: auto; background: rgba(255,255,255,.97); border-radius: 32px; padding: 18px 22px; box-shadow: 0 18px 40px rgba(0,0,0,.3); box-sizing: border-box; display: flex; flex-direction: column; gap: 10px; align-items: center; text-align: center; z-index: 12">
+<img class="bob" src="{{endImg}}" alt="" style="height: 96px; width: auto">
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(24px, 3.2vw, 34px)">{{endTitle}}</div>
+<div style="display: flex; gap: 6px" aria-label="{{starsAria}}"><sc-for list="{{starRow}}" as="st" hint-placeholder-count="3"><img src="./assets/01f05bb20c31d09b851ef4d472c8d335.webp" alt="" style="width: 48px; height: 48px; object-fit: contain; opacity: {{st.op}}; filter: {{st.f}}"></sc-for></div>
+<div style="font-weight: 700; color: #4A5470">{{scoreTxt}}</div>
+<sc-if value="{{showClip}}" hint-placeholder-val="{{ false }}"><button onClick="{{replayClip}}" style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px; border: 0; background: #1E3A5F; color: #FFFFFF; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 17px"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9-5.5z" fill="#FFFFFF"></path></svg>Watch "Who's driving?" again</button></sc-if>
+<div style="align-self: stretch; text-align: left; background: #FDEDE7; border-radius: 22px; padding: 12px 16px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 6px"><span style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 18px; color: #C0402A">Anger Facts</span><span style="font-weight: 800; color: #C0402A">{{factCount}}</span></div>
+<sc-for list="{{factRows}}" as="f" hint-placeholder-count="5"><div style="display: flex; gap: 10px; align-items: flex-start; font-size: 15px; line-height: 1.4; margin: 5px 0; opacity: {{f.op}}"><span style="flex: 0 0 auto; width: 20px; height: 20px; border-radius: 50%; background: {{f.dot}}; margin-top: 1px; color: #FFFFFF; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center">{{f.mark}}</span><span>{{f.t}}<sc-if value="{{f.isNew}}" hint-placeholder-val="{{ false }}"><span style="margin-left: 8px; padding: 2px 8px; border-radius: 999px; background: #FFD24A; color: #5A4300; font-weight: 800; font-size: 12px">NEW</span></sc-if></span></div></sc-for>
+</div>
+<div style="align-self: stretch; text-align: left; font-size: 14px; line-height: 1.45; color: #4A5470; background: #F3F5FA; border-radius: 16px; padding: 10px 14px"><b>For grown-ups:</b> {{tipTxt}}</div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center">
+<button onClick="{{again}}" style="padding: 14px 22px; border-radius: 999px; border: 0; background: #FFD24A; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 19px; color: #5A4300; box-shadow: 0 5px 0 #D9AE3C">Play again</button>
+<sc-if value="{{hasNext}}" hint-placeholder-val="{{ true }}"><button onClick="{{nextLevel}}" style="padding: 14px 22px; border-radius: 999px; border: 0; background: #E8604A; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 19px; color: #FFFFFF; box-shadow: 0 5px 0 #B8432F">{{nextTxt}}</button></sc-if>
+<button onClick="{{toMap}}" style="padding: 14px 22px; border-radius: 999px; border: 0; background: #6EC1F2; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 19px; color: #0F2A47; box-shadow: 0 5px 0 #4E9FD0">All levels</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{showOutro}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; z-index: 50; background: #0F1A2E; display: flex; align-items: center; justify-content: center">
+<video src="{{clipSrc}}" poster="{{clipPoster}}" autoplay="" playsinline="" preload="auto" onCanPlay="{{clipReady}}" onPlay="{{clipPlay}}" onEnded="{{clipEnd}}" onError="{{clipEnd}}" aria-label="Who's driving? Logic steers the kart while Anger reads the map." style="width: 100%; height: 100%; object-fit: contain; display: block"></video>
+<button onClick="{{clipEnd}}" style="position: absolute; right: 16px; top: 14px; padding: 10px 18px; border-radius: 999px; border: 0; background: rgba(255,255,255,.9); color: #1E3A5F; cursor: pointer; font: inherit; font-weight: 800; font-size: 15px">Skip</button>
+<sc-if value="{{clipMuted}}" hint-placeholder-val="{{ false }}"><button onClick="{{clipSound}}" style="position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); padding: 12px 24px; border-radius: 999px; border: 0; background: #FFD24A; color: #5A4300; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 19px; box-shadow: 0 5px 0 #D9AE3C">Tap for sound</button></sc-if>
+</div>
+</sc-if>
+<div style="position: fixed; right: 14px; top: 12px; width: 84px; height: 110px; z-index: 40; pointer-events: none"><dc-import name="PlaytimeSun"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  /*LAI_I18N*/ L() { try { return window.localStorage.getItem('lai_lang') === 'uk' ? 'uk' : 'en'; } catch (e) { return 'en'; } }
+  VOUK() { return ["./assets/4b7164e31cfc2df328b2898a2596f86e.mp4",{"a_intro":[0,14.555],"a_how":[14.855,10.792],"a_s1":[25.947,5.592],"a_s2":[31.839,5.775],"a_s3":[37.914,4.241],"a_s4":[42.455,4.006],"a_s5":[46.761,5.509],"a_name":[52.57,3.962],"a_namebig":[56.832,4.219],"a_angry":[61.351,1.853],"a_frustrated":[63.504,2.193],"a_disappointed":[65.997,1.918],"a_spot":[68.215,4.536],"a_close":[73.051,4.124],"a_breathe":[77.475,6.222],"a_in":[83.997,2.859],"a_more":[87.156,4.219],"a_fast":[91.675,6.489],"a_hot":[98.464,3.566],"a_cool":[102.33,6.673],"a_c1":[109.303,9.621],"a_c2":[119.224,9.532],"a_c3":[129.056,9.266],"a_c4":[138.622,9.928],"a_c5":[148.85,7.688],"a_good1":[156.838,4.269],"a_good2":[161.407,4.56],"a_good3":[166.267,3.107],"a_bad":[169.675,6.154],"a_pop":[176.129,8.244],"a_win":[184.673,10.126],"l_hello":[195.099,6.391],"l_name":[201.79,5.852],"l_breath":[207.942,6.933],"l_alarm":[215.175,7.476],"l_energy":[222.951,6.623],"l_bad":[229.874,5.529],"l_pop":[235.703,5.317],"l_good":[241.32,2.765],"b_intro":[244.385,7.226],"b_where":[251.911,5.24],"b_check":[257.451,5.432],"b_s1":[263.183,4.482],"b_s2":[267.965,4.512],"b_s3":[272.777,3.857],"b_s4":[276.934,4.313],"b_s5":[281.547,3.908],"b_s6":[285.755,4.396],"b_real":[290.451,7.843],"b_false":[298.594,5.65],"b_oops_real":[304.544,7.014],"b_oops_false":[311.858,5.339],"b_win":[317.497,7.162],"c_intro":[324.959,11.177],"c_go":[336.436,3.385],"c_stomp":[340.121,3.025],"c_squeeze":[343.446,3.017],"c_run":[346.763,2.591],"c_words":[349.654,2.065],"c_help":[352.019,2.107],"c_break":[354.426,2.963],"c_breath":[357.689,4.624],"c_draw":[362.613,2.666],"c_win":[365.579,6.592],"m_heart":[372.471,4.584],"m_face":[377.355,4.551],"m_fists":[382.206,4.497],"m_breath":[387.003,4.065],"m_jaw":[391.368,3.971],"m_voice":[395.639,4.443],"m_check":[400.382,6.341],"m_early":[407.023,6.409],"n_steer":[413.732,12.688],"n_crash":[426.72,4.892],"n_crash2":[431.912,3.035],"n_win":[435.247,5.58]}]; }
+  i18nInit() {
+    if (!this.i18nL) { this.i18nL = (e) => { if (!e || e.key === 'lai_lang') this.i18nApply(); }; try { window.addEventListener('storage', this.i18nL); } catch (e) {} }
+    if (this.L() === 'uk') this.i18nStart();
+  }
+  i18nApply() {
+    try { if (this.voStop) this.voStop(); } catch (e) {} this.voP = null;
+    if (this.L() === 'uk') this.i18nStart(); else this.i18nStop();
+    try { this.setState({}); } catch (e) { try { this.forceUpdate(); } catch (e2) {} }
+  }
+  i18nStart() {
+    if (this.i18nOn) return; this.i18nOn = true; this.i18nOrig = new Map();
+    try { document.documentElement.lang = 'uk'; if (!this.i18nSt) { const st = document.createElement('style'); st.textContent = '[style*="Fredoka"]{font-family:Fredoka,Nunito,system-ui,sans-serif!important}'; this.i18nSt = st; } document.head.appendChild(this.i18nSt); } catch (e) {}
+    const go = (D) => {
+      if (this.dead || !this.i18nOn) return; this.i18nD = D;
+      this.i18nWalk(document.body);
+      try { if (this.i18nMO) this.i18nMO.disconnect(); this.i18nMO = new MutationObserver((ms) => { if (!this.i18nOn) return; ms.forEach((m) => { if (m.type === 'characterData') this.i18nNode(m.target); else if (m.type === 'attributes') this.i18nAttr(m.target); else m.addedNodes.forEach((n) => this.i18nWalk(n)); }); }); this.i18nMO.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['aria-label', 'placeholder', 'alt', 'title', 'src'] }); } catch (e) {}
+    };
+    if (this.i18nD) { go(this.i18nD); return; }
+    fetch('./assets/546670153a06698ca37956119e5e25ad.json').then((r) => r.json()).then((D) => { D.rx = D.r.map((p) => [new RegExp(p[0]), p[1]]); go(D); }).catch(() => {});
+  }
+  i18nStop() {
+    if (!this.i18nOn) return; this.i18nOn = false;
+    try { if (this.i18nMO) this.i18nMO.disconnect(); } catch (e) {} this.i18nMO = null;
+    try { (this.i18nOrig || new Map()).forEach((v, n) => { try { if (n.nodeType === 3) { if (n.nodeValue === v.uk) n.nodeValue = v.en; } else Object.keys(v).forEach((a) => { if (n.getAttribute(a) === v[a].uk) n.setAttribute(a, v[a].en); }); } catch (e) {} }); } catch (e) {}
+    this.i18nOrig = new Map();
+    try { document.documentElement.lang = 'en'; if (this.i18nSt && this.i18nSt.parentNode) this.i18nSt.parentNode.removeChild(this.i18nSt); } catch (e) {}
+  }
+  i18nTx(s) {
+    const D = this.i18nD; if (!D || typeof s !== 'string') return null; const t = s.trim(); if (!t || !/[A-Za-z]/.test(t)) return null;
+    if (Object.prototype.hasOwnProperty.call(D.x, t)) return s.replace(t, D.x[t]);
+    for (const [re, tpl] of D.rx) { const m = t.match(re); if (m) { const out = tpl.replace(/\{(\d)\}/g, (_, i) => { const v = this.i18nTx(m[i] || ''); return v ? v.trim() : (m[i] || ''); }).replace(/\$(\d)/g, (_, i) => m[i] || ''); return s.replace(t, out); } }
+    let out = t, hit = false; for (const [en, uk] of D.f) { if (out.indexOf(en) >= 0) { out = out.split(en).join(uk); hit = true; } }
+    return hit ? s.replace(t, out) : null;
+  }
+  i18nNode(n) { if (!this.i18nOn || !n || n.nodeType !== 3) return; const p = n.parentNode; if (p && /^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)) return; const o = n.nodeValue; const v = this.i18nTx(o); if (v !== null && v !== o) { this.i18nOrig.set(n, { en: o, uk: v }); n.nodeValue = v; } }
+  i18nAttr(el) { if (!this.i18nOn || !el || el.nodeType !== 1) return; ['aria-label', 'placeholder', 'alt', 'title'].forEach((a) => { const o = el.getAttribute && el.getAttribute(a); if (o) { const v = this.i18nTx(o); if (v !== null && v !== o) { const r = this.i18nOrig.get(el) || {}; r[a] = { en: o, uk: v }; this.i18nOrig.set(el, r); el.setAttribute(a, v); } } }); if (el.nodeName === 'IMG' && this.i18nD && this.i18nD.img) { const o = el.getAttribute('src'); const m = o && o.match(/[0-9a-f]{32}/); if (m && this.i18nD.img[m[0]]) { const v = o.replace(m[0], this.i18nD.img[m[0]]); const r = this.i18nOrig.get(el) || {}; r.src = { en: o, uk: v }; this.i18nOrig.set(el, r); el.setAttribute('src', v); } } }
+  i18nWalk(root) {
+    if (!root) return; if (root.nodeType === 3) { this.i18nNode(root); return; } if (root.nodeType !== 1) return;
+    this.i18nAttr(root); const w = document.createTreeWalker(root, 5); let n = w.nextNode(); while (n) { if (n.nodeType === 3) this.i18nNode(n); else this.i18nAttr(n); n = w.nextNode(); }
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  constructor(props) {
+    super(props);
+    let best = {};
+    try { best = JSON.parse(window.localStorage.getItem('lai_anger') || '{}') || {}; } catch (e) { best = {}; }
+    ['little', 'big'].forEach((m) => { if (typeof best[m] === 'number') best[m] = { 1: best[m] }; else if (!best[m] || typeof best[m] !== 'object') best[m] = {}; });
+    this.state = { screen: 'map', n: 0, best, bubble: "Hi! I'm Anger Ranger!", voKey: 'a_intro', mode: 'little', res: null };
+    this.g = null; this.timers = [];
+  }
+  T() { return {"a_intro": "Grrr... oh! Hi! I'm Anger Ranger! My job is to protect you when something isn't fair. But sometimes my steam gets way too big, and I grab the steering wheel! Can you help me keep my cool?", "a_how": "When I start to boil, first help me say how I feel. Then hold my valve, and breathe out slowly with me.", "a_s1": "Hey! Your little brother knocked down your block tower! Grrr!", "a_s2": "What?! Tablet time is over, right in the middle of the show! Grrr!", "a_s3": "We lost the race game. Again! Grrr!", "a_s4": "Hey! Someone grabbed your toy truck! That's ours!", "a_s5": "This shoe! Won't! Go! On! Grrr!", "a_name": "Quick! Tap to say how I feel!", "a_namebig": "Quick! Which word fits how I feel?", "a_angry": "I feel angry!", "a_frustrated": "I feel frustrated!", "a_disappointed": "I feel disappointed!", "a_spot": "Spot on! The better the word, the more steam comes out!", "a_close": "Good word! Some steam came out. Now let's breathe.", "a_breathe": "Now hold my valve, and breathe out slowly with me. Sssssss.", "a_in": "Let go, and breathe in.", "a_more": "Again! A long, slow breath out.", "a_fast": "Whoa, not so fast! Keep holding for a long, slow breath.", "a_hot": "I'm boiling over! Hold my valve!", "a_cool": "Ahhh. That's better. I still have some steam, but now it's power, not a mess!", "a_c1": "Should we say, please don't knock my tower? Build it again, even taller? Or knock his toys over too?", "a_c2": "Should we ask, can I finish tomorrow? Pick something fun to do next? Or throw the tablet?", "a_c3": "Should we say, good game, let's play again? Practice to get better? Or flip the board?", "a_c4": "Should we say, I was using that, can I have it back? Ask a grown-up for help? Or grab it and push?", "a_c5": "Should we ask for help? Try again, slowly? Or throw the shoe?", "a_good1": "Yes! That fixes the problem! Toot toot!", "a_good2": "Great choice! My steam turned into power!", "a_good3": "We used my power for good!", "a_bad": "Grrr! That would make it even bigger! My steam is going back up!", "a_pop": "KABOOM! Oops. My steam got too big, and I grabbed the steering wheel.", "a_win": "We did it! I'm your alarm, and I'm your engine. But Logic is the driver. You're an awesome Anger Ranger!", "l_hello": "And I'm Captain Logic. When Anger and I work together, we make a splendid team.", "l_name": "Naming a feeling helps your thinking brain switch back on.", "l_breath": "A long, slow breath out tells your body: we are safe. Slow down.", "l_alarm": "Anger is an alarm. It tells us something isn't fair, or something needs protecting.", "l_energy": "Anger gives your body a burst of energy. Your heart beats faster, and your muscles get ready.", "l_bad": "Hmm. That would make things bigger. Let's choose another way.", "l_pop": "No harm done. Big feelings happen. Let's try again.", "l_good": "Excellent driving!", "b_intro": "Level two: Alarm Check! I'm your body's alarm. When something seems unfair, I ring my bell, and get your body ready to protect you!", "b_where": "Where do you feel my alarm? Tap the glowing spot!", "b_check": "Now let's check. Is it a real problem, or an accident?", "b_s1": "Alarm! Someone bumped you in the lunch line!", "b_s2": "Alarm! A kid took your snack without asking!", "b_s3": "Alarm! Your sister spilled your juice!", "b_s4": "Alarm! Someone called you a mean name!", "b_s5": "Alarm! Your friend didn't say hi back!", "b_s6": "Alarm! Someone cut in front of you at the slide!", "b_real": "Real problem! My alarm was right. Let's use our words, or get a grown-up to help.", "b_false": "Phew, false alarm! It was an accident. We can let it go.", "b_oops_real": "Hmm, that one was on purpose. It's okay to say: please stop, I don't like that.", "b_oops_false": "Hmm, that was an accident. Sometimes my alarm rings too fast!", "b_win": "Great checking! My alarm keeps you safe, and Logic checks if I'm right.", "c_intro": "Level three: Anger Kart! I'm the engine. Vroom! Anger gives your body a big burst of energy. Captain, you steer!", "c_go": "Ready, steady, go!", "c_stomp": "Stomp, stomp! Energy out!", "c_squeeze": "Squeeze the pillow! Ahh.", "c_run": "Run a lap! Whoosh!", "c_words": "Use our words!", "c_help": "Ask for help!", "c_break": "Take a break. Good idea.", "c_breath": "Big, slow breath. Ahh.", "c_draw": "Draw how we feel!", "c_win": "What a ride! I'm the engine, and Logic steers. Together, we're unstoppable!", "m_heart": "Your heart beats faster, to pump energy to your muscles.", "m_face": "Your face gets hot, because extra blood rushes there.", "m_fists": "Your hands squeeze into fists. Your muscles are getting ready.", "m_breath": "You breathe faster, to get more air.", "m_jaw": "Your teeth clench, and your jaw gets tight.", "m_voice": "Your voice gets louder. Anger wants to be heard!", "m_check": "An alarm is useful, but alarms can be wrong. I help check.", "m_early": "Noticing body clues early helps you catch Anger before he boils over.", "n_steer": "Right-o. Tap left or right to steer. Green signs are helpful ways to use Anger's energy. Red signs make a mess. Avoid them!", "n_crash": "Whoops! That makes a mess. Let's steer around the red signs.", "n_crash2": "Careful now. I'll steer.", "n_win": "Anger's energy is strong. We just need to steer it somewhere helpful."}; }
+  componentDidMount() { this.i18nInit(); const T = this.T(); this.voIntro('a_intro', T.a_intro); this.setState({ bubble: T.a_intro, voKey: 'a_intro' }); }
+  componentWillUnmount() { this.dead = true; this.engine(false); this.keys(false); if (this.loop) clearInterval(this.loop); this.timers.forEach((t) => clearTimeout(t)); this.voStop(); this.hiss(false); try { this.ac && this.ac.close(); } catch (e) {} }
+  later(fn, ms) { const t = setTimeout(() => { if (!this.dead) fn(); }, ms); this.timers.push(t); return t; }
+  B(id) { return 'assets/' + id; }
+  voInit() {
+    try {
+      const A = window.AudioContext || window.webkitAudioContext; if (!A) return;
+      this.ac = this.ac || new A();
+      if (!this.voP) this.voP = fetch(this.L() === 'uk' && this.VOUK() ? this.VOUK()[0] : './assets/75cc5ad3ee25cef509adf1be9f5a00bc.mp4').then((r) => r.arrayBuffer()).then((b) => new Promise((res, rej) => this.ac.decodeAudioData(b, res, rej))).catch(() => null);
+    } catch (e) { this.voP = null; }
+  }
+  vo(key, text, then) {
+    const M = (this.L() === 'uk' && this.VOUK()) ? this.VOUK()[1] : {"a_intro":[0,12.895],"a_how":[13.195,6.656],"a_s1":[20.15,4.073],"a_s2":[24.523,4.631],"a_s3":[29.454,3.486],"a_s4":[33.24,3.407],"a_s5":[36.946,4.365],"a_name":[41.611,2.057],"a_namebig":[43.968,2.283],"a_angry":[46.551,1.349],"a_frustrated":[48.2,1.409],"a_disappointed":[49.909,1.484],"a_spot":[51.693,3.515],"a_close":[55.508,3.417],"a_breathe":[59.225,4.854],"a_in":[64.379,1.706],"a_more":[66.385,2.838],"a_fast":[69.523,4.111],"a_hot":[73.935,2.255],"a_cool":[76.49,5.589],"a_c1":[82.379,6.356],"a_c2":[89.035,5.357],"a_c3":[94.692,5.329],"a_c4":[100.321,6.234],"a_c5":[106.855,4.073],"a_good1":[111.228,2.822],"a_good2":[114.35,2.947],"a_good3":[117.597,1.894],"a_bad":[119.792,4.377],"a_pop":[124.469,6.68],"a_win":[131.449,6.734],"l_hello":[138.483,5.486],"l_name":[144.269,3.477],"l_breath":[148.047,5.729],"l_alarm":[154.076,5.444],"l_energy":[159.82,5.794],"l_bad":[165.914,4.589],"l_pop":[170.803,3.699],"l_good":[174.802,1.532],"b_intro":[176.635,8.983],"b_where":[185.918,3.78],"b_check":[189.998,4.376],"b_s1":[194.674,3.658],"b_s2":[198.632,3.997],"b_s3":[202.929,3.653],"b_s4":[206.882,3.658],"b_s5":[210.84,3.655],"b_s6":[214.795,3.851],"b_real":[218.946,6.176],"b_false":[225.422,4.938],"b_oops_real":[230.66,6.488],"b_oops_false":[237.448,5.209],"b_win":[242.957,5.303],"c_intro":[248.56,9.858],"c_go":[258.718,2.892],"c_stomp":[261.91,3.433],"c_squeeze":[265.643,3.266],"c_run":[269.209,2.782],"c_words":[272.291,2.272],"c_help":[274.863,1.889],"c_break":[277.052,2.739],"c_breath":[280.091,4.29],"c_draw":[284.681,2.276],"c_win":[287.257,6.031],"m_heart":[293.588,4.393],"m_face":[298.281,4.809],"m_fists":[303.39,5.462],"m_breath":[309.152,3.605],"m_jaw":[313.057,3.964],"m_voice":[317.321,4.804],"m_check":[322.425,5.471],"m_early":[328.196,5.609],"n_steer":[334.105,10.426],"n_crash":[344.831,5.435],"n_crash2":[350.566,2.811],"n_win":[353.677,4.861]}, m = M[key];
+    this.voStop();
+    const tok = this.voTok = (this.voTok || 0) + 1;
+    const fallback = () => { try { const s = window.speechSynthesis; if (s && text) { s.cancel(); const u = new SpeechSynthesisUtterance(text); u.rate = 0.95; u.pitch = 1.2; if (then) u.onend = () => { if (tok === this.voTok) then(); }; s.speak(u); } else if (then) then(); } catch (e) {} };
+    try {
+      this.voInit();
+      if (!this.ac || !this.voP || !m) { fallback(); return; }
+      if (this.ac.state === 'suspended') { try { this.ac.resume(); } catch (e) {} }
+      this.voP.then((buf) => {
+        if (tok !== this.voTok) return;
+        if (!buf) { fallback(); return; }
+        const s = this.ac.createBufferSource(); s.buffer = buf; s.connect(this.ac.destination);
+        s.onended = () => { if (tok === this.voTok && then) then(); };
+        s.start(0, m[0], m[1]); this.voSrc = s;
+      });
+    } catch (e) { fallback(); }
+  }
+  voStop() { try { if (this.voSrc) { this.voSrc.onended = null; this.voSrc.stop(); } } catch (e) {} this.voSrc = null; try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {} }
+  voIntro(key, text) {
+    this.voInit();
+    try { if (this.voP) this.voP.then((buf) => { if (buf && this.ac && this.ac.state === 'running' && !this.voTok) this.vo(key, text); }); } catch (e) {}
+  }
+
+  say(key, then) { const text = this.T()[key] || ''; this.voBusy = this.now() + 0.6 + text.split(' ').length * 0.34; this.setState({ bubble: text, voKey: key }); this.vo(key, text, then); }
+  seq(keys, done) { const go = (i) => { if (i >= keys.length) { if (done) done(); return; } this.say(keys[i], () => go(i + 1)); }; go(0); }
+  step(keys, done, maxMs) { const tok = this.stepTok = (this.stepTok || 0) + 1; let fired = false; const fin = () => { if (fired || tok !== this.stepTok) return; fired = true; if (done) done(); };
+    this.seq(keys, fin); this.later(fin, maxMs || 20000); }
+  quiet() { return !this.voBusy || this.now() > this.voBusy; }
+  now() { return (typeof performance !== 'undefined' ? performance.now() : Date.now()) / 1000; }
+  audio() { try { const A = window.AudioContext || window.webkitAudioContext; if (!A) return null; this.ac = this.ac || new A(); if (this.ac.state === 'suspended') this.ac.resume(); return this.ac; } catch (e) { return null; } }
+  noiseBuf() { const ac = this.audio(); if (!ac) return null; if (this.nb) return this.nb; const b = ac.createBuffer(1, ac.sampleRate * 2, ac.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; this.nb = b; return b; }
+  hiss(on) {
+    const ac = this.ac; if (!ac) { if (on) this.audio(); if (!this.ac) return; }
+    try {
+      if (on && !this.hs) { const s = this.ac.createBufferSource(); s.buffer = this.noiseBuf(); s.loop = true; const f = this.ac.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 3200; f.Q.value = 0.7; const gn = this.ac.createGain(); gn.gain.setValueAtTime(0.0001, this.ac.currentTime); gn.gain.exponentialRampToValueAtTime(0.06, this.ac.currentTime + 0.15); s.connect(f); f.connect(gn); gn.connect(this.ac.destination); s.start(); this.hs = { s, gn }; }
+      if (!on && this.hs) { const h = this.hs; this.hs = null; h.gn.gain.exponentialRampToValueAtTime(0.0001, this.ac.currentTime + 0.2); h.s.stop(this.ac.currentTime + 0.25); }
+    } catch (e) {}
+  }
+  blip(kind) {
+    const ac = this.audio(); if (!ac) return; const t = ac.currentTime;
+    const tone = (f, s, d, type, vol, f2) => { const o = ac.createOscillator(), gn = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f, t + s); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + s + d); gn.gain.setValueAtTime(0.0001, t + s); gn.gain.exponentialRampToValueAtTime(vol, t + s + 0.02); gn.gain.exponentialRampToValueAtTime(0.0001, t + s + d); o.connect(gn); gn.connect(ac.destination); o.start(t + s); o.stop(t + s + d + 0.02); };
+    if (kind === 'ding') tone(880, 0, 0.25, 'sine', 0.06, 1320);
+    if (kind === 'nope') tone(260, 0, 0.18, 'triangle', 0.05, 200);
+    if (kind === 'toot') { tone(587, 0, 0.22, 'square', 0.035); tone(784, 0.24, 0.35, 'square', 0.035); }
+    if (kind === 'win') [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.1, 0.25, 'triangle', 0.08));
+    if (kind === 'boil') tone(90, 0, 0.5, 'sawtooth', 0.025, 140);
+    if (kind === 'pop') { tone(70, 0, 0.6, 'sine', 0.3, 35); try { const s = ac.createBufferSource(); s.buffer = this.noiseBuf(); const gn = ac.createGain(); gn.gain.setValueAtTime(0.25, t); gn.gain.exponentialRampToValueAtTime(0.0001, t + 0.7); s.connect(gn); gn.connect(ac.destination); s.start(t); s.stop(t + 0.75); } catch (e) {} }
+  }
+  SC() { return [
+    { id: 's1', img: 'e6cf1a30033de002f4f045b19214e4c3', txt: 'Your little brother knocked down your block tower!', vo: 'a_s1', cvo: 'a_c1', best: 'angry', opts: [['Say: "Please don\'t knock my tower."', 1], ['Build it again, even taller!', 1], ['Knock his toys over too', 0]] },
+    { id: 's2', img: '0e670ff51a18346e0cca0a6dcdaccdbd', txt: 'Tablet time is over, right in the middle of the show!', vo: 'a_s2', cvo: 'a_c2', best: 'frustrated', opts: [['Ask: "Can I finish it tomorrow?"', 1], ['Pick something fun to do next', 1], ['Throw the tablet', 0]] },
+    { id: 's3', img: '5fce49a8fbcf7aaebe7d0bdefcab036e', txt: 'You lost the race game. Again!', vo: 'a_s3', cvo: 'a_c3', best: 'disappointed', opts: [['Say: "Good game! Let\'s play again."', 1], ['Practice to get better', 1], ['Flip the board', 0]] },
+    { id: 's4', img: '7c155a745860d4d3816553e4a473d991', txt: 'Someone grabbed your toy truck!', vo: 'a_s4', cvo: 'a_c4', best: 'angry', opts: [['Say: "I was using that. Can I have it back?"', 1], ['Ask a grown-up for help', 1], ['Grab it back and push', 0]] },
+    { id: 's5', img: 'f6bcf8cb808565f415a4948b32ed9aac', txt: 'Your shoe just will not go on!', vo: 'a_s5', cvo: 'a_c5', best: 'frustrated', opts: [['Ask: "Can you help me?"', 1], ['Breathe, then try again slowly', 1], ['Throw the shoe', 0]] } ]; }
+  start(mode) {
+    this.stopAll();
+    const L = mode === 'little', all = this.SC();
+    const order = L ? [0, 3, 1, 4] : [0, 1, 2, 3, 4];
+    this.g = { mode, L, rounds: order.map((i) => all[i]), ri: -1, phase: 'intro', p: 20, pTarget: 20, holding: false, ex: 0, inh: 1, needIn: false, pops: 0, bad: 0, power: 0, puffs: [], said: {}, wrongT: -9, wrongK: '', boomT: -9, popT: -9, last: this.now(), disabled: {},
+      creep: L ? 2.0 : 3.2, drop: L ? 6.5 : 6, exT: L ? 2.8 : 3.4, inT: 1.8, startP: L ? 62 : 72, cool: 24, goodN: 0 };
+    this.audio();
+    this.setState({ screen: 'play', mode, res: null });
+    this.loop = setInterval(() => this.tick(), 33);
+    this.step(['a_how'], () => this.next(), 12000);
+  }
+  next() {
+    const g = this.g; if (!g || this.dead) return;
+    g.ri++; g.disabled = {}; g.named = false; g.breaths = 0; g.said = Object.assign({}, g.said, { fast: 0, hot: 0 });
+    if (g.ri >= g.rounds.length) { this.finish(); return; }
+    const r = g.rounds[g.ri]; g.phase = 'scene'; g.pTarget = g.startP; g.sceneT = this.now(); this.blip('boil');
+    const after = () => { if (g !== this.g) return; g.phase = 'name'; this.say(g.L ? 'a_name' : 'a_namebig'); };
+    this.step([r.vo], after, 9000);
+  }
+  pickName(k) {
+    const g = this.g; if (!g || g.phase !== 'name') return; const r = g.rounds[g.ri];
+    if (g.L && k !== 'angry') { g.wrongT = this.now(); g.wrongK = k; this.blip('nope'); this.say('a_name'); return; }
+    this.blip('ding'); g.phase = 'named'; g.named = true;
+    const exact = g.L || k === r.best; g.p = Math.max(5, g.p - (exact ? 16 : 10)); this.puffBurst(10);
+    const keys = ['a_' + k]; if (!g.L) keys.push(exact ? 'a_spot' : 'a_close'); if (!g.said.lname) { g.said.lname = 1; keys.push('l_name'); }
+    this.step(keys, () => { if (g !== this.g) return; this.toBreathe(); }, 16000);
+  }
+  toBreathe() {
+    const g = this.g; g.phase = 'breathe'; g.ex = 0; g.needIn = false; g.inh = 1;
+    if (g.p <= g.cool && g.breaths > 0) { this.toChoose(); return; }
+    const keys = [g.ri === 0 && !g.said.breath1 ? 'a_breathe' : 'a_more']; g.said.breath1 = 1;
+    if (g.ri === 1 && !g.said.lbreath) { g.said.lbreath = 1; keys.unshift('l_breath'); }
+    this.seq(keys);
+  }
+  toChoose() {
+    const g = this.g; const r = g.rounds[g.ri]; g.phase = 'cooled'; this.hiss(false); g.holding = false;
+    const keys = []; if (!g.said.cool) { g.said.cool = 1; keys.push('a_cool'); } if (g.ri === 1 && !g.said.energy) { g.said.energy = 1; keys.push('l_energy'); }
+    if (!g.said['c' + g.ri]) { g.said['c' + g.ri] = 1; keys.push(r.cvo); }
+    if (!r.order) { const o = r.opts.map((x, i) => i); for (let i = o.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; } r.order = o; }
+    this.later(() => { if (g === this.g && g.phase === 'cooled') g.phase = 'choose'; }, 700);
+    this.seq(keys);
+  }
+  pickChoice(i) {
+    const g = this.g; if (!g || g.phase !== 'choose' || g.disabled[i]) return; const r = g.rounds[g.ri];
+    if (r.opts[i][1]) {
+      this.blip('toot'); g.phase = 'win'; g.power = Math.min(100, g.power + 100 / g.rounds.length); this.puffBurst(16);
+      const keys = ['a_good' + ((g.goodN++ % 3) + 1)]; if (g.ri === g.rounds.length - 1 || g.goodN === 2) keys.push('l_good');
+      this.step(keys, () => { if (g === this.g) this.next(); }, 12000);
+    } else {
+      g.disabled[i] = 1; g.bad++; this.blip('boil'); g.phase = 'oops'; g.pTarget = Math.min(88, g.p + 34);
+      const keys = ['a_bad']; if (!g.said.lbad) { g.said.lbad = 1; keys.push('l_bad'); }
+      this.step(keys, () => { if (g === this.g) { g.said['c' + g.ri] = 1; this.toBreathe(); } }, 14000);
+    }
+  }
+  puffBurst(n) { const g = this.g, t = this.now(); for (let i = 0; i < n; i++) g.puffs.push({ t: t + i * 0.03, x: 40 + Math.random() * 20, dx: (Math.random() - 0.5) * 30, s: 4 + Math.random() * 5 }); }
+  pop() {
+    const g = this.g; g.pops++; g.phase = 'pop'; g.popT = this.now(); g.holding = false; this.hiss(false); this.blip('pop'); this.puffBurst(30);
+    const keys = ['a_pop']; if (!g.said.lpop) { g.said.lpop = 1; keys.push('l_pop'); }
+    this.step(keys, () => { if (g !== this.g) return; g.p = 66; g.pTarget = 66; if (g.named) this.toBreathe(); else { g.phase = 'name'; this.say(g.L ? 'a_name' : 'a_namebig'); } }, 16000);
+  }
+  tick() {
+    const g = this.g; if (!g || this.dead || this.state.screen !== 'play') return;
+    const t = this.now(), dt = Math.min(0.1, t - g.last); g.last = t;
+    if (g.phase === 'scene' || g.phase === 'oops' || (g.phase === 'name' && g.p < g.pTarget - 0.5)) { g.p += (g.pTarget - g.p) * Math.min(1, dt * 3); }
+    if (g.phase === 'name' && this.quiet() && g.p >= g.pTarget - 0.5) { g.p += g.creep * 0.6 * dt; g.pTarget = g.p; }
+    if (g.phase === 'breathe') {
+      if (g.holding && !g.needIn) {
+        g.ex = Math.min(1, g.ex + dt / g.exT); g.p = Math.max(0, g.p - g.drop * dt);
+        if (Math.random() < dt * 14) g.puffs.push({ t, x: 44 + Math.random() * 12, dx: (Math.random() - 0.5) * 20, s: 3 + Math.random() * 4 });
+        if (g.ex >= 1) { g.needIn = true; g.breaths++; this.hiss(false); if (this.quiet()) this.say('a_in'); }
+      } else if (!g.holding) {
+        if (g.needIn || g.ex > 0) { g.inh = Math.min(1, (g.inh >= 1 ? 0 : g.inh) + dt / g.inT); if (g.inh >= 1) { g.needIn = false; g.ex = 0; } }
+        else if (this.quiet()) g.p += g.creep * dt;
+      }
+      if (!g.holding && g.p <= g.cool && g.ex === 0 && !g.needIn && g.breaths > 0) { this.toChoose(); }
+    }
+    if ((g.phase === 'name' || g.phase === 'breathe') && g.p > 86 && !g.said.hot && this.quiet()) { g.said.hot = 1; this.say('a_hot'); }
+    if ((g.phase === 'name' || g.phase === 'breathe') && g.p >= 100) this.pop();
+    g.puffs = g.puffs.filter((p) => t - p.t < 1.4);
+    this.setState({ n: this.state.n + 1 });
+  }
+  hold(on) {
+    const g = this.g; if (!g) return;
+    if (on) { this.audio(); if (g.phase !== 'breathe' || g.needIn) { g.holding = false; return; } g.holding = true; g.inh = 1; this.hiss(true); return; }
+    if (!g.holding) return; g.holding = false; this.hiss(false);
+    if (g.phase === 'breathe' && !g.needIn && g.ex > 0 && g.ex < 0.6) { g.ex = 0; g.inh = 1; if (!g.said.fast && this.quiet()) { g.said.fast = 1; this.say('a_fast'); } }
+    else if (g.ex >= 0.6) { g.needIn = true; g.inh = 0; g.breaths++; }
+  }
+  finish() {
+    const g = this.g; if (this.loop) clearInterval(this.loop); this.hiss(false);
+    const err = g.pops + g.bad, stars = err === 0 ? 3 : err <= 2 ? 2 : 1; const sv = this.saveBest(1, stars);
+    this.setState({ screen: 'end', best: sv.best, res: { level: 1, stars, isNew: sv.isNew, pops: g.pops, bad: g.bad, n: g.rounds.length } });
+    this.blip('win'); this.seq(['a_win', 'l_alarm']);
+  }
+  FACTS() { return [
+    { t: 'Anger is an alarm. It tells you something isn\'t fair, or something needs protecting.', lv: 2 },
+    { t: 'It gives your body a burst of energy: your heart beats faster and your muscles get ready.', lv: 2 },
+    { t: 'Saying "I feel angry" helps your thinking brain switch back on.', lv: 1 },
+    { t: 'A long, slow breath out tells your body it\'s safe to cool down.', lv: 1 },
+    { t: 'Anger can be the engine, but Logic steers.', lv: 3 } ]; }
+  done(lv) { const b = this.state.best || {}; return !!((b.little && b.little[lv]) || (b.big && b.big[lv])); }
+  saveBest(lv, stars) {
+    const S = this.state, best = JSON.parse(JSON.stringify(S.best || {})); const m = S.mode; best[m] = best[m] || {};
+    const wasDone = this.done(lv); best[m][lv] = Math.max(best[m][lv] || 0, stars);
+    try { window.localStorage.setItem('lai_anger', JSON.stringify(best)); } catch (e) {}
+    return { best, isNew: !wasDone };
+  }
+  stopAll() { if (this.loop) clearInterval(this.loop); this.loop = null; this.stepTok = (this.stepTok || 0) + 1; this.g = null; this.g2 = null; this.g3 = null; this.voStop(); this.hiss(false); this.engine(false); this.keys(false); }
+  // ---------- Level 2: Alarm Check ----------
+  AL() { return [
+    { img: '4bf929c0f872d0f8a4735c0ad5b9f36f', txt: 'Someone bumped you in the lunch line.', vo: 'b_s1', real: false, clue: 'heart' },
+    { img: '25a4693234db93b6dba7b260a9348b49', txt: 'A kid took your snack without asking.', vo: 'b_s2', real: true, clue: 'face' },
+    { img: '0a08d21b12c7a4fb3022eb82033249a4', txt: 'Your sister spilled your juice.', vo: 'b_s3', real: false, clue: 'fists' },
+    { img: 'ec2a4594bfd70e75676dead6f9f999d7', txt: 'Someone called you a mean name.', vo: 'b_s4', real: true, clue: 'jaw' },
+    { img: '4b2ed7f05d87254532200079d2a77e3b', txt: 'Your friend didn\'t say hi back.', vo: 'b_s5', real: false, clue: 'breath' },
+    { img: '86294183f01f78c1dba891725eb2375f', txt: 'Someone cut in front of you at the slide.', vo: 'b_s6', real: true, clue: 'voice' } ]; }
+  CLUES() { return {
+    heart: { x: 60, y: 50, t: 'Heart beats faster', side: 'left' }, face: { x: 31, y: 31, t: 'Face gets hot', side: 'right' },
+    fists: { x: 91, y: 64, t: 'Hands make fists', side: 'left' }, jaw: { x: 50, y: 34, t: 'Jaw gets tight', side: 'left' },
+    breath: { x: 50, y: 60, t: 'Breathing gets fast', side: 'left' }, voice: { x: 50, y: 40, t: 'Voice gets loud', side: 'left' } }; }
+  bell() { const ac = this.audio(); if (!ac) return; const t = ac.currentTime; for (let i = 0; i < 6; i++) { const o = ac.createOscillator(), gn = ac.createGain(); o.type = 'triangle'; o.frequency.setValueAtTime(i % 2 ? 1180 : 1480, t + i * 0.11); gn.gain.setValueAtTime(0.0001, t + i * 0.11); gn.gain.exponentialRampToValueAtTime(0.05, t + i * 0.11 + 0.01); gn.gain.exponentialRampToValueAtTime(0.0001, t + i * 0.11 + 0.1); o.connect(gn); gn.connect(ac.destination); o.start(t + i * 0.11); o.stop(t + i * 0.11 + 0.12); } }
+  startAlarm(mode) {
+    this.stopAll(); const L = mode === 'little', all = this.AL();
+    this.g2 = { mode, L, rounds: (L ? [0, 1, 2, 3] : [0, 1, 2, 3, 4, 5]).map((i) => all[i]), ri: -1, phase: 'intro', found: [], right: 0, wrong: 0, ringT: -9, foundT: -9, ok: null, said: {} };
+    this.audio(); this.setState({ screen: 'alarm', mode, res: null });
+    this.loop = setInterval(() => { if (this.g2 && !this.dead) this.setState({ n: this.state.n + 1 }); }, 50);
+    this.step(['b_intro'], () => this.next2(), 14000);
+  }
+  next2() {
+    const g = this.g2; if (!g || this.dead) return; g.ri++; g.ok = null;
+    if (g.ri >= g.rounds.length) { this.finish2(); return; }
+    const r = g.rounds[g.ri]; g.phase = 'ring'; g.ringT = this.now(); this.bell();
+    this.step([r.vo], () => { if (g !== this.g2) return; g.phase = 'clue'; if (g.ri < 2) this.say('b_where'); }, 8000);
+  }
+  tapSpot() {
+    const g = this.g2; if (!g || g.phase !== 'clue') return; const r = g.rounds[g.ri];
+    this.blip('ding'); g.found.push(r.clue); g.foundT = this.now(); g.phase = 'clueSay';
+    this.step(['m_' + r.clue], () => { if (g !== this.g2) return; g.phase = 'sort'; const keys = []; if (g.ri === 2) keys.push('m_check'); if (g.ri < 2 || g.ri === 2) keys.push('b_check'); this.seq(keys); }, 9000);
+  }
+  pickSort(real) {
+    const g = this.g2; if (!g || g.phase !== 'sort') return; const r = g.rounds[g.ri], ok = real === r.real;
+    g.phase = 'result'; g.ok = ok; if (ok) { g.right++; this.blip('ding'); } else { g.wrong++; this.blip('nope'); }
+    this.step([ok ? (r.real ? 'b_real' : 'b_false') : (r.real ? 'b_oops_real' : 'b_oops_false')], () => { if (g === this.g2) this.next2(); }, 11000);
+  }
+  finish2() {
+    const g = this.g2; if (this.loop) clearInterval(this.loop); this.loop = null;
+    const stars = g.wrong === 0 ? 3 : g.wrong <= (g.L ? 1 : 2) ? 2 : 1; const sv = this.saveBest(2, stars);
+    this.setState({ screen: 'end', best: sv.best, res: { level: 2, stars, isNew: sv.isNew, right: g.right, n: g.rounds.length, found: g.found.length } });
+    this.blip('win'); this.seq(['m_early', 'b_win']);
+  }
+  // ---------- Level 3: Anger Kart ----------
+  ICONS() { return {
+    stomp: ['fd2f1a2fbeed5fc4de1ae1f0dcfe055f', 'Stomp it out', 1], squeeze: ['5e51ad99caf3aa6876c629ab5925d9a9', 'Squeeze a pillow', 1], run: ['d2b70469f36a46b07ac77af1641a4ff4', 'Run a lap', 1], words: ['61a6ae843d14d6b060b6d3045b0613f2', 'Use your words', 1],
+    help: ['b1830993051e1b60c6bd17532ae7d711', 'Ask for help', 1], break: ['fec7c5113ae3544b580df6dc2b4fd46f', 'Take a break', 1], breath: ['4c875d92bb93606a60f9bb70e1419acf', 'Slow breath', 1], draw: ['bdf980254d402bdef829dc541e389a30', 'Draw it out', 1],
+    throw: ['21da8d499b70172474345ce794593e1e', 'Throwing', 0], broken: ['995d7e9d98a9d3e4fed172936145e1f8', 'Breaking things', 0], mean: ['8ce28b3f5233558a7d25a23b89f0c990', 'Mean words', 0], pow: ['b5088c1d4f707d9824cc54b7c0767530', 'Hitting', 0] }; }
+  LANES() { return [{ y: 57, h: 9.5, s: 0.8 }, { y: 71.5, h: 11, s: 0.9 }, { y: 87, h: 12.5, s: 1 }]; }
+  engine(on) {
+    try {
+      if (on && !this.eng) { const ac = this.audio(); if (!ac) return; const o = ac.createOscillator(), f = ac.createBiquadFilter(), gn = ac.createGain(); o.type = 'sawtooth'; o.frequency.value = 55; f.type = 'lowpass'; f.frequency.value = 260; gn.gain.value = 0.0001; gn.gain.exponentialRampToValueAtTime(0.025, ac.currentTime + 0.4); o.connect(f); f.connect(gn); gn.connect(ac.destination); o.start(); this.eng = { o, gn }; }
+      if (!on && this.eng) { const e = this.eng; this.eng = null; e.gn.gain.exponentialRampToValueAtTime(0.0001, this.ac.currentTime + 0.3); e.o.stop(this.ac.currentTime + 0.35); }
+    } catch (e) {}
+  }
+  keys(on) {
+    if (on && !this.kh) { this.kh = (ev) => { if (!this.g3) return; if (ev.key === 'ArrowUp' || ev.key === 'w') { this.lane(-1); ev.preventDefault(); } if (ev.key === 'ArrowDown' || ev.key === 's') { this.lane(1); ev.preventDefault(); } }; try { window.addEventListener('keydown', this.kh); } catch (e) {} }
+    if (!on && this.kh) { try { window.removeEventListener('keydown', this.kh); } catch (e) {} this.kh = null; }
+  }
+  lane(d, abs) { const g = this.g3; if (!g) return; const n = abs ? d : Math.max(0, Math.min(2, g.lane + d)); if (n !== g.lane) { g.lane = n; this.audio(); } }
+  startKart(mode) {
+    this.stopAll(); const L = mode === 'little';
+    this.g3 = { mode, L, phase: 'intro', lane: 1, laneVis: 1, items: [], T: 0, dur: L ? 45 : 55, v: L ? 19 : 26, gap: L ? 2.5 : 1.8, nextSpawn: 0.8, good: 0, goodTot: 0, mess: 0, puffs: [], pops: [], crashT: -9, count: 0, last: this.now(), said: {}, lastIcons: [] };
+    this.audio(); this.keys(true); this.setState({ screen: 'kart', mode, res: null });
+    this.loop = setInterval(() => this.tick3(), 33);
+    this.step(['c_intro', 'n_steer'], () => this.countdown(), 26000);
+  }
+  countdown() {
+    const g = this.g3; if (!g) return; g.phase = 'count'; g.count = 3; this.blip('ding');
+    this.later(() => { if (g === this.g3) { g.count = 2; this.blip('ding'); } }, 800);
+    this.later(() => { if (g === this.g3) { g.count = 1; this.blip('ding'); } }, 1600);
+    this.later(() => { if (g !== this.g3) return; g.count = 0; g.phase = 'run'; g.last = this.now(); this.engine(true); this.say('c_go'); }, 2400);
+  }
+  pickIcon(good) { const g = this.g3, I = this.ICONS(); const pool = Object.keys(I).filter((k) => !!I[k][2] === good && g.lastIcons.indexOf(k) < 0); const k = pool[Math.floor(Math.random() * pool.length)] || Object.keys(I).find((x) => !!I[x][2] === good); g.lastIcons = g.lastIcons.concat([k]).slice(-4); return k; }
+  spawn() {
+    const g = this.g3; const lanes = [0, 1, 2].sort(() => Math.random() - 0.5);
+    const pair = !g.L && Math.random() < 0.45;
+    const good = pair || Math.random() < 0.68;
+    if (good) { g.items.push({ x: 108, lane: lanes[0], k: this.pickIcon(true), good: true, res: null, rt: 0 }); g.goodTot++; }
+    if (pair || !good) g.items.push({ x: 108 + (pair ? 0 : 0), lane: lanes[1], k: this.pickIcon(false), good: false, res: null, rt: 0 });
+  }
+  tick3() {
+    const g = this.g3; if (!g || this.dead) return; const t = this.now(), dt = Math.min(0.1, t - g.last); g.last = t;
+    g.laneVis += (g.lane - g.laneVis) * Math.min(1, dt * 12);
+    if (g.phase === 'run') {
+      g.T += dt; const v = g.v * (1 + 0.3 * Math.min(1, g.T / g.dur));
+      if (this.eng) { try { this.eng.o.frequency.setTargetAtTime(50 + v * 1.2, this.ac.currentTime, 0.2); } catch (e) {} }
+      if (g.T >= g.nextSpawn && g.T < g.dur - 4) { this.spawn(); g.nextSpawn += g.gap * (1 - 0.15 * g.T / g.dur); }
+      const KX = 17;
+      g.items.forEach((it) => {
+        it.x -= v * dt;
+        if (!it.res && it.lane === g.lane && (it.good ? Math.abs(it.x - KX) < 6 : (it.x - KX < 4 && it.x - KX > -2.5))) {
+          it.res = it.good ? 'got' : 'hit'; it.rt = t;
+          if (it.good) { g.good++; this.blip('ding'); g.pops.push({ t, txt: '+1 ' + this.ICONS()[it.k][1], good: true, lane: it.lane }); if (this.quiet()) this.say('c_' + it.k); for (let i = 0; i < 6; i++) g.puffs.push({ t: t + i * 0.04, x: 30 + Math.random() * 20, dx: (Math.random() - 0.5) * 20, s: 3 + Math.random() * 3 }); }
+          else { g.mess++; g.crashT = t; this.blip('pop'); g.pops.push({ t, txt: 'Mess!', good: false, lane: it.lane }); if (!g.said.crash) { g.said.crash = 1; this.say('n_crash'); } else if (this.quiet() && !g.said.crash2) { g.said.crash2 = 1; this.say('n_crash2'); } }
+        }
+        if (!it.res && it.x < KX - (it.good ? 6 : 2.5)) it.res = 'miss';
+      });
+      g.items = g.items.filter((it) => it.x > -12 && !(it.res && it.res !== 'miss' && t - it.rt > 0.6));
+      if (Math.random() < dt * 9) g.puffs.push({ t, x: 30 + Math.random() * 12, dx: -10 - Math.random() * 25, s: 2.5 + Math.random() * 3 });
+      if (g.T >= g.dur && !g.items.some((it) => !it.res && it.x > 0)) { this.finish3(); return; }
+    }
+    g.puffs = g.puffs.filter((p) => t - p.t < 1.2); g.pops = g.pops.filter((p) => t - p.t < 1.1);
+    this.setState({ n: this.state.n + 1 });
+  }
+  finish3() {
+    const g = this.g3; if (this.loop) clearInterval(this.loop); this.loop = null; this.engine(false); this.keys(false);
+    const rate = g.good / Math.max(1, g.goodTot), stars = rate >= 0.7 && g.mess <= 1 ? 3 : rate >= 0.45 && g.mess <= 3 ? 2 : 1; const sv = this.saveBest(3, stars);
+    this.outroVO = true; this.outroPlaying = false; this.later(() => { if (this.state.outro && !this.outroPlaying) this.outroDone(); }, 9000);
+    this.setState({ screen: 'end', outro: true, clipMuted: false, best: sv.best, res: { level: 3, stars, isNew: sv.isNew, good: g.good, goodTot: g.goodTot, mess: g.mess } });
+  }
+  outroDone() {
+    if (!this.state.outro) return;
+    const vo = this.outroVO; this.outroVO = false; this.clipEl = null; this.outroTok = (this.outroTok || 0) + 1;
+    this.setState({ outro: false, clipMuted: false });
+    if (vo) { this.blip('win'); this.seq(['c_win', 'n_win']); }
+  }
+  renderVals() { const a = this.rv1(), b = this.rvX(); Object.keys(b).forEach((k) => { if (b[k] === undefined) delete b[k]; }); return Object.assign(a, b); }
+  rvX() {
+    const S = this.state, now = this.now(), set = (o) => this.setState(o), scr = S.screen, T = this.T();
+    const g1 = scr === 'play' ? this.g : null, g2 = scr === 'alarm' ? this.g2 : null, g3 = scr === 'kart' ? this.g3 : null;
+    const best = S.best || {}, mb = best[S.mode] || {}, res = S.res || { level: 1, stars: 0 };
+    const F = this.FACTS(), doneN = F.filter((f) => this.done(f.lv)).length;
+    const factRows = F.map((f) => { const d = this.done(f.lv), nw = scr === 'end' && res.level === f.lv; return { t: d ? f.t : 'Locked: play Level ' + f.lv + ' to unlock this fact.', op: d ? 1 : 0.55, dot: d ? (nw ? '#FFB020' : '#E8604A') : '#C9C2BE', mark: d ? '✓' : '?', isNew: !!(nw && res.isNew) }; });
+    const stars = (n) => [0, 1, 2].map((i) => ({ op: i < n ? 1 : 0.35, f: i < n ? 'none' : 'grayscale(1)' }));
+    const LV = [
+      { n: 1, name: 'Pressure Cooker', desc: 'Something unfair happens! Name the feeling, breathe the steam out slowly, then choose a helpful way.', col: '#E8604A', soft: '#FFF3EE', bg: this.B('29d492cf0872821bdb8fbff25022e38a'), img: this.B('503fa36cc1d1e1621b29d37bbc0667ff'), go: () => this.start(S.mode) },
+      { n: 2, name: 'Alarm Check', desc: 'Anger is your alarm. Find where you feel it in your body, then check: real problem or false alarm?', col: '#E2A23B', soft: '#FFF8EA', bg: this.B('ad6b9f7ab5acc57aff3124ace41e1b70'), img: this.B('ab8f4553d619158e16df47d11c660d8d'), go: () => this.startAlarm(S.mode) },
+      { n: 3, name: 'Anger Kart', desc: 'Anger is the engine, Logic steers! Drive his energy into helpful things and steer around the messes.', col: '#3E9A55', soft: '#EEF8EF', bg: this.B('ac0255e211fab8aa68f2c813ae6d1a48'), img: this.B('c9508a36e22cc387d11cf8bb09533c4e'), go: () => this.startKart(S.mode) } ];
+    const levels = LV.map((l) => ({ n: String(l.n), name: l.name, desc: l.desc, col: l.col, soft: l.soft, bg: l.bg, img: l.img, stars: stars(mb[l.n] || 0), starsAria: (mb[l.n] || 0) + ' of 3 stars', play: l.go }));
+    const isL = (S.voKey || '').indexOf('l_') === 0 || (S.voKey || '').indexOf('m_') === 0 || (S.voKey || '').indexOf('n_') === 0;
+    const o = {
+      isMap: scr === 'map', isEnd: scr === 'end', isAlarm: !!g2, isKart: !!g3, isGame: !!(g1 || g2 || g3),
+      bgImg: this.B(g2 ? 'ad6b9f7ab5acc57aff3124ace41e1b70' : g3 ? 'ac0255e211fab8aa68f2c813ae6d1a48' : '29d492cf0872821bdb8fbff25022e38a'),
+      levels, factRows, factCount: doneN + ' of 5 collected',
+      setLittle: () => set({ mode: 'little' }), setBig: () => set({ mode: 'big' }), littleOn: S.mode === 'little' ? 'true' : 'false', bigOn: S.mode === 'big' ? 'true' : 'false',
+      littleBg: S.mode === 'little' ? '#FFD24A' : 'transparent', littleInk: S.mode === 'little' ? '#5A4300' : '#6A6F80', bigBg: S.mode === 'big' ? '#E8604A' : 'transparent', bigInk: S.mode === 'big' ? '#FFFFFF' : '#6A6F80',
+      toMap: () => { this.stopAll(); set({ screen: 'map', bubble: T.l_hello, voKey: 'l_hello' }); },
+      showBubble: scr !== 'end' && scr !== 'map', bubbleTop: g2 || g3 ? '66px' : 'auto',
+      bubbleImg: this.B(isL ? 'f9cf7d11fe24772490e40f95d7c5774e' : '503fa36cc1d1e1621b29d37bbc0667ff'), bubbleWho: isL ? 'Captain Logic' : 'Anger Ranger', bubbleBd: isL ? '#9FC2E8' : '#F2A08E',
+      starRow: stars(res.stars), starsAria: res.stars + ' of 3 stars',
+      again: () => { const l = res.level; if (l === 2) this.startAlarm(S.mode); else if (l === 3) this.startKart(S.mode); else this.start(S.mode); },
+      hasNext: res.level < 3, nextTxt: res.level === 1 ? 'Next: Alarm Check' : 'Next: Anger Kart', nextLevel: () => { if (res.level === 1) this.startAlarm(S.mode); else this.startKart(S.mode); },
+      endImg: this.B(res.level === 2 ? 'ab8f4553d619158e16df47d11c660d8d' : res.level === 3 ? 'c9508a36e22cc387d11cf8bb09533c4e' : '503fa36cc1d1e1621b29d37bbc0667ff'),
+      showClip: scr === 'end' && res.level === 3, clipSrc: './assets/62b8e538fe4fa45398be21360f31d5e2.mp4', clipPoster: './assets/0cc8ecfde74295524006d8c687e930cd.jpg', showOutro: scr === 'end' && !!S.outro, clipEnd: () => this.outroDone(), replayClip: () => { this.stepTok = (this.stepTok || 0) + 1; this.voStop(); this.outroVO = false; this.outroPlaying = false; this.setState({ outro: true, clipMuted: false }); },
+      clipPlay: () => { this.stepTok = (this.stepTok || 0) + 1; this.voStop(); if (!this.outroPlaying) { this.outroPlaying = true; const tok = this.outroTok = (this.outroTok || 0) + 1; this.later(() => { if (tok === this.outroTok && this.state.outro) this.outroDone(); }, 19000); } },
+      clipMuted: !!S.clipMuted, clipReady: (ev) => { const v = ev && ev.currentTarget; if (!v || v.dataset.tried) return; v.dataset.tried = '1'; this.clipEl = v; let p; try { p = v.play(); } catch (e) { p = null; } if (p && p.catch) p.catch(() => { v.muted = true; this.clipEl = v; this.setState({ clipMuted: true }); try { v.play(); } catch (e) {} }); },
+      clipSound: () => { const v = this.clipEl; if (v) { v.muted = false; try { v.play(); } catch (e) {} } this.setState({ clipMuted: false }); },
+      endTitle: res.level === 2 ? 'Alarm checked!' : res.level === 3 ? 'What a ride!' : 'You kept your cool!',
+      scoreTxt: res.level === 2 ? 'You checked ' + res.right + ' of ' + res.n + ' alarms right and found ' + res.found + ' body clues.' : res.level === 3 ? 'Helpful ways: ' + res.good + ' of ' + res.goodTot + ' · messes: ' + res.mess : ((res.pops || 0) + (res.bad || 0) === 0 ? 'No KABOOMs, and every choice used Anger for good!' : 'KABOOMs: ' + (res.pops || 0) + ' · choices that made it bigger: ' + (res.bad || 0) + '. Slow breaths keep the lid on!'),
+      tipTxt: res.level === 2 ? 'point out body clues as they happen ("Your fists are tight. Is your anger alarm ringing?"), then wonder together: was it on purpose, or an accident? Checking the alarm before acting is a big step.' : res.level === 3 ? 'give anger\'s energy a job. Agree on two or three "safe energy" moves ahead of time, like stomping, squeezing a pillow or running a lap, and practice them when everyone is calm.' : 'try "name it, breathe it, solve it." Saying "I can see you\'re really angry. Let\'s breathe together, then fix it" helps the thinking part of the brain come back online before solving the problem.',
+      bubbleBottom: g2 || g3 ? 'auto' : undefined,
+      lvlName: g2 ? 'Alarm Check' : g3 ? 'Anger Kart' : 'Pressure Cooker', hasChips: !!g3, chipGood: g3 ? '✓ ' + g3.good : '', chipBad: g3 ? '✗ ' + g3.mess : ''
+    };
+    if (g1) { o.dots = g1.rounds.map((x, i) => ({ bg: i < g1.ri ? '#E8604A' : i === g1.ri ? '#FFD24A' : '#FFFFFF' })); o.hudLabel = 'Good power'; o.hudW = g1.power.toFixed(0) + '%'; o.hudAria = 'Good power ' + Math.round(g1.power) + ' percent'; }
+    if (g2) {
+      const r = g2.ri >= 0 && g2.ri < g2.rounds.length ? g2.rounds[g2.ri] : null, C = this.CLUES(), ph = g2.phase, ra = now - g2.ringT;
+      const ringing = ph === 'ring' || ph === 'clue';
+      o.dots = g2.rounds.map((x, i) => ({ bg: i < g2.ri ? '#E8604A' : i === g2.ri ? '#FFD24A' : '#FFFFFF' })); o.hudLabel = 'Checks right'; o.hudW = (100 * g2.right / g2.rounds.length).toFixed(0) + '%'; o.hudAria = g2.right + ' alarms checked right';
+      o.alarmFlash = ringing ? (0.08 + 0.08 * Math.max(0, Math.sin(now * 9))).toFixed(3) : '0'; o.kidGlow = ringing ? (0.35 + 0.25 * Math.sin(now * 6)).toFixed(2) : ph === 'clueSay' || ph === 'sort' ? '0.25' : '0';
+      o.kidShake = ph === 'ring' && ra < 1.2 ? (Math.sin(now * 50) * 3).toFixed(1) + 'px' : '0px';
+      o.foundClues = g2.found.map((k) => ({ x: C[k].x + '%', y: C[k].y + '%', t: C[k].t, side: C[k].side }));
+      o.hasSpot = !!(r && ph === 'clue'); const sp = r ? C[r.clue] : C.heart; o.spotX = sp.x + '%'; o.spotY = sp.y + '%'; o.spotScale = (1 + 0.12 * Math.sin(now * 6)).toFixed(3); o.tapSpot = () => this.tapSpot();
+      o.hasAlCard = !!r; o.alCardImg = r ? this.B(r.img) : ''; o.alCardTxt = r ? r.txt : '';
+      o.hasStamp = ph === 'result'; o.stampTxt = g2.ok ? (r && r.real ? 'Real problem!' : 'False alarm!') : 'Hmm, not quite'; o.stampBg = g2.ok ? '#3E9A55' : '#8A8FA3';
+      o.isSort = ph === 'sort'; o.pickReal = () => this.pickSort(true); o.pickFalse = () => this.pickSort(false);
+    } else { o.alarmFlash = '0'; o.kidGlow = '0'; o.kidShake = '0px'; o.foundClues = []; o.hasSpot = false; o.hasAlCard = false; o.isSort = false; o.hasStamp = false; }
+    if (g3) {
+      const LN = this.LANES(), I = this.ICONS(), crash = now - g3.crashT < 0.7;
+      const lv = g3.laneVis, li = Math.max(0, Math.min(1.999, lv)), a = Math.floor(li), f = li - a, lerp = (k) => LN[a][k] + (LN[Math.min(2, a + 1)][k] - LN[a][k]) * f;
+      const off = (-(g3.T * g3.v * 9) % 78).toFixed(1) + 'px';
+      o.lanes = LN.map((l, i) => ({ top: (l.y - l.h / 2).toFixed(1) + '%', h: l.h + '%', bg: i === g3.lane ? '#EFD9B4' : '#E6CFA6', off, aria: 'Drive in lane ' + (i + 1), go: (ev) => { try { ev.preventDefault(); } catch (e) {} this.lane(i, true); } }));
+      o.kItems = g3.items.map((it) => { const l = LN[it.lane], ic = I[it.k], age = it.res && it.res !== 'miss' ? now - it.rt : 0; return { x: it.x.toFixed(2) + '%', y: l.y + '%', s: (14 * l.s).toFixed(2) + 'vmin', img: this.B(ic[0]), t: ic[1], bd: it.good ? '#3E9A55' : '#D0442C', bad: !it.good, dy: it.res === 'got' ? (-age * 60).toFixed(0) + 'px' : '0px', sc: it.res === 'got' ? (1 + age * 0.6).toFixed(2) : it.res === 'hit' ? (1 - age * 0.8).toFixed(2) : '1', op: it.res === 'got' || it.res === 'hit' ? Math.max(0, 1 - age / 0.6).toFixed(2) : '1', z: String(2 + it.lane * 2) }; });
+      o.kartY = lerp('y') + '%'; o.kartW = (25 * lerp('s')).toFixed(2) + 'vmin'; o.kartZ = String(3 + Math.round(lv) * 2);
+      o.kartRot = crash ? (Math.sin(now * 40) * 8).toFixed(1) + 'deg' : ((g3.lane - lv) * -10).toFixed(1) + 'deg';
+      o.kartBob = g3.phase === 'run' ? (-Math.abs(Math.sin(now * 14)) * 3).toFixed(1) + 'px' : '0px'; o.kartGlow = crash ? 'drop-shadow(0 0 12px rgba(255,60,30,.9))' : '';
+      o.kPuffs = g3.puffs.filter((p) => now >= p.t).map((p) => { const q = (now - p.t) / 1.2; return { x: (p.x + p.dx * q).toFixed(1) + '%', y: (10 - q * 40).toFixed(1) + '%', s: (p.s * (1 + q * 1.5)).toFixed(1) + 'vmin', o: (0.8 * (1 - q)).toFixed(2) }; });
+      o.kPops = g3.pops.map((p) => { const q = (now - p.t) / 1.1; return { y: (LN[p.lane].y - 14 - q * 8).toFixed(1) + '%', t: p.txt, bg: p.good ? '#3E9A55' : '#D0442C', o: Math.max(0, 1 - q * q).toFixed(2) }; });
+      o.laneUp = (ev) => { try { ev.preventDefault(); } catch (e) {} this.lane(-1); }; o.laneDown = (ev) => { try { ev.preventDefault(); } catch (e) {} this.lane(1); };
+      o.showKCount = g3.phase === 'count' && g3.count > 0; o.kCountTxt = String(g3.count);
+      o.dots = []; o.hudLabel = 'Ride'; o.hudW = (100 * Math.min(1, g3.T / g3.dur)).toFixed(0) + '%'; o.hudAria = 'Ride progress';
+    } else { o.lanes = []; o.kItems = []; o.kPuffs = []; o.kPops = []; o.showKCount = false; }
+    if (!g1 && !g2 && !g3) { o.dots = []; o.hudLabel = ''; o.hudW = '0%'; o.hudAria = ''; }
+    return o;
+  }
+  rv1() {
+    const S = this.state, g = this.g, set = (o) => this.setState(o), now = this.now(), T = this.T();
+    const play = S.screen === 'play' && g, r = play && g.ri >= 0 && g.ri < g.rounds.length ? g.rounds[g.ri] : null;
+    const p = play ? Math.max(0, Math.min(100, g.p)) : 20, popAge = play ? now - g.popT : 9;
+    const shake = play ? Math.max(0, (p - 45) / 55) * (g.phase === 'pop' ? 0 : 1) : 0, sh = shake * 5;
+    const jump = popAge < 1.6 ? Math.sin(Math.min(1, popAge / 1.6) * Math.PI) : 0;
+    const puffs = play ? g.puffs.filter((q) => now >= q.t).map((q) => { const a = (now - q.t) / 1.4; return { x: (q.x + q.dx * a).toFixed(1) + '%', y: (18 - a * 30).toFixed(1) + '%', s: (q.s * (1 + a * 1.8)).toFixed(1) + 'vmin', o: (0.85 * (1 - a)).toFixed(2) }; }) : [];
+    const ph = play ? g.phase : '', breathe = ph === 'breathe';
+    const exh = breathe && g.holding && !g.needIn, inhaling = breathe && (g.needIn || (!g.holding && g.inh < 1));
+    const ring = breathe ? (exh || (!inhaling && g.ex > 0) ? (1 - g.ex) * 100 : inhaling ? g.inh * 100 : 100) : 100;
+    const zone = p < 35 ? ['Cool and ready', '#3E9A55'] : p < 75 ? ['Getting hot', '#B88A14'] : ['Boiling!', '#D0442C'];
+    const res = S.res || { stars: 0, pops: 0, bad: 0, n: 0 };
+    const words = [['angry', 'Angry'], ['frustrated', 'Frustrated'], ['disappointed', 'Disappointed']];
+    const faces = [['angry', 'Angry', '503fa36cc1d1e1621b29d37bbc0667ff'], ['happy', 'Happy', '05420aae76258180422936c4247506be'], ['sad', 'Sad', 'deaacc055f076985e7ff884a99a54424']];
+    const wig = (k) => (play && g.wrongK === k && now - g.wrongT < 0.5 ? (Math.sin((now - g.wrongT) * 50) * 8).toFixed(1) + 'px' : '0px');
+    const faceOrder = play && r ? [[0, 1, 2], [1, 0, 2], [2, 1, 0], [1, 2, 0], [0, 2, 1]][g.ri % 5] : [0, 1, 2];
+    const nameOpts = play && g.L ? faceOrder.map((i) => { const f = faces[i]; return { t: f[1], img: this.B(f[2]), hasImg: true, aria: 'I feel ' + f[1].toLowerCase(), bd: '#F3D3C8', bg: '#FFF8F2', ink: '#8E2A18', wig: wig(f[0]), pick: () => this.pickName(f[0]) }; })
+      : words.map((w) => ({ t: w[1], img: '', hasImg: false, aria: 'I feel ' + w[0], bd: '#F3D3C8', bg: '#FFF8F2', ink: '#8E2A18', wig: '0px', pick: () => this.pickName(w[0]) }));
+    const chOpts = r && r.order ? r.order.map((i) => ({ t: r.opts[i][0], off: !!g.disabled[i], op: g.disabled[i] ? 0.45 : 1, dec: g.disabled[i] ? 'line-through' : 'none', bd: '#F3D3C8', bg: '#FFF8F2', ink: '#5A2A20', pick: () => this.pickChoice(i) })) : [];
+    const isL = (S.voKey || '').indexOf('l_') === 0;
+    return {
+      shakeX: (Math.sin(now * 37) * sh * 0.3).toFixed(1) + 'px', shakeY: (Math.cos(now * 41) * sh * 0.2).toFixed(1) + 'px',
+      tint: play ? 'rgba(255,60,20,' + (Math.max(0, p - 55) / 45 * 0.22).toFixed(3) + ')' : 'rgba(0,0,0,0)',
+      isPlay: !!play, isStart: S.screen === 'start', isEnd: S.screen === 'end',
+      angX: (Math.sin(now * 45) * sh).toFixed(1) + 'px', angY: (-jump * 28).toFixed(1) + 'vmin', angRot: (jump * 200 + Math.sin(now * 33) * shake * 3).toFixed(1) + 'deg',
+      angSX: (1 + (exh ? -0.02 : 0) + shake * 0.03).toFixed(3), angSY: (1 + (exh ? -0.05 : 0) - shake * 0.02 + Math.sin(now * 2.2) * 0.01).toFixed(3),
+      angGlow: p > 75 ? 'drop-shadow(0 0 ' + Math.round((p - 75) * 1.2) + 'px rgba(255,80,30,.9))' : '',
+      puffs, showBoom: popAge < 1.4,
+      hasCard: !!r && ph !== 'win', cardImg: r ? this.B(r.img) : '', cardTxt: r ? r.txt : '',
+      needleDeg: (p * 1.8 - 90).toFixed(1), zoneTxt: zone[0], zoneCol: zone[1], gaugeAria: 'Steam gauge: ' + Math.round(p) + ' out of 100, ' + zone[0],
+      valveOp: breathe ? '1' : '0.35', valveR: exh ? '34' : '38', valveCol: exh ? '#E8604A' : inhaling ? '#6EB6E8' : '#D9503A',
+      ringDash: ring.toFixed(1), ringCol: inhaling ? '#6EB6E8' : '#FFD24A',
+      valveTxt: !breathe ? 'Valve' : exh ? 'Breathe out... sssss' : inhaling ? 'Let go, breathe in' : 'Hold to breathe out',
+      valveAria: 'Steam valve. Press and hold to breathe out slowly',
+      holdOn: (ev) => { try { ev.preventDefault(); ev.currentTarget.setPointerCapture && ev.currentTarget.setPointerCapture(ev.pointerId); } catch (e) {} this.hold(true); },
+      holdOff: (ev) => { this.hold(false); }, noMenu: (ev) => { try { ev.preventDefault(); } catch (e) {} },
+      isName: ph === 'name', nameOpts, isChoose: ph === 'choose', chOpts,
+      dots: (play ? g.rounds : [0, 0, 0, 0]).map((x, i) => ({ bg: play && i < g.ri ? '#E8604A' : play && i === g.ri ? '#FFD24A' : '#FFFFFF' })),
+      powerW: (play ? g.power : 0).toFixed(0) + '%', powerAria: 'Good power ' + Math.round(play ? g.power : 0) + ' percent',
+      showBubble: S.screen !== 'end', bubbleBottom: play && (ph === 'name' || ph === 'choose') ? 'calc(4% + clamp(150px, 22vmin, 200px))' : '14px',
+      bubble: S.bubble, bubbleImg: this.B(isL ? 'f9cf7d11fe24772490e40f95d7c5774e' : '503fa36cc1d1e1621b29d37bbc0667ff'), bubbleWho: isL ? 'Captain Logic' : 'Anger Ranger', bubbleBd: isL ? '#9FC2E8' : '#F2A08E',
+      sayAgain: () => { if (S.voKey) this.vo(S.voKey, S.bubble); },
+      toStart: () => { if (this.loop) clearInterval(this.loop); this.stepTok = (this.stepTok || 0) + 1; this.g = null; this.voStop(); this.hiss(false); set({ screen: 'start', bubble: T.l_hello, voKey: 'l_hello' }); },
+      playLittle: () => this.start('little'), playBig: () => this.start('big'),
+      bestTxt: 'Best: Little Ranger ' + (S.best.little || 0) + '/3 stars · Big Ranger ' + (S.best.big || 0) + '/3 stars',
+      starRow: [0, 1, 2].map((i) => ({ op: i < res.stars ? 1 : 0.35, f: i < res.stars ? 'none' : 'grayscale(1)' })), starsAria: res.stars + ' of 3 stars',
+      scoreTxt: res.pops + res.bad === 0 ? 'No KABOOMs and every choice used Anger for good!' : 'KABOOMs: ' + res.pops + ' · choices that made it bigger: ' + res.bad + '. Slow breaths keep the lid on!',
+      facts: [{ t: 'Anger is an alarm. It tells you something isn\'t fair, or something needs protecting.' }, { t: 'It gives your body a burst of energy: your heart beats faster and your muscles get ready.' }, { t: 'Saying "I feel angry" helps your thinking brain switch back on.' }, { t: 'A long, slow breath out tells your body it\'s safe to cool down.' }, { t: 'Anger can be the engine, but Logic steers.' }],
+      again: () => this.start(S.mode)
+    };
+  }
+}
+</script>
+</body>
+</html>

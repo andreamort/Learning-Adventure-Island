@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Face Maker</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;family=Nunito:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#BFE6FF}
+.popin{animation:popin .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes popin{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+.bob{animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.pulse{animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.wob{animation:wob .5s ease-in-out}
+@keyframes wob{0%,100%{transform:rotate(0)}25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+.joyhop{animation:joyhop .7s cubic-bezier(.2,1.6,.4,1)}
+@keyframes joyhop{0%{transform:translateY(0) scale(1)}40%{transform:translateY(-18px) scale(1.06)}100%{transform:translateY(0) scale(1)}}
+.drip{animation:drip 1.6s linear infinite}
+@keyframes drip{from{transform:translateY(0);opacity:1}to{transform:translateY(26px);opacity:0}}
+.tool{transition:transform .12s ease}.tool:hover{transform:translateY(-3px)}
+.nosel{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.opt{transition:transform .1s ease, box-shadow .1s ease}.opt:active{transform:scale(.94)}
+@media (prefers-reduced-motion:reduce){.popin,.bob,.pulse,.wob,.joyhop,.drip{animation:none}.tool,.opt{transition:none}}
+@media (max-width:760px){.hidesm{display:none !important}.fmmain{top:132px !important}.opt{width:clamp(46px,13vw,64px) !important}}
+</style>
+</helmet>
+<div class="nosel" style="position: fixed; inset: 0; overflow: hidden; font-family: Nunito, system-ui, sans-serif; color: #2A2F45; background: linear-gradient(180deg, #A9DCFF 0%, #DDF1FF 58%, #9ED27A 58%, #84C266 100%)">
+<img src="./assets/c0fe3df56d543aaac8ada799902903ba.webp" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%">
+
+<sc-if value="{{isGame}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 0; right: 0; top: 0; display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding: 12px 124px 12px 14px; pointer-events: none; z-index: 10">
+<button onClick="{{toMap}}" style="pointer-events: auto; display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; border-radius: 999px; border: 0; background: rgba(255,255,255,.95); cursor: pointer; font: inherit; font-weight: 700; color: #1E3A5F; box-shadow: 0 4px 12px rgba(0,0,0,.18)"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="#1E3A5F" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>Stop</button>
+<div aria-label="{{roundAria}}" style="display: flex; gap: 8px; align-items: center; padding: 7px 14px; border-radius: 999px; background: rgba(255,255,255,.92); box-shadow: 0 4px 12px rgba(0,0,0,.15)">
+<span class="hidesm" style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 15px; color: #C0533F">Faces</span>
+<sc-for list="{{dots}}" as="d" hint-placeholder-count="5"><span style="width: 14px; height: 14px; border-radius: 50%; background: {{d.bg}}; border: 2px solid #C0533F; display: inline-block"></span></sc-for>
+</div>
+</div>
+
+<div class="fmmain" style="position: absolute; left: 0; right: 0; top: 64px; bottom: 0; overflow: auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 22px; padding: 8px 14px 16px; box-sizing: border-box">
+<div style="position: relative; flex: 0 1 auto; display: flex; align-items: flex-end; justify-content: center; gap: 6px">
+<img class="{{crewCls}}" src="{{crewImg}}" alt="{{crewName}}" style="height: clamp(120px, 30vh, 270px); width: auto; filter: drop-shadow(0 10px 8px rgba(0,0,0,.22)); align-self: flex-end">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 6px">
+<div style="padding: 6px 14px; border-radius: 999px; background: rgba(255,255,255,.95); font-weight: 800; font-size: 15px; color: #4A5470; box-shadow: 0 3px 8px rgba(0,0,0,.12)">Make the face for: <span style="color: {{crewInk}}">{{crewName}}</span></div>
+<div class="{{faceCls}}" style="position: relative; width: clamp(200px, min(44vh, 38vw), 360px); aspect-ratio: 1 / 1">
+<svg viewBox="0 0 200 200" role="img" aria-label="{{faceAria}}" style="position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible">
+<ellipse cx="100" cy="196" rx="70" ry="10" fill="rgba(40,60,30,.22)"></ellipse>
+<path d="{{F.face.d}}" fill="{{F.face.f}}" stroke="#C99A74" stroke-width="3" style="transition: fill .5s"></path>
+<defs><radialGradient id="fmClay" cx="36%" cy="30%" r="72%"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".55"></stop><stop offset=".42" stop-color="#FFFFFF" stop-opacity="0"></stop><stop offset=".78" stop-color="#5A2A0A" stop-opacity="0"></stop><stop offset="1" stop-color="#5A2A0A" stop-opacity=".22"></stop></radialGradient></defs>
+<path d="{{F.face.d}}" fill="url(#fmClay)"></path>
+<path d="{{F.chL.d}}" fill="#FF8FA3" opacity="{{F.chL.o}}"></path>
+<path d="{{F.chR.d}}" fill="#FF8FA3" opacity="{{F.chR.o}}"></path>
+<path d="{{F.bL.d}}" fill="none" stroke="#4A2E2A" stroke-width="8" stroke-linecap="round"></path>
+<path d="{{F.bR.d}}" fill="none" stroke="#4A2E2A" stroke-width="8" stroke-linecap="round"></path>
+<path d="{{F.eL.d}}" fill="{{F.eL.f}}" stroke="{{F.eL.s}}" stroke-width="{{F.eL.w}}" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="{{F.eR.d}}" fill="{{F.eR.f}}" stroke="{{F.eR.s}}" stroke-width="{{F.eR.w}}" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="{{F.pL.d}}" fill="{{F.pL.f}}" stroke="{{F.pL.s}}" stroke-width="{{F.pL.w}}" stroke-linecap="round"></path>
+<path d="{{F.pR.d}}" fill="{{F.pR.f}}" stroke="{{F.pR.s}}" stroke-width="{{F.pR.w}}" stroke-linecap="round"></path>
+<path d="{{F.hL.d}}" fill="#FFFFFF"></path>
+<path d="{{F.hR.d}}" fill="#FFFFFF"></path>
+<path d="{{F.tL.d}}" fill="#8FD3FF" stroke="#3D8FC4" stroke-width="2"></path>
+<path d="{{F.tR.d}}" fill="#8FD3FF" stroke="#3D8FC4" stroke-width="2"></path>
+<path d="{{F.m1.d}}" fill="{{F.m1.f}}" stroke="#4A2E2A" stroke-width="{{F.m1.w}}" stroke-linecap="round" stroke-linejoin="round"></path>
+<path d="{{F.m2.d}}" fill="{{F.m2.f}}" stroke="{{F.m2.s}}" stroke-width="{{F.m2.w}}" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<sc-if value="{{showSpark}}" hint-placeholder-val="{{ false }}"><div class="popin" aria-hidden="true" style="position: absolute; right: -6%; top: 6%; transform: rotate(8deg); padding: 6px 16px; border-radius: 999px; background: #3E9A55; color: #FFFFFF; font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(16px, 2vw, 24px); white-space: nowrap; box-shadow: 0 4px 10px rgba(0,0,0,.2)">{{okWord}}</div></sc-if>
+</div>
+<div style="width: clamp(220px, min(48vh, 42vw), 390px); height: 26px; margin-top: -14px; border-radius: 50%; background: radial-gradient(ellipse at center, #8FD3FF 0%, #5BB4EA 70%, #3D8FC4 100%); border: 4px solid #FFFFFF; box-shadow: 0 6px 0 #D6E4EF"></div>
+<sc-if value="{{showLike}}" hint-placeholder-val="{{ false }}"><div class="popin" role="status" style="padding: 6px 14px; border-radius: 999px; background: #FFF1D6; border: 3px solid #F0B44A; font-weight: 800; font-size: 15px; color: #7A4B00">Looks like: <span>{{likeName}}</span></div></sc-if>
+</div>
+</div>
+
+<div style="flex: 0 1 400px; min-width: 280px; background: rgba(255,255,255,.95); border-radius: 28px; padding: 12px 14px; box-shadow: 0 10px 26px rgba(0,0,0,.18); display: flex; flex-direction: column; gap: 10px">
+<div style="border-radius: 18px; padding: 6px 8px; background: {{rowBg0}}; border: 3px solid {{rowBd0}}">
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 17px; color: #4A5470; margin: 0 0 4px 4px">Eyebrows</div>
+<div role="radiogroup" aria-label="Eyebrows" style="display: flex; gap: 6px; flex-wrap: wrap">
+<sc-for list="{{optB}}" as="o" hint-placeholder-count="4"><button class="opt" onClick="{{o.pick}}" aria-label="{{o.name}}" aria-pressed="{{o.on}}" style="width: 64px; height: 52px; border-radius: 14px; border: 3px solid {{o.bd}}; background: {{o.bg}}; cursor: pointer; padding: 0; box-shadow: {{o.glow}}"><svg viewBox="44 36 112 44" aria-hidden="true" style="width: 100%; height: 100%"><path d="{{o.F.bL.d}}" fill="none" stroke="#4A2E2A" stroke-width="8" stroke-linecap="round"></path><path d="{{o.F.bR.d}}" fill="none" stroke="#4A2E2A" stroke-width="8" stroke-linecap="round"></path></svg></button></sc-for>
+</div>
+</div>
+<div style="border-radius: 18px; padding: 6px 8px; background: {{rowBg1}}; border: 3px solid {{rowBd1}}">
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 17px; color: #4A5470; margin: 0 0 4px 4px">Eyes</div>
+<div role="radiogroup" aria-label="Eyes" style="display: flex; gap: 6px; flex-wrap: wrap">
+<sc-for list="{{optE}}" as="o" hint-placeholder-count="5"><button class="opt" onClick="{{o.pick}}" aria-label="{{o.name}}" aria-pressed="{{o.on}}" style="width: 64px; height: 52px; border-radius: 14px; border: 3px solid {{o.bd}}; background: {{o.bg}}; cursor: pointer; padding: 0; box-shadow: {{o.glow}}"><svg viewBox="50 64 100 60" aria-hidden="true" style="width: 100%; height: 100%"><path d="{{o.F.eL.d}}" fill="{{o.F.eL.f}}" stroke="{{o.F.eL.s}}" stroke-width="{{o.F.eL.w}}" stroke-linecap="round" stroke-linejoin="round"></path><path d="{{o.F.eR.d}}" fill="{{o.F.eR.f}}" stroke="{{o.F.eR.s}}" stroke-width="{{o.F.eR.w}}" stroke-linecap="round" stroke-linejoin="round"></path><path d="{{o.F.pL.d}}" fill="{{o.F.pL.f}}" stroke="{{o.F.pL.s}}" stroke-width="{{o.F.pL.w}}" stroke-linecap="round"></path><path d="{{o.F.pR.d}}" fill="{{o.F.pR.f}}" stroke="{{o.F.pR.s}}" stroke-width="{{o.F.pR.w}}" stroke-linecap="round"></path><path d="{{o.F.hL.d}}" fill="#FFFFFF"></path><path d="{{o.F.hR.d}}" fill="#FFFFFF"></path><path d="{{o.F.tL.d}}" fill="#8FD3FF" stroke="#3D8FC4" stroke-width="2"></path><path d="{{o.F.tR.d}}" fill="#8FD3FF" stroke="#3D8FC4" stroke-width="2"></path></svg></button></sc-for>
+</div>
+</div>
+<div style="border-radius: 18px; padding: 6px 8px; background: {{rowBg2}}; border: 3px solid {{rowBd2}}">
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 17px; color: #4A5470; margin: 0 0 4px 4px">Mouth</div>
+<div role="radiogroup" aria-label="Mouth" style="display: flex; gap: 6px; flex-wrap: wrap">
+<sc-for list="{{optM}}" as="o" hint-placeholder-count="6"><button class="opt" onClick="{{o.pick}}" aria-label="{{o.name}}" aria-pressed="{{o.on}}" style="width: 64px; height: 52px; border-radius: 14px; border: 3px solid {{o.bd}}; background: {{o.bg}}; cursor: pointer; padding: 0; box-shadow: {{o.glow}}"><svg viewBox="62 116 76 48" aria-hidden="true" style="width: 100%; height: 100%"><path d="{{o.F.m1.d}}" fill="{{o.F.m1.f}}" stroke="#4A2E2A" stroke-width="{{o.F.m1.w}}" stroke-linecap="round" stroke-linejoin="round"></path><path d="{{o.F.m2.d}}" fill="{{o.F.m2.f}}" stroke="{{o.F.m2.s}}" stroke-width="{{o.F.m2.w}}" stroke-linecap="round" stroke-linejoin="round"></path></svg></button></sc-for>
+</div>
+</div>
+<sc-if value="{{showGo}}" hint-placeholder-val="{{ true }}"><button class="tool" onClick="{{showIt}}" style="align-self: stretch; padding: 13px 20px; border-radius: 999px; border: 0; background: #FFC83D; color: #5A3B00; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 22px; box-shadow: 0 5px 0 #D9A21E">Show it!</button></sc-if>
+<sc-if value="{{showNext}}" hint-placeholder-val="{{ false }}"><button class="tool" onClick="{{next}}" style="align-self: stretch; padding: 13px 20px; border-radius: 999px; border: 0; background: #7CCB8E; color: #0F3A1E; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 22px; box-shadow: 0 5px 0 #4E9A60">Next face</button></sc-if>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{showBubble}}" hint-placeholder-val="{{ false }}">
+<div role="status" aria-live="polite" style="position: absolute; left: 14px; top: 66px; max-width: min(380px, 62vw); display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,.96); border-radius: 20px; padding: 6px 8px 6px 6px; border: 3px solid {{bubbleBd}}; box-shadow: 0 6px 16px rgba(0,0,0,.2); z-index: 11">
+<img src="{{bubbleImg}}" alt="{{bubbleWho}}" style="width: 46px; height: 46px; object-fit: contain; flex: 0 0 auto">
+<span style="font-size: 14px; font-weight: 700; line-height: 1.3">{{bubble}}</span>
+<button onClick="{{sayAgain}}" aria-label="Hear it again" style="flex: 0 0 auto; width: 36px; height: 36px; border-radius: 50%; border: 0; background: #FFF1EC; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="#C0533F"></path></svg></button>
+</div>
+</sc-if>
+
+<sc-if value="{{isMap}}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; left: 14px; top: 12px; z-index: 5"><a href="BrainworksTown.dc.html" style="display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 999px; background: rgba(255,255,255,.95); text-decoration: none; font-weight: 700; color: #1E3A5F"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="#1E3A5F" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>Brainworks</a></div>
+<div class="popin" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(94vw, 860px); max-height: 92vh; overflow: auto; background: rgba(255,255,255,.96); border-radius: 34px; padding: 18px 20px; box-shadow: 0 18px 40px rgba(0,0,0,.3); box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px; justify-content: space-between">
+<div style="display: flex; align-items: flex-end; gap: 10px">
+<img class="bob" src="./assets/40e2b7c98b7caa40eadf63f2366388f8.webp" alt="The Smiley Fountain" style="width: auto; height: clamp(64px, 10vmin, 96px)">
+<div><div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(26px, 3.4vw, 38px); color: #C0533F; line-height: 1.05">Face Maker</div><div style="font-size: 15px; font-weight: 700; color: #4A5470">Build the face that matches the feeling!</div></div>
+</div>
+<div role="radiogroup" aria-label="Player level" style="display: flex; gap: 6px; padding: 5px; border-radius: 999px; background: #FFF1EC">
+<button onClick="{{setLittle}}" aria-pressed="{{littleOn}}" style="padding: 10px 18px; border-radius: 999px; border: 0; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 17px; background: {{littleBg}}; color: {{littleInk}}">Little Faces</button>
+<button onClick="{{setBig}}" aria-pressed="{{bigOn}}" style="padding: 10px 18px; border-radius: 999px; border: 0; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 17px; background: {{bigBg}}; color: {{bigInk}}">Big Faces</button>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; border-radius: 26px; overflow: hidden; background: #FFF1EC; border: 3px solid #F2A08F">
+<div style="position: relative; flex: 1 1 300px; height: clamp(150px, 26vmin, 230px); overflow: hidden; background: url(./assets/c0fe3df56d543aaac8ada799902903ba.webp) center 70% / cover; display: flex; align-items: flex-end; justify-content: center; gap: 4px; padding-bottom: 8px; box-sizing: border-box">
+<img src="./assets/503fa36cc1d1e1621b29d37bbc0667ff.webp" alt="" style="height: clamp(70px, 13vmin, 120px); width: auto; filter: drop-shadow(0 5px 6px rgba(0,0,0,.25))">
+<img src="./assets/40e2b7c98b7caa40eadf63f2366388f8.webp" alt="" style="height: clamp(110px, 20vmin, 180px); width: auto; filter: drop-shadow(0 5px 6px rgba(0,0,0,.25))">
+<img src="./assets/05420aae76258180422936c4247506be.webp" alt="" style="height: clamp(60px, 11vmin, 100px); width: auto; filter: drop-shadow(0 5px 6px rgba(0,0,0,.25))">
+</div>
+<div style="flex: 1 1 280px; padding: 14px 18px; display: flex; flex-direction: column; gap: 8px">
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 28px; color: #2A2F45">Feelings Face Lab</div>
+<div style="font-size: 15px; line-height: 1.4; color: #4A5470; flex: 1 1 auto">{{modeBlurb}}</div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+<div style="display: flex; gap: 2px" aria-label="{{bestAria}}"><sc-for list="{{bestStars}}" as="st" hint-placeholder-count="3"><img src="./assets/01f05bb20c31d09b851ef4d472c8d335.webp" alt="" style="width: 32px; height: 32px; object-fit: contain; opacity: {{st.op}}; filter: {{st.f}}"></sc-for></div>
+<button class="tool" onClick="{{play}}" style="padding: 13px 30px; border-radius: 999px; border: 0; background: #FFC83D; color: #5A3B00; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 21px; box-shadow: 0 5px 0 #D9A21E">Play</button>
+</div>
+</div>
+</div>
+<div style="background: #FFF1EC; border-radius: 22px; padding: 12px 16px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 6px"><span style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 18px; color: #C0533F">Face Facts</span><span style="font-weight: 800; color: #C0533F">{{factCount}}</span></div>
+<sc-for list="{{factRows}}" as="f" hint-placeholder-count="3"><div style="display: flex; gap: 10px; align-items: flex-start; font-size: 15px; line-height: 1.4; margin: 5px 0; opacity: {{f.op}}"><span style="flex: 0 0 auto; width: 20px; height: 20px; border-radius: 50%; background: {{f.dot}}; margin-top: 1px; color: #FFFFFF; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center">{{f.mark}}</span><span>{{f.t}}</span></div></sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isEnd}}" hint-placeholder-val="{{ false }}">
+<div class="popin" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(94vw, 740px); max-height: 94vh; overflow: auto; background: rgba(255,255,255,.97); border-radius: 32px; padding: 18px 22px; box-shadow: 0 18px 40px rgba(0,0,0,.3); box-sizing: border-box; display: flex; flex-direction: column; gap: 10px; align-items: center; text-align: center; z-index: 12">
+<img class="bob" src="./assets/f9cf7d11fe24772490e40f95d7c5774e.webp" alt="" style="height: 110px; width: auto">
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(24px, 3.2vw, 34px)">Face expert!</div>
+<div style="display: flex; gap: 6px" aria-label="{{starsAria}}"><sc-for list="{{starRow}}" as="st" hint-placeholder-count="3"><img src="./assets/01f05bb20c31d09b851ef4d472c8d335.webp" alt="" style="width: 48px; height: 48px; object-fit: contain; opacity: {{st.op}}; filter: {{st.f}}"></sc-for></div>
+<div style="font-weight: 700; color: #4A5470">{{scoreTxt}}</div>
+<div style="align-self: stretch; text-align: left; background: #FFF1EC; border-radius: 22px; padding: 12px 16px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 6px"><span style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 18px; color: #C0533F">Face Facts</span><span style="font-weight: 800; color: #C0533F">{{factCount}}</span></div>
+<sc-for list="{{factRows}}" as="f" hint-placeholder-count="3"><div style="display: flex; gap: 10px; align-items: flex-start; font-size: 15px; line-height: 1.4; margin: 5px 0; opacity: {{f.op}}"><span style="flex: 0 0 auto; width: 20px; height: 20px; border-radius: 50%; background: {{f.dot}}; margin-top: 1px; color: #FFFFFF; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center">{{f.mark}}</span><span>{{f.t}}<sc-if value="{{f.isNew}}" hint-placeholder-val="{{ false }}"><span style="margin-left: 8px; padding: 2px 8px; border-radius: 999px; background: #FFD24A; color: #5A4300; font-weight: 800; font-size: 12px">NEW</span></sc-if></span></div></sc-for>
+</div>
+<div style="align-self: stretch; text-align: left; font-size: 14px; line-height: 1.45; color: #4A5470; background: #F3F5FA; border-radius: 16px; padding: 10px 14px"><b>For grown-ups:</b> name feelings out loud when you see them on faces, in books and in the mirror ("Your eyebrows went up. Are you worried?"). Making faces in a mirror together is great practice.</div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center">
+<button onClick="{{again}}" style="padding: 14px 22px; border-radius: 999px; border: 0; background: #FFC83D; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 19px; color: #5A3B00; box-shadow: 0 5px 0 #D9A21E">Play again</button>
+<button onClick="{{toMap}}" style="padding: 14px 22px; border-radius: 999px; border: 0; background: #6EC1F2; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 19px; color: #0F2A47; box-shadow: 0 5px 0 #4E9FD0">Back to the fountain</button>
+<a href="BrainworksTown.dc.html" style="padding: 14px 22px; border-radius: 999px; background: #FFFFFF; border: 3px solid #C9D3E6; text-decoration: none; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 19px; color: #1E3A5F">Brainworks</a>
+</div>
+</div>
+</sc-if>
+<div style="position: fixed; right: 14px; top: 12px; width: 84px; height: 110px; z-index: 40; pointer-events: none"><dc-import name="PlaytimeSun"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  /*LAI_I18N*/ L() { try { return window.localStorage.getItem('lai_lang') === 'uk' ? 'uk' : 'en'; } catch (e) { return 'en'; } }
+  VOUK() { return ["./assets/e377a425a0e54c67045db6f0ebb06043.mp4",{"fm_intro":[0,8.333],"fm_joy":[8.633,4.708],"fm_joy_ok":[13.641,7.178],"fm_silly":[21.119,6.989],"fm_silly_ok":[28.408,5.419],"fm_ang":[34.127,5.101],"fm_ang_ok":[39.528,6.907],"fm_sad":[46.735,5.069],"fm_sad_ok":[52.104,5.996],"fm_fear":[58.4,5.609],"fm_fear_ok":[64.309,6.181],"fm_wor":[70.79,5.998],"fm_wor_ok":[77.088,6.935],"fm_bor":[84.323,5.912],"fm_bor_ok":[90.535,7.201],"fl_hello":[98.036,9.573],"fl_how":[107.909,5.255],"fl_three":[113.464,6.614],"fm_mix":[120.378,10.054],"fm_mix_ok":[130.732,6.754],"fl_brow":[137.786,4.726],"fl_eyes":[142.812,4.994],"fl_mouth":[148.106,2.153],"fl_other":[150.559,5.167],"fl_win":[156.026,5.543],"fl_good":[161.869,2.27]}]; }
+  i18nInit() {
+    if (!this.i18nL) { this.i18nL = (e) => { if (!e || e.key === 'lai_lang') this.i18nApply(); }; try { window.addEventListener('storage', this.i18nL); } catch (e) {} }
+    if (this.L() === 'uk') this.i18nStart();
+  }
+  i18nApply() {
+    try { if (this.voStop) this.voStop(); } catch (e) {} this.voP = null;
+    if (this.L() === 'uk') this.i18nStart(); else this.i18nStop();
+    try { this.setState({}); } catch (e) { try { this.forceUpdate(); } catch (e2) {} }
+  }
+  i18nStart() {
+    if (this.i18nOn) return; this.i18nOn = true; this.i18nOrig = new Map();
+    try { document.documentElement.lang = 'uk'; if (!this.i18nSt) { const st = document.createElement('style'); st.textContent = '[style*="Fredoka"]{font-family:Fredoka,Nunito,system-ui,sans-serif!important}'; this.i18nSt = st; } document.head.appendChild(this.i18nSt); } catch (e) {}
+    const go = (D) => {
+      if (this.dead || !this.i18nOn) return; this.i18nD = D;
+      this.i18nWalk(document.body);
+      try { if (this.i18nMO) this.i18nMO.disconnect(); this.i18nMO = new MutationObserver((ms) => { if (!this.i18nOn) return; ms.forEach((m) => { if (m.type === 'characterData') this.i18nNode(m.target); else if (m.type === 'attributes') this.i18nAttr(m.target); else m.addedNodes.forEach((n) => this.i18nWalk(n)); }); }); this.i18nMO.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['aria-label', 'placeholder', 'alt', 'title', 'src'] }); } catch (e) {}
+    };
+    if (this.i18nD) { go(this.i18nD); return; }
+    fetch('./assets/546670153a06698ca37956119e5e25ad.json').then((r) => r.json()).then((D) => { D.rx = D.r.map((p) => [new RegExp(p[0]), p[1]]); go(D); }).catch(() => {});
+  }
+  i18nStop() {
+    if (!this.i18nOn) return; this.i18nOn = false;
+    try { if (this.i18nMO) this.i18nMO.disconnect(); } catch (e) {} this.i18nMO = null;
+    try { (this.i18nOrig || new Map()).forEach((v, n) => { try { if (n.nodeType === 3) { if (n.nodeValue === v.uk) n.nodeValue = v.en; } else Object.keys(v).forEach((a) => { if (n.getAttribute(a) === v[a].uk) n.setAttribute(a, v[a].en); }); } catch (e) {} }); } catch (e) {}
+    this.i18nOrig = new Map();
+    try { document.documentElement.lang = 'en'; if (this.i18nSt && this.i18nSt.parentNode) this.i18nSt.parentNode.removeChild(this.i18nSt); } catch (e) {}
+  }
+  i18nTx(s) {
+    const D = this.i18nD; if (!D || typeof s !== 'string') return null; const t = s.trim(); if (!t || !/[A-Za-z]/.test(t)) return null;
+    if (Object.prototype.hasOwnProperty.call(D.x, t)) return s.replace(t, D.x[t]);
+    for (const [re, tpl] of D.rx) { const m = t.match(re); if (m) { const out = tpl.replace(/\{(\d)\}/g, (_, i) => { const v = this.i18nTx(m[i] || ''); return v ? v.trim() : (m[i] || ''); }).replace(/\$(\d)/g, (_, i) => m[i] || ''); return s.replace(t, out); } }
+    let out = t, hit = false; for (const [en, uk] of D.f) { if (out.indexOf(en) >= 0) { out = out.split(en).join(uk); hit = true; } }
+    return hit ? s.replace(t, out) : null;
+  }
+  i18nNode(n) { if (!this.i18nOn || !n || n.nodeType !== 3) return; const p = n.parentNode; if (p && /^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)) return; const o = n.nodeValue; const v = this.i18nTx(o); if (v !== null && v !== o) { this.i18nOrig.set(n, { en: o, uk: v }); n.nodeValue = v; } }
+  i18nAttr(el) { if (!this.i18nOn || !el || el.nodeType !== 1) return; ['aria-label', 'placeholder', 'alt', 'title'].forEach((a) => { const o = el.getAttribute && el.getAttribute(a); if (o) { const v = this.i18nTx(o); if (v !== null && v !== o) { const r = this.i18nOrig.get(el) || {}; r[a] = { en: o, uk: v }; this.i18nOrig.set(el, r); el.setAttribute(a, v); } } }); if (el.nodeName === 'IMG' && this.i18nD && this.i18nD.img) { const o = el.getAttribute('src'); const m = o && o.match(/[0-9a-f]{32}/); if (m && this.i18nD.img[m[0]]) { const v = o.replace(m[0], this.i18nD.img[m[0]]); const r = this.i18nOrig.get(el) || {}; r.src = { en: o, uk: v }; this.i18nOrig.set(el, r); el.setAttribute('src', v); } } }
+  i18nWalk(root) {
+    if (!root) return; if (root.nodeType === 3) { this.i18nNode(root); return; } if (root.nodeType !== 1) return;
+    this.i18nAttr(root); const w = document.createTreeWalker(root, 5); let n = w.nextNode(); while (n) { if (n.nodeType === 3) this.i18nNode(n); else this.i18nAttr(n); n = w.nextNode(); }
+  }
+
+
+  constructor(props) {
+    super(props);
+    let best = {};
+    try { best = JSON.parse(window.localStorage.getItem('lai_face') || '{}') || {}; } catch (e) { best = {}; }
+    if (!best || typeof best !== 'object') best = {};
+    this.state = { screen: 'map', n: 0, best, bubble: '', voKey: '', mode: 'little', res: null };
+    this.timers = [];
+  }
+  T() { return {"fm_intro": "Welcome to the Smiley Fountain! My friends have big feelings today. Can you help them show it on their faces?", "fm_joy": "We get to go to the park today! Can you make my face?", "fm_joy_ok": "Yes! That's my happy face! A big smile and twinkly eyes!", "fm_silly": "Last one! Make the silliest face you can! Any face wins!", "fm_silly_ok": "Ha ha ha! That's the silliest face ever!", "fm_ang": "Hey! Someone knocked over my block tower! Make my face!", "fm_ang_ok": "Grrr, yes! Eyebrows pulled down, teeth tight. That's my angry face!", "fm_sad": "My red balloon floated away. Can you make my face?", "fm_sad_ok": "That's it. Droopy eyes and a frown. That's my sad face.", "fm_fear": "Eek! A big dog just barked at me! Quick, make my face!", "fm_fear_ok": "Yikes, yes! Big wide eyes and an open mouth. That's my scared face!", "fm_wor": "What if nobody plays with me at school tomorrow? Can you make my face?", "fm_wor_ok": "Hmm, yes. Eyebrows up, mouth all wobbly. That's my worried face.", "fm_bor": "It's raining, and there's nothing to do. Make my face.", "fm_bor_ok": "Yep. Sleepy eyes, flat mouth. That's my bored face.", "fl_hello": "And I'm Captain Logic. Your face is a signal! Your brain moves your face so people can see how you feel, and help you.", "fl_how": "Pick the eyebrows, the eyes, and the mouth. Then tap Show it!", "fl_three": "Feelings show up in three places: the eyebrows, the eyes, and the mouth. Look at all three!", "fm_mix": "A tricky one! It's your birthday party, but your best friend is sick and can't come. Is that one feeling, or two? Make the face!", "fm_mix_ok": "Clever! You can feel happy and sad at the same time. Both feelings are okay.", "fl_brow": "Look at the eyebrows. Down, up, or relaxed?", "fl_eyes": "Check the eyes. Wide open? Sleepy? Happy?", "fl_mouth": "Try a different mouth.", "fl_other": "Hmm, that face shows a different feeling. Try again!", "fl_win": "Face expert! When you can read faces, you can help your friends.", "fl_good": "Marvellous face making!"}; }
+  componentDidMount() { this.i18nInit(); const T = this.T(); this.voIntro('fm_intro', T.fm_intro); this.setState({ bubble: T.fm_intro, voKey: 'fm_intro' }); }
+  componentWillUnmount() { this.dead = true; this.timers.forEach((t) => clearTimeout(t)); this.voStop(); try { this.ac && this.ac.close(); } catch (e) {} }
+  later(fn, ms) { const t = setTimeout(() => { if (!this.dead) fn(); }, ms); this.timers.push(t); return t; }
+  B(id) { return 'assets/' + id; }
+  voInit() {
+    try {
+      const A = window.AudioContext || window.webkitAudioContext; if (!A) return;
+      this.ac = this.ac || new A();
+      if (!this.voP) this.voP = fetch(this.L() === 'uk' && this.VOUK() ? this.VOUK()[0] : './assets/ff11c376fc188b02efb03f834a226bc8.mp4').then((r) => r.arrayBuffer()).then((b) => new Promise((res, rej) => this.ac.decodeAudioData(b, res, rej))).catch(() => null);
+    } catch (e) { this.voP = null; }
+  }
+  vo(key, text, then) {
+    const M = (this.L() === 'uk' && this.VOUK()) ? this.VOUK()[1] : {"fm_intro":[0,7.084],"fm_joy":[7.384,4.186],"fm_joy_ok":[11.87,6.155],"fm_silly":[18.325,5.378],"fm_silly_ok":[24.003,4.84],"fm_ang":[29.143,4.272],"fm_ang_ok":[33.715,6.179],"fm_sad":[40.194,5.078],"fm_sad_ok":[45.572,5.466],"fm_fear":[51.337,4.591],"fm_fear_ok":[56.228,5.249],"fm_wor":[61.777,5.238],"fm_wor_ok":[67.315,5.923],"fm_bor":[73.538,5.689],"fm_bor_ok":[79.527,7.249],"fl_hello":[87.076,9.28],"fl_how":[96.656,5.994],"fl_three":[102.95,7.707],"fm_mix":[110.957,10.052],"fm_mix_ok":[121.309,6.906],"fl_brow":[128.515,4.764],"fl_eyes":[133.579,4.969],"fl_mouth":[138.848,2.505],"fl_other":[141.653,4.664],"fl_win":[146.617,5.604],"fl_good":[152.521,2.267]}, m = M[key];
+    this.voStop();
+    const tok = this.voTok = (this.voTok || 0) + 1;
+    const fallback = () => { try { const s = window.speechSynthesis; if (s && text) { s.cancel(); const u = new SpeechSynthesisUtterance(text); u.rate = 0.95; u.pitch = 1.1; if (then) u.onend = () => { if (tok === this.voTok) then(); }; s.speak(u); } else if (then) then(); } catch (e) {} };
+    try {
+      this.voInit();
+      if (!this.ac || !this.voP || !m) { fallback(); return; }
+      if (this.ac.state === 'suspended') { try { this.ac.resume(); } catch (e) {} }
+      this.voP.then((buf) => {
+        if (tok !== this.voTok) return;
+        if (!buf) { fallback(); return; }
+        const s = this.ac.createBufferSource(); s.buffer = buf; s.connect(this.ac.destination);
+        s.onended = () => { if (tok === this.voTok && then) then(); };
+        s.start(0, m[0], m[1]); this.voSrc = s;
+      });
+    } catch (e) { fallback(); }
+  }
+  voStop() { try { if (this.voSrc) { this.voSrc.onended = null; this.voSrc.stop(); } } catch (e) {} this.voSrc = null; try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {} }
+  voIntro(key, text) {
+    this.voInit();
+    try { if (this.voP) this.voP.then((buf) => { if (buf && this.ac && this.ac.state === 'running' && !this.voTok) this.vo(key, text); }); } catch (e) {}
+  }
+  say(key, then) { const text = this.T()[key] || ''; this.voBusy = this.now() + 0.6 + text.split(' ').length * 0.34; this.setState({ bubble: text, voKey: key }); this.vo(key, text, then); }
+  seq(keys, done) { const go = (i) => { if (i >= keys.length) { if (done) done(); return; } this.say(keys[i], () => go(i + 1)); }; go(0); }
+  step(keys, done, maxMs) { const tok = this.stepTok = (this.stepTok || 0) + 1; let fired = false; const fin = () => { if (fired || tok !== this.stepTok) return; fired = true; if (done) done(); }; this.seq(keys, fin); this.later(fin, maxMs || 20000); }
+  now() { return (typeof performance !== 'undefined' ? performance.now() : Date.now()) / 1000; }
+  audio() { try { const A = window.AudioContext || window.webkitAudioContext; if (!A) return null; this.ac = this.ac || new A(); if (this.ac.state === 'suspended') this.ac.resume(); return this.ac; } catch (e) { return null; } }
+  blip(kind) {
+    const ac = this.audio(); if (!ac) return; const t = ac.currentTime;
+    const tone = (f, s, d, type, vol, f2) => { const o = ac.createOscillator(), gn = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f, t + s); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + s + d); gn.gain.setValueAtTime(0.0001, t + s); gn.gain.exponentialRampToValueAtTime(vol, t + s + 0.02); gn.gain.exponentialRampToValueAtTime(0.0001, t + s + d); o.connect(gn); gn.connect(ac.destination); o.start(t + s); o.stop(t + s + d + 0.02); };
+    if (kind === 'squish') { tone(420, 0, 0.12, 'sine', 0.05, 260); tone(700, 0.04, 0.1, 'sine', 0.03, 900); }
+    if (kind === 'nope') tone(300, 0, 0.22, 'triangle', 0.05, 200);
+    if (kind === 'yay') [523, 659, 784].forEach((f, i) => tone(f, i * 0.08, 0.2, 'triangle', 0.07));
+    if (kind === 'win') [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.1, 0.25, 'triangle', 0.08));
+  }
+
+  /* ---------- the face ---------- */
+  C(cx, cy, r) { return 'M' + (cx - r) + ' ' + cy + 'a' + r + ' ' + r + ' 0 1 0 ' + (2 * r) + ' 0a' + r + ' ' + r + ' 0 1 0 ' + (-2 * r) + ' 0Z'; }
+  E(cx, cy, rx, ry) { return 'M' + (cx - rx) + ' ' + cy + 'a' + rx + ' ' + ry + ' 0 1 0 ' + (2 * rx) + ' 0a' + rx + ' ' + ry + ' 0 1 0 ' + (-2 * rx) + ' 0Z'; }
+  PARTS() {
+    return {
+      b: [['calm', 'Relaxed'], ['cross', 'Pulled down'], ['up', 'Worried up'], ['high', 'Raised high']],
+      e: [['dots', 'Dots'], ['happy', 'Happy'], ['wide', 'Wide open'], ['sleepy', 'Sleepy'], ['teary', 'Teary']],
+      m: [['smile', 'Smile'], ['frown', 'Frown'], ['open', 'Open'], ['flat', 'Flat'], ['wobbly', 'Wobbly'], ['grit', 'Teeth tight']]
+    };
+  }
+  LITTLE() { return { b: ['calm', 'cross', 'up'], e: ['dots', 'happy', 'wide', 'teary'], m: ['smile', 'frown', 'open', 'grit'] }; }
+  face(b, e, m, col) {
+    const N = { d: '', f: 'none', s: 'none', w: 0, o: 0 }, F = {}, K = ['face', 'shade', 'hl', 'chL', 'chR', 'bL', 'bR', 'eL', 'eR', 'pL', 'pR', 'hL', 'hR', 'tL', 'tR', 'm1', 'm2'];
+    K.forEach((k) => { F[k] = Object.assign({}, N); });
+    const DK = '#4A2E2A';
+    F.face = { d: this.C(100, 104, 84), f: col || '#F6D2B4' };
+    F.shade = { d: 'M28 120 A84 84 0 0 0 172 120 A90 70 0 0 1 28 120Z' };
+    F.hl = { d: this.E(66, 56, 22, 12) };
+    const BR = { calm: ['M56 64 Q70 57 84 63', 'M116 63 Q130 57 144 64'], cross: ['M56 54 Q72 59 86 69', 'M114 69 Q128 59 144 54'], up: ['M56 68 Q72 64 86 54', 'M114 54 Q128 64 144 68'], high: ['M54 54 Q70 40 86 51', 'M114 51 Q130 40 146 54'] }[b];
+    if (BR) { F.bL = { d: BR[0] }; F.bR = { d: BR[1] }; }
+    [['L', 72], ['R', 128]].forEach(([s, x]) => {
+      const y = 88;
+      if (e === 'dots' || e === 'teary') { F['e' + s] = { d: this.E(x, y, e === 'teary' ? 9 : 8, e === 'teary' ? 11 : 10), f: DK, s: 'none', w: 0 }; F['h' + s] = { d: this.C(x + 3, y - 4, 3) }; if (e === 'teary') F['h' + s] = { d: this.C(x + 3, y - 4, 3.6) + this.C(x - 3, y + 4, 1.8) }; }
+      if (e === 'happy') F['e' + s] = { d: 'M' + (x - 11) + ' ' + (y + 4) + ' Q' + x + ' ' + (y - 10) + ' ' + (x + 11) + ' ' + (y + 4), f: 'none', s: DK, w: 7 };
+      if (e === 'wide') { F['e' + s] = { d: this.C(x, y, 15), f: '#FFFFFF', s: DK, w: 4 }; F['p' + s] = { d: this.C(x, y + 1, 7), f: DK, s: 'none', w: 0 }; F['h' + s] = { d: this.C(x + 3, y - 3, 2.6) }; }
+      if (e === 'sleepy') { F['e' + s] = { d: 'M' + (x - 9) + ' ' + y + ' A9 8 0 0 0 ' + (x + 9) + ' ' + y + 'Z', f: DK, s: 'none', w: 0 }; F['p' + s] = { d: 'M' + (x - 13) + ' ' + y + ' L' + (x + 13) + ' ' + y, f: 'none', s: DK, w: 6 }; }
+    });
+    if (e === 'teary') { F.tL = { d: 'M70 102 C63 112 65 119 70 119 C75 119 77 112 70 102Z' }; F.tR = { d: 'M130 102 C123 112 125 119 130 119 C135 119 137 112 130 102Z' }; }
+    if (m === 'smile') { F.m1 = { d: 'M70 128 Q100 170 130 128 Q100 140 70 128Z', f: '#7A2E2E', w: 4 }; F.m2 = { d: 'M86 147 Q100 160 114 147 Q100 141 86 147Z', f: '#F27A7A', s: 'none', w: 0 }; F.chL = { d: this.C(54, 118, 11), o: 0.5 }; F.chR = { d: this.C(146, 118, 11), o: 0.5 }; }
+    if (m === 'frown') F.m1 = { d: 'M74 151 Q100 122 126 151', f: 'none', w: 7 };
+    if (m === 'open') F.m1 = { d: this.E(100, 142, 12, 15), f: '#7A2E2E', w: 4 };
+    if (m === 'flat') F.m1 = { d: 'M78 140 L122 140', f: 'none', w: 7 };
+    if (m === 'wobbly') F.m1 = { d: 'M72 140 Q79 132 86 140 Q93 148 100 140 Q107 132 114 140 Q121 148 128 140', f: 'none', w: 6 };
+    if (m === 'grit') { F.m1 = { d: 'M76 128 H124 Q131 128 131 135 V141 Q131 148 124 148 H76 Q69 148 69 141 V135 Q69 128 76 128Z', f: '#FFFFFF', w: 4 }; F.m2 = { d: 'M70 138 H130 M86 129 V147 M100 129 V147 M114 129 V147', f: 'none', s: DK, w: 2.5 }; }
+    K.forEach((k) => { F[k] = Object.assign({}, N, F[k]); });
+    return F;
+  }
+  FEEL() {
+    return {
+      joy: { who: 'Joyce Joy', img: '05420aae76258180422936c4247506be', ink: '#D17A00', col: '#FFC27A', name: 'Happy', say: 'fm_joy', ok: 'fm_joy_ok', b: ['calm', 'high'], e: ['happy', 'dots'], m: ['smile'] },
+      anger: { who: 'Anger Ranger', img: '503fa36cc1d1e1621b29d37bbc0667ff', ink: '#C0392B', col: '#F29A8A', name: 'Angry', say: 'fm_ang', ok: 'fm_ang_ok', b: ['cross'], e: ['dots', 'wide'], m: ['grit', 'frown', 'flat'] },
+      sad: { who: 'Sadie Sad', img: 'deaacc055f076985e7ff884a99a54424', ink: '#5B6FA8', col: '#B9C4E6', name: 'Sad', say: 'fm_sad', ok: 'fm_sad_ok', b: ['up', 'calm'], e: ['teary', 'sleepy', 'dots'], m: ['frown', 'wobbly'] },
+      fear: { who: 'Fear Seer', img: '96407a3816518690684d9aa3c02b0b23', ink: '#3E8A3A', col: '#B5E3A6', name: 'Scared', say: 'fm_fear', ok: 'fm_fear_ok', b: ['up', 'high'], e: ['wide'], m: ['open', 'wobbly', 'grit'] },
+      worry: { who: 'Worry Murray', img: 'cacd956c4a4d739e61a9f1260500415e', ink: '#7A4FB0', col: '#D4C1F0', name: 'Worried', say: 'fm_wor', ok: 'fm_wor_ok', b: ['up'], e: ['dots', 'wide'], m: ['wobbly', 'flat', 'frown'] },
+      bored: { who: 'Bored Boris', img: 'd7c475ae2e67c4f4fe49079f4d05ae3d', ink: '#2F7A62', col: '#A9DCC6', name: 'Bored', say: 'fm_bor', ok: 'fm_bor_ok', b: ['calm'], e: ['sleepy'], m: ['flat', 'frown'] },
+      mix: { who: 'Captain Logic', img: 'f9cf7d11fe24772490e40f95d7c5774e', ink: '#2E5FA8', col: '#F7C6D9', name: 'Happy and sad', say: 'fm_mix', ok: 'fm_mix_ok' },
+      silly: { who: 'Joyce Joy', img: '05420aae76258180422936c4247506be', ink: '#D17A00', col: '#FFE07A', name: 'Silly', say: 'fm_silly', ok: 'fm_silly_ok' }
+    };
+  }
+  fits(k, f) { const R = this.FEEL()[k]; if (!R || !R.b) return false; return R.b.includes(f.b) && R.e.includes(f.e) && R.m.includes(f.m); }
+  matches(k, f) {
+    if (k === 'silly') return true;
+    if (k === 'mix') return this.fits('joy', f) || this.fits('sad', f) || (f.m === 'smile' && (f.e === 'teary' || f.b === 'up'));
+    return this.fits(k, f);
+  }
+  FACTS() { return ['Your face is a signal. Your brain moves your face so people can see how you feel, and help.', 'Feelings show up in three places: eyebrows, eyes and mouth. Look at all three!', 'You can feel two feelings at the same time, like happy and sad. Both are okay.']; }
+  got(i) { const b = this.state.best || {}; return i < 2 ? !!(b.little || b.big) : !!b.big; }
+  saveBest(stars) { const S = this.state, best = JSON.parse(JSON.stringify(S.best || {})); const before = [0, 1, 2].map((i) => this.got(i)); best[S.mode] = Math.max(best[S.mode] || 0, stars); try { window.localStorage.setItem('lai_face', JSON.stringify(best)); } catch (e) {} return { best, before }; }
+  shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  stopAll() { this.stepTok = (this.stepTok || 0) + 1; this.g = null; this.voStop(); this.timers.forEach((t) => clearTimeout(t)); this.timers = []; }
+  startGame(mode) {
+    this.stopAll(); const L = mode === 'little';
+    const rounds = L ? ['joy', 'anger', 'sad', 'fear', 'silly'] : this.shuffle(['joy', 'anger', 'sad', 'fear', 'worry', 'bored']).concat(['mix', 'silly']);
+    this.g = { mode, L, rounds, i: 0, f: { b: 'calm', e: 'dots', m: 'flat' }, miss: 0, roundMiss: 0, done: false, like: '', hintRow: -1, glow: null, okT: -9, wobT: -9, toldThree: false };
+    this.audio(); this.setState({ screen: 'game', mode, res: null });
+    this.step(['fl_how'], () => this.startRound(), 12000);
+  }
+  startRound() {
+    const g = this.g; if (!g) return; const k = g.rounds[g.i];
+    g.f = { b: 'calm', e: 'dots', m: 'flat' }; g.done = false; g.like = ''; g.hintRow = -1; g.glow = null; g.roundMiss = 0;
+    this.say(this.FEEL()[k].say); this.setState({ n: this.state.n + 1 });
+  }
+  pick(cat, id) {
+    const g = this.g; if (!g || g.done) return;
+    g.f = Object.assign({}, g.f, { [cat]: id }); g.like = ''; this.blip('squish'); this.setState({ n: this.state.n + 1 });
+  }
+  showIt() {
+    const g = this.g; if (!g || g.done) return; const k = g.rounds[g.i], FE = this.FEEL();
+    if (this.matches(k, g.f)) {
+      g.done = true; g.okT = this.now(); g.hintRow = -1; g.glow = null; this.blip('yay');
+      const nxt = () => { if (this.g === g && g.done) this.next(); };
+      this.step([FE[k].ok], () => this.later(nxt, 700), 9000);
+      this.setState({ n: this.state.n + 1 }); return;
+    }
+    g.miss++; g.roundMiss++; g.wobT = this.now(); this.blip('nope');
+    const other = ['joy', 'anger', 'sad', 'fear', 'worry', 'bored'].find((x) => x !== k && this.fits(x, g.f));
+    const R = FE[k];
+    const wrong = R.b ? (!R.b.includes(g.f.b) ? 0 : !R.e.includes(g.f.e) ? 1 : 2) : 0;
+    g.hintRow = wrong;
+    if (g.roundMiss >= 2 && R.b) g.glow = [['b', R.b[0]], ['e', R.e[0]], ['m', R.m[0]]][wrong];
+    if (other && g.roundMiss < 2) { g.like = FE[other].name; this.say('fl_other'); }
+    else if (!g.toldThree) { g.toldThree = true; this.say('fl_three'); }
+    else this.say(['fl_brow', 'fl_eyes', 'fl_mouth'][wrong]);
+    this.setState({ n: this.state.n + 1 });
+  }
+  next() {
+    const g = this.g; if (!g) return; this.stepTok = (this.stepTok || 0) + 1;
+    if (g.i + 1 >= g.rounds.length) { this.finish(); return; }
+    g.i++; this.startRound();
+  }
+  finish() {
+    const g = this.g, st = g.miss <= 1 ? 3 : g.miss <= 4 ? 2 : 1;
+    const sv = this.saveBest(st); this.g = null;
+    this.setState({ screen: 'end', best: sv.best, res: { stars: st, miss: g.miss, faces: g.rounds.length, before: sv.before } }); this.blip('win');
+    this.seq(['fl_win', 'fl_good']);
+  }
+  renderVals() {
+    const S = this.state, now = this.now(), set = (o) => this.setState(o), scr = S.screen;
+    const g = scr === 'game' ? this.g : null, best = S.best || {}, res = S.res || { stars: 0 }, FE = this.FEEL(), P = this.PARTS();
+    const F = this.FACTS(), gotN = [0, 1, 2].filter((i) => this.got(i)).length;
+    const factRows = F.map((t, i) => { const got = this.got(i), isNew = !!(scr === 'end' && res.before && got && !res.before[i]); return { t: got ? t : (i < 2 ? 'Locked: play Face Maker to unlock this fact.' : 'Locked: play Big Faces to unlock this fact.'), op: got ? 1 : 0.55, dot: got ? (isNew ? '#FFB020' : '#E0705A') : '#C9CFDA', mark: got ? '✓' : '?', isNew }; });
+    const stars = (n) => [0, 1, 2].map((i) => ({ op: i < n ? 1 : 0.35, f: i < n ? 'none' : 'grayscale(1)' }));
+    const isL = /^(fl_|fm_mix)/.test(S.voKey || ''), mb = best[S.mode] || 0;
+    const k = g ? g.rounds[g.i] : 'joy', R = FE[k];
+    const spk = { joy: 'joy', anger: 'anger', sad: 'sad', fear: 'fear', worry: 'worry', bored: 'bored', mix: 'mix', silly: 'silly' };
+    const voWho = (() => { const v = S.voKey || ''; if (isL) return FE.mix; if (/^fm_(joy|silly|intro)/.test(v)) return FE.joy; if (/^fm_ang/.test(v)) return FE.anger; if (/^fm_sad/.test(v)) return FE.sad; if (/^fm_fear/.test(v)) return FE.fear; if (/^fm_wor/.test(v)) return FE.worry; if (/^fm_bor/.test(v)) return FE.bored; return FE.joy; })();
+    const o = {
+      isMap: scr === 'map', isEnd: scr === 'end', isGame: !!g,
+      factRows, factCount: gotN + ' of 3 collected',
+      bestStars: stars(mb), bestAria: mb + ' of 3 stars',
+      modeBlurb: S.mode === 'little' ? 'Four friends have big feelings. Pick eyebrows, eyes and a mouth to build each face, then make the silliest face you can!' : 'Six feelings, plus a tricky mixed-up one. Look at eyebrows, eyes and mouth to get each face just right.',
+      play: () => this.startGame(S.mode),
+      setLittle: () => set({ mode: 'little' }), setBig: () => set({ mode: 'big' }), littleOn: S.mode === 'little' ? 'true' : 'false', bigOn: S.mode === 'big' ? 'true' : 'false',
+      littleBg: S.mode === 'little' ? '#FFB3A3' : 'transparent', littleInk: S.mode === 'little' ? '#5A1E12' : '#6A6F80', bigBg: S.mode === 'big' ? '#C0533F' : 'transparent', bigInk: S.mode === 'big' ? '#FFFFFF' : '#6A6F80',
+      toMap: () => { this.stopAll(); set({ screen: 'map' }); this.say('fl_hello'); },
+      showBubble: !!g,
+      bubble: S.bubble, bubbleImg: this.B(voWho.img), bubbleWho: voWho.who, bubbleBd: isL ? '#9FC2E8' : '#F2A08F',
+      sayAgain: () => { if (S.voKey) this.vo(S.voKey, S.bubble); },
+      starRow: stars(res.stars), starsAria: res.stars + ' of 3 stars',
+      again: () => this.startGame(S.mode),
+      scoreTxt: 'Faces made: ' + (res.faces || 0) + ' · Tries to fix: ' + (res.miss || 0) + '.',
+      dots: [], roundAria: '', showGo: true, showNext: false, showSpark: false, okWord: '', showLike: false, likeName: '',
+      crewImg: this.B(R.img), crewName: R.who, crewInk: R.ink, crewCls: 'bob', faceCls: '', faceAria: '',
+      F: this.face('calm', 'dots', 'flat'), optB: [], optE: [], optM: [],
+      rowBg0: '#F7F8FB', rowBd0: 'transparent', rowBg1: '#F7F8FB', rowBd1: 'transparent', rowBg2: '#F7F8FB', rowBd2: 'transparent',
+      showIt: () => this.showIt(), next: () => this.next()
+    };
+    if (g) {
+      const f = g.f, okAge = now - g.okT;
+      o.dots = g.rounds.map((x, i) => ({ bg: i < g.i || (i === g.i && g.done) ? '#E8604A' : i === g.i ? '#FFD9CF' : '#FFFFFF' }));
+      o.roundAria = 'Face ' + (g.i + 1) + ' of ' + g.rounds.length;
+      o.F = this.face(f.b, f.e, f.m, g.done ? R.col : null);
+      o.faceAria = 'Your clay face';
+      o.faceCls = g.done && okAge < 0.8 ? 'joyhop' : now - g.wobT < 0.5 ? 'wob' : '';
+      o.crewCls = g.done ? 'joyhop' : 'bob';
+      o.showGo = !g.done; o.showNext = g.done; o.showSpark = g.done; o.okWord = R.name + '!';
+      o.showLike = !g.done && !!g.like; o.likeName = g.like;
+      const allow = g.L ? this.LITTLE() : null;
+      const mk = (cat, list) => list.filter(([id]) => !allow || allow[cat].includes(id)).map(([id, name]) => {
+        const on = f[cat] === id, gl = g.glow && g.glow[0] === cat && g.glow[1] === id;
+        const pf = this.face(cat === 'b' ? id : '', cat === 'e' ? id : '', cat === 'm' ? id : '');
+        return { name, on: on ? 'true' : 'false', bd: on ? '#E8604A' : '#E3E7EF', bg: on ? '#FFE9E3' : '#FFFFFF', glow: gl ? '0 0 0 4px #FFD24A, 0 0 18px 6px rgba(255,210,74,.9)' : 'none', F: pf, pick: () => this.pick(cat, id) };
+      });
+      o.optB = mk('b', P.b); o.optE = mk('e', P.e); o.optM = mk('m', P.m);
+      [0, 1, 2].forEach((r) => { const hot = g.hintRow === r && !g.done; o['rowBg' + r] = hot ? '#FFF6D6' : '#F7F8FB'; o['rowBd' + r] = hot ? '#FFC83D' : 'transparent'; });
+    }
+    return o;
+  }
+}
+</script>
+</body>
+</html>

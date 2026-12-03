@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kid figure</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>body{margin:0}</style>
+</helmet>
+<svg viewBox="{{vb}}" role="img" aria-label="Hero" style="width: 100%; height: 100%; display: block; overflow: visible">
+<defs>
+<filter id="clay" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">
+<feGaussianBlur in="SourceAlpha" stdDeviation="5" result="b"></feGaussianBlur>
+<feSpecularLighting in="b" surfaceScale="6" specularConstant=".55" specularExponent="16" lighting-color="#FFFFFF" result="s"><fePointLight x="40" y="-60" z="160"></fePointLight></feSpecularLighting>
+<feComposite in="s" in2="SourceAlpha" operator="in" result="si"></feComposite>
+<feOffset in="SourceAlpha" dx="0" dy="-5" result="o"></feOffset>
+<feComposite in="SourceAlpha" in2="o" operator="out" result="edge"></feComposite>
+<feFlood flood-color="#1E3A5F" flood-opacity=".16" result="c"></feFlood>
+<feComposite in="c" in2="edge" operator="in" result="sh"></feComposite>
+<feMerge><feMergeNode in="SourceGraphic"></feMergeNode><feMergeNode in="sh"></feMergeNode><feMergeNode in="si"></feMergeNode></feMerge>
+</filter>
+</defs>
+<ellipse display="{{showBody}}" cx="120" cy="288" rx="70" ry="10" fill="#1E3A5F" opacity=".16"></ellipse>
+<g filter="url(#clay)">
+<rect display="{{hLong}}" x="54" y="78" width="132" height="128" rx="52" fill="{{hair}}"></rect>
+<g display="{{hPony}}"><ellipse cx="190" cy="118" rx="18" ry="38" fill="{{hair}}"></ellipse></g>
+<g display="{{showBody}}">
+<rect x="92" y="238" width="24" height="40" rx="11" fill="#3D5A7A"></rect>
+<rect x="124" y="238" width="24" height="40" rx="11" fill="#3D5A7A"></rect>
+<ellipse cx="102" cy="279" rx="18" ry="10" fill="#FFFFFF"></ellipse>
+<ellipse cx="138" cy="279" rx="18" ry="10" fill="#FFFFFF"></ellipse>
+<rect x="84" y="222" width="72" height="30" rx="13" fill="#3D5A7A"></rect>
+<rect x="48" y="166" width="30" height="58" rx="15" fill="{{outfit}}"></rect>
+<rect x="162" y="166" width="30" height="58" rx="15" fill="{{outfit}}"></rect>
+<circle cx="63" cy="226" r="13" fill="{{skin}}"></circle>
+<circle cx="177" cy="226" r="13" fill="{{skin}}"></circle>
+<rect x="70" y="156" width="100" height="84" rx="38" fill="{{outfit}}"></rect>
+</g>
+<circle cx="58" cy="112" r="13" fill="{{skin}}"></circle>
+<circle cx="182" cy="112" r="13" fill="{{skin}}"></circle>
+<circle cx="120" cy="104" r="64" fill="{{skin}}"></circle>
+<path display="{{hShort}}" d="M56 104 C50 36 190 34 184 104 C178 86 170 76 158 70 C140 88 110 92 88 82 C76 86 62 94 56 104 Z" fill="{{hair}}"></path>
+<path display="{{hParted}}" d="M56 108 C50 34 190 34 184 108 C176 84 152 70 120 70 C88 70 64 84 56 108 Z" fill="{{hair}}"></path>
+<path display="{{hBunsCap}}" d="M58 102 C52 38 188 38 182 102 C170 84 148 78 120 80 C92 78 70 84 58 102 Z" fill="{{hair}}"></path>
+<g display="{{hBuns}}"><circle cx="68" cy="46" r="23" fill="{{hair}}"></circle><circle cx="172" cy="46" r="23" fill="{{hair}}"></circle></g>
+<g display="{{hCurly}}"><circle cx="64" cy="96" r="20" fill="{{hair}}"></circle><circle cx="70" cy="66" r="22" fill="{{hair}}"></circle><circle cx="94" cy="46" r="24" fill="{{hair}}"></circle><circle cx="122" cy="38" r="25" fill="{{hair}}"></circle><circle cx="150" cy="46" r="24" fill="{{hair}}"></circle><circle cx="172" cy="66" r="22" fill="{{hair}}"></circle><circle cx="176" cy="96" r="20" fill="{{hair}}"></circle><circle cx="106" cy="64" r="18" fill="{{hair}}"></circle><circle cx="136" cy="64" r="18" fill="{{hair}}"></circle></g>
+<g display="{{xCap}}"><path d="M54 92 C56 30 184 30 186 92 Z" fill="#E8665A"></path><ellipse cx="152" cy="92" rx="50" ry="11" fill="#C94F44"></ellipse><circle cx="120" cy="34" r="7" fill="#FFFFFF"></circle></g>
+<g display="{{xPhones}}"><path d="M56 106 C50 22 190 22 184 106" stroke="#5A6378" stroke-width="10" fill="none" stroke-linecap="round"></path><rect x="42" y="94" width="22" height="38" rx="10" fill="#6EC1F2"></rect><rect x="176" y="94" width="22" height="38" rx="10" fill="#6EC1F2"></rect></g>
+<g display="{{xBow}}"><path d="M154 52 L180 36 L180 68 Z" fill="#FF6FA0"></path><path d="M154 52 L128 36 L128 68 Z" fill="#FF6FA0"></path><circle cx="154" cy="52" r="8" fill="#E04F86"></circle></g>
+<circle display="{{hPony}}" cx="178" cy="78" r="7" fill="#FF6FA0"></circle>
+</g>
+<ellipse cx="100" cy="114" rx="6.5" ry="8" fill="#2B2B3A"></ellipse>
+<ellipse cx="140" cy="114" rx="6.5" ry="8" fill="#2B2B3A"></ellipse>
+<circle cx="102.5" cy="110.5" r="2.3" fill="#FFFFFF"></circle>
+<circle cx="142.5" cy="110.5" r="2.3" fill="#FFFFFF"></circle>
+<circle cx="84" cy="130" r="10" fill="#FF8E8E" opacity=".5"></circle>
+<circle cx="156" cy="130" r="10" fill="#FF8E8E" opacity=".5"></circle>
+<path d="M109 131 Q120 141 131 131" stroke="#2B2B3A" stroke-width="4" fill="none" stroke-linecap="round"></path>
+<g display="{{xGlasses}}"><circle cx="100" cy="113" r="16" fill="#FFFFFF" fill-opacity=".18" stroke="#3D3D4A" stroke-width="4.5"></circle><circle cx="140" cy="113" r="16" fill="#FFFFFF" fill-opacity=".18" stroke="#3D3D4A" stroke-width="4.5"></circle><path d="M116 112 L124 112" stroke="#3D3D4A" stroke-width="4.5"></path></g>
+</svg>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"skin":{"editor":null,"default":"#F1C27D"},"hairColor":{"editor":null,"default":"#6B3E26"},"outfit":{"editor":null,"default":"#FF8A7A"},"hairStyle":{"editor":null,"default":0},"extra":{"editor":null,"default":0},"headOnly":{"editor":null,"default":false},"$preview":{"width":240,"height":300}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props;
+    const h = Number(p.hairStyle ?? 0);
+    const x = Number(p.extra ?? 0);
+    const head = !!p.headOnly;
+    const on = (b) => (b ? 'inline' : 'none');
+    const cap = x === 2;
+    return {
+      vb: head ? '30 10 180 175' : '0 0 240 300',
+      showBody: on(!head),
+      skin: p.skin || '#F1C27D', hair: p.hairColor || '#6B3E26', outfit: p.outfit || '#FF8A7A',
+      hShort: on(h === 0 && !cap),
+      hCurly: on(h === 1 && !cap),
+      hLong: on(h === 2), hParted: on((h === 2 || h === 4) && !cap),
+      hBunsCap: on(h === 3 && !cap), hBuns: on(h === 3 && !cap),
+      hPony: on(h === 4),
+      xGlasses: on(x === 1), xCap: on(cap), xBow: on(x === 3), xPhones: on(x === 4)
+    };
+  }
+}
+</script>
+</body>
+</html>

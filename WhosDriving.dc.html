@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Who's Driving This Thing?!</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;family=Nunito:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#BFE3F7}
+a{color:#1E3A5F}
+.road{animation:roll 9s linear infinite}
+.road.fast{animation-duration:2.2s}
+@keyframes roll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.busbob{animation:busbob .5s ease-in-out infinite}
+@keyframes busbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.hop{animation:hop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes hop{0%{transform:translateY(0) scale(1)}35%{transform:translateY(-34px) scale(1.04,.96)}70%{transform:translateY(0) scale(1.05,.94)}100%{transform:translateY(0) scale(1)}}
+.dance{animation:dance 1.1s ease-in-out infinite}
+@keyframes dance{0%,100%{transform:rotate(-2deg) scale(1.03)}50%{transform:rotate(2deg) scale(1.08)}}
+.handin{animation:handin .7s cubic-bezier(.2,1.5,.4,1) both, handwig 1.6s .7s ease-in-out infinite}
+@keyframes handin{from{transform:translateY(110%)}to{transform:translateY(0)}}
+@keyframes handwig{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-10px) rotate(-4deg)}}
+.boing{animation:boing .8s ease-in forwards}
+@keyframes boing{0%{transform:translateY(0) rotate(0)}30%{transform:translateY(-30px) rotate(-12deg)}100%{transform:translateY(160%) rotate(30deg)}}
+.zoomby{animation:zoomby 2.4s ease-in forwards}
+@keyframes zoomby{from{transform:translateX(0)}to{transform:translateX(-160vw)}}
+.pulse{animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.popin{animation:popin .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes popin{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+.card{transition:transform .15s ease}.card:hover{transform:translateY(-6px) rotate(-1deg)}
+.conf{position:absolute;top:-20px;width:14px;height:18px;border-radius:4px;animation:fall 2.6s linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){.road,.busbob,.hop,.dance,.handin,.pulse,.popin,.conf,.zoomby{animation:none}.boing{animation:none;opacity:0}.card{transition:none}}
+@media (max-width:760px){.tv{width:min(46vw,260px) !important}.bubble{font-size:15px !important}}
+</style>
+</helmet>
+<div style="position: relative; height: 100vh; min-height: 560px; font-family: Nunito, system-ui, sans-serif; color: #1E3A5F; overflow: hidden">
+
+<img src="./assets/bb595fb4b9a653ebcedb835c97b63aab.webp" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%">
+
+<sc-if value="{{showArrive}}" hint-placeholder-val="{{ false }}">
+<img class="popin" src="{{destImg}}" alt="{{destName}}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+</sc-if>
+
+<sc-if value="{{showRoad}}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 46%; overflow: hidden; pointer-events: none">
+<div class="{{roadCls}}" style="height: 100%; aspect-ratio: 6336 / 672; background: url(./assets/a409acb56fc281ca76577c7c59971369.webp) repeat-x left bottom / auto 100%; animation-play-state: {{roadPlay}}"></div>
+</div>
+<sc-if value="{{showZoom}}" hint-placeholder-val="{{ false }}">
+<img class="zoomby" src="{{destImg}}" alt="" aria-hidden="true" style="position: absolute; right: -30vw; bottom: 22%; width: 28vw; border-radius: 22px; border: 6px solid #FFFFFF; box-shadow: 0 10px 24px rgba(30,58,95,.3)">
+</sc-if>
+</sc-if>
+
+<div style="position: absolute; left: {{busLeft}}; bottom: {{busBottom}}; width: {{busW}}; z-index: 3">
+<button class="{{busCls}}" onClick="{{honk}}" aria-label="Honk the horn" style="display: block; width: 100%; padding: 0; border: 0; background: transparent; cursor: pointer">
+<img class="{{bobCls}}" src="./assets/3be1ec5f08fce0883c93e00b9c270385.webp" alt="The yellow bus" style="display: block; width: 100%; height: auto; filter: drop-shadow(0 12px 10px rgba(30,58,95,.3))">
+</button>
+</div>
+
+<div style="position: relative; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 124px 0 max(2vw, 10px)">
+<a href="BrainworksTown.dc.html" style="display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 999px; background: rgba(255,255,255,.95); text-decoration: none; font-weight: 700; box-shadow: 0 4px 12px rgba(30,58,95,.15)">
+<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="#1E3A5F" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>Brainworks</a>
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(22px, 3vw, 38px); color: #FFFFFF; text-shadow: 0 3px 0 #D9A21F, 0 6px 14px rgba(30,58,95,.3)">Who's Driving This Thing?!</div>
+<div style="display: flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: rgba(255,255,255,.95); box-shadow: 0 4px 12px rgba(30,58,95,.15); font-weight: 700" aria-label="{{stampAria}}">
+<span>Postcards</span>
+<sc-for list="{{stampRow}}" as="s" hint-placeholder-count="3">
+<span style="width: 30px; height: 22px; border-radius: 5px; border: 2px dashed {{s.border}}; background: {{s.bg}} center / cover; display: inline-block"></span>
+</sc-for>
+</div>
+</div>
+
+<div style="position: relative; z-index: 5; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 10px 124px 10px max(2vw, 10px)">
+<div role="status" aria-live="polite" style="max-width: min(470px, 52%); background: #FFFFFF; border-radius: 24px 24px 24px 6px; padding: 12px 14px; box-shadow: 0 10px 24px rgba(30,58,95,.18); border: 4px solid {{ring}}; display: flex; align-items: center; gap: 10px">
+<span class="bubble" style="font-size: clamp(16px, 1.8vw, 20px); font-weight: 700; line-height: 1.35">{{bubble}}</span>
+<button onClick="{{sayAgain}}" aria-label="Hear it again" style="flex: 0 0 auto; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #FFF1C9; cursor: pointer">
+<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="#5A4300"></path><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" stroke="#5A4300" stroke-width="2" fill="none" stroke-linecap="round"></path></svg>
+</button>
+</div>
+
+<sc-if value="{{showTv}}" hint-placeholder-val="{{ false }}">
+<div class="tv" style="width: clamp(220px, 30vw, 400px); background: #FFC93C; border-radius: 26px; padding: 12px 12px 10px; box-shadow: inset 0 -6px 0 #E0A21C, 0 12px 26px rgba(30,58,95,.25)">
+<div style="position: relative; aspect-ratio: 4 / 3; border-radius: 16px; overflow: hidden; background: #1F2A44">
+<sc-if value="{{tvOn}}" hint-placeholder-val="{{ true }}">
+<img class="dance" src="{{showImg}}" alt="{{showName}} cartoon" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<div style="position: absolute; left: 8px; top: 8px; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,.92); font-weight: 700; font-size: 13px">{{showName}}</div>
+</sc-if>
+<sc-if value="{{tvOff}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #9FB3D9; font-family: Fredoka, sans-serif; font-size: 22px">Screen off</div>
+</sc-if>
+</div>
+<div style="margin-top: 8px; height: 12px; border-radius: 999px; background: rgba(90,67,0,.18); overflow: hidden">
+<div style="height: 100%; width: {{progW}}; background: #EE5A43; border-radius: 999px"></div>
+</div>
+<div style="display: flex; justify-content: center; align-items: center; gap: 6px; margin-top: 8px; font-weight: 700; font-size: 14px; color: #5A4300">
+<span>Trip:</span>
+<sc-for list="{{tripDots}}" as="d" hint-placeholder-count="2">
+<span aria-hidden="true" style="width: 26px; height: 20px; border-radius: 6px; background: {{d.bg}}; border: 2px solid #5A4300; display: inline-block"></span>
+</sc-for>
+<span>{{tripText}}</span>
+</div>
+</div>
+</sc-if>
+</div>
+
+<sc-if value="{{isPick}}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; z-index: 6; left: 50%; top: 52%; transform: translate(-50%, -50%); width: min(94vw, 960px); background: rgba(255,255,255,.96); border-radius: 32px; padding: 18px; box-shadow: 0 18px 40px rgba(30,58,95,.25); box-sizing: border-box">
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(22px, 3vw, 32px); text-align: center; margin-bottom: 12px">Where should we drive today?</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px">
+<sc-for list="{{dests}}" as="d" hint-placeholder-count="3">
+<button class="card" onClick="{{d.go}}" style="padding: 8px; border-radius: 24px; border: 4px solid {{d.ring}}; background: #FFFFFF; cursor: pointer; font: inherit; color: #1E3A5F; box-shadow: 0 6px 0 {{d.ring}}">
+<img src="{{d.img}}" alt="" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 16px; display: block">
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 20px; margin-top: 8px">{{d.name}}</div>
+<div style="font-weight: 700; font-size: 15px; color: #5B6B84; margin-bottom: 4px">{{d.far}}</div>
+</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isAsk}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; z-index: 7; right: max(2vw, 10px); bottom: 3%; display: flex; align-items: flex-end; gap: 14px">
+<sc-if value="{{askBtns}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 12px; align-items: stretch; margin-bottom: 4vh">
+<button class="pulse" onClick="{{oneMore}}" style="padding: 16px 22px; border-radius: 22px; border: 0; background: linear-gradient(#FF8AD8, #C55CF0); color: #FFFFFF; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(18px, 2.2vw, 24px); box-shadow: 0 6px 0 #8E3BB8">One more show! <span style="opacity: .85">({{cd}})</span></button>
+<button onClick="{{stop}}" style="padding: 18px 22px; border-radius: 22px; border: 0; background: #E8432F; color: #FFFFFF; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(22px, 2.8vw, 30px); box-shadow: 0 6px 0 #A82A1A; display: flex; align-items: center; justify-content: center; gap: 10px">
+<svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><path d="M13 2h14l11 11v14L27 38H13L2 27V13z" fill="#FFFFFF"></path><path d="M15 6h10l9 9v10l-9 9H15l-9-9V15z" fill="#E8432F"></path></svg>STOP</button>
+</div>
+</sc-if>
+<img class="{{handCls}}" src="./assets/c08a06775ea101b9375d5348937ffe43.webp" alt="The Auto-Hand, pointing at One more show" style="width: clamp(130px, 16vw, 230px); height: auto; filter: drop-shadow(0 10px 12px rgba(30,58,95,.3))">
+</div>
+</sc-if>
+
+<sc-if value="{{isPassed}}" hint-placeholder-val="{{ false }}">
+<div class="popin" style="position: absolute; z-index: 7; left: 50%; top: 50%; transform: translate(-50%, -50%); background: rgba(255,255,255,.96); border-radius: 28px; padding: 18px 22px; text-align: center; box-shadow: 0 18px 40px rgba(30,58,95,.25); max-width: 90vw">
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(22px, 3vw, 30px)">Oops! We zoomed past it!</div>
+<button onClick="{{turnAround}}" style="margin-top: 12px; padding: 14px 24px; border-radius: 999px; border: 0; background: #FFD66B; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 20px; color: #5A4300; box-shadow: 0 5px 0 #D9AE3C">Turn around</button>
+</div>
+</sc-if>
+
+<sc-if value="{{showArrive}}" hint-placeholder-val="{{ false }}">
+<div aria-hidden="true" style="position: absolute; inset: 0; z-index: 4; pointer-events: none; overflow: hidden">
+<sc-for list="{{confetti}}" as="c" hint-placeholder-count="0">
+<span class="conf" style="left: {{c.x}}; background: {{c.c}}; animation-delay: {{c.d}}"></span>
+</sc-for>
+</div>
+<div class="popin" style="position: absolute; z-index: 7; right: max(2vw, 10px); bottom: 4%; background: rgba(255,255,255,.96); border-radius: 28px; padding: 16px 18px; box-shadow: 0 18px 40px rgba(30,58,95,.25); display: flex; flex-direction: column; gap: 10px; align-items: center; max-width: 92vw">
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(20px, 2.6vw, 28px)">{{arriveTitle}}</div>
+<div style="display: flex; align-items: center; gap: 10px; font-weight: 700">
+<span style="width: 92px; height: 64px; border-radius: 10px; border: 4px solid #FFFFFF; outline: 3px dashed #EE5A43; background: url({{destImg}}) center / cover; display: inline-block; transform: rotate(-4deg)"></span>
+<span>New postcard!</span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center">
+<button onClick="{{again}}" style="padding: 14px 22px; border-radius: 999px; border: 0; background: #FFD66B; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 18px; color: #5A4300; box-shadow: 0 5px 0 #D9AE3C">Drive somewhere new</button>
+<a href="BrainworksTown.dc.html" style="display: inline-flex; align-items: center; padding: 14px 22px; border-radius: 999px; background: #6EC1F2; color: #0F2A47; text-decoration: none; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 18px; box-shadow: 0 5px 0 #4E9FD0">Back to town</a>
+</div>
+</div>
+</sc-if>
+
+<div style="position: absolute; z-index: 5; left: 0; right: 0; bottom: 4px; font-size: 12px; color: #FFFFFF; text-align: center; text-shadow: 0 1px 3px rgba(0,0,0,.5); pointer-events: none">Draft prototype · screen-time ideas simplified for ages 4–8, to be reviewed by an expert</div>
+<div style="position: fixed; right: 14px; top: 12px; width: 84px; height: 110px; z-index: 40; pointer-events: none"><dc-import name="PlaytimeSun"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":820}}'>
+class Component extends DCLogic {
+  /*LAI_I18N*/ L() { try { return window.localStorage.getItem('lai_lang') === 'uk' ? 'uk' : 'en'; } catch (e) { return 'en'; } }
+  VOUK() { return ["./assets/f9241f1d3de7801082a9657f3ad8bffb.mp4",{"d_intro":[0,4.452],"d_go_ice":[4.752,5.804],"d_go_beach":[10.856,5.821],"d_go_dino":[16.977,5.461],"d_show_carrot":[22.738,5.394],"d_show_socks":[28.432,5.53],"d_onemore":[34.262,5.428],"d_passed_ice":[39.99,4.836],"d_passed_beach":[45.126,4.951],"d_passed_dino":[50.377,4.686],"d_gap1":[55.363,4.842],"d_gap2":[60.505,4.725],"d_ask":[65.53,6.764],"d_auto":[72.594,5.051],"d_stop":[77.945,6.518],"d_arrive_ice":[84.763,6.947],"d_arrive_beach":[92.01,6.594],"d_arrive_dino":[98.904,6.371],"d_turn":[105.575,3.324],"d_detour_ice":[109.199,6.358],"d_detour_beach":[115.857,6.314],"d_detour_dino":[122.471,6.003],"d_next":[128.774,1.76]}]; }
+  i18nInit() {
+    if (!this.i18nL) { this.i18nL = (e) => { if (!e || e.key === 'lai_lang') this.i18nApply(); }; try { window.addEventListener('storage', this.i18nL); } catch (e) {} }
+    if (this.L() === 'uk') this.i18nStart();
+  }
+  i18nApply() {
+    try { if (this.voStop) this.voStop(); } catch (e) {} this.voP = null;
+    if (this.L() === 'uk') this.i18nStart(); else this.i18nStop();
+    try { this.setState({}); } catch (e) { try { this.forceUpdate(); } catch (e2) {} }
+  }
+  i18nStart() {
+    if (this.i18nOn) return; this.i18nOn = true; this.i18nOrig = new Map();
+    try { document.documentElement.lang = 'uk'; if (!this.i18nSt) { const st = document.createElement('style'); st.textContent = '[style*="Fredoka"]{font-family:Fredoka,Nunito,system-ui,sans-serif!important}'; this.i18nSt = st; } document.head.appendChild(this.i18nSt); } catch (e) {}
+    const go = (D) => {
+      if (this.dead || !this.i18nOn) return; this.i18nD = D;
+      this.i18nWalk(document.body);
+      try { if (this.i18nMO) this.i18nMO.disconnect(); this.i18nMO = new MutationObserver((ms) => { if (!this.i18nOn) return; ms.forEach((m) => { if (m.type === 'characterData') this.i18nNode(m.target); else if (m.type === 'attributes') this.i18nAttr(m.target); else m.addedNodes.forEach((n) => this.i18nWalk(n)); }); }); this.i18nMO.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['aria-label', 'placeholder', 'alt', 'title', 'src'] }); } catch (e) {}
+    };
+    if (this.i18nD) { go(this.i18nD); return; }
+    fetch('./assets/546670153a06698ca37956119e5e25ad.json').then((r) => r.json()).then((D) => { D.rx = D.r.map((p) => [new RegExp(p[0]), p[1]]); go(D); }).catch(() => {});
+  }
+  i18nStop() {
+    if (!this.i18nOn) return; this.i18nOn = false;
+    try { if (this.i18nMO) this.i18nMO.disconnect(); } catch (e) {} this.i18nMO = null;
+    try { (this.i18nOrig || new Map()).forEach((v, n) => { try { if (n.nodeType === 3) { if (n.nodeValue === v.uk) n.nodeValue = v.en; } else Object.keys(v).forEach((a) => { if (n.getAttribute(a) === v[a].uk) n.setAttribute(a, v[a].en); }); } catch (e) {} }); } catch (e) {}
+    this.i18nOrig = new Map();
+    try { document.documentElement.lang = 'en'; if (this.i18nSt && this.i18nSt.parentNode) this.i18nSt.parentNode.removeChild(this.i18nSt); } catch (e) {}
+  }
+  i18nTx(s) {
+    const D = this.i18nD; if (!D || typeof s !== 'string') return null; const t = s.trim(); if (!t || !/[A-Za-z]/.test(t)) return null;
+    if (Object.prototype.hasOwnProperty.call(D.x, t)) return s.replace(t, D.x[t]);
+    for (const [re, tpl] of D.rx) { const m = t.match(re); if (m) { const out = tpl.replace(/\{(\d)\}/g, (_, i) => { const v = this.i18nTx(m[i] || ''); return v ? v.trim() : (m[i] || ''); }).replace(/\$(\d)/g, (_, i) => m[i] || ''); return s.replace(t, out); } }
+    let out = t, hit = false; for (const [en, uk] of D.f) { if (out.indexOf(en) >= 0) { out = out.split(en).join(uk); hit = true; } }
+    return hit ? s.replace(t, out) : null;
+  }
+  i18nNode(n) { if (!this.i18nOn || !n || n.nodeType !== 3) return; const p = n.parentNode; if (p && /^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)) return; const o = n.nodeValue; const v = this.i18nTx(o); if (v !== null && v !== o) { this.i18nOrig.set(n, { en: o, uk: v }); n.nodeValue = v; } }
+  i18nAttr(el) { if (!this.i18nOn || !el || el.nodeType !== 1) return; ['aria-label', 'placeholder', 'alt', 'title'].forEach((a) => { const o = el.getAttribute && el.getAttribute(a); if (o) { const v = this.i18nTx(o); if (v !== null && v !== o) { const r = this.i18nOrig.get(el) || {}; r[a] = { en: o, uk: v }; this.i18nOrig.set(el, r); el.setAttribute(a, v); } } }); if (el.nodeName === 'IMG' && this.i18nD && this.i18nD.img) { const o = el.getAttribute('src'); const m = o && o.match(/[0-9a-f]{32}/); if (m && this.i18nD.img[m[0]]) { const v = o.replace(m[0], this.i18nD.img[m[0]]); const r = this.i18nOrig.get(el) || {}; r.src = { en: o, uk: v }; this.i18nOrig.set(el, r); el.setAttribute('src', v); } } }
+  i18nWalk(root) {
+    if (!root) return; if (root.nodeType === 3) { this.i18nNode(root); return; } if (root.nodeType !== 1) return;
+    this.i18nAttr(root); const w = document.createTreeWalker(root, 5); let n = w.nextNode(); while (n) { if (n.nodeType === 3) this.i18nNode(n); else this.i18nAttr(n); n = w.nextNode(); }
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  constructor(props) {
+    super(props);
+    let stamps = [];
+    try { stamps = JSON.parse(window.localStorage.getItem('lai_bus_postcards') || '[]') || []; } catch (e) { stamps = []; }
+    this.state = { phase: 'pick', dest: null, watched: 0, showIdx: 0, prog: 0, gap: 0, cd: 8, over: false, auto: false,
+      stamps, hop: 0, hand: 'handin',
+      bubble: "Beep beep! I'm the bus, and YOU are the driver! Where should we go?", voKey: 'd_intro', ring: '#FFC93C' };
+    this.iv = null;
+  }
+  componentDidMount() { this.i18nInit(); this.voIntro('d_intro', this.state.bubble); }
+  componentWillUnmount() { this.halt(); this.voStop(); try { this.ac && this.ac.close(); } catch (e) {} }
+  halt() { if (this.iv) { clearInterval(this.iv); this.iv = null; } }
+  run() { if (!this.iv) this.iv = setInterval(() => this.tick(), 100); }
+  voInit() {
+    try {
+      const A = window.AudioContext || window.webkitAudioContext; if (!A) return;
+      this.ac = this.ac || new A();
+      if (!this.voP) this.voP = fetch(this.L() === 'uk' && this.VOUK() ? this.VOUK()[0] : './assets/74df94d22f9e8014bcdee55c3e0c26fd.mp4').then((r) => r.arrayBuffer()).then((b) => new Promise((res, rej) => this.ac.decodeAudioData(b, res, rej))).catch(() => null);
+    } catch (e) { this.voP = null; }
+  }
+  vo(key, text, then) {
+    const M = (this.L() === 'uk' && this.VOUK()) ? this.VOUK()[1] : {"d_intro":[0.0,5.408],"d_go_ice":[5.758,5.456],"d_go_beach":[11.564,5.403],"d_go_dino":[17.317,5.562],"d_show_carrot":[23.229,5.117],"d_show_socks":[28.696,4.727],"d_onemore":[33.773,5.784],"d_passed_ice":[39.907,5.524],"d_passed_beach":[45.781,5.454],"d_passed_dino":[51.585,5.532],"d_gap1":[57.467,5.086],"d_gap2":[62.903,5.128],"d_ask":[68.381,7.43],"d_auto":[76.161,5.734],"d_stop":[82.245,6.369],"d_arrive_ice":[88.964,5.362],"d_arrive_beach":[94.676,5.11],"d_arrive_dino":[100.136,5.213],"d_turn":[105.699,2.875],"d_detour_ice":[108.924,5.703],"d_detour_beach":[114.977,5.525],"d_detour_dino":[120.852,5.566],"d_next":[126.768,1.816]}, m = M[key];
+    this.voStop();
+    const tok = this.voTok = (this.voTok || 0) + 1;
+    const fallback = () => { try { const s = window.speechSynthesis; if (s && text) { s.cancel(); const u = new SpeechSynthesisUtterance(text); u.rate = 0.95; u.pitch = 1.2; if (then) u.onend = () => { if (tok === this.voTok) then(); }; s.speak(u); } else if (then) then(); } catch (e) {} };
+    try {
+      this.voInit();
+      if (!this.ac || !this.voP || !m) { fallback(); return; }
+      if (this.ac.state === 'suspended') { try { this.ac.resume(); } catch (e) {} }
+      this.voP.then((buf) => {
+        if (tok !== this.voTok) return;
+        if (!buf) { fallback(); return; }
+        const s = this.ac.createBufferSource(); s.buffer = buf; s.connect(this.ac.destination);
+        s.onended = () => { if (tok === this.voTok && then) then(); };
+        s.start(0, m[0], m[1]); this.voSrc = s;
+      });
+    } catch (e) { fallback(); }
+  }
+  voStop() { try { if (this.voSrc) { this.voSrc.onended = null; this.voSrc.stop(); } } catch (e) {} this.voSrc = null; try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {} }
+  voIntro(key, text) {
+    this.voInit();
+    try { if (this.voP) this.voP.then((buf) => { if (buf && this.ac && this.ac.state === 'running' && !this.voTok) this.vo(key, text); }); } catch (e) {}
+  }
+  talk(key, text, ring) { this.setState({ bubble: text, voKey: key, ring: ring || '#FFC93C' }); this.vo(key, text); }
+  dest() { return this.D().find((d) => d.id === this.state.dest); }
+  D() {
+    return [
+      { id: 'ice', name: 'Ice Cream Hill', img: 'e26936f27d557103c6e5701a22d120f9', shows: 1, ring: '#F49AC1' },
+      { id: 'beach', name: 'Sunny Beach', img: 'c71ab5b55be66c484ab71feb8d43f669', shows: 2, ring: '#6EC1F2' },
+      { id: 'dino', name: 'Dino Park', img: '814c2565e98e3ffe10df770762d3c985', shows: 3, ring: '#79C46B' }
+    ];
+  }
+  shows() { return [ { name: 'Carrot Dance Party', key: 'd_show_carrot', img: '029473cd3ae9e131c100325c92232560' }, { name: 'Space Socks', key: 'd_show_socks', img: '309966d850476d4681087d9a79fc3f7b' } ]; }
+  startShow(over) {
+    const S = this.state, sh = this.shows()[S.showIdx % 2];
+    this.setState({ phase: 'drive', prog: 0, gap: 0, over: !!over });
+    if (over) this.talk('d_onemore', 'Okay, one more show... wait, are we still going the right way?', '#C55CF0'); else this.talk(sh.key, 'Show time! ' + sh.name + ' is on. Vroom vroom!', '#FFC93C');
+    this.run();
+  }
+  tick() {
+    const S = this.state;
+    if (S.phase === 'drive') {
+      if (S.gap > 0) {
+        const g = S.gap - 1; this.setState({ gap: g });
+        if (g === 0) this.startShow(false);
+        return;
+      }
+      const p = S.prog + 100 / 60;
+      if (p < 100) { this.setState({ prog: p }); return; }
+      const w = S.watched + 1, d = this.dest();
+      if (S.over) {
+        this.halt();
+        this.setState({ phase: 'passed', watched: w, prog: 100, showIdx: S.showIdx + 1 });
+        this.talk('d_passed_' + d.id, 'Oops! While we were watching, we zoomed right past ' + d.name + '!', '#C55CF0');
+      } else if (w < d.shows) {
+        this.setState({ watched: w, prog: 100, showIdx: S.showIdx + 1, gap: 54 });
+        this.talk('d_gap' + w, 'That was show ' + w + '. Show ' + (w + 1) + ' is still in our plan. Here it comes!', '#79C46B');
+      } else {
+        this.setState({ phase: 'ask', watched: w, prog: 100, showIdx: S.showIdx + 1, cd: 8, hand: 'handin' });
+        this.talk('d_ask', "We're here! But uh oh... the Auto-Hand wants to play ONE more show. Who's driving this thing?", '#C55CF0');
+      }
+    } else if (S.phase === 'ask') {
+      const c = S.cd - 0.1;
+      if (c > 0) { this.setState({ cd: c }); return; }
+      this.setState({ auto: true });
+      this.startShow(true);
+      this.talk('d_auto', 'Oh no! The Auto-Hand pressed play for us! Who is driving this thing?!', '#C55CF0');
+    }
+  }
+  arrive(detour) {
+    this.halt();
+    const d = this.dest();
+    const st = this.state.stamps.includes(d.id) ? this.state.stamps : this.state.stamps.concat([d.id]);
+    try { window.localStorage.setItem('lai_bus_postcards', JSON.stringify(st)); } catch (e) {}
+    this.setState({ phase: 'arrive', stamps: st, detour: !!detour });
+    if (detour) this.talk('d_detour_' + d.id, 'We turned around and made it to ' + d.name + '! A little late, but we made it.', '#79C46B'); else this.talk('d_arrive_' + d.id, 'You stopped it! You are the driver! Welcome to ' + d.name + '!', '#79C46B');
+  }
+  renderVals() {
+    const S = this.state, B = (id) => 'assets/' + id, D = this.D(), d = this.dest(), sh = this.shows()[S.showIdx % 2];
+    const ph = S.phase, set = (o) => this.setState(o);
+    const moving = ph === 'drive' || ph === 'passed';
+    const arrive = ph === 'arrive';
+    const tvOn = ph === 'drive' && S.gap === 0;
+    const plan = d ? d.shows : 0;
+    const tripDots = [];
+    for (let i = 0; i < plan; i++) tripDots.push({ bg: i < S.watched ? '#79C46B' : '#FFFFFF' });
+    const confetti = [];
+    if (arrive) { const cs = ['#EE5A43', '#FFC93C', '#6EC1F2', '#79C46B', '#C55CF0']; for (let i = 0; i < 26; i++) confetti.push({ x: ((i * 37) % 100) + '%', c: cs[i % 5], d: ((i * 0.23) % 2.4).toFixed(2) + 's' }); }
+    return {
+      isPick: ph === 'pick', isAsk: ph === 'ask' || ph === 'stopping', askBtns: ph === 'ask', isPassed: ph === 'passed', showArrive: arrive,
+      showRoad: !arrive, showZoom: ph === 'passed',
+      roadCls: 'road' + (ph === 'passed' ? ' fast' : ''), roadPlay: moving ? 'running' : 'paused',
+      busCls: S.hop % 2 ? 'hop' : '', bobCls: moving ? 'busbob' : '',
+      busLeft: arrive ? '4%' : '7%', busBottom: arrive ? '6%' : '3%', busW: arrive ? 'clamp(180px, 22vw, 320px)' : 'clamp(220px, 30vw, 420px)',
+      destImg: d ? B(d.img) : '', destName: d ? d.name : '',
+      showTv: ph === 'drive' || ph === 'ask' || ph === 'stopping' || ph === 'passed',
+      tvOn, tvOff: !tvOn, showImg: B(sh.img), showName: sh.name,
+      progW: (ph === 'drive' && S.gap === 0 ? S.prog : 0).toFixed(1) + '%',
+      tripDots, tripText: S.watched + ' of ' + plan + ' shows',
+      cd: Math.ceil(S.cd), handCls: S.hand,
+      bubble: S.bubble, ring: S.ring,
+      arriveTitle: d ? (S.detour ? 'Made it to ' + d.name + '!' : 'Welcome to ' + d.name + '!') : '',
+      stampRow: D.map((x) => ({ bg: S.stamps.includes(x.id) ? 'url(' + B(x.img) + ')' : 'rgba(30,58,95,.06)', border: S.stamps.includes(x.id) ? '#EE5A43' : '#9FB0C8' })),
+      stampAria: 'Postcards collected: ' + S.stamps.length + ' of 3',
+      confetti,
+      dests: D.map((x) => ({ name: x.name, img: B(x.img), ring: x.ring,
+        far: x.shows === 1 ? '1 show away' : x.shows + ' shows away',
+        go: () => {
+          set({ dest: x.id, watched: 0, showIdx: Math.floor(Math.random() * 2), over: false, auto: false, detour: false });
+          this.talk('d_go_' + x.id, x.name + ' is ' + (x.shows === 1 ? 'one show away. When the show is done' : ['', '', 'two', 'three'][x.shows] + ' shows away. When the shows are done') + ", we'll be there!", x.ring);
+          this.pend = setTimeout(() => this.startShow(false), 5600);
+          set({ phase: 'drive', gap: 999, prog: 0 });
+        } })),
+      honk: () => {
+        try {
+          const A = window.AudioContext || window.webkitAudioContext;
+          if (A) { this.ac = this.ac || new A(); const ac = this.ac, t = ac.currentTime;
+            [392, 523].forEach((f, i) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = 'square'; o.frequency.value = f;
+              g.gain.setValueAtTime(0.0001, t + i * 0.16); g.gain.exponentialRampToValueAtTime(0.12, t + i * 0.16 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + i * 0.16 + 0.15);
+              o.connect(g); g.connect(ac.destination); o.start(t + i * 0.16); o.stop(t + i * 0.16 + 0.16); }); }
+        } catch (e) {}
+        set({ hop: S.hop + 1 });
+      },
+      oneMore: () => { set({ auto: false }); this.startShow(true); },
+      stop: () => {
+        this.halt();
+        set({ hand: 'boing', phase: 'stopping' });
+        this.setState({ bubble: 'STOP! Screen off. Boing! Bye bye, Auto-Hand!', voKey: 'd_stop', ring: '#E8432F' });
+        let done = false; const go = () => { if (!done) { done = true; this.arrive(false); } };
+        this.vo('d_stop', 'STOP! Screen off. Boing! Bye bye, Auto-Hand!', go); setTimeout(go, 7500);
+      },
+      turnAround: () => { set({ phase: 'drive', gap: 999, bubble: 'Beep beep! Turning around...', voKey: 'd_turn', ring: '#FFC93C' });
+        let done = false; const go = () => { if (!done) { done = true; this.arrive(true); } };
+        this.vo('d_turn', 'Beep beep! Turning around...', () => setTimeout(go, 600)); setTimeout(go, 5000); },
+      again: () => { this.halt(); set({ phase: 'pick', dest: null, watched: 0, prog: 0 }); this.talk('d_next', 'Where should we drive next?', '#FFC93C'); },
+      sayAgain: () => this.vo(S.voKey, S.bubble)
+    };
+  }
+}
+</script>
+</body>
+</html>

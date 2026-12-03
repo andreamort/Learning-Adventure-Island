@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Island hub homepage</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;family=Nunito:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#76C0F0}
+a{color:#1E3A5F}a:hover{color:#E8665A}
+.hero{position:relative;height:100vh;min-height:560px;overflow:hidden;background:#76C0F0}
+.scroller{position:absolute;inset:0;overflow:hidden}
+.stage{position:absolute;left:50%;top:50%;width:max(100vw,calc(100vh * 2.357));aspect-ratio:3168/1344;transform:translate(-50%,-50%)}
+.cloud{position:absolute;left:0;pointer-events:none;animation:drift linear infinite;will-change:transform}
+@keyframes drift{from{transform:translateX(-30vw)}to{transform:translateX(110vw)}}
+.spot{position:absolute;transform:translate(-50%,-50%);border:0;padding:0;cursor:pointer;border-radius:50%;background:transparent;transition:background .2s ease}
+.spot:hover,.spot:focus-visible,.spot.on{background:radial-gradient(closest-side,rgba(255,255,255,.35),rgba(255,255,255,0))}
+.spot:focus-visible{outline:none}
+.tag{position:absolute;left:50%;top:4%;pointer-events:none;opacity:0;transform:translate(-50%,-30%) scale(.85);transition:opacity .2s ease,transform .2s ease;filter:drop-shadow(0 6px 10px rgba(30,58,95,.3))}
+.spot:hover .tag,.spot:focus-visible .tag,.spot.on .tag{opacity:1;transform:translate(-50%,-60%) scale(1)}
+@media (hover:none){.tag{opacity:1;transform:translate(-50%,-60%) scale(1)}}
+@media (prefers-reduced-motion:reduce){.cloud{animation:none}.tag,.spot{transition:none}}
+@media (max-aspect-ratio:1/1){.scroller{overflow-x:auto;overflow-y:hidden}.stage{position:relative;left:0;top:0;transform:none;height:100%;width:auto}}
+@media (max-width:900px){.hint{display:none !important}}
+@media (max-width:640px){.navlinks{display:none !important}.sheet{left:12px !important;right:12px !important;bottom:12px !important;max-width:none !important}}
+</style>
+</helmet>
+<div style="font-family: Nunito, system-ui, sans-serif; color: #1E3A5F">
+
+<section class="hero" aria-label="Island map">
+<div class="scroller">
+<div class="stage">
+<img src="./assets/cc8a579e96d6b3c9c2bc80477a40276d.webp" alt="Floating islands around a little town in a bright blue sky" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block">
+<sc-for list="{{pins}}" as="item" hint-placeholder-count="10">
+<button class="{{item.spotClass}}" onClick="{{item.pick}}" aria-label="Open {{item.name}}" style="left: {{item.left}}; top: {{item.top}}; width: {{item.hw}}; height: {{item.hh}}">
+<img class="tag" src="{{item.banner}}" alt="" style="width: {{item.tagW}}">
+</button>
+</sc-for>
+</div>
+</div>
+
+<img class="cloud" src="./assets/405e8e553e14e9057bbc1f68fc5842cf.webp" alt="" aria-hidden="true" style="top: 4%; width: clamp(160px, 18vw, 320px); opacity: .95; animation-duration: 95s; animation-delay: -20s">
+<img class="cloud" src="./assets/493ab37343043f7e326e1e85101f2734.webp" alt="" aria-hidden="true" style="top: 12%; width: clamp(90px, 9vw, 170px); opacity: .9; animation-duration: 70s; animation-delay: -45s">
+<img class="cloud" src="./assets/405e8e553e14e9057bbc1f68fc5842cf.webp" alt="" aria-hidden="true" style="top: 84%; width: clamp(200px, 24vw, 420px); opacity: .97; animation-duration: 120s; animation-delay: -70s">
+<img class="cloud" src="./assets/493ab37343043f7e326e1e85101f2734.webp" alt="" aria-hidden="true" style="top: 90%; width: clamp(110px, 12vw, 220px); opacity: .9; animation-duration: 85s; animation-delay: -10s">
+<img class="cloud" src="./assets/405e8e553e14e9057bbc1f68fc5842cf.webp" alt="" aria-hidden="true" style="top: 22%; width: clamp(120px, 12vw, 230px); opacity: .85; animation-duration: 140s; animation-delay: -100s">
+
+<header style="position: absolute; top: 0; left: 0; right: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 124px 16px max(3vw, 14px)">
+<div style="display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,.92); padding: 8px 16px 8px 10px; border-radius: 999px; box-shadow: 0 4px 14px rgba(30,58,95,.15)">
+<svg width="30" height="30" viewBox="0 0 34 34" aria-hidden="true"><ellipse cx="17" cy="20" rx="14" ry="8" fill="#8ED9A8"></ellipse><path d="M5 21c2 7 22 7 24 0" fill="#B07A4F"></path><circle cx="17" cy="13" r="6" fill="#FFD66B"></circle></svg>
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 18px; line-height: 1.1">Learning Adventure Island</div>
+</div>
+<nav style="display: flex; gap: 8px; align-items: center">
+<a class="navlinks" href="#islands" style="display: inline-block; padding: 11px 16px; border-radius: 999px; text-decoration: none; font-weight: 700; background: rgba(255,255,255,.92)">Islands</a>
+<a class="navlinks" href="#parents" style="display: inline-block; padding: 11px 16px; border-radius: 999px; text-decoration: none; font-weight: 700; background: rgba(255,255,255,.92)">For parents</a>
+<button onClick="{{toggleLang}}" aria-label="{{langAria}}" style="display: inline-flex; align-items: center; gap: 2px; padding: 4px; border-radius: 999px; border: 0; background: rgba(255,255,255,.92); cursor: pointer; font: inherit; font-weight: 800"><span style="padding: 7px 11px; border-radius: 999px; background: {{enBg}}; color: {{enInk}}">EN</span><span style="padding: 7px 11px; border-radius: 999px; background: {{ukBg}}; color: {{ukInk}}">УКР</span></button>
+<a href="GrownUps.dc.html" style="display: inline-flex; align-items: center; gap: 6px; padding: 11px 16px; border-radius: 999px; text-decoration: none; font-weight: 700; color: #8A5A00; background: rgba(255,255,255,.92)"><svg width="13" height="15" viewBox="0 0 16 18" aria-hidden="true"><rect x="1" y="8" width="14" height="10" rx="2.5" fill="#8A5A00"></rect><path d="M4 8V5.5a4 4 0 0 1 8 0V8" fill="none" stroke="#8A5A00" stroke-width="2.2"></path></svg>Grown-ups</a>
+<a href="Create.dc.html" style="display: inline-flex; align-items: center; gap: 6px; padding: 11px 18px; border-radius: 999px; text-decoration: none; font-weight: 700; background: #FFD66B; color: #5A4300; box-shadow: 0 4px 14px rgba(200,150,30,.3)"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5l1.9 4 4.4.5-3.3 3 .9 4.3L8 11.2l-3.9 2.1.9-4.3-3.3-3 4.4-.5z" fill="#5A4300"></path></svg>Create your hero</a>
+<a href="#waitlist" style="display: inline-block; padding: 11px 18px; border-radius: 999px; text-decoration: none; font-weight: 700; background: #FF8A7A; color: #FFFFFF; box-shadow: 0 4px 14px rgba(232,102,90,.35)">Join the waitlist</a>
+</nav>
+</header>
+
+<a href="Create.dc.html" aria-label="Create your hero" style="position: absolute; left: max(3vw, 14px); bottom: 22px; display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px 14px 16px; border-radius: 999px; background: #FFD66B; color: #5A4300; text-decoration: none; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 20px; box-shadow: 0 6px 0 #D9AE3C, 0 10px 24px rgba(30,58,95,.2)"><span style="width: 34px; height: 34px; border-radius: 50%; background: #FFFFFF; display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5l1.9 4 4.4.5-3.3 3 .9 4.3L8 11.2l-3.9 2.1.9-4.3-3.3-3 4.4-.5z" fill="#F2B632"></path></svg></span>Create your hero</a>
+<sc-if value="{{noSel}}" hint-placeholder-val="{{ true }}">
+<div class="hint" style="position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); background: rgba(255,255,255,.94); padding: 12px 20px; border-radius: 999px; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 18px; white-space: nowrap; box-shadow: 0 6px 18px rgba(30,58,95,.18)">Point at an island to see its name</div>
+</sc-if>
+
+<sc-if value="{{hasSel}}" hint-placeholder-val="{{ false }}">
+<div class="sheet" role="dialog" aria-label="{{sel.name}}" style="position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); width: min(720px, calc(100% - 24px)); background: #FFFFFF; border-radius: 24px; padding: 18px 20px; box-shadow: 0 14px 40px rgba(30,58,95,.28); display: flex; flex-wrap: wrap; gap: 18px; align-items: center">
+<img src="{{sel.banner}}" alt="" style="width: 170px; height: auto; flex: 0 0 auto">
+<div style="flex: 1 1 260px; min-width: 0">
+<div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 4px">
+<span style="font-weight: 700; color: #3D5A7A">{{sel.subject}}</span>
+<span style="padding: 3px 10px; border-radius: 999px; font-size: 13px; font-weight: 700; background: {{sel.badgeBg}}; color: {{sel.badgeInk}}">{{sel.status}}</span>
+</div>
+<p style="margin: 0 0 10px; font-size: 16px; line-height: 1.5">{{sel.blurb}}</p>
+<sc-if value="{{selHasGame}}" hint-placeholder-val="{{ false }}"><a href="{{selGameHref}}" style="display: inline-block; margin: 0 8px 10px 0; padding: 11px 18px; border-radius: 999px; background: #FFD66B; color: #5A4300; text-decoration: none; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 17px; box-shadow: 0 4px 0 #D9AE3C">{{selGameLabel}}</a></sc-if><sc-if value="{{selHasPage}}" hint-placeholder-val="{{ false }}"><a href="{{selPage}}" style="display: inline-block; margin: 0 0 10px; padding: 11px 18px; border-radius: 999px; background: #FF8A7A; color: #FFFFFF; text-decoration: none; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 17px; box-shadow: 0 4px 0 #D9675A">Visit {{sel.name}}</a></sc-if>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{sel.activities}}" as="act" hint-placeholder-count="3">
+<span style="padding: 6px 12px; border-radius: 999px; background: #F2F9FE; font-weight: 600; font-size: 14px">{{act}}</span>
+</sc-for>
+</div>
+</div>
+<button onClick="{{close}}" aria-label="Close" style="position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #EEF6FC; cursor: pointer; font-size: 20px; color: #1E3A5F">
+<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="#1E3A5F" stroke-width="2.2" stroke-linecap="round"></path></svg>
+</button>
+</div>
+</sc-if>
+</section>
+
+<section id="islands" style="padding: clamp(36px, 5vw, 64px) max(4vw, 16px); background: #EAF6FD">
+<div style="max-width: 1240px; margin: 0 auto">
+<h2 style="margin: 0 0 6px; font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(30px, 4vw, 44px); line-height: 1.05">Eleven little worlds, one big adventure</h2>
+<p style="margin: 0 0 22px; font-size: 17px; max-width: 640px; color: #3D5A7A">Each island is a place to walk around and play, full of games about big ideas.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px">
+<sc-for list="{{islands}}" as="item" hint-placeholder-count="11">
+<button onClick="{{item.pickTop}}" style="text-align: left; cursor: pointer; font: inherit; color: inherit; background: #FFFFFF; border: 2px solid {{item.cardBorder}}; border-radius: 20px; padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px">
+<img src="{{item.banner}}" alt="{{item.name}}" style="width: 100%; height: 110px; object-fit: contain">
+<span style="font-weight: 700; color: #3D5A7A; font-size: 15px">{{item.subject}}</span>
+<span style="font-size: 13px; color: #5A7593">{{item.mapNote}}</span>
+</button>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section id="parents" style="padding: clamp(36px, 5vw, 64px) max(4vw, 16px); background: #FFFFFF">
+<div style="max-width: 1240px; margin: 0 auto">
+<h2 style="margin: 0 0 18px; font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(30px, 4vw, 44px); line-height: 1.05">Made for curious kids, built for parents</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
+<div style="background: #FFF4D6; border-radius: 20px; padding: 22px"><div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 21px; margin-bottom: 6px">Big ideas, made small</div><div>Real science, history, music and language, translated into play for ages 4–8.</div></div>
+<div style="background: #E3F6EA; border-radius: 20px; padding: 22px"><div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 21px; margin-bottom: 6px">No ads, no tricks</div><div>No advertising and no endless loops. Every island has natural stopping points.</div></div>
+<div style="background: #FFE5E1; border-radius: 20px; padding: 22px"><div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 21px; margin-bottom: 6px">Their world, their way</div><div>Personalize characters, family, pets and languages so every adventure feels like theirs.</div></div>
+</div>
+</div>
+</section>
+
+<section id="waitlist" style="padding: clamp(40px, 6vw, 72px) max(4vw, 16px); background: #6EC1F2">
+<div style="max-width: 720px; margin: 0 auto; text-align: center; color: #0F2A47">
+<h2 style="margin: 0 0 8px; font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(30px, 4vw, 44px); line-height: 1.05">Be the first to visit</h2>
+<p style="margin: 0 0 18px; font-size: 17px">Join the parent waitlist for early access and new-island news.</p>
+<form onSubmit="{{join}}" style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center">
+<label for="wl-email" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Email address</label>
+<input id="wl-email" type="email" placeholder="you@example.com" style="flex: 1 1 260px; min-width: 0; max-width: 380px; padding: 14px 18px; border-radius: 999px; border: 0; font: inherit; font-size: 16px">
+<button type="submit" style="padding: 14px 24px; border-radius: 999px; border: 0; background: #FF8A7A; color: #FFFFFF; font-weight: 700; font-size: 16px; cursor: pointer">Join the waitlist</button>
+</form>
+<sc-if value="{{joined}}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: 12px; font-weight: 700">Draft only: the waitlist isn't connected yet, so nothing was saved.</div>
+</sc-if>
+</div>
+</section>
+
+<footer style="padding: 22px max(4vw, 16px); text-align: center; font-size: 14px; color: #1E3A5F; background: #5AB4EA">Draft concept · Learning Adventure Island · Big ideas for little minds</footer>
+<div style="position: fixed; right: 14px; top: 12px; width: 84px; height: 110px; z-index: 40; pointer-events: none"><dc-import name="PlaytimeSun"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2400}}'>
+class Component extends DCLogic {
+  /*LAI_I18N*/ L() { try { return window.localStorage.getItem('lai_lang') === 'uk' ? 'uk' : 'en'; } catch (e) { return 'en'; } }
+  VOUK() { return null; }
+  i18nInit() {
+    if (!this.i18nL) { this.i18nL = (e) => { if (!e || e.key === 'lai_lang') this.i18nApply(); }; try { window.addEventListener('storage', this.i18nL); } catch (e) {} }
+    if (this.L() === 'uk') this.i18nStart();
+  }
+  i18nApply() {
+    try { if (this.voStop) this.voStop(); } catch (e) {} this.voP = null;
+    if (this.L() === 'uk') this.i18nStart(); else this.i18nStop();
+    try { this.setState({}); } catch (e) { try { this.forceUpdate(); } catch (e2) {} }
+  }
+  i18nStart() {
+    if (this.i18nOn) return; this.i18nOn = true; this.i18nOrig = new Map();
+    try { document.documentElement.lang = 'uk'; if (!this.i18nSt) { const st = document.createElement('style'); st.textContent = '[style*="Fredoka"]{font-family:Fredoka,Nunito,system-ui,sans-serif!important}'; this.i18nSt = st; } document.head.appendChild(this.i18nSt); } catch (e) {}
+    const go = (D) => {
+      if (this.dead || !this.i18nOn) return; this.i18nD = D;
+      this.i18nWalk(document.body);
+      try { if (this.i18nMO) this.i18nMO.disconnect(); this.i18nMO = new MutationObserver((ms) => { if (!this.i18nOn) return; ms.forEach((m) => { if (m.type === 'characterData') this.i18nNode(m.target); else if (m.type === 'attributes') this.i18nAttr(m.target); else m.addedNodes.forEach((n) => this.i18nWalk(n)); }); }); this.i18nMO.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['aria-label', 'placeholder', 'alt', 'title', 'src'] }); } catch (e) {}
+    };
+    if (this.i18nD) { go(this.i18nD); return; }
+    fetch('./assets/546670153a06698ca37956119e5e25ad.json').then((r) => r.json()).then((D) => { D.rx = D.r.map((p) => [new RegExp(p[0]), p[1]]); go(D); }).catch(() => {});
+  }
+  i18nStop() {
+    if (!this.i18nOn) return; this.i18nOn = false;
+    try { if (this.i18nMO) this.i18nMO.disconnect(); } catch (e) {} this.i18nMO = null;
+    try { (this.i18nOrig || new Map()).forEach((v, n) => { try { if (n.nodeType === 3) { if (n.nodeValue === v.uk) n.nodeValue = v.en; } else Object.keys(v).forEach((a) => { if (n.getAttribute(a) === v[a].uk) n.setAttribute(a, v[a].en); }); } catch (e) {} }); } catch (e) {}
+    this.i18nOrig = new Map();
+    try { document.documentElement.lang = 'en'; if (this.i18nSt && this.i18nSt.parentNode) this.i18nSt.parentNode.removeChild(this.i18nSt); } catch (e) {}
+  }
+  i18nTx(s) {
+    const D = this.i18nD; if (!D || typeof s !== 'string') return null; const t = s.trim(); if (!t || !/[A-Za-z]/.test(t)) return null;
+    if (Object.prototype.hasOwnProperty.call(D.x, t)) return s.replace(t, D.x[t]);
+    for (const [re, tpl] of D.rx) { const m = t.match(re); if (m) { const out = tpl.replace(/\{(\d)\}/g, (_, i) => { const v = this.i18nTx(m[i] || ''); return v ? v.trim() : (m[i] || ''); }).replace(/\$(\d)/g, (_, i) => m[i] || ''); return s.replace(t, out); } }
+    let out = t, hit = false; for (const [en, uk] of D.f) { if (out.indexOf(en) >= 0) { out = out.split(en).join(uk); hit = true; } }
+    return hit ? s.replace(t, out) : null;
+  }
+  i18nNode(n) { if (!this.i18nOn || !n || n.nodeType !== 3) return; const p = n.parentNode; if (p && /^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)) return; const o = n.nodeValue; const v = this.i18nTx(o); if (v !== null && v !== o) { this.i18nOrig.set(n, { en: o, uk: v }); n.nodeValue = v; } }
+  i18nAttr(el) { if (!this.i18nOn || !el || el.nodeType !== 1) return; ['aria-label', 'placeholder', 'alt', 'title'].forEach((a) => { const o = el.getAttribute && el.getAttribute(a); if (o) { const v = this.i18nTx(o); if (v !== null && v !== o) { const r = this.i18nOrig.get(el) || {}; r[a] = { en: o, uk: v }; this.i18nOrig.set(el, r); el.setAttribute(a, v); } } }); if (el.nodeName === 'IMG' && this.i18nD && this.i18nD.img) { const o = el.getAttribute('src'); const m = o && o.match(/[0-9a-f]{32}/); if (m && this.i18nD.img[m[0]]) { const v = o.replace(m[0], this.i18nD.img[m[0]]); const r = this.i18nOrig.get(el) || {}; r.src = { en: o, uk: v }; this.i18nOrig.set(el, r); el.setAttribute('src', v); } } }
+  i18nWalk(root) {
+    if (!root) return; if (root.nodeType === 3) { this.i18nNode(root); return; } if (root.nodeType !== 1) return;
+    this.i18nAttr(root); const w = document.createTreeWalker(root, 5); let n = w.nextNode(); while (n) { if (n.nodeType === 3) this.i18nNode(n); else this.i18nAttr(n); n = w.nextNode(); }
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  /*LAI_LANGUI*/ langVals() {
+    const uk = this.L() === 'uk';
+    const setL = (l) => { try { window.localStorage.setItem('lai_lang', l); } catch (e) {} this.i18nApply(); };
+    return { langAria: uk ? 'Мова: українська. Натисни, щоб перейти на англійську' : 'Language: English. Tap for Ukrainian', toggleLang: () => setL(uk ? 'en' : 'uk'), setEn: () => setL('en'), setUk: () => setL('uk'),
+      enBg: uk ? 'transparent' : '#1E3A5F', enInk: uk ? '#1E3A5F' : '#FFFFFF', ukBg: uk ? '#1E3A5F' : 'transparent', ukInk: uk ? '#FFFFFF' : '#1E3A5F', enOn: uk ? 'false' : 'true', ukOn: uk ? 'true' : 'false' };
+  }
+  renderVals() { return Object.assign({}, this.renderVals0(), this.langVals()); }
+
+  constructor(props) { super(props); this.state = { picked: null, joined: false }; }
+  componentDidMount() { this.i18nInit();
+    try { const s = document.querySelector('.scroller'); if (s && s.scrollWidth > s.clientWidth) s.scrollLeft = (s.scrollWidth - s.clientWidth) / 2; } catch (e) {}
+  }
+  renderVals0() {
+    const B = (id) => 'assets/' + id;
+    const data = [
+      { id: 'town', name: 'Hometown', subject: 'Reading, languages and life skills', spot: [50, 58.1, 24.3, 45.5], tw: 12, banner: B('9f65f169a43dfabaf0ac86a3de02c436'), status: 'First to open',
+        blurb: 'The cozy town at the center of everything. Read at the library, chat with friends from around the world at the café, and cook, shop and help out at home.',
+        activities: ['Build sentences at the library', 'Say hello in new languages', 'Bake, shop and tidy up'] },
+      { id: 'body', name: 'Heartbeat', subject: 'The human body and immune system', spot: [27.1, 36.2, 12.9, 32], banner: B('7b2b71e1bf1b6734d764bfdf6011962b'), status: 'Coming soon',
+        blurb: 'Shrink down and tour the body: ride the bloodstream, follow your lunch through the tummy, see what bones and muscles do and meet the defender cells that fight germs.',
+        activities: ['Ride the bloodstream', 'Follow a sandwich', 'Germ defenders'] },
+      { id: 'brain', name: 'Brainworks', subject: 'The brain, feelings and habits', spot: [26.9, 64.3, 11.8, 27.8], banner: B('ed5a214341004ae03e0e393f11faf4e7'), status: 'Coming soon',
+        blurb: 'A friendly town inside your head. Find out how the brain learns and remembers, why we feel big feelings, why screens need breaks and how little habits grow into big ones.',
+        activities: ['Name that feeling', 'How memory works', 'Build a good habit'] },
+      { id: 'space', name: 'Stargazer', subject: 'Space and astronomy', spot: [40.1, 26.6, 10.4, 19.4], banner: B('783b6a505618def448ff473d7557b5ae'), status: 'Coming soon',
+        blurb: 'A little observatory among the planets. Line up the planets, watch the moon change shape and connect the stars.',
+        activities: ['Planets in order', 'Moon phase match', 'Connect the stars'] },
+      { id: 'geo', name: 'Compass', subject: 'Geography and world cultures', spot: [35.7, 77.8, 7.1, 22.7], banner: B('aea8bb1088de9c3effef8dd640d9bd62'), status: 'Coming soon',
+        blurb: 'Set sail from the lighthouse to visit countries, landmarks, foods, music and clothes from all over the world.',
+        activities: ['Sail to a new country', 'Flag memory match', 'Cook a faraway dish'] },
+      { id: 'lab', game: ['SinkFloat.dc.html', 'Sink or Float?', 'Тоне чи плаває?'], name: 'Fizzle', subject: 'Physics and chemistry', banner: B('233a1e168d93a0918dc9e7017ba94799'), status: 'Coming soon',
+        blurb: 'Bubbling jars and a round little lab. Mix, pour, push and roll to see what happens and why.',
+        activities: ['Mix new colors', 'Sink or float?', 'Ramps and rolling balls'] },
+      { id: 'music', name: 'Melody', subject: 'Music and instruments', spot: [58.7, 23.2, 10.4, 27.8], banner: B('b53c76aec32b048b5380a70b4f9ff89b'), status: 'Coming soon',
+        blurb: 'A stage built from instruments. Play piano, drums, violin and more while learning rhythm, notes and melody.',
+        activities: ['Piano notes', 'Drum the rhythm', 'Meet the orchestra'] },
+      { id: 'ancient', name: 'Long Ago', subject: 'Dinosaurs and ancient history', spot: [70, 29.5, 9.3, 21.9], banner: B('0ef0e44d6ee301b0de00624a9a7acfb8'), status: 'Coming soon',
+        blurb: 'Dig up dinosaur bones, then travel forward in time to pyramids and the people who built them.',
+        activities: ['Dig for fossils', 'Rebuild the skeleton', 'Build a pyramid'] },
+      { id: 'nature', name: 'Sprout', subject: 'Nature and ecosystems', spot: [71.4, 51.9, 10, 24.4], banner: B('5f74d164f89f34d1ebc1d9ebf88294d7'), status: 'Coming soon',
+        blurb: 'A greenhouse and a little pond. Grow plants, follow the food chain and meet the creatures that share a home.',
+        activities: ['Seed to flower', 'Who eats what?', 'Pond detective'] },
+      { id: 'build', game: ['GearUp.dc.html', 'Gear Up!', 'Крути шестірні!'], name: 'Gearworks', subject: 'Architecture and engineering', spot: [65.7, 72.4, 7.9, 23.6], banner: B('3e1a0ec96e7aaaea4fba05ce0320a1d2'), status: 'Coming soon',
+        blurb: 'Cranes, gears and bridges. Design, build and test towers and machines, then see if they stand up.',
+        activities: ['Build a bridge', 'Tallest tower', 'Gear puzzles'] },
+      { id: 'math', game: ['CountBot.dc.html', 'Count with Block Bot', 'Рахуймо з Кубоботом'], name: 'Numbers', subject: 'Mathematics', spot: [76.4, 70.7, 7.1, 26.9], banner: B('456750a3b3ba7310c637544d4b11e44e'), status: 'Coming soon',
+        blurb: 'A tower of toy blocks. Count, sort, measure and spot patterns everywhere you look.',
+        activities: ['Count and sort', 'Shapes and patterns', 'Measure and compare'] }
+    ];
+    const picked = this.state.picked;
+    const islands = data.map((d) => ({ ...d,
+      left: d.spot ? d.spot[0] + '%' : '', top: d.spot ? d.spot[1] + '%' : '',
+      hw: d.spot ? d.spot[2] + '%' : '', hh: d.spot ? d.spot[3] + '%' : '',
+      tagW: d.spot ? (100 * (d.tw || 9) / d.spot[2]).toFixed(1) + '%' : '',
+      spotClass: d.id === picked ? 'spot on' : 'spot',
+      cardBorder: d.id === picked ? '#FF8A7A' : '#DCEBF6',
+      mapNote: d.left ? 'On the map' : 'Not on the map yet',
+      pick: () => this.setState({ picked: d.id }),
+      pickTop: () => { this.setState({ picked: d.id }); try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {} } }));
+    const s = data.find((d) => d.id === picked);
+    const sel = s ? { ...s,
+      badgeBg: s.status === 'First to open' ? '#FFD66B' : '#E1EEF7',
+      badgeInk: s.status === 'First to open' ? '#5A4300' : '#1E3A5F' } : { name: '', subject: '', blurb: '', activities: [], banner: '', status: '' };
+    const ukL = this.L() === 'uk';
+    return { islands, pins: islands.filter((d) => d.left), sel, hasSel: !!s, noSel: !s, selHasGame: !!s && !!s.game, selGameHref: s && s.game ? s.game[0] : 'Main.dc.html', selGameLabel: s && s.game ? (ukL ? 'Грати: ' + s.game[2] : 'Play: ' + s.game[1]) : '', selHasPage: !!s && (s.id === 'geo' || s.id === 'brain' || s.id === 'body' || s.id === 'space' || s.id === 'music' || s.id === 'town' || s.id === 'ancient' || s.id === 'nature'), selPage: s && s.id === 'geo' ? 'CompassTown.dc.html' : s && s.id === 'nature' ? 'SproutTown.dc.html' : s && s.id === 'ancient' ? 'LongAgoTown.dc.html' : s && s.id === 'town' ? 'HometownTown.dc.html' : s && s.id === 'body' ? 'HeartbeatTown.dc.html' : s && s.id === 'space' ? 'StargazerCity.dc.html' : s && s.id === 'music' ? 'MelodyTown.dc.html' : 'BrainworksTown.dc.html', joined: this.state.joined,
+      close: () => this.setState({ picked: null }),
+      join: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ joined: true }); } };
+  }
+}
+</script>
+</body>
+</html>

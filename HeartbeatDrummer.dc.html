@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Heartbeat Drummer</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;family=Nunito:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#2A2550}
+a{color:#1E3A5F}
+.popin{animation:popin .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes popin{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+.bob{animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.breathe{animation:breathe 4s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+.tool{transition:transform .12s ease}.tool:hover{transform:translateY(-3px)}
+@media (prefers-reduced-motion:reduce){.popin,.bob,.breathe{animation:none}.tool{transition:none}}
+@media (max-width:760px){.hidesm{display:none !important}}
+</style>
+</helmet>
+<div style="position: fixed; inset: 0; overflow: hidden; font-family: Nunito, system-ui, sans-serif; color: #2A2F45; background: #2A2550">
+<img src="{{bg}}" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .6s">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: {{tint}}; pointer-events: none; transition: background .6s"></div>
+
+<sc-if value="{{isPlayish}}" hint-placeholder-val="{{ false }}">
+<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none">
+<path d="{{pathIn}}" fill="none" stroke="#B8323F" stroke-width="44" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity=".55"></path>
+<path d="{{pathIn}}" fill="none" stroke="#F27A86" stroke-width="30" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity=".75"></path>
+<path d="{{pathOut}}" fill="none" stroke="#B8323F" stroke-width="30" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity=".5"></path>
+<path d="{{pathOut}}" fill="none" stroke="#F59AA4" stroke-width="18" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity=".7"></path>
+</svg>
+</sc-if>
+
+<sc-if value="{{isPlay}}" hint-placeholder-val="{{ false }}">
+<sc-for list="{{cells}}" as="c" hint-placeholder-count="0">
+<img src="./assets/7c60ff73fe0220310da7b5302472a61a.png" alt="" aria-hidden="true" style="position: absolute; left: {{c.x}}; top: {{c.y}}; width: {{c.w}}; transform: translate(-50%, -50%) rotate({{c.rot}}); pointer-events: none; filter: {{c.f}}">
+</sc-for>
+<sc-for list="{{outs}}" as="o" hint-placeholder-count="0">
+<img src="./assets/7c60ff73fe0220310da7b5302472a61a.png" alt="" aria-hidden="true" style="position: absolute; left: {{o.x}}; top: {{o.y}}; width: 3.2vmin; transform: translate(-50%, -50%); pointer-events: none; opacity: .95">
+</sc-for>
+<div aria-hidden="true" style="position: absolute; left: 72%; top: 50%; width: 30vmin; height: 30vmin; transform: translate(-50%, -50%) scale({{ringScale}}); border-radius: 50%; border: 6px solid {{ringCol}}; opacity: {{ringOp}}; pointer-events: none; box-shadow: 0 0 18px {{ringCol}}"></div>
+<button onPointerDown="{{tapPip}}" aria-label="Pip the heart. Tap on the beat" style="position: absolute; left: 72%; top: 50%; width: 32vmin; height: 32vmin; transform: translate(-50%, -50%); border: 0; padding: 0; background: transparent; cursor: pointer; touch-action: manipulation; z-index: 3">
+<img src="./assets/ac807845096b48aa776ba70e76c5f321.png" alt="" style="width: 100%; height: auto; transform: scale({{pipScale}}, {{pipScaleY}}); transform-origin: 50% 70%; filter: drop-shadow(0 10px 16px rgba(120,20,40,.35)) {{pipGlow}}">
+</button>
+<sc-if value="{{hasJudge}}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="position: absolute; left: 72%; top: 24%; transform: translate(-50%, -50%) scale({{judgeScale}}); font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(28px, 4.5vmin, 46px); color: {{judgeCol}}; text-shadow: 0 3px 0 #FFFFFF, 0 0 12px #FFFFFF; pointer-events: none; z-index: 4">{{judgeTxt}}</div></sc-if>
+<sc-if value="{{hasCombo}}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="position: absolute; left: 72%; top: 77%; transform: translateX(-50%); padding: 6px 16px; border-radius: 999px; background: rgba(255,255,255,.9); font-family: Fredoka, sans-serif; font-weight: 600; font-size: 20px; color: #B8323F; z-index: 4">{{combo}} in a row!</div></sc-if>
+<img src="{{rioImg}}" alt="{{rioAlt}}" style="position: absolute; left: 22%; top: {{rioTop}}; width: {{rioW}}; transform: translate(-50%, -50%) translateY({{rioBob}}) rotate({{rioTilt}}); pointer-events: none; filter: drop-shadow(0 8px 10px rgba(0,0,0,.25)) {{rioFilter}}">
+<sc-if value="{{showZ}}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" class="bob" style="position: absolute; left: 30%; top: 46%; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 34px; color: #FFFFFF; text-shadow: 0 2px 6px rgba(0,0,0,.3)">z z z</div></sc-if>
+<sc-if value="{{showCount}}" hint-placeholder-val="{{ false }}"><div class="popin" aria-hidden="true" style="position: absolute; left: 50%; top: 40%; transform: translate(-50%, -50%); font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(60px, 12vmin, 130px); color: #FFFFFF; text-shadow: 0 6px 0 #B8323F; z-index: 6">{{countTxt}}</div></sc-if>
+<sc-if value="{{showStageCard}}" hint-placeholder-val="{{ false }}"><div class="popin" aria-hidden="true" style="position: absolute; left: 50%; top: 18%; transform: translateX(-50%); padding: 10px 26px; border-radius: 26px; background: rgba(255,255,255,.95); font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(24px, 4vmin, 38px); color: #B8323F; box-shadow: 0 10px 24px rgba(0,0,0,.2); z-index: 6">{{stageCard}}</div></sc-if>
+</sc-if>
+
+<sc-if value="{{isPlayish}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 0; right: 0; top: 0; display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding: 12px 124px 12px 14px; pointer-events: none; z-index: 5">
+<button onClick="{{toStart}}" style="pointer-events: auto; display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; border-radius: 999px; border: 0; background: rgba(255,255,255,.95); cursor: pointer; font: inherit; font-weight: 700; color: #1E3A5F; box-shadow: 0 4px 12px rgba(0,0,0,.18)"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="#1E3A5F" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>Stop</button>
+<div class="hidesm" style="display: flex; gap: 8px; align-items: center; padding: 8px 14px; border-radius: 999px; background: rgba(255,255,255,.92); box-shadow: 0 4px 12px rgba(0,0,0,.15)">
+<sc-for list="{{stageDots}}" as="sd" hint-placeholder-count="4"><span style="padding: 3px 10px; border-radius: 999px; font-weight: 700; font-size: 13px; background: {{sd.bg}}; color: {{sd.ink}}">{{sd.name}}</span></sc-for>
+</div>
+<div aria-label="{{energyAria}}" style="display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,.95); border-radius: 999px; padding: 7px 12px; box-shadow: 0 4px 12px rgba(0,0,0,.15)"><span style="font-weight: 700; font-size: 14px">Rio's energy</span><span style="width: clamp(100px, 14vw, 190px); height: 16px; border-radius: 8px; background: #F1E6EA; overflow: hidden; display: inline-block"><span style="display: block; height: 100%; width: {{energyW}}; background: {{energyCol}}; border-radius: 8px; transition: width .2s"></span></span></div>
+</div>
+<div role="status" aria-live="polite" style="position: absolute; left: 14px; bottom: 14px; max-width: min(420px, 60vw); display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,.94); border-radius: 20px; padding: 6px 8px 6px 6px; border: 3px solid #F59AA4; box-shadow: 0 6px 16px rgba(0,0,0,.2); z-index: 5">
+<img src="./assets/ac807845096b48aa776ba70e76c5f321.png" alt="Pip" style="width: 44px; height: 44px; object-fit: contain; flex: 0 0 auto">
+<span style="font-size: 14px; font-weight: 700; line-height: 1.3">{{bubble}}</span>
+<button onClick="{{sayAgain}}" aria-label="Hear it again" style="flex: 0 0 auto; width: 36px; height: 36px; border-radius: 50%; border: 0; background: #FDE3E6; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="#B8323F"></path></svg></button>
+</div>
+</sc-if>
+
+<sc-if value="{{isPulse}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 0; right: 0; top: 0; display: flex; justify-content: space-between; padding: 12px 124px 12px 14px; z-index: 5">
+<button onClick="{{toStart}}" style="display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; border-radius: 999px; border: 0; background: rgba(255,255,255,.95); cursor: pointer; font: inherit; font-weight: 700; color: #1E3A5F"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="#1E3A5F" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>Back</button>
+</div>
+<div class="popin" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(92vw, 760px); background: rgba(255,255,255,.95); border-radius: 32px; padding: 20px; box-shadow: 0 18px 40px rgba(0,0,0,.25); box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 18px; align-items: center; justify-content: center">
+<button onPointerDown="{{tapPulse}}" aria-label="Tap along with your own heartbeat" style="width: clamp(170px, 30vmin, 260px); height: clamp(170px, 30vmin, 260px); border: 0; padding: 0; background: transparent; cursor: pointer; touch-action: manipulation"><img src="./assets/ac807845096b48aa776ba70e76c5f321.png" alt="" style="width: 100%; height: auto; transform: scale({{pipScale}}, {{pipScaleY}}); transform-origin: 50% 70%"></button>
+<div style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(24px, 3vw, 32px)">Feel your own heartbeat</div>
+<div style="font-size: 16px; line-height: 1.45">Put two fingers gently on the side of your neck or on your wrist. Each time you feel a bump, tap Pip.</div>
+<div aria-live="polite" style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 26px; color: #B8323F">{{pulseTxt}}</div>
+<div style="font-size: 14px; line-height: 1.4; color: #4A5470">{{pulseHist}}</div>
+<div style="font-size: 13px; line-height: 1.4; color: #4A5470">Every heart has its own beat. Yours goes faster after you move and slower when you rest.</div>
+<button onClick="{{jump}}" style="align-self: flex-start; padding: 12px 20px; border-radius: 999px; border: 0; background: #FFD24A; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 18px; color: #5A4300; box-shadow: 0 5px 0 #D9AE3C">Jump 10 times, then try again</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isStart}}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; left: 14px; top: 12px; z-index: 5"><a href="HeartbeatTown.dc.html" style="display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 999px; background: rgba(255,255,255,.95); text-decoration: none; font-weight: 700; color: #1E3A5F"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="#1E3A5F" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>Heartbeat</a></div>
+<div class="popin" style="position: absolute; left: 50%; top: 52%; transform: translate(-50%, -50%); width: min(92vw, 780px); background: rgba(255,255,255,.95); border-radius: 34px; padding: 22px; box-shadow: 0 18px 40px rgba(0,0,0,.3); box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 18px; align-items: center; justify-content: center">
+<img class="breathe" src="./assets/ac807845096b48aa776ba70e76c5f321.png" alt="Pip the heart holding two drumsticks" style="width: clamp(150px, 24vmin, 230px); height: auto">
+<div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 10px">
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(28px, 3.6vw, 40px); color: #B8323F">Heartbeat Drummer</div>
+<div style="font-size: 17px; line-height: 1.45">Pip is your heart, and Pip keeps the beat for Rio all day long. When a red blood cell reaches Pip, <b>tap on the beat!</b> Sleep slow, walk faster, race fast, then cool down.</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<button class="tool" onClick="{{playLittle}}" style="padding: 14px 22px; border-radius: 999px; border: 0; background: #FFD24A; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 20px; color: #5A4300; box-shadow: 0 5px 0 #D9AE3C">Little drummer</button>
+<button class="tool" onClick="{{playBig}}" style="padding: 14px 22px; border-radius: 999px; border: 0; background: #F27A86; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 20px; color: #FFFFFF; box-shadow: 0 5px 0 #C9574A">Big drummer</button>
+<button class="tool" onClick="{{toPulse}}" style="padding: 14px 22px; border-radius: 999px; border: 0; background: #DCE6F7; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 18px; color: #2D4A8A; box-shadow: 0 5px 0 #B4C6E8">Feel your pulse</button>
+</div>
+<div style="font-weight: 700; color: #B8323F">{{bestTxt}}</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isEnd}}" hint-placeholder-val="{{ false }}">
+<div class="popin" style="position: absolute; left: 50%; top: 52%; transform: translate(-50%, -50%); width: min(92vw, 700px); background: rgba(255,255,255,.96); border-radius: 32px; padding: 20px 22px; box-shadow: 0 18px 40px rgba(0,0,0,.3); box-sizing: border-box; display: flex; flex-direction: column; gap: 12px; align-items: center; text-align: center; z-index: 7">
+<img class="bob" src="{{endImg}}" alt="" style="height: 110px; width: auto">
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(26px, 3.4vw, 36px)">{{endTitle}}</div>
+<sc-if value="{{won}}" hint-placeholder-val="{{ true }}"><div style="display: flex; gap: 6px" aria-label="{{starsAria}}"><sc-for list="{{starRow}}" as="st" hint-placeholder-count="3"><img src="./assets/01f05bb20c31d09b851ef4d472c8d335.webp" alt="" style="width: 50px; height: 50px; object-fit: contain; opacity: {{st.op}}; filter: {{st.f}}"></sc-for></div></sc-if>
+<div style="font-weight: 700; color: #4A5470">{{scoreTxt}}</div>
+<div style="align-self: stretch; text-align: left; background: #FDEEF0; border-radius: 22px; padding: 12px 16px">
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 18px; margin-bottom: 6px; color: #B8323F">What your heart does</div>
+<sc-for list="{{facts}}" as="f" hint-placeholder-count="4"><div style="display: flex; gap: 10px; align-items: flex-start; font-size: 16px; line-height: 1.4; margin: 4px 0"><span style="flex: 0 0 auto; width: 20px; height: 20px; border-radius: 50%; background: #F27A86; margin-top: 2px"></span><span>{{f.t}}</span></div></sc-for>
+</div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center">
+<button onClick="{{again}}" style="padding: 14px 24px; border-radius: 999px; border: 0; background: #FFD24A; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 19px; color: #5A4300; box-shadow: 0 5px 0 #D9AE3C">Play again</button>
+<button onClick="{{toPulse}}" style="padding: 14px 24px; border-radius: 999px; border: 0; background: #DCE6F7; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 19px; color: #2D4A8A; box-shadow: 0 5px 0 #B4C6E8">Feel your pulse</button>
+<a href="HeartbeatTown.dc.html" style="display: inline-flex; align-items: center; padding: 14px 24px; border-radius: 999px; background: #6EC1F2; color: #0F2A47; text-decoration: none; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 19px; box-shadow: 0 5px 0 #4E9FD0">Back to town</a>
+</div>
+</div>
+</sc-if>
+<div style="position: fixed; right: 14px; top: 12px; width: 84px; height: 110px; z-index: 40; pointer-events: none"><dc-import name="PlaytimeSun"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  /*LAI_I18N*/ L() { try { return window.localStorage.getItem('lai_lang') === 'uk' ? 'uk' : 'en'; } catch (e) { return 'en'; } }
+  VOUK() { return ["./assets/ba1410576177d6e70107ea4ffae3e5ba.mp4",{"h_intro":[0,12.099],"h_how":[12.399,5.769],"h_sleep":[18.468,8.125],"h_walk":[26.893,8.375],"h_run":[35.568,8.175],"h_cool":[44.043,7.981],"h_lubdub":[52.324,7.763],"h_tired":[60.387,4.173],"h_streak":[64.86,4.556],"h_win":[69.716,9.09],"h_lose":[79.106,6.299],"h_pulse":[85.705,10.168],"h_jump":[96.173,5.314]}]; }
+  i18nInit() {
+    if (!this.i18nL) { this.i18nL = (e) => { if (!e || e.key === 'lai_lang') this.i18nApply(); }; try { window.addEventListener('storage', this.i18nL); } catch (e) {} }
+    if (this.L() === 'uk') this.i18nStart();
+  }
+  i18nApply() {
+    try { if (this.voStop) this.voStop(); } catch (e) {} this.voP = null;
+    if (this.L() === 'uk') this.i18nStart(); else this.i18nStop();
+    try { this.setState({}); } catch (e) { try { this.forceUpdate(); } catch (e2) {} }
+  }
+  i18nStart() {
+    if (this.i18nOn) return; this.i18nOn = true; this.i18nOrig = new Map();
+    try { document.documentElement.lang = 'uk'; if (!this.i18nSt) { const st = document.createElement('style'); st.textContent = '[style*="Fredoka"]{font-family:Fredoka,Nunito,system-ui,sans-serif!important}'; this.i18nSt = st; } document.head.appendChild(this.i18nSt); } catch (e) {}
+    const go = (D) => {
+      if (this.dead || !this.i18nOn) return; this.i18nD = D;
+      this.i18nWalk(document.body);
+      try { if (this.i18nMO) this.i18nMO.disconnect(); this.i18nMO = new MutationObserver((ms) => { if (!this.i18nOn) return; ms.forEach((m) => { if (m.type === 'characterData') this.i18nNode(m.target); else if (m.type === 'attributes') this.i18nAttr(m.target); else m.addedNodes.forEach((n) => this.i18nWalk(n)); }); }); this.i18nMO.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['aria-label', 'placeholder', 'alt', 'title', 'src'] }); } catch (e) {}
+    };
+    if (this.i18nD) { go(this.i18nD); return; }
+    fetch('./assets/546670153a06698ca37956119e5e25ad.json').then((r) => r.json()).then((D) => { D.rx = D.r.map((p) => [new RegExp(p[0]), p[1]]); go(D); }).catch(() => {});
+  }
+  i18nStop() {
+    if (!this.i18nOn) return; this.i18nOn = false;
+    try { if (this.i18nMO) this.i18nMO.disconnect(); } catch (e) {} this.i18nMO = null;
+    try { (this.i18nOrig || new Map()).forEach((v, n) => { try { if (n.nodeType === 3) { if (n.nodeValue === v.uk) n.nodeValue = v.en; } else Object.keys(v).forEach((a) => { if (n.getAttribute(a) === v[a].uk) n.setAttribute(a, v[a].en); }); } catch (e) {} }); } catch (e) {}
+    this.i18nOrig = new Map();
+    try { document.documentElement.lang = 'en'; if (this.i18nSt && this.i18nSt.parentNode) this.i18nSt.parentNode.removeChild(this.i18nSt); } catch (e) {}
+  }
+  i18nTx(s) {
+    const D = this.i18nD; if (!D || typeof s !== 'string') return null; const t = s.trim(); if (!t || !/[A-Za-z]/.test(t)) return null;
+    if (Object.prototype.hasOwnProperty.call(D.x, t)) return s.replace(t, D.x[t]);
+    for (const [re, tpl] of D.rx) { const m = t.match(re); if (m) { const out = tpl.replace(/\{(\d)\}/g, (_, i) => { const v = this.i18nTx(m[i] || ''); return v ? v.trim() : (m[i] || ''); }).replace(/\$(\d)/g, (_, i) => m[i] || ''); return s.replace(t, out); } }
+    let out = t, hit = false; for (const [en, uk] of D.f) { if (out.indexOf(en) >= 0) { out = out.split(en).join(uk); hit = true; } }
+    return hit ? s.replace(t, out) : null;
+  }
+  i18nNode(n) { if (!this.i18nOn || !n || n.nodeType !== 3) return; const p = n.parentNode; if (p && /^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)) return; const o = n.nodeValue; const v = this.i18nTx(o); if (v !== null && v !== o) { this.i18nOrig.set(n, { en: o, uk: v }); n.nodeValue = v; } }
+  i18nAttr(el) { if (!this.i18nOn || !el || el.nodeType !== 1) return; ['aria-label', 'placeholder', 'alt', 'title'].forEach((a) => { const o = el.getAttribute && el.getAttribute(a); if (o) { const v = this.i18nTx(o); if (v !== null && v !== o) { const r = this.i18nOrig.get(el) || {}; r[a] = { en: o, uk: v }; this.i18nOrig.set(el, r); el.setAttribute(a, v); } } }); if (el.nodeName === 'IMG' && this.i18nD && this.i18nD.img) { const o = el.getAttribute('src'); const m = o && o.match(/[0-9a-f]{32}/); if (m && this.i18nD.img[m[0]]) { const v = o.replace(m[0], this.i18nD.img[m[0]]); const r = this.i18nOrig.get(el) || {}; r.src = { en: o, uk: v }; this.i18nOrig.set(el, r); el.setAttribute('src', v); } } }
+  i18nWalk(root) {
+    if (!root) return; if (root.nodeType === 3) { this.i18nNode(root); return; } if (root.nodeType !== 1) return;
+    this.i18nAttr(root); const w = document.createTreeWalker(root, 5); let n = w.nextNode(); while (n) { if (n.nodeType === 3) this.i18nNode(n); else this.i18nAttr(n); n = w.nextNode(); }
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  constructor(props) {
+    super(props);
+    let best = {};
+    try { best = JSON.parse(window.localStorage.getItem('lai_heart') || '{}') || {}; } catch (e) { best = {}; }
+    this.state = { screen: 'start', n: 0, best, bubble: "Hi! I'm Pip, your heart!", voKey: 'h_intro', count: 0, mode: 'little', res: null, pulse: [], pulseHist: [] };
+    this.g = null; this.timers = []; this.lastTap = -10;
+  }
+  componentDidMount() { this.i18nInit(); this.voIntro('h_intro', "Hi! I'm Pip, your heart! I'm a pump, about the size of your fist. Every beat pushes blood all around your body. Help me keep the beat for Rio today!"); this.iv = setInterval(() => { if (this.state.screen === 'pulse') this.setState({ n: this.state.n + 1 }); }, 50); }
+  componentWillUnmount() { this.dead = true; if (this.iv) clearInterval(this.iv); if (this.loop) clearInterval(this.loop); this.timers.forEach((t) => clearTimeout(t)); this.voStop(); try { this.ac && this.ac.close(); } catch (e) {} }
+  later(fn, ms) { const t = setTimeout(() => { if (!this.dead) fn(); }, ms); this.timers.push(t); return t; }
+  B(id) { return 'assets/' + id; }
+  voInit() {
+    try {
+      const A = window.AudioContext || window.webkitAudioContext; if (!A) return;
+      this.ac = this.ac || new A();
+      if (!this.voP) this.voP = fetch(this.L() === 'uk' && this.VOUK() ? this.VOUK()[0] : './assets/b0fa28b15407c8a1f430114b0320bc69.mp4').then((r) => r.arrayBuffer()).then((b) => new Promise((res, rej) => this.ac.decodeAudioData(b, res, rej))).catch(() => null);
+    } catch (e) { this.voP = null; }
+  }
+  vo(key, text, then) {
+    const M = (this.L() === 'uk' && this.VOUK()) ? this.VOUK()[1] : {"h_intro":[0,10.422],"h_how":[10.772,4.979],"h_sleep":[16.101,8.55],"h_walk":[25.001,7.735],"h_run":[33.086,7.204],"h_cool":[40.64,7.544],"h_lubdub":[48.534,6.808],"h_tired":[55.692,5.121],"h_streak":[61.163,5.498],"h_win":[67.011,8.456],"h_lose":[75.817,6.174],"h_pulse":[82.341,9.369],"h_jump":[92.06,5.378]}, m = M[key];
+    this.voStop();
+    const tok = this.voTok = (this.voTok || 0) + 1;
+    const fallback = () => { try { const s = window.speechSynthesis; if (s && text) { s.cancel(); const u = new SpeechSynthesisUtterance(text); u.rate = 0.95; u.pitch = 1.2; if (then) u.onend = () => { if (tok === this.voTok) then(); }; s.speak(u); } else if (then) then(); } catch (e) {} };
+    try {
+      this.voInit();
+      if (!this.ac || !this.voP || !m) { fallback(); return; }
+      if (this.ac.state === 'suspended') { try { this.ac.resume(); } catch (e) {} }
+      this.voP.then((buf) => {
+        if (tok !== this.voTok) return;
+        if (!buf) { fallback(); return; }
+        const s = this.ac.createBufferSource(); s.buffer = buf; s.connect(this.ac.destination);
+        s.onended = () => { if (tok === this.voTok && then) then(); };
+        s.start(0, m[0], m[1]); this.voSrc = s;
+      });
+    } catch (e) { fallback(); }
+  }
+  voStop() { try { if (this.voSrc) { this.voSrc.onended = null; this.voSrc.stop(); } } catch (e) {} this.voSrc = null; try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {} }
+  voIntro(key, text) {
+    this.voInit();
+    try { if (this.voP) this.voP.then((buf) => { if (buf && this.ac && this.ac.state === 'running' && !this.voTok) this.vo(key, text); }); } catch (e) {}
+  }
+
+  say(key, text, then) { this.voBusy = this.now() + 0.8 + text.split(' ').length * 0.36; this.setState({ bubble: text, voKey: key }); this.vo(key, text, then); }
+  quiet() { return !this.voBusy || this.now() > this.voBusy; }
+  once(k, key, text) { const g = this.g; if (!g || g.said[k] || !this.quiet()) return; g.said[k] = 1; this.say(key, text); }
+  now() { return (typeof performance !== 'undefined' ? performance.now() : Date.now()) / 1000; }
+  audio() { try { const A = window.AudioContext || window.webkitAudioContext; if (!A) return null; this.ac = this.ac || new A(); if (this.ac.state === 'suspended') this.ac.resume(); return this.ac; } catch (e) { return null; } }
+  lubdub(v) {
+    const ac = this.audio(); if (!ac) return; const t = ac.currentTime;
+    const thump = (s, f, vol) => { const o = ac.createOscillator(), gn = ac.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(f, t + s); o.frequency.exponentialRampToValueAtTime(f * 0.6, t + s + 0.12);
+      gn.gain.setValueAtTime(0.0001, t + s); gn.gain.exponentialRampToValueAtTime(vol, t + s + 0.012); gn.gain.exponentialRampToValueAtTime(0.0001, t + s + 0.16); o.connect(gn); gn.connect(ac.destination); o.start(t + s); o.stop(t + s + 0.2); };
+    thump(0, 78, 0.5 * (v || 1)); thump(0.15, 96, 0.32 * (v || 1));
+  }
+  blip(kind) {
+    const ac = this.audio(); if (!ac) return; const t = ac.currentTime;
+    const tone = (f, s, d, type, vol, f2) => { const o = ac.createOscillator(), gn = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f, t + s); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + s + d); gn.gain.setValueAtTime(0.0001, t + s); gn.gain.exponentialRampToValueAtTime(vol, t + s + 0.02); gn.gain.exponentialRampToValueAtTime(0.0001, t + s + d); o.connect(gn); gn.connect(ac.destination); o.start(t + s); o.stop(t + s + d + 0.02); };
+    if (kind === 'miss') tone(200, 0, 0.2, 'triangle', 0.05, 150);
+    if (kind === 'perfect') tone(1320, 0, 0.12, 'sine', 0.035);
+    if (kind === 'win') [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.1, 0.25, 'triangle', 0.08));
+    if (kind === 'lose') [392, 330, 262].forEach((f, i) => tone(f, i * 0.16, 0.3, 'triangle', 0.07));
+  }
+  STAGES(mode) { const L = mode === 'little';
+    return [
+      { key: 'sleep', name: 'Sleep', card: 'Shh... Rio is sleeping', bpm: L ? 54 : 62, dur: 18, bg: '6efe5a236efbe6771902debd745126e3', rio: 'sleep', vo: 'h_sleep', voT: 'Shh, Rio is sleeping. When you rest, your body needs less, so I beat slow and steady.', tint: 'rgba(30,20,80,.12)' },
+      { key: 'walk', name: 'Walk', card: 'Walk to the park', bpm: L ? 74 : 88, dur: 22, bg: '58bcb9577eeefd29b1d51375a2439d85', rio: 'walk', vo: 'h_walk', voT: 'Good morning! Time to walk to the park. Walking muscles need more oxygen, so I beat a little faster.', tint: 'rgba(0,0,0,0)' },
+      { key: 'race', name: 'Race!', card: 'Race time!', bpm: L ? 98 : 124, dur: 22, bg: 'a2e190b2418dd19a07169e3885621cc5', rio: 'run', vo: 'h_run', voT: 'Race time! Running muscles need lots of oxygen, so I pump super fast! Keep up!', tint: 'rgba(255,120,60,.06)' },
+      { key: 'cool', name: 'Rest', card: 'Cool down', bpm: L ? 66 : 76, dur: 16, bg: '58bcb9577eeefd29b1d51375a2439d85', rio: 'walk', vo: 'h_cool', voT: 'Phew! The race is over. When you rest, I slow down again. Nice and easy.', tint: 'rgba(255,170,120,.12)' } ]; }
+  build(mode) {
+    const S = this.STAGES(mode), beats = []; let t = 3.2; const starts = [];
+    S.forEach((st, si) => { starts.push(t); const iv = 60 / st.bpm; const n = Math.floor(st.dur / iv); for (let i = 0; i < n; i++) beats.push({ t: t + 1.6 + i * iv, si, j: '' }); t = t + 1.6 + n * iv + 1.2; });
+    return { beats, starts, end: t + 0.5 };
+  }
+  start(mode) {
+    if (this.loop) clearInterval(this.loop); this.voStop();
+    const b = this.build(mode), L = mode === 'little';
+    this.g = { mode, beats: b.beats, starts: b.starts, end: b.end, t0: 0, T: -3, si: -1, tired: 0, combo: 0, best: 0, perfect: 0, good: 0, miss: 0, said: {}, judge: null, outs: [], over: false,
+      win: L ? { p: 0.13, g: 0.27 } : { p: 0.085, g: 0.17 }, missPen: L ? 9 : 12, stray: L ? 3 : 4, strays: 0, travel: L ? 2.4 : 2.0 };
+    this.audio();
+    this.setState({ screen: 'play', mode, count: 3, res: null });
+    this.say('h_how', 'When a red blood cell reaches me, tap me! Lub dub!');
+    this.later(() => this.setState({ count: 2 }), 800); this.later(() => this.setState({ count: 1 }), 1600);
+    this.later(() => { this.setState({ count: 0 }); this.g.t0 = this.now(); this.loop = setInterval(() => this.tick(), 33); }, 2400);
+  }
+  tick() {
+    const g = this.g; if (!g || g.over || this.dead) return;
+    g.T = this.now() - g.t0; const S = this.STAGES(g.mode);
+    let si = 0; g.starts.forEach((s, i) => { if (g.T >= s - 0.3) si = i; });
+    if (si !== g.si) { g.si = si; g.stageT = g.T; this.say(S[si].vo, S[si].voT); }
+    g.beats.forEach((b) => { if (!b.j && g.T > b.t + g.win.g) { b.j = 'miss'; g.miss++; g.combo = 0; g.tired = Math.min(100, g.tired + g.missPen); g.judge = { txt: 'Missed!', col: '#7A8399', t: g.T }; this.blip('miss');
+      if (g.tired > 55) this.once('tired' + g.si, 'h_tired', "Uh oh, Rio's muscles are getting tired. Catch the beat!"); } });
+    g.outs = g.outs.filter((o) => g.T - o.t < 0.9);
+    if (g.tired >= 100) { this.finish(false); return; }
+    if (g.T > g.end) { this.finish(true); return; }
+    const hit = g.perfect + g.good;
+    if (hit >= 6) this.once('lub', 'h_lubdub', "Hear that lub dub? That's my little doors closing. They make sure blood only goes one way.");
+    this.setState({ n: this.state.n + 1 });
+  }
+  tap() {
+    const g = this.g; this.lastTap = this.now();
+    if (!g || g.over || this.state.count) { this.lubdub(0.5); return; }
+    const T = this.now() - g.t0; this.lubdub(g.si === 0 ? 0.6 : 1);
+    let best = null; for (const b of g.beats) { if (b.j) continue; const d = Math.abs(T - b.t); if (d <= g.win.g && (!best || d < Math.abs(T - best.t))) best = b; if (b.t > T + 1) break; }
+    if (!best) { g.strays++; g.tired = Math.min(100, g.tired + g.stray); if (!g.judge || T - g.judge.t > 0.6) g.judge = { txt: 'Wait for it...', col: '#7A8399', t: T }; return; }
+    const d = Math.abs(T - best.t);
+    if (d <= g.win.p) { best.j = 'perfect'; g.perfect++; g.tired = Math.max(0, g.tired - 5); g.judge = { txt: 'Perfect!', col: '#E2505C', t: T }; this.blip('perfect'); }
+    else { best.j = 'good'; g.good++; g.tired = Math.max(0, g.tired - 3); g.judge = { txt: 'Good!', col: '#F29A4E', t: T }; }
+    g.combo++; g.best = Math.max(g.best, g.combo); g.outs.push({ t: T });
+    if (g.combo === 14) this.once('streak', 'h_streak', "Wow, what a beat! Rio's muscles are full of oxygen!");
+  }
+  finish(won) {
+    const g = this.g; g.over = true; if (this.loop) clearInterval(this.loop);
+    const total = g.beats.length, hit = g.perfect + g.good, acc = (g.perfect + 0.8 * g.good - 0.25 * g.strays) / Math.max(1, total);
+    const stars = won ? (acc >= 0.85 ? 3 : acc >= 0.65 ? 2 : 1) : 0;
+    const best = Object.assign({}, this.state.best); if (won) best[g.mode] = Math.max(best[g.mode] || 0, stars);
+    try { window.localStorage.setItem('lai_heart', JSON.stringify(best)); } catch (e) {}
+    this.setState({ screen: 'end', best, res: { won, stars, hit, total, perfect: g.perfect, combo: g.best } });
+    if (won) { this.blip('win'); this.say('h_win', 'You kept the beat all day! Your heart beats about one hundred thousand times every single day, even when you sleep.'); }
+    else { this.blip('lose'); this.say('h_lose', "Rio needs a little rest. Hearts never give up, so let's try again!"); }
+  }
+  bez(p, u) { const [a, b, c, d] = p, m = 1 - u; return [m * m * m * a[0] + 3 * m * m * u * b[0] + 3 * m * u * u * c[0] + u * u * u * d[0], m * m * m * a[1] + 3 * m * m * u * b[1] + 3 * m * u * u * c[1] + u * u * u * d[1]]; }
+  renderVals() {
+    const S = this.state, g = this.g, set = (o) => this.setState(o), now = this.now();
+    const PIN = [[-6, 30], [20, 6], [40, 70], [64, 48]], POUT = [[72, 62], [64, 92], [36, 88], [24, 70]];
+    const pd = (P) => 'M' + P[0][0] + ' ' + P[0][1] + ' C' + P[1][0] + ' ' + P[1][1] + ', ' + P[2][0] + ' ' + P[2][1] + ', ' + P[3][0] + ' ' + P[3][1];
+    const play = S.screen === 'play' && g, ST = this.STAGES(S.mode), st = g && g.si >= 0 ? ST[g.si] : ST[0];
+    const since = now - this.lastTap, squeeze = since < 0.35 ? Math.exp(-since * 9) : 0;
+    let cells = [], ringScale = 1.6, ringOp = 0, ringCol = '#FFFFFF', judge = null;
+    if (play) {
+      const T = g.T, tr = g.travel;
+      g.beats.forEach((b) => { if (b.j === 'perfect' || b.j === 'good') return; const u = 1 - (b.t - T) / tr; if (u < 0 || u > 1.15) return; const [x, y] = this.bez(PIN, Math.min(1, u)); cells.push({ x: x.toFixed(2) + '%', y: y.toFixed(2) + '%', w: (3.2 + u * 2.6).toFixed(2) + 'vmin', rot: Math.round(u * 220) + 'deg', f: b.j === 'miss' ? 'grayscale(.8) opacity(.5)' : 'none' }); });
+      const nx = g.beats.find((b) => !b.j && b.t > T - g.win.g);
+      if (nx) { const dt = nx.t - T; if (dt < 1.4) { ringScale = Math.max(1, 1 + Math.max(0, dt) * 0.9); ringOp = Math.max(0.25, 1 - Math.max(0, dt) / 1.4); ringCol = Math.abs(dt) <= g.win.p ? '#FFD24A' : '#FFFFFF'; } }
+      if (g.judge && T - g.judge.t < 0.5) judge = g.judge;
+    }
+    const outs = play ? g.outs.map((o) => { const u = Math.min(1, (g.T - o.t) / 0.8); const [x, y] = this.bez(POUT, u); return { x: x.toFixed(2) + '%', y: y.toFixed(2) + '%' }; }) : [];
+    const bpm = play && g.si >= 0 ? st.bpm : 70, beatPhase = (now * bpm / 60) % 1;
+    const rioKind = play ? st.rio : 'sleep';
+    const res = S.res || { won: false, stars: 0, hit: 0, total: 0, perfect: 0, combo: 0 };
+    const pulseBpm = (() => { const P = S.pulse; if (P.length < 4) return 0; const iv = []; for (let i = P.length - 5 < 0 ? 1 : P.length - 5; i < P.length; i++) iv.push(P[i] - P[i - 1]); iv.sort((a, b) => a - b); const med = iv[Math.floor(iv.length / 2)]; return med > 0.25 && med < 2.5 ? Math.round(60 / med) : 0; })();
+    const tired = play ? g.tired : 0, energy = 100 - tired;
+    return {
+      bg: this.B(S.screen === 'play' || S.screen === 'end' ? st.bg : S.screen === 'pulse' ? '58bcb9577eeefd29b1d51375a2439d85' : '6efe5a236efbe6771902debd745126e3'),
+      tint: play ? st.tint : 'rgba(0,0,0,0)',
+      isPlay: !!play, isPlayish: !!play, isStart: S.screen === 'start', isEnd: S.screen === 'end', isPulse: S.screen === 'pulse',
+      pathIn: pd(PIN), pathOut: pd(POUT), cells, outs,
+      ringScale: ringScale.toFixed(3), ringOp: ringOp.toFixed(2), ringCol,
+      pipScale: (1 + squeeze * 0.06).toFixed(3), pipScaleY: (1 - squeeze * 0.12).toFixed(3), pipGlow: squeeze > 0.3 ? 'drop-shadow(0 0 18px rgba(255,90,110,.8))' : '',
+      tapPip: (ev) => { try { ev.preventDefault(); } catch (e) {} this.tap(); },
+      hasJudge: !!judge, judgeTxt: judge ? judge.txt : '', judgeCol: judge ? judge.col : '#000', judgeScale: judge ? (1.25 - Math.min(0.25, (g.T - judge.t))).toFixed(2) : '1',
+      hasCombo: !!(play && g.combo >= 4), combo: play ? g.combo : 0,
+      rioImg: this.B(rioKind === 'sleep' ? '987725836f8e342cd818ea90ac657324' : '030304b9893a2d399b1370ef56e6d8b9'), rioAlt: rioKind === 'sleep' ? 'Rio sleeping' : 'Rio on the move',
+      rioTop: rioKind === 'sleep' ? '72%' : '70%', rioW: rioKind === 'sleep' ? '30vmin' : '24vmin',
+      rioBob: rioKind === 'sleep' ? (Math.sin(now * 1.4) * 3).toFixed(1) + 'px' : (-Math.abs(Math.sin(beatPhase * Math.PI)) * (rioKind === 'run' ? 26 : 12)).toFixed(1) + 'px',
+      rioTilt: rioKind === 'run' ? '6deg' : '0deg', rioFilter: energy < 35 ? 'saturate(.6)' : '', showZ: !!(play && rioKind === 'sleep'),
+      showCount: S.count > 0, countTxt: String(S.count),
+      showStageCard: !!(play && g.stageT !== undefined && g.T - g.stageT < 2.2), stageCard: st.card,
+      stageDots: ST.map((x, i) => ({ name: x.name, bg: play && i === g.si ? '#F27A86' : play && i < g.si ? '#FDE3E6' : '#F3F1F6', ink: play && i === g.si ? '#FFFFFF' : '#4A5470' })),
+      energyW: Math.round(energy) + '%', energyCol: energy > 60 ? '#7CCB8E' : energy > 30 ? '#F5B451' : '#E8606C', energyAria: "Rio's energy " + Math.round(energy) + ' out of 100',
+      bubble: S.bubble, sayAgain: () => { if (S.voKey) this.vo(S.voKey, S.bubble); },
+      toStart: () => { if (this.loop) clearInterval(this.loop); if (this.g) this.g.over = true; this.voStop(); set({ screen: 'start' }); },
+      playLittle: () => this.start('little'), playBig: () => this.start('big'),
+      bestTxt: 'Best: Little drummer ' + (S.best.little || 0) + '/3 stars · Big drummer ' + (S.best.big || 0) + '/3 stars',
+      toPulse: () => { if (this.loop) clearInterval(this.loop); if (this.g) this.g.over = true; set({ screen: 'pulse', pulse: [] }); this.say('h_pulse', 'Bonus! Put two fingers gently on the side of your neck, or on your wrist. Can you feel me? Tap along with your very own heartbeat!'); },
+      tapPulse: (ev) => { try { ev.preventDefault(); } catch (e) {} this.lastTap = this.now(); this.lubdub(0.7); const P = S.pulse.concat([this.now()]).slice(-12); set({ pulse: P }); },
+      pulseTxt: pulseBpm ? 'About ' + pulseBpm + ' beats a minute' : (S.pulse.length ? 'Keep tapping...' : 'Tap Pip with each bump'),
+      pulseHist: S.pulseHist.length ? 'Your readings: ' + S.pulseHist.join(', ') : '',
+      jump: () => { const h = pulseBpm ? S.pulseHist.concat([pulseBpm + (S.pulseHist.length ? ' (after jumping)' : ' (resting)')]).slice(-3) : S.pulseHist; set({ pulse: [], pulseHist: h }); this.say('h_jump', 'Now jump up and down ten times, and feel your pulse again. Am I beating faster?'); },
+      won: res.won, endTitle: res.won ? 'You kept the beat!' : 'Rio needs a rest!', endImg: this.B(res.won ? 'ac807845096b48aa776ba70e76c5f321' : '987725836f8e342cd818ea90ac657324'),
+      starRow: [0, 1, 2].map((i) => ({ op: i < res.stars ? 1 : 0.35, f: i < res.stars ? 'none' : 'grayscale(1)' })), starsAria: res.stars + ' of 3 stars',
+      scoreTxt: res.won ? 'You caught ' + res.hit + ' of ' + res.total + ' beats · ' + res.perfect + ' perfect · best streak ' + res.combo : 'Too many missed beats made Rio tired. Watch the ring shrink, then tap!',
+      facts: [{ t: 'Your heart is a pump, about the size of your fist.' }, { t: 'It beats faster when you move, because your muscles need more oxygen, and slower when you rest.' }, { t: 'Lub-dub is the sound of little doors (valves) closing, so blood only goes one way.' }, { t: 'It beats about 100,000 times a day, even while you sleep.' }],
+      again: () => this.start(S.mode)
+    };
+  }
+}
+</script>
+</body>
+</html>

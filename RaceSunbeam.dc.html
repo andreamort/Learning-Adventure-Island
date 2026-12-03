@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Race the Sunbeam</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;family=Nunito:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0B1131}
+a{color:#1E3A5F}a:hover{color:#E8665A}
+.rs-btn:focus-visible{outline:3px solid #FFC94A;outline-offset:3px}
+@keyframes rspulse{50%{transform:scale(1.06)}}
+.rs-pulse{animation:rspulse 1.6s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.rs-pulse{animation:none}}
+</style>
+</helmet>
+<div style="font-family: Nunito, system-ui, sans-serif; color: #1E3A5F">
+<section aria-label="{{t.title}}" style="position: relative; height: 100vh; min-height: 560px; overflow: hidden; background: #0B1131">
+<canvas ref="{{canvasRef}}" aria-label="{{t.canvas}}" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none"></canvas>
+
+<div style="position: absolute; top: 0; left: 0; right: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 124px 14px max(2vw, 12px); pointer-events: none">
+<a href="StargazerCity.dc.html" style="pointer-events: auto; display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 999px; background: rgba(255,255,255,.95); text-decoration: none; font-weight: 700; box-shadow: 0 4px 12px rgba(0,0,0,.25)">
+<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="#1E3A5F" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>{{t.back}}</a>
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(24px, 3vw, 40px); color: #FFFFFF; text-shadow: 0 3px 0 #E0A21C, 0 8px 18px rgba(0,0,0,.4)">{{t.title}}</div>
+<div style="width: 10px"></div>
+</div>
+
+<div style="position: absolute; left: max(2vw, 12px); bottom: 18px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; max-width: calc(100% - 24px)">
+<button class="rs-btn" onClick="{{showMe}}" aria-label="{{t.showMe}}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 56px; padding: 8px 18px 8px 10px; border-radius: 999px; border: 0; background: #FFF6E8; cursor: pointer; font: inherit; font-weight: 800; color: #1E3A5F; box-shadow: 0 4px 14px rgba(0,0,0,.3)">
+<svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 6c-7 0-13 7-13 15 0 4 2 8 5 10h16c3-2 5-6 5-10 0-8-6-15-13-15z" fill="#FFB6A3"></path><path d="M20 8v22M13 12l4 18M27 12l-4 18M9 19l7 11M31 19l-7 11" stroke="#E8665A" stroke-width="1.6" fill="none" stroke-linecap="round"></path><rect x="12" y="30" width="16" height="4" rx="2" fill="#E8665A"></rect></svg>{{t.showMe}}</button>
+<button class="rs-btn" onClick="{{sayIt}}" aria-label="{{t.sayIt}}" style="display: inline-flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 50%; border: 0; background: #FFF6E8; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.3)">
+<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#1E3A5F"></path><path d="M16 8.5a4.5 4.5 0 010 7M18.5 6a8 8 0 010 12" stroke="#1E3A5F" stroke-width="2" fill="none" stroke-linecap="round"></path></svg></button>
+<div style="padding: 10px 16px; border-radius: 18px; background: rgba(255,255,255,.94); font-weight: 800; font-size: 17px; max-width: min(520px, 70vw); box-shadow: 0 4px 14px rgba(0,0,0,.3)">{{instruction}}</div>
+</div>
+
+<sc-if value="{{isStart}}" hint-placeholder-val="{{ true }}">
+<div role="dialog" aria-label="{{t.who}}" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(560px, calc(100% - 28px)); background: #FFFFFF; border-radius: 30px; padding: 26px 24px; box-shadow: 0 20px 50px rgba(0,0,0,.45); text-align: center; box-sizing: border-box">
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 30px; line-height: 1.1; margin-bottom: 6px">{{t.title}}</div>
+<div style="font-size: 17px; margin-bottom: 18px; color: #3D5A7A">{{t.intro}}</div>
+<div style="font-weight: 800; margin-bottom: 10px">{{t.who}}</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+<button class="rs-btn" onClick="{{pickLittle}}" style="min-height: 84px; border: 0; border-radius: 20px; background: #FFE9B8; cursor: pointer; font: inherit; font-weight: 800; font-size: 17px; color: #5A4300">🧒<br>{{t.little}}</button>
+<button class="rs-btn" onClick="{{pickBig}}" style="min-height: 84px; border: 0; border-radius: 20px; background: #DDEFFB; cursor: pointer; font: inherit; font-weight: 800; font-size: 17px; color: #1E3A5F">👦<br>{{t.big}}</button>
+<button class="rs-btn" onClick="{{pickBoth}}" style="min-height: 84px; border: 0; border-radius: 20px; background: #DDF7EA; cursor: pointer; font: inherit; font-weight: 800; font-size: 17px; color: #14532D">🧒👦<br>{{t.both}}</button>
+</div>
+<sc-if value="{{hasProgress}}" hint-placeholder-val="{{ false }}"><button class="rs-btn" onClick="{{reset}}" style="margin-top: 14px; min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: #EEF2F6; cursor: pointer; font: inherit; font-weight: 700; color: #1E3A5F">{{t.restart}}</button></sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{isPredict}}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-label="{{predictQ}}" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(600px, calc(100% - 28px)); background: #FFFFFF; border-radius: 30px; padding: 24px; box-shadow: 0 20px 50px rgba(0,0,0,.45); text-align: center; box-sizing: border-box">
+<div style="font-size: 13px; font-weight: 800; color: #6A7FA0; margin-bottom: 4px">👦 {{t.bigTurn}}</div>
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 25px; line-height: 1.15; margin-bottom: 14px">{{predictQ}}</div>
+<div style="position: relative; height: 46px; margin: 0 6px 16px; border-radius: 999px; background: {{barBg}}; box-shadow: {{barGlow}}">
+<div style="position: absolute; left: 8px; top: 50%; transform: translateY(-50%); width: 28px; height: 28px; border-radius: 50%; background: #FFC23D"></div>
+<sc-for list="{{barDots}}" as="d" hint-placeholder-count="5">
+<div style="position: absolute; left: {{d.left}}; top: 50%; transform: translate(-50%, -50%); width: {{d.size}}; height: {{d.size}}; border-radius: 50%; background: {{d.color}}; outline: {{d.ring}}"></div>
+</sc-for>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{choices}}" as="c" hint-placeholder-count="3">
+<button class="rs-btn" onClick="{{c.pick}}" style="min-height: 64px; border: 3px solid {{c.ring}}; border-radius: 18px; background: {{c.bg}}; cursor: pointer; font: inherit; font-weight: 800; font-size: 18px; color: #1E3A5F">{{c.label}}</button>
+</sc-for>
+</div>
+<sc-if value="{{revealed}}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: 14px; font-size: 17px; font-weight: 700">{{revealText}}</div>
+<button class="rs-btn rs-pulse" onClick="{{fly}}" style="margin-top: 14px; min-height: 56px; padding: 0 34px; border: 0; border-radius: 999px; background: #FF8A7A; color: #FFFFFF; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 22px; box-shadow: 0 5px 0 #D9675A">{{t.fly}}</button>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{isArrive}}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-label="{{arriveTitle}}" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(520px, calc(100% - 28px)); background: #FFFFFF; border-radius: 30px; padding: 24px; box-shadow: 0 20px 50px rgba(0,0,0,.45); text-align: center; box-sizing: border-box; border-top: 10px solid {{arriveColor}}">
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 30px; line-height: 1.1; margin-bottom: 8px">{{arriveTitle}}</div>
+<div style="display: inline-block; padding: 8px 16px; border-radius: 999px; background: #FFF1C9; font-weight: 800; font-size: 18px; margin-bottom: 12px">⏱ {{arriveTime}}</div>
+<div style="font-size: 17px; margin-bottom: 16px">{{arriveFact}}</div>
+<div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap">
+<sc-if value="{{hasNext}}" hint-placeholder-val="{{ true }}"><button class="rs-btn rs-pulse" onClick="{{next}}" style="min-height: 56px; padding: 0 26px; border: 0; border-radius: 999px; background: #FF8A7A; color: #FFFFFF; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 20px; box-shadow: 0 5px 0 #D9675A">{{nextLabel}}</button></sc-if>
+<button class="rs-btn" onClick="{{finish}}" style="min-height: 56px; padding: 0 22px; border: 0; border-radius: 999px; background: #EEF6FC; cursor: pointer; font: inherit; font-weight: 800; font-size: 17px; color: #1E3A5F">{{t.finish}}</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isRecap}}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-label="{{t.grownups}}" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(540px, calc(100% - 28px)); background: #FFFFFF; border-radius: 30px; padding: 24px; box-shadow: 0 20px 50px rgba(0,0,0,.45); box-sizing: border-box">
+<div style="font-size: 13px; font-weight: 800; color: #6A7FA0; margin-bottom: 4px">{{t.grownups}}</div>
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 24px; line-height: 1.15; margin-bottom: 12px">{{recapSeen}}</div>
+<div style="padding: 14px 16px; border-radius: 18px; background: #FFF1C9; font-size: 17px; margin-bottom: 16px"><span style="font-weight: 800">{{t.ask}} </span>{{t.question}}</div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap">
+<button class="rs-btn" onClick="{{again}}" style="min-height: 52px; padding: 0 22px; border: 0; border-radius: 999px; background: #FF8A7A; color: #FFFFFF; cursor: pointer; font: inherit; font-weight: 800; font-size: 17px">{{t.again}}</button>
+<a href="StargazerCity.dc.html" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 22px; border-radius: 999px; background: #EEF6FC; text-decoration: none; font-weight: 800; font-size: 17px">{{t.back}}</a>
+</div>
+</div>
+</sc-if>
+</section>
+<div style="position: fixed; right: 14px; top: 12px; width: 84px; height: 110px; z-index: 40; pointer-events: none"><dc-import name="PlaytimeSun"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  /*LAI_I18N*/ L() { try { return window.localStorage.getItem('lai_lang') === 'uk' ? 'uk' : 'en'; } catch (e) { return 'en'; } }
+  VOUK() { return null; }
+  i18nInit() {
+    if (!this.i18nL) { this.i18nL = (e) => { if (!e || e.key === 'lai_lang') this.i18nApply(); }; try { window.addEventListener('storage', this.i18nL); } catch (e) {} }
+    if (this.L() === 'uk') this.i18nStart();
+  }
+  i18nApply() {
+    try { if (this.voStop) this.voStop(); } catch (e) {} this.voP = null;
+    if (this.L() === 'uk') this.i18nStart(); else this.i18nStop();
+    try { this.setState({}); } catch (e) { try { this.forceUpdate(); } catch (e2) {} }
+  }
+  i18nStart() {
+    if (this.i18nOn) return; this.i18nOn = true; this.i18nOrig = new Map();
+    try { document.documentElement.lang = 'uk'; if (!this.i18nSt) { const st = document.createElement('style'); st.textContent = '[style*="Fredoka"]{font-family:Fredoka,Nunito,system-ui,sans-serif!important}'; this.i18nSt = st; } document.head.appendChild(this.i18nSt); } catch (e) {}
+    const go = (D) => {
+      if (this.dead || !this.i18nOn) return; this.i18nD = D;
+      this.i18nWalk(document.body);
+      try { if (this.i18nMO) this.i18nMO.disconnect(); this.i18nMO = new MutationObserver((ms) => { if (!this.i18nOn) return; ms.forEach((m) => { if (m.type === 'characterData') this.i18nNode(m.target); else if (m.type === 'attributes') this.i18nAttr(m.target); else m.addedNodes.forEach((n) => this.i18nWalk(n)); }); }); this.i18nMO.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['aria-label', 'placeholder', 'alt', 'title', 'src'] }); } catch (e) {}
+    };
+    if (this.i18nD) { go(this.i18nD); return; }
+    fetch('./assets/546670153a06698ca37956119e5e25ad.json').then((r) => r.json()).then((D) => { D.rx = D.r.map((p) => [new RegExp(p[0]), p[1]]); go(D); }).catch(() => {});
+  }
+  i18nStop() {
+    if (!this.i18nOn) return; this.i18nOn = false;
+    try { if (this.i18nMO) this.i18nMO.disconnect(); } catch (e) {} this.i18nMO = null;
+    try { (this.i18nOrig || new Map()).forEach((v, n) => { try { if (n.nodeType === 3) { if (n.nodeValue === v.uk) n.nodeValue = v.en; } else Object.keys(v).forEach((a) => { if (n.getAttribute(a) === v[a].uk) n.setAttribute(a, v[a].en); }); } catch (e) {} }); } catch (e) {}
+    this.i18nOrig = new Map();
+    try { document.documentElement.lang = 'en'; if (this.i18nSt && this.i18nSt.parentNode) this.i18nSt.parentNode.removeChild(this.i18nSt); } catch (e) {}
+  }
+  i18nTx(s) {
+    const D = this.i18nD; if (!D || typeof s !== 'string') return null; const t = s.trim(); if (!t || !/[A-Za-z]/.test(t)) return null;
+    if (Object.prototype.hasOwnProperty.call(D.x, t)) return s.replace(t, D.x[t]);
+    for (const [re, tpl] of D.rx) { const m = t.match(re); if (m) { const out = tpl.replace(/\{(\d)\}/g, (_, i) => { const v = this.i18nTx(m[i] || ''); return v ? v.trim() : (m[i] || ''); }).replace(/\$(\d)/g, (_, i) => m[i] || ''); return s.replace(t, out); } }
+    let out = t, hit = false; for (const [en, uk] of D.f) { if (out.indexOf(en) >= 0) { out = out.split(en).join(uk); hit = true; } }
+    return hit ? s.replace(t, out) : null;
+  }
+  i18nNode(n) { if (!this.i18nOn || !n || n.nodeType !== 3) return; const p = n.parentNode; if (p && /^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)) return; const o = n.nodeValue; const v = this.i18nTx(o); if (v !== null && v !== o) { this.i18nOrig.set(n, { en: o, uk: v }); n.nodeValue = v; } }
+  i18nAttr(el) { if (!this.i18nOn || !el || el.nodeType !== 1) return; ['aria-label', 'placeholder', 'alt', 'title'].forEach((a) => { const o = el.getAttribute && el.getAttribute(a); if (o) { const v = this.i18nTx(o); if (v !== null && v !== o) { const r = this.i18nOrig.get(el) || {}; r[a] = { en: o, uk: v }; this.i18nOrig.set(el, r); el.setAttribute(a, v); } } }); if (el.nodeName === 'IMG' && this.i18nD && this.i18nD.img) { const o = el.getAttribute('src'); const m = o && o.match(/[0-9a-f]{32}/); if (m && this.i18nD.img[m[0]]) { const v = o.replace(m[0], this.i18nD.img[m[0]]); const r = this.i18nOrig.get(el) || {}; r.src = { en: o, uk: v }; this.i18nOrig.set(el, r); el.setAttribute('src', v); } } }
+  i18nWalk(root) {
+    if (!root) return; if (root.nodeType === 3) { this.i18nNode(root); return; } if (root.nodeType !== 1) return;
+    this.i18nAttr(root); const w = document.createTreeWalker(root, 5); let n = w.nextNode(); while (n) { if (n.nodeType === 3) this.i18nNode(n); else this.i18nAttr(n); n = w.nextNode(); }
+  }
+  constructor(props) {
+    super(props);
+    let reached = 0; try { reached = Math.max(0, Math.min(5, parseInt(window.localStorage.getItem('lai_sunbeam_reached') || '0', 10) || 0)); } catch (e) {}
+    this.state = { screen: 'start', mode: 'little', leg: 0, pick: -1, reached, bumps: 0, last: -1 };
+    this.canvasRef = (el) => { this.canvas = el; };
+  }
+  STOPS() { return [
+    { en: 'Mercury', uk: 'Меркурій', to_en: 'Mercury', to_uk: 'Меркурія', au: 0.39, sec: 193, r: 13, c1: '#D6D1CA', c2: '#8B8681', choices: [1, 3, 10], dur: 13,
+      fact_en: 'Mercury is so close to the Sun that sunlight gets there in just over 3 minutes.', fact_uk: 'Меркурій так близько до Сонця, що світло долітає туди трохи більше ніж за 3 хвилини.' },
+    { en: 'Venus', uk: 'Венера', to_en: 'Venus', to_uk: 'Венери', au: 0.72, sec: 361, r: 20, c1: '#FFE9C2', c2: '#E5A85E', choices: [2, 6, 20], dur: 13,
+      fact_en: 'Venus is the brightest planet in our night sky because its clouds bounce back lots of sunlight.', fact_uk: 'Венера — найяскравіша планета на нашому нічному небі, бо її хмари відбивають багато сонячного світла.' },
+    { en: 'Earth', uk: 'Земля', to_en: 'Earth', to_uk: 'Землі', au: 1.0, sec: 499, r: 22, c1: '#8FD6FF', c2: '#2F7FE0', land: '#5CC96B', choices: [1, 8, 30], dur: 14,
+      fact_en: 'We always see the Sun as it was about 8 minutes ago, because that is how long its light takes to reach us!', fact_uk: 'Ми завжди бачимо Сонце таким, яким воно було приблизно 8 хвилин тому, бо стільки летить до нас його світло!' },
+    { en: 'Mars', uk: 'Марс', to_en: 'Mars', to_uk: 'Марса', au: 1.52, sec: 760, r: 16, c1: '#F4A577', c2: '#B8462A', choices: [5, 13, 60], dur: 15,
+      fact_en: 'On Mars, sunsets look blue instead of orange!', fact_uk: 'На Марсі заходи сонця не помаранчеві, а блакитні!' },
+    { en: 'Jupiter', uk: 'Юпітер', to_en: 'Jupiter', to_uk: 'Юпітера', au: 5.2, sec: 2596, r: 44, c1: '#FFF0D8', c2: '#C68A5C', band: '#D9A877', choices: [8, 43, 120], dur: 20,
+      fact_en: 'Out at Jupiter the Sun looks much smaller and dimmer, so it is very, very cold.', fact_uk: 'Біля Юпітера Сонце здається набагато меншим і тьмянішим, тому там дуже-дуже холодно.' }
+  ]; }
+  TXT(uk) { return uk ? {
+    title: 'Перегони сонячного променя', back: 'До Зорегляду', showMe: 'Покажи', sayIt: 'Скажи ще раз',
+    intro: 'Стань променем світла й мчи від Сонця до планет!', who: 'Хто грає?', little: 'Малюк', big: 'Старший', both: 'Граємо разом', restart: 'Почати спочатку',
+    bigTurn: 'Хід старшого', fly: 'Лети!', finish: 'Завершити', grownups: 'Для дорослих', ask: 'Спитайте вдома:', again: 'Грати знову',
+    question: 'Якби Сонце раптом згасло, через скільки ми б це помітили? (Приблизно через 8 хвилин!)',
+    hold: 'Тримай палець, щоб злетіти вгору. Відпусти, щоб пливти вниз.', holdDemo: 'Дивись: тримаю — промінь летить угору, відпускаю — пливе вниз.',
+    pickTime: 'Обери, скільки летітиме світло.', farther: 'Що далі планета, то довше летить світло. Подивись, де вона на смужці!',
+    chooseWho: 'Обери, хто грає: малюк, старший чи разом.', min: 'хв', s: 'с', about: 'приблизно',
+    canvas: 'Сонячний промінь летить від Сонця до планет. Тримай, щоб злетіти, відпусти, щоб опуститися.'
+  } : {
+    title: 'Race the Sunbeam', back: 'Back to Stargazer', showMe: 'Show me', sayIt: 'Say it again',
+    intro: 'Be a beam of light and race from the Sun to the planets!', who: "Who's playing?", little: 'Little player', big: 'Big player', both: 'Play together', restart: 'Start from the Sun again',
+    bigTurn: "Big player's turn", fly: 'Fly!', finish: 'Finish', grownups: 'For grown-ups', ask: 'Ask at home:', again: 'Play again',
+    question: 'If the Sun suddenly went dark, how long until we would notice? (About 8 minutes!)',
+    hold: 'Hold your finger down to fly up. Let go to float down.', holdDemo: 'Watch: I hold, the beam flies up. I let go, it floats down.',
+    pickTime: 'Pick how long the light will take.', farther: 'The farther the planet, the longer light takes. Look where it is on the bar!',
+    chooseWho: 'Choose who is playing: little, big or together.', min: 'min', s: 's', about: 'about',
+    canvas: 'A sunbeam races from the Sun to the planets. Hold to fly up, let go to float down.'
+  }; }
+  fmt(sec) { const t = this.TXT(this.L() === 'uk'), m = Math.floor(sec / 60), s = Math.round(sec % 60); return m + ' ' + t.min + ' ' + (s < 10 ? '0' : '') + s + ' ' + t.s; }
+  speak(text) {
+    try { const ss = window.speechSynthesis; if (!ss || !text) return; ss.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = this.L() === 'uk' ? 'uk-UA' : 'en-US'; u.rate = 0.92; u.pitch = 1.05; ss.speak(u); } catch (e) {}
+  }
+  componentDidMount() {
+    this.i18nInit();
+    this.reduce = false; try { this.reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    const R = (a, b) => a + Math.random() * (b - a);
+    this.stars = Array.from({ length: 140 }, () => ({ x: Math.random(), y: Math.random(), r: R(0.6, 1.8), sp: R(0.03, 0.12), ph: R(0, 6.3), gold: Math.random() < 0.4 }));
+    this.beam = { y: 0.5, vy: 0 }; this.trail = []; this.rocks = []; this.dust = []; this.hold = false; this.prog = 0; this.wob = 0; this.blinkAt = 2;
+    this.fit = () => { const c = this.canvas; if (!c) return; this.dpr = Math.min(window.devicePixelRatio || 1, 2); this.W = c.clientWidth; this.H = c.clientHeight; c.width = Math.max(1, this.W * this.dpr); c.height = Math.max(1, this.H * this.dpr); };
+    try { this.ro = new ResizeObserver(this.fit); if (this.canvas) this.ro.observe(this.canvas); } catch (e) {}
+    this.fit();
+    const c = this.canvas;
+    if (c) {
+      this.onDown = (e) => { if (this.state.screen === 'fly') { this.hold = true; this.demo = 0; } };
+      this.onUp = () => { this.hold = false; };
+      c.addEventListener('pointerdown', this.onDown); window.addEventListener('pointerup', this.onUp); c.addEventListener('pointerleave', this.onUp);
+    }
+    this.last = performance.now();
+    const loop = (now) => { if (this.dead) return; const dt = Math.min(0.05, (now - this.last) / 1000); this.last = now; try { this.frame(dt, now / 1000); } catch (e) {} this.raf = requestAnimationFrame(loop); };
+    this.raf = requestAnimationFrame(loop);
+    setTimeout(() => this.speak(this.instruction()), 600);
+  }
+  componentWillUnmount() {
+    this.dead = true; if (this.raf) cancelAnimationFrame(this.raf);
+    try { this.ro && this.ro.disconnect(); } catch (e) {}
+    try { window.removeEventListener('pointerup', this.onUp); } catch (e) {}
+    try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {}
+    try { if (this.i18nL) window.removeEventListener('storage', this.i18nL); } catch (e) {}
+  }
+  instruction() {
+    const uk = this.L() === 'uk', t = this.TXT(uk), S = this.state, st = this.STOPS()[S.leg];
+    if (S.screen === 'start') return t.chooseWho;
+    if (S.screen === 'predict') return t.pickTime;
+    if (S.screen === 'fly') return t.hold;
+    if (S.screen === 'arrive') return (uk ? st.uk : st.en) + '! ' + (uk ? st.fact_uk : st.fact_en);
+    return t.question;
+  }
+  startLeg(leg) {
+    this.beam = { y: 0.5, vy: 0 }; this.trail = []; this.rocks = []; this.dust = []; this.prog = 0; this.hold = false; this.wob = 0; this.spawnT = 0.8; this.legT = 0;
+    this.setState({ screen: 'fly', leg, bumps: 0 }, () => this.speak(this.instruction()));
+  }
+  frame(dt, now) {
+    const c = this.canvas; if (!c) return; if (c.clientWidth !== this.W || c.clientHeight !== this.H) this.fit();
+    const x = c.getContext('2d'), W = this.W, H = this.H, S = this.state, ST = this.STOPS(), st = ST[S.leg], mode = S.mode;
+    x.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+    const bg = x.createLinearGradient(0, 0, W, H); bg.addColorStop(0, '#0B1131'); bg.addColorStop(0.6, '#171C4E'); bg.addColorStop(1, '#2A1E5C'); x.fillStyle = bg; x.fillRect(0, 0, W, H);
+    const flying = S.screen === 'fly', speed = mode === 'little' ? 0.75 : 1;
+    for (const s of this.stars) { if (flying && !this.reduce) { s.x -= s.sp * dt * speed * 1.6; if (s.x < 0) s.x += 1; }
+      x.globalAlpha = 0.35 + 0.65 * Math.pow(0.5 + 0.5 * Math.sin(now * 1.6 + s.ph), 2); x.fillStyle = s.gold ? '#FFE3A0' : '#FFFFFF'; x.beginPath(); x.arc(s.x * W, s.y * H, s.r, 0, 6.283); x.fill(); }
+    x.globalAlpha = 1;
+    // the curious Sun at the left edge, eyes on the beam
+    const sunR = Math.min(H * 0.3, W * 0.2), sx = -sunR * 0.2, sy = H * 0.5, bx = W * 0.24, by = this.beam.y * H;
+    const sg = x.createRadialGradient(sx, sy, sunR * 0.2, sx, sy, sunR * 1.5); sg.addColorStop(0, 'rgba(255,214,90,0.9)'); sg.addColorStop(0.6, 'rgba(255,140,40,0.35)'); sg.addColorStop(1, 'rgba(255,90,30,0)');
+    x.fillStyle = sg; x.beginPath(); x.arc(sx, sy, sunR * 1.5, 0, 6.283); x.fill();
+    const sb = x.createRadialGradient(sx + sunR * 0.2, sy - sunR * 0.25, sunR * 0.1, sx, sy, sunR); sb.addColorStop(0, '#FFE78A'); sb.addColorStop(0.6, '#FFB12E'); sb.addColorStop(1, '#FF7A1A');
+    x.fillStyle = sb; x.beginPath(); x.arc(sx, sy, sunR, 0, 6.283); x.fill();
+    this.blinkAt -= dt; let bl = 1; if (this.blinkAt < 0) { const k = -this.blinkAt / 0.18; bl = k < 1 ? Math.max(0.1, Math.abs(1 - 2 * k)) : 1; if (k >= 1) this.blinkAt = 2.5 + Math.random() * 3; }
+    const fcx = sx + sunR * 0.5, fcy = sy - sunR * 0.06, lx = bx - fcx, ly = by - fcy, ll = Math.hypot(lx, ly) || 1;
+    [-1, 1].forEach((sd) => { const ex = fcx + sd * sunR * 0.17, ey = fcy - sunR * 0.06;
+      x.fillStyle = '#FFF6E0'; x.beginPath(); x.ellipse(ex, ey, sunR * 0.085, sunR * 0.1 * bl, 0, 0, 6.283); x.fill();
+      x.fillStyle = '#5A2A08'; x.beginPath(); x.ellipse(ex + lx / ll * sunR * 0.035, ey + ly / ll * sunR * 0.04, sunR * 0.045, sunR * 0.052 * bl, 0, 0, 6.283); x.fill(); });
+    x.strokeStyle = '#8A3A0C'; x.lineWidth = Math.max(2, sunR * 0.028); x.lineCap = 'round'; x.beginPath(); x.arc(fcx, fcy + sunR * 0.02, sunR * 0.2, 0.55, Math.PI - 0.55); x.stroke();
+    // destination planet slides in near the end of the leg
+    const pr = Math.min(H, W) * (st.r / 200), px = W + pr * 1.3 - Math.max(0, (this.prog - 0.7) / 0.3) * (W * 0.28 + pr * 1.3), py = H * 0.5;
+    if (S.screen === 'fly' || S.screen === 'arrive') {
+      const pg = x.createRadialGradient(px - pr * 0.35, py - pr * 0.35, pr * 0.1, px, py, pr); pg.addColorStop(0, st.c1); pg.addColorStop(1, st.c2);
+      x.fillStyle = pg; x.beginPath(); x.arc(px, py, pr, 0, 6.283); x.fill();
+      if (st.land) { x.save(); x.beginPath(); x.arc(px, py, pr, 0, 6.283); x.clip(); x.fillStyle = st.land; x.beginPath(); x.ellipse(px - pr * 0.3, py - pr * 0.2, pr * 0.4, pr * 0.28, 0.4, 0, 6.283); x.fill(); x.beginPath(); x.ellipse(px + pr * 0.35, py + pr * 0.35, pr * 0.3, pr * 0.22, -0.3, 0, 6.283); x.fill(); x.restore(); }
+      if (st.band) { x.save(); x.beginPath(); x.arc(px, py, pr, 0, 6.283); x.clip(); x.fillStyle = st.band; [-0.45, -0.1, 0.3].forEach((k) => x.fillRect(px - pr, py + k * pr, pr * 2, pr * 0.16)); x.fillStyle = '#D9573A'; x.beginPath(); x.ellipse(px + pr * 0.25, py + pr * 0.42, pr * 0.2, pr * 0.11, 0, 0, 6.283); x.fill(); x.restore(); }
+    }
+    // gameplay
+    if (flying) {
+      this.legT += dt; const dur = st.dur * (mode === 'little' ? 1.15 : 1);
+      if (this.demo > 0) { this.demo -= dt; this.hold = (this.demo % 1.4) > 0.7; if (this.demo <= 0) this.hold = false; }
+      const b = this.beam, g = mode === 'little' ? 0.55 : 0.75, lift = mode === 'little' ? 1.3 : 1.7;
+      b.vy += (this.hold ? -lift : g) * dt; b.vy *= Math.pow(0.35, dt); b.y += b.vy * dt;
+      if (mode === 'little') b.vy += (0.5 - b.y) * 0.25 * dt;
+      if (b.y < 0.1) { b.y = 0.1; b.vy = Math.max(0, b.vy); } if (b.y > 0.9) { b.y = 0.9; b.vy = Math.min(0, b.vy); }
+      this.prog = Math.min(1, this.legT / dur);
+      this.spawnT -= dt;
+      if (this.spawnT <= 0 && this.prog < 0.8) {
+        const rockRate = mode === 'little' ? 1.9 : 1.2;
+        if (Math.random() < 0.6) this.rocks.push({ x: 1.08, y: 0.15 + Math.random() * 0.7, r: 0.035 + Math.random() * 0.03, vy: (Math.random() - 0.5) * 0.08, rot: Math.random() * 6, hit: false });
+        else this.dust.push({ x: 1.05, y: 0.15 + Math.random() * 0.7, got: false });
+        this.spawnT = rockRate * (0.7 + Math.random() * 0.6);
+      }
+      const vx = 0.22 * speed;
+      this.rocks.forEach((r) => { r.x -= vx * dt; r.y += r.vy * dt; r.rot += dt;
+        const dx = (r.x * W - bx), dy = (r.y * H - by); if (!r.hit && Math.hypot(dx, dy) < r.r * Math.min(W, H) + 12) { r.hit = true; this.wob = 0.6; b.vy += (dy > 0 ? -0.35 : 0.35); this.bumps = (this.bumps || 0) + 1; } });
+      this.dust.forEach((d) => { d.x -= vx * dt; if (!d.got && Math.hypot(d.x * W - bx, d.y * H - by) < 26) { d.got = true; } });
+      this.rocks = this.rocks.filter((r) => r.x > -0.1); this.dust = this.dust.filter((d) => d.x > -0.1 && !d.got);
+      this.trail.push({ x: bx, y: by }); if (this.trail.length > 28) this.trail.shift(); this.trail.forEach((p) => { p.x -= vx * dt * W * 1.4; });
+      if (this.prog >= 1) {
+        const reached = Math.max(this.state.reached, S.leg + 1);
+        try { window.localStorage.setItem('lai_sunbeam_reached', String(reached)); } catch (e) {}
+        this.setState({ screen: 'arrive', reached, last: S.leg, bumps: this.bumps || 0 }, () => this.speak(this.instruction()));
+      }
+    }
+    // rocks & dust
+    this.rocks.forEach((r) => { const rr = r.r * Math.min(W, H); x.save(); x.translate(r.x * W, r.y * H); x.rotate(r.rot); x.fillStyle = r.hit ? '#9C8F84' : '#7E7469';
+      x.beginPath(); for (let i = 0; i < 8; i++) { const a = i / 8 * 6.283, k = rr * (0.8 + 0.25 * Math.sin(i * 2.3 + r.r * 50)); i ? x.lineTo(Math.cos(a) * k, Math.sin(a) * k) : x.moveTo(Math.cos(a) * k, Math.sin(a) * k); } x.closePath(); x.fill();
+      x.fillStyle = '#6A6158'; x.beginPath(); x.arc(rr * 0.2, -rr * 0.15, rr * 0.22, 0, 6.283); x.fill(); x.restore(); });
+    this.dust.forEach((d) => { const dx = d.x * W, dy = d.y * H, k = 7 + 2 * Math.sin(now * 5 + d.y * 20); x.fillStyle = '#FFE38A'; x.beginPath(); x.moveTo(dx, dy - k); x.lineTo(dx + k * 0.3, dy - k * 0.3); x.lineTo(dx + k, dy); x.lineTo(dx + k * 0.3, dy + k * 0.3); x.lineTo(dx, dy + k); x.lineTo(dx - k * 0.3, dy + k * 0.3); x.lineTo(dx - k, dy); x.lineTo(dx - k * 0.3, dy - k * 0.3); x.closePath(); x.fill(); });
+    // the sunbeam
+    if (flying || S.screen === 'arrive') {
+      this.trail.forEach((p, i) => { const a = i / this.trail.length; x.globalAlpha = a * 0.6; x.fillStyle = '#FFD86B'; x.beginPath(); x.arc(p.x, p.y, 4 + a * 10, 0, 6.283); x.fill(); });
+      x.globalAlpha = 1; this.wob = Math.max(0, this.wob - dt); const wy = this.wob > 0 ? Math.sin(now * 40) * 6 * this.wob : 0;
+      const hb = x.createRadialGradient(bx, by + wy, 2, bx, by + wy, 34); hb.addColorStop(0, 'rgba(255,255,240,1)'); hb.addColorStop(0.35, 'rgba(255,224,120,0.9)'); hb.addColorStop(1, 'rgba(255,170,40,0)');
+      x.fillStyle = hb; x.beginPath(); x.arc(bx, by + wy, 34, 0, 6.283); x.fill();
+    }
+    // light clock + progress (drawn, so it can tick every frame)
+    if (flying) {
+      const prevSec = S.leg > 0 ? ST[S.leg - 1].sec : 0, sec = prevSec + (st.sec - prevSec) * this.prog;
+      const label = this.fmt(sec), bw = Math.min(420, W * 0.5), bx0 = W / 2 - bw / 2, by0 = 86;
+      x.fillStyle = 'rgba(255,255,255,0.94)'; this.rr(x, bx0, by0, bw, 58, 29); x.fill();
+      x.fillStyle = '#1E3A5F'; x.font = '600 24px Fredoka, Nunito, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('\u23F1 ' + label, W / 2, by0 + 21);
+      x.fillStyle = '#E6EEF7'; this.rr(x, bx0 + 20, by0 + 40, bw - 40, 8, 4); x.fill(); x.fillStyle = '#FFC23D'; this.rr(x, bx0 + 20, by0 + 40, (bw - 40) * this.prog, 8, 4); x.fill();
+      if (this.demo > 0) { const fx = bx + 70, fy = by + (this.hold ? 20 : 34); x.globalAlpha = 0.95; x.fillStyle = '#FFF6E8'; x.beginPath(); x.arc(fx, fy, this.hold ? 18 : 22, 0, 6.283); x.fill(); x.fillStyle = '#E8665A'; x.beginPath(); x.arc(fx, fy, 7, 0, 6.283); x.fill(); x.globalAlpha = 1; }
+    }
+  }
+  rr(x, X, Y, W, H, R) { x.beginPath(); x.moveTo(X + R, Y); x.arcTo(X + W, Y, X + W, Y + H, R); x.arcTo(X + W, Y + H, X, Y + H, R); x.arcTo(X, Y + H, X, Y, R); x.arcTo(X, Y, X + W, Y, R); x.closePath(); }
+  begin(mode) {
+    const leg = Math.min(this.state.reached, 4);
+    this.setState({ mode, leg, pick: -1 }, () => { if (mode === 'little') this.startLeg(leg); else this.setState({ screen: 'predict' }, () => this.speak(this.predictQ())); });
+  }
+  predictQ() { const uk = this.L() === 'uk', st = this.STOPS()[this.state.leg]; return uk ? 'Скільки часу сонячне світло летить до ' + st.to_uk + '?' : 'How long does sunlight take to reach ' + st.to_en + '?'; }
+  renderVals() {
+    const S = this.state, uk = this.L() === 'uk', t = this.TXT(uk), ST = this.STOPS(), st = ST[S.leg];
+    const maxAU = 5.2, posOf = (au) => 6 + 88 * Math.sqrt(au / maxAU);
+    const barDots = ST.map((p, i) => ({ left: posOf(p.au) + '%', size: Math.round(10 + p.r * 0.35) + 'px', color: p.c2, ring: i === S.leg ? '3px solid #FF8A7A' : 'none' }));
+    const correct = st.choices[1];
+    const choices = st.choices.map((m) => { const picked = S.pick === m, show = S.pick >= 0;
+      return { label: t.about + ' ' + m + ' ' + t.min, pick: () => { if (S.pick < 0) { this.setState({ pick: m }); const msg = (m === correct ? (uk ? 'Так! ' : 'Yes! ') : '') + (uk ? 'Світло летить до ' + st.to_uk + ' ' : 'Light takes ') + this.fmt(st.sec) + (uk ? '.' : ' to reach ' + st.to_en + '.'); this.speak(msg); } },
+        bg: show && m === correct ? '#DDF7EA' : picked ? '#FFE3DD' : '#F4F7FB', ring: show && m === correct ? '#2F9E5B' : picked ? '#E8665A' : '#DCE6F0' }; });
+    const revealText = S.pick < 0 ? '' : (S.pick === correct ? (uk ? 'Так! ' : 'Yes! ') : '') + (uk ? 'Світло летить до ' + st.to_uk + ' ' + this.fmt(st.sec) + '.' : 'Light takes ' + this.fmt(st.sec) + ' to reach ' + st.to_en + '.');
+    const reachedStop = ST[Math.max(0, (S.last >= 0 ? S.last : S.reached - 1))];
+    const hasNext = S.leg < ST.length - 1;
+    const nst = hasNext ? ST[S.leg + 1] : null;
+    return {
+      t, canvasRef: this.canvasRef, instruction: this.instruction(),
+      isStart: S.screen === 'start', isPredict: S.screen === 'predict', isArrive: S.screen === 'arrive', isRecap: S.screen === 'recap',
+      hasProgress: S.reached > 0,
+      pickLittle: () => this.begin('little'), pickBig: () => this.begin('big'), pickBoth: () => this.begin('both'),
+      reset: () => { try { window.localStorage.setItem('lai_sunbeam_reached', '0'); } catch (e) {} this.setState({ reached: 0 }); },
+      predictQ: this.predictQ(), barDots, barBg: this.state.hint ? '#FFF1C9' : '#EEF3FA', barGlow: this.state.hint ? '0 0 0 4px #FFC94A' : 'none',
+      choices, revealed: S.pick >= 0, revealText, fly: () => this.startLeg(S.leg),
+      arriveTitle: (uk ? st.uk : st.en) + '!', arriveColor: st.c2, arriveTime: this.fmt(st.sec), arriveFact: uk ? st.fact_uk : st.fact_en,
+      hasNext, nextLabel: nst ? (uk ? 'Далі: ' + nst.uk : 'Next stop: ' + nst.en) : '',
+      next: () => { const l = S.leg + 1; if (S.mode === 'little') this.startLeg(l); else this.setState({ leg: l, pick: -1, screen: 'predict' }, () => this.speak(this.predictQ())); },
+      finish: () => this.setState({ screen: 'recap' }, () => this.speak(this.TXT(this.L() === 'uk').question)),
+      recapSeen: uk ? 'Ваша дитина домчала сонячний промінь до ' + reachedStop.to_uk + ' і побачила, що світло летить туди ' + this.fmt(reachedStop.sec) + '.' : 'Your child raced a sunbeam all the way to ' + reachedStop.en + ' and saw that light takes ' + this.fmt(reachedStop.sec) + ' to get there.',
+      again: () => this.setState({ screen: 'start', pick: -1 }),
+      showMe: () => {
+        if (S.screen === 'fly') { this.demo = 2.8; this.speak(t.holdDemo); }
+        else if (S.screen === 'predict') { this.setState({ hint: true }); this.speak(t.farther); setTimeout(() => { if (!this.dead) this.setState({ hint: false }); }, 2600); }
+        else this.speak(this.instruction());
+      },
+      sayIt: () => this.speak(S.screen === 'predict' ? this.predictQ() : this.instruction())
+    };
+  }
+}
+</script>
+</body>
+</html>

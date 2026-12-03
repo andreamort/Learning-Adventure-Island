@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sail by the Compass</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;family=Nunito:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#5CC6D0}
+a{color:#1E3A5F}a:hover{color:#E8665A}
+.gb:focus-visible{outline:3px solid #FFC94A;outline-offset:3px}
+@keyframes gpulse{50%{transform:scale(1.06)}}
+.gpulse{animation:gpulse 1.6s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.gpulse{animation:none}}
+@media (max-width:760px){.gpad{bottom:100px !important}}
+@media (max-width:640px){.gtitle{font-size:22px !important}.gbar{bottom:10px !important}}
+</style>
+</helmet>
+<div style="font-family: Nunito, system-ui, sans-serif; color: #1E3A5F">
+<section aria-label="{{t.title}}" style="position: relative; height: 100vh; min-height: 560px; overflow: hidden; background: #5CC6D0">
+<canvas ref="{{canvasRef}}" aria-label="{{t.canvas}}" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none"></canvas>
+
+<div style="position: absolute; top: 0; left: 0; right: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 124px 14px max(2vw, 12px); pointer-events: none">
+<a href="CompassTown.dc.html" style="pointer-events: auto; display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 999px; background: rgba(255,255,255,.95); text-decoration: none; font-weight: 700; box-shadow: 0 4px 12px rgba(0,0,0,.2)">
+<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="#1E3A5F" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>{{t.back}}</a>
+<div class="gtitle" style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(24px, 3vw, 40px); color: #FFFFFF; text-shadow: 0 3px 0 #1E7F8C, 0 8px 18px rgba(0,0,0,.35)">{{t.title}}</div>
+<div style="display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 999px; background: rgba(255,255,255,.9); font-weight: 800; font-size: 15px">{{progress}}</div>
+</div>
+
+<sc-if value="{{isPlay}}" hint-placeholder-val="{{ false }}">
+<div class="gpad" role="group" aria-label="{{t.pad}}" style="position: absolute; right: max(2vw, 12px); bottom: 18px; display: grid; grid-template-columns: repeat(3, 74px); grid-template-rows: repeat(3, 60px); gap: 6px; padding: 10px; border-radius: 26px; background: rgba(255,255,255,.9); box-shadow: 0 8px 24px rgba(0,0,0,.25)">
+<span></span>
+<button class="gb" onClick="{{padN.press}}" style="border: 3px solid #1E3A5F; border-radius: 16px; background: {{padN.on}}; cursor: pointer; font: inherit; font-weight: 800; font-size: 15px; color: #1E3A5F; line-height: 1">▲<br>{{padN.label}}</button>
+<span></span>
+<button class="gb" onClick="{{padW.press}}" style="border: 3px solid #1E3A5F; border-radius: 16px; background: {{padW.on}}; cursor: pointer; font: inherit; font-weight: 800; font-size: 15px; color: #1E3A5F; line-height: 1">◀<br>{{padW.label}}</button>
+<span style="display: flex; align-items: center; justify-content: center"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="#FFF1C9" stroke="#D9644E" stroke-width="2"></circle><path d="M20 5l4 15-4 15-4-15z" fill="#D9644E"></path><path d="M5 20l15-4 15 4-15 4z" fill="#E8C49A"></path></svg></span>
+<button class="gb" onClick="{{padE.press}}" style="border: 3px solid #1E3A5F; border-radius: 16px; background: {{padE.on}}; cursor: pointer; font: inherit; font-weight: 800; font-size: 15px; color: #1E3A5F; line-height: 1">▶<br>{{padE.label}}</button>
+<span></span>
+<button class="gb" onClick="{{padS.press}}" style="border: 3px solid #1E3A5F; border-radius: 16px; background: {{padS.on}}; cursor: pointer; font: inherit; font-weight: 800; font-size: 15px; color: #1E3A5F; line-height: 1">▼<br>{{padS.label}}</button>
+<span></span>
+</div>
+</sc-if>
+
+
+<div class="gbar" style="position: absolute; left: max(2vw, 12px); bottom: 18px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; max-width: calc(100% - 24px); pointer-events: none">
+<button class="gb" onClick="{{showMe}}" aria-label="{{t.showMe}}" style="pointer-events: auto; display: inline-flex; align-items: center; gap: 8px; min-height: 56px; padding: 8px 18px 8px 10px; border-radius: 999px; border: 0; background: #FFF6E8; cursor: pointer; font: inherit; font-weight: 800; color: #1E3A5F; box-shadow: 0 4px 14px rgba(0,0,0,.25)">
+<svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 6c-7 0-13 7-13 15 0 4 2 8 5 10h16c3-2 5-6 5-10 0-8-6-15-13-15z" fill="#FFB6A3"></path><path d="M20 8v22M13 12l4 18M27 12l-4 18M9 19l7 11M31 19l-7 11" stroke="#E8665A" stroke-width="1.6" fill="none" stroke-linecap="round"></path><rect x="12" y="30" width="16" height="4" rx="2" fill="#E8665A"></rect></svg>{{t.showMe}}</button>
+<button class="gb" onClick="{{sayIt}}" aria-label="{{t.sayIt}}" style="pointer-events: auto; display: inline-flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 50%; border: 0; background: #FFF6E8; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.25)">
+<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#1E3A5F"></path><path d="M16 8.5a4.5 4.5 0 010 7M18.5 6a8 8 0 010 12" stroke="#1E3A5F" stroke-width="2" fill="none" stroke-linecap="round"></path></svg></button>
+<div style="padding: 10px 16px; border-radius: 18px; background: rgba(255,255,255,.95); font-weight: 800; font-size: 17px; max-width: min(560px, 70vw); box-shadow: 0 4px 14px rgba(0,0,0,.25)"><sc-if value="{{hasTurn}}" hint-placeholder-val="{{ false }}"><span style="display: inline-block; margin-right: 8px; padding: 2px 10px; border-radius: 999px; background: {{turnBg}}; font-size: 13px">{{turnLabel}}</span></sc-if>{{instruction}}</div>
+</div>
+
+<sc-if value="{{hasChoices}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 50%; bottom: 96px; transform: translateX(-50%); width: min(640px, calc(100% - 24px)); background: rgba(255,255,255,.97); border-radius: 26px; padding: 16px 18px; box-shadow: 0 14px 40px rgba(0,0,0,.3); box-sizing: border-box; text-align: center">
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 22px; line-height: 1.15; margin-bottom: 12px">{{prompt}}</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center">
+<sc-for list="{{choices}}" as="c" hint-placeholder-count="3">
+<button class="gb" onClick="{{c.pick}}" style="flex: 1 1 150px; min-height: 64px; padding: 6px 14px; border: 3px solid {{c.ring}}; border-radius: 18px; background: {{c.bg}}; cursor: pointer; font: inherit; font-weight: 800; font-size: {{c.size}}; color: #1E3A5F">{{c.label}}</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isStart}}" hint-placeholder-val="{{ true }}">
+<div role="dialog" aria-label="{{t.who}}" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(580px, calc(100% - 28px)); background: #FFFFFF; border-radius: 30px; padding: 26px 24px; box-shadow: 0 20px 50px rgba(0,0,0,.4); text-align: center; box-sizing: border-box">
+<img src="./assets/c2dfe9ee5f8c5fda0dbff0b270f1b4b0.webp" alt="" style="height: 110px; width: auto; max-width: 70%; object-fit: contain; margin-bottom: 6px">
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 30px; line-height: 1.1; margin-bottom: 6px">{{t.title}}</div>
+<div style="font-size: 17px; margin-bottom: 18px; color: #3D5A7A">{{t.intro}}</div>
+<div style="font-weight: 800; margin-bottom: 10px">{{t.who}}</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+<button class="gb" onClick="{{pickLittle}}" style="min-height: 84px; border: 0; border-radius: 20px; background: #FFE9B8; cursor: pointer; font: inherit; font-weight: 800; font-size: 17px; color: #5A4300"><span style="display: block; font-size: 13px; opacity: .8">{{t.littleAge}}</span>{{t.little}}</button>
+<button class="gb" onClick="{{pickBig}}" style="min-height: 84px; border: 0; border-radius: 20px; background: #DDEFFB; cursor: pointer; font: inherit; font-weight: 800; font-size: 17px; color: #1E3A5F"><span style="display: block; font-size: 13px; opacity: .8">{{t.bigAge}}</span>{{t.big}}</button>
+<button class="gb" onClick="{{pickBoth}}" style="min-height: 84px; border: 0; border-radius: 20px; background: #DDF7EA; cursor: pointer; font: inherit; font-weight: 800; font-size: 17px; color: #14532D"><span style="display: block; font-size: 13px; opacity: .8">{{t.bothSub}}</span>{{t.both}}</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isCard}}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-label="{{card.title}}" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(540px, calc(100% - 28px)); max-height: calc(100% - 40px); overflow: auto; background: #FFFFFF; border-radius: 30px; padding: 22px 24px; box-shadow: 0 20px 50px rgba(0,0,0,.4); text-align: center; box-sizing: border-box; border-top: 10px solid {{card.color}}">
+<sc-if value="{{card.hasImg}}" hint-placeholder-val="{{ true }}"><img src="{{card.img}}" alt="" style="height: 130px; width: auto; max-width: 80%; object-fit: contain; margin-bottom: 4px"></sc-if>
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 30px; line-height: 1.1; margin-bottom: 8px">{{card.title}}</div>
+<div style="font-size: 18px; line-height: 1.45; margin-bottom: 16px">{{card.body}}</div>
+<button class="gb gpulse" onClick="{{cardNext}}" style="min-height: 56px; padding: 0 30px; border: 0; border-radius: 999px; background: #FF8A7A; color: #FFFFFF; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 21px; box-shadow: 0 5px 0 #D9675A">{{card.next}}</button>
+</div>
+</sc-if>
+
+<sc-if value="{{isRecap}}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-label="{{t.grownups}}" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(560px, calc(100% - 28px)); background: #FFFFFF; border-radius: 30px; padding: 24px; box-shadow: 0 20px 50px rgba(0,0,0,.4); box-sizing: border-box">
+<div style="font-size: 13px; font-weight: 800; color: #6A7FA0; margin-bottom: 4px">{{t.grownups}}</div>
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 24px; line-height: 1.2; margin-bottom: 12px">{{recapSeen}}</div>
+<div style="padding: 14px 16px; border-radius: 18px; background: #FFF1C9; font-size: 17px; margin-bottom: 16px"><span style="font-weight: 800">{{t.ask}} </span>{{t.question}}</div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap">
+<button class="gb" onClick="{{again}}" style="min-height: 52px; padding: 0 22px; border: 0; border-radius: 999px; background: #FF8A7A; color: #FFFFFF; cursor: pointer; font: inherit; font-weight: 800; font-size: 17px">{{t.again}}</button>
+<a href="CompassTown.dc.html" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 22px; border-radius: 999px; background: #EEF6FC; text-decoration: none; font-weight: 800; font-size: 17px">{{t.back}}</a>
+</div>
+</div>
+</sc-if>
+</section>
+<div style="position: fixed; right: 14px; top: 12px; width: 84px; height: 110px; z-index: 40; pointer-events: none"><dc-import name="PlaytimeSun"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  /*LAI_I18N*/ L() { try { return window.localStorage.getItem('lai_lang') === 'uk' ? 'uk' : 'en'; } catch (e) { return 'en'; } }
+  VOUK() { return null; }
+  i18nInit() {
+    if (!this.i18nL) { this.i18nL = (e) => { if (!e || e.key === 'lai_lang') { try { this.setState({}); } catch (e2) {} } }; try { window.addEventListener('storage', this.i18nL); } catch (e) {} }
+  }
+  BASE(uk) { return uk ? {
+    showMe: 'Покажи', sayIt: 'Скажи ще раз', who: 'Хто грає?', little: 'Малюк', big: 'Старший', both: 'Граємо разом',
+    littleAge: '4–5 років', bigAge: '6–8 років', bothSub: 'По черзі', grownups: 'Для дорослих', ask: 'Спитайте вдома:', again: 'Грати знову',
+    turnLittle: 'Хід малюка', turnBig: 'Хід старшого', chooseWho: 'Обери, хто грає: малюк, старший чи разом.'
+  } : {
+    showMe: 'Show me', sayIt: 'Say it again', who: "Who's playing?", little: 'Little player', big: 'Big player', both: 'Play together',
+    littleAge: 'Ages 4–5', bigAge: 'Ages 6–8', bothSub: 'Take turns', grownups: 'For grown-ups', ask: 'Ask at home:', again: 'Play again',
+    turnLittle: "Little player's turn", turnBig: "Big player's turn", chooseWho: 'Choose who is playing: little, big or together.'
+  }; }
+  T() { const uk = this.L() === 'uk'; return Object.assign({}, this.BASE(uk), this.TXT(uk)); }
+  uk() { return this.L() === 'uk'; }
+  tr(en, uk) { return this.uk() ? uk : en; }
+  // ElevenLabs voice: one recorded take per language, cut into clips; falls back to the browser voice for any line not recorded
+  voInit() {
+    if (this.vo0) return; this.vo0 = true;
+    try { const AC = window.AudioContext || window.webkitAudioContext; if (AC) this.ac = new AC(); } catch (e) {}
+    this.voBuf = {};
+  }
+  voLoad(lang) {
+    const V = this.VO()[lang]; if (!V || !this.ac) return null;
+    if (!this.voBuf[lang]) this.voBuf[lang] = fetch('assets/' + V[0]).then((r) => r.arrayBuffer()).then((b) => new Promise((res, rej) => this.ac.decodeAudioData(b, res, rej))).catch(() => null);
+    return this.voBuf[lang];
+  }
+  voStop() { try { if (this.voSrc) { this.voSrc.onended = null; this.voSrc.stop(); } } catch (e) {} this.voSrc = null; try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {} }
+  speak(text) {
+    if (!text) return; text = String(text); this.voInit(); this.voStop();
+    const lang = this.uk() ? 'uk' : 'en', V = this.VO()[lang], seg = V && V[1][text], tok = this.voTok = (this.voTok || 0) + 1;
+    const tts = () => { try { const ss = window.speechSynthesis; if (!ss) return; const u = new SpeechSynthesisUtterance(text); u.lang = lang === 'uk' ? 'uk-UA' : 'en-US'; u.rate = 0.92; u.pitch = 1.05; ss.speak(u); } catch (e) {} };
+    const p = seg ? this.voLoad(lang) : null;
+    if (!p) { tts(); return; }
+    try { if (this.ac.state === 'suspended') this.ac.resume(); } catch (e) {}
+    p.then((buf) => { if (tok !== this.voTok) return; if (!buf) { tts(); return; }
+      try { const s = this.ac.createBufferSource(); s.buffer = buf; s.connect(this.ac.destination); s.start(0, seg[0], Math.max(0.05, seg[1] - seg[0])); this.voSrc = s; } catch (e) { tts(); } });
+  }
+  constructor(props) {
+    super(props);
+    this.state = Object.assign({ screen: 'start', mode: 'little', turn: 0, choices: null, prompt: '', card: null, msg: '' }, this.init0());
+    this.canvasRef = (el) => { this.canvas = el; };
+    this.img = {};
+    const A = this.ASSETS();
+    Object.keys(A).forEach((k) => { try { const im = new Image(); im.decoding = 'async'; im.src = 'assets/' + A[k]; this.img[k] = im; } catch (e) {} });
+  }
+  role() { const S = this.state; return S.mode === 'both' ? (S.turn % 2 ? 'big' : 'little') : S.mode; }
+  big() { return this.role() === 'big'; }
+  componentDidMount() {
+    this.i18nInit();
+    this.reduce = false; try { this.reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    this.fit = () => { const c = this.canvas; if (!c) return; this.dpr = Math.min(window.devicePixelRatio || 1, 2); this.W = c.clientWidth; this.H = c.clientHeight; c.width = Math.max(1, this.W * this.dpr); c.height = Math.max(1, this.H * this.dpr); if (this.onResize) this.onResize(); };
+    try { this.ro = new ResizeObserver(this.fit); if (this.canvas) this.ro.observe(this.canvas); } catch (e) {}
+    this.fit();
+    const c = this.canvas;
+    if (c) {
+      const pos = (e) => { const r = c.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+      this.hD = (e) => { this.voInit(); try { if (this.ac && this.ac.state === 'suspended') this.ac.resume(); } catch (e2) {} this.down = true; const p = pos(e); this.px = p[0]; this.py = p[1]; this.demoT = 0; if (this.state.screen === 'play' && this.pDown) this.pDown(p[0], p[1]); };
+      this.hM = (e) => { const p = pos(e); this.px = p[0]; this.py = p[1]; if (this.state.screen === 'play' && this.pMove) this.pMove(p[0], p[1], this.down); };
+      this.hU = (e) => { if (!this.down) return; this.down = false; const p = pos(e); if (this.state.screen === 'play' && this.pUp) this.pUp(p[0], p[1]); };
+      c.addEventListener('pointerdown', this.hD); c.addEventListener('pointermove', this.hM); window.addEventListener('pointerup', this.hU);
+    }
+    this.hG = () => { this.voInit(); try { if (this.ac && this.ac.state === 'suspended') this.ac.resume(); } catch (e) {} }; try { window.addEventListener('pointerdown', this.hG, true); } catch (e) {}
+    this.last = performance.now(); this.tt = 0;
+    const loop = (now) => { if (this.dead) return; const dt = Math.min(0.05, (now - this.last) / 1000); this.last = now; this.tt += dt; this.draw(dt, this.tt); this.raf = requestAnimationFrame(loop); };
+    this.raf = requestAnimationFrame(loop);
+    setTimeout(() => { if (!this.dead) this.speak(this.T().chooseWho); }, 700);
+  }
+  componentWillUnmount() {
+    this.dead = true; if (this.raf) cancelAnimationFrame(this.raf);
+    try { this.ro && this.ro.disconnect(); } catch (e) {}
+    try { window.removeEventListener('pointerup', this.hU); } catch (e) {}
+    this.voStop();
+    try { window.removeEventListener('pointerdown', this.hG, true); } catch (e) {}
+    try { if (this.ac) this.ac.close(); } catch (e) {}
+    try { if (this.i18nL) window.removeEventListener('storage', this.i18nL); } catch (e) {}
+  }
+  draw(dt, now) {
+    const c = this.canvas; if (!c) return; if (c.clientWidth !== this.W || c.clientHeight !== this.H) this.fit();
+    const x = c.getContext('2d'); if (!x) return;
+    x.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+    try { this.frame(x, this.W, this.H, dt, now); } catch (e) { if (!this.errOnce) { this.errOnce = true; try { console.error(e); } catch (e2) {} } }
+    if (this.demoT > 0) { this.demoT -= dt; if (this.demoP) { x.save(); x.globalAlpha = 0.85; x.fillStyle = '#FFFFFF'; x.strokeStyle = '#E8665A'; x.lineWidth = 4; x.beginPath(); x.arc(this.demoP[0], this.demoP[1], 18, 0, 6.283); x.fill(); x.stroke(); x.restore(); } }
+  }
+  // background drawn to cover the screen; returns a mapper from image (0..1) to screen
+  cover(x, key, W, H, color) {
+    const im = this.img[key]; let s = 1, ox = 0, oy = 0, iw = 1920, ih = 1072;
+    if (im && im.complete && im.naturalWidth) { iw = im.naturalWidth; ih = im.naturalHeight; }
+    s = Math.max(W / iw, H / ih); ox = (W - iw * s) / 2; oy = (H - ih * s) / 2;
+    x.fillStyle = color || '#CFE6F2'; x.fillRect(0, 0, W, H);
+    if (im && im.complete && im.naturalWidth) x.drawImage(im, ox, oy, iw * s, ih * s);
+    this.map = { s, ox, oy, iw, ih, X: (u) => ox + u * iw * s, Y: (v) => oy + v * ih * s };
+    return this.map;
+  }
+  // draw sprite with its height h (px), centred at cx,cy; anchor 'bottom' puts its base at cy
+  spr(x, key, cx, cy, h, o) {
+    o = o || {}; const im = this.img[key]; if (!im || !im.complete || !im.naturalWidth) return 0;
+    const w = h * im.naturalWidth / im.naturalHeight, ay = o.bottom ? 1 : 0.5;
+    x.save(); x.translate(cx, cy); if (o.rot) x.rotate(o.rot); if (o.a != null) x.globalAlpha = o.a; if (o.sx) x.scale(o.sx, 1);
+    if (o.shadow) { x.shadowColor = 'rgba(40,30,20,.3)'; x.shadowBlur = 14; x.shadowOffsetY = 6; }
+    x.drawImage(im, -w / 2, -h * ay, w, h); x.restore(); return w;
+  }
+  label(x, text, cx, cy, size, fill, bg) {
+    x.save(); x.font = '800 ' + size + 'px Fredoka, Nunito, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
+    if (bg) { const w = x.measureText(text).width + size; x.fillStyle = bg; x.beginPath(); if (x.roundRect) x.roundRect(cx - w / 2, cy - size * 0.75, w, size * 1.5, size * 0.75); else x.rect(cx - w / 2, cy - size * 0.75, w, size * 1.5); x.fill(); }
+    x.fillStyle = fill || '#1E3A5F'; x.fillText(text, cx, cy); x.restore();
+  }
+  say(msg) { this.setState({ msg }); this.speak(msg); }
+  ask(prompt, opts, cb) { this.askCb = cb; this.setState({ prompt, choices: opts.map((o) => Object.assign({ state: '' }, o)) }, () => this.speak(prompt)); }
+  clearAsk() { this.askCb = null; this.setState({ choices: null, prompt: '' }); }
+  showCard(card, cb) { this.cardCb = cb; this.setState({ screen: 'card', card, choices: null }, () => this.speak(card.title + '. ' + card.body)); }
+  play(extra, cb) { this.setState(Object.assign({ screen: 'play', msg: '' }, extra || {}), () => { this.speak(this.instruction()); if (cb) cb(); }); }
+  begin(mode) { this.setState({ mode, turn: 0, choices: null, card: null }, () => this.start()); }
+  nextTurn() { this.setState({ turn: this.state.turn + 1 }); }
+  finish() { this.setState({ screen: 'recap', choices: null }, () => this.speak(this.T().question)); }
+  instruction() { const S = this.state; if (S.screen === 'start') return this.T().chooseWho; if (S.msg) return S.msg; return this.say0 ? this.say0() : ''; }
+  renderVals() {
+    const S = this.state, t = this.T(), uk = this.uk();
+    const choices = (S.choices || []).map((c, i) => ({ label: c.label, size: c.size || '19px',
+      bg: c.state === 'right' ? '#DDF7EA' : c.state === 'wrong' ? '#FFE3DD' : c.glow ? '#FFF1C9' : '#F4F7FB',
+      ring: c.state === 'right' ? '#2F9E5B' : c.state === 'wrong' ? '#E8665A' : c.glow ? '#FFC94A' : '#DCE6F0',
+      pick: () => { if (this.askCb) this.askCb(c, i); } }));
+    const card = S.card ? Object.assign({ color: '#FF8A7A', next: t.next || 'Next', hasImg: !!S.card.img, img: S.card.img ? 'assets/' + S.card.img : '' }, S.card)
+      : { title: '', body: '', next: '', color: '#FF8A7A', hasImg: false, img: '' };
+    const r = this.role();
+    const base = {
+      t, canvasRef: this.canvasRef, instruction: this.instruction(),
+      isStart: S.screen === 'start', isCard: S.screen === 'card', isRecap: S.screen === 'recap',
+      hasChoices: S.screen === 'play' && !!S.choices && S.choices.length > 0, choices, prompt: S.prompt,
+      card, cardNext: () => { const cb = this.cardCb; this.cardCb = null; if (cb) cb(); },
+      hasTurn: S.screen === 'play' && S.mode === 'both', turnLabel: r === 'big' ? t.turnBig : t.turnLittle, turnBg: r === 'big' ? '#DDEFFB' : '#FFE9B8',
+      pickLittle: () => this.begin('little'), pickBig: () => this.begin('big'), pickBoth: () => this.begin('both'),
+      again: () => this.setState({ screen: 'start', choices: null, card: null, msg: '' }, () => this.speak(t.chooseWho)),
+      sayIt: () => this.speak(this.instruction()),
+      showMe: () => { if (S.screen === 'play' && this.onShowMe) this.onShowMe(); else this.speak(this.instruction()); },
+      progress: this.progressText ? this.progressText() : '', recapSeen: this.recapText ? this.recapText() : ''
+    };
+    return Object.assign(base, this.extraVals ? this.extraVals() : {});
+  }
+  VO() { return {"en": ["033a05d2119d6bddb9f2032deacfbedc", {"Baobab Island. Baobab trees grow in Africa. They store water in their huge trunks to last through the dry season. Giraffes live in Africa too.": [0.0, 9.77], "Choose who is playing: little, big or together.": [10.02, 13.276], "Go outside: which way does the sun come up? (East!) Where does it go down? (West!)": [13.526, 18.757], "Lighthouse Harbor. A lighthouse shines a bright light so ships can find their way safely at night.": [19.007, 24.148], "Pagoda Island. In Japan, in Asia, a pagoda is a tall temple tower with many roofs. Mount Fuji is the tallest mountain in Japan.": [24.398, 33.75], "Penguin Ice. Penguins live near the South Pole, where it is icy all year. Igloos are snow houses from the far North, so this island borrowed one!": [34.0, 43.603], "Pyramid Jungle. Long ago, the Maya people of Mexico and Central America built tall step pyramids in the jungle.": [43.853, 50.524], "Sail to Baobab Island! Press the glowing arrow.": [50.774, 53.847], "Sail to Baobab Island. Which way?": [54.097, 56.562], "Sail to Lighthouse Harbor! Press the glowing arrow.": [56.812, 59.733], "Sail to Lighthouse Harbor. Which way?": [59.983, 62.281], "Sail to Pagoda Island! Press the glowing arrow.": [62.531, 64.951], "Sail to Pagoda Island. Which way?": [65.201, 67.105], "Sail to Penguin Ice! Press the glowing arrow.": [67.355, 69.705], "Sail to Penguin Ice. Which way?": [69.955, 71.916], "Sail to Pyramid Jungle! Press the glowing arrow.": [72.166, 74.595], "Sail to Pyramid Jungle. Which way?": [74.845, 76.941], "Sail to Windmill Island! Press the glowing arrow.": [77.191, 79.914], "Sail to Windmill Island. Which way?": [80.164, 82.765], "That's East. The island is another way, but you can sail anywhere!": [83.015, 86.736], "That's North. The island is another way, but you can sail anywhere!": [86.986, 90.726], "That's South. The island is another way, but you can sail anywhere!": [90.976, 94.9], "That's West. The island is another way, but you can sail anywhere!": [95.15, 98.981], "That's the edge of the map! Try another way.": [99.231, 101.564], "Watch: I find the island, then press the arrow that points to it. East!": [101.814, 106.592], "Watch: I find the island, then press the arrow that points to it. North!": [106.842, 111.307], "Watch: I find the island, then press the arrow that points to it. South!": [111.557, 116.078], "Watch: I find the island, then press the arrow that points to it. West!": [116.328, 121.345], "Windmill Island. In the Netherlands, in Europe, windmills have pumped water and ground grain for hundreds of years.": [121.595, 129.629]}], "uk": ["477c43ceddf11b519c1f2cc5ebdb0933", {"Вийдіть надвір: у який бік сходить сонце? (На сході!) А де заходить? (На заході!)": [0.0, 6.821], "Гавань маяка. Маяк світить яскравим світлом, щоб кораблі вночі безпечно знаходили дорогу.": [7.071, 12.988], "Джунглі пірамід. Давним-давно народ мая в Мексиці та Центральній Америці будував у джунглях високі ступінчасті піраміди.": [13.238, 21.14], "Дивись: шукаю острів і тисну стрілку, що веде до нього. Захід!": [21.39, 25.809], "Дивись: шукаю острів і тисну стрілку, що веде до нього. Південь!": [26.059, 30.792], "Дивись: шукаю острів і тисну стрілку, що веде до нього. Північ!": [31.042, 35.59], "Дивись: шукаю острів і тисну стрілку, що веде до нього. Схід!": [35.84, 39.517], "Наша ціль — Гавань маяка. Куди повернути?": [39.767, 42.724], "Наша ціль — Гавань маяка. Тисни стрілку, що світиться!": [42.974, 47.301], "Наша ціль — Джунглі пірамід. Куди повернути?": [47.551, 50.775], "Наша ціль — Джунглі пірамід. Тисни стрілку, що світиться!": [51.025, 54.237], "Наша ціль — Острів баобаба. Куди повернути?": [54.487, 57.85], "Наша ціль — Острів баобаба. Тисни стрілку, що світиться!": [58.1, 62.055], "Наша ціль — Острів вітряків. Куди повернути?": [62.305, 65.866], "Наша ціль — Острів вітряків. Тисни стрілку, що світиться!": [66.116, 69.909], "Наша ціль — Острів пагоди. Куди повернути?": [70.159, 73.882], "Наша ціль — Острів пагоди. Тисни стрілку, що світиться!": [74.132, 78.192], "Наша ціль — Пінгвінячий лід. Куди повернути?": [78.442, 81.167], "Наша ціль — Пінгвінячий лід. Тисни стрілку, що світиться!": [81.417, 84.815], "Обери, хто грає: малюк, старший чи разом.": [85.065, 88.323], "Острів баобаба. Баобаби ростуть в Африці. Вони запасають воду у своїх велетенських стовбурах на посушливу пору. Жирафи теж живуть в Африці.": [88.573, 98.193], "Острів вітряків. У Нідерландах, у Європі, вітряки сотні років качали воду й мололи зерно.": [98.443, 102.92], "Острів пагоди. В Японії, в Азії, пагода — це висока вежа-храм із багатьма дахами. Гора Фудзі — найвища гора Японії.": [103.17, 113.777], "Пінгвінячий лід. Пінгвіни живуть біля Південного полюса, де цілий рік лід. Іглу — сніжні хатки з далекої Півночі, тож цей острів позичив одну!": [114.027, 122.789], "Тут край мапи! Спробуй інший бік.": [123.039, 125.311], "Це захід. Острів в інший бік, але пливти можна куди хочеш!": [125.561, 129.377], "Це південь. Острів в інший бік, але пливти можна куди хочеш!": [129.627, 135.44], "Це північ. Острів в інший бік, але пливти можна куди хочеш!": [135.69, 141.689], "Це схід. Острів в інший бік, але пливти можна куди хочеш!": [141.939, 147.364]}]}; }
+  ASSETS() { return {"bg_ocean": "91af91ba3ed887125c87a4e41c2205b5", "c_boat": "c2dfe9ee5f8c5fda0dbff0b270f1b4b0", "c_europe": "2495c6e7e7070e4aafa2350aebfedf7b", "c_asia": "83ac942243528cae4113fa6f5c0072b6", "c_arctic": "d282a67a4db535e299b08775226b58bc", "c_americas": "c7621faaa833cb8d18a78096b3108c92", "c_africa": "ce37983ee8d88711bb80dd4c8f6ce507", "c_lighthouse": "5739578f19d45e217d863aa9b190d922", "c_rose": "a4a43246b78d11e8d95359894c56b087"}; }
+  TXT(uk) { return uk ? {
+    title: 'Пливи за компасом', back: 'До Компаса', next: 'Пливемо далі',
+    intro: 'Капітане, на борт! Тисни Північ, Південь, Схід або Захід, щоб доплисти до островів світу.',
+    demo: 'Дивись: шукаю острів і тисну стрілку, що веде до нього.', home: 'Додому!',
+    question: 'Вийдіть надвір: у який бік сходить сонце? (На сході!) А де заходить? (На заході!)',
+    canvas: 'Морська мапа з компасом. Кораблик пливе між островами.', N: 'Північ', S: 'Південь', E: 'Схід', W: 'Захід', pad: 'Компас'
+  } : {
+    title: 'Sail by the Compass', back: 'Back to Compass', next: 'Sail on',
+    intro: 'All aboard, captain! Press North, South, East or West to sail to islands around the world.',
+    demo: 'Watch: I find the island, then press the arrow that points to it.', home: 'Home!',
+    question: 'Go outside: which way does the sun come up? (East!) Where does it go down? (West!)',
+    canvas: 'A sea map with a compass. A little boat sails between islands.', N: 'North', S: 'South', E: 'East', W: 'West', pad: 'Compass'
+  }; }
+  PLACES() { return {
+    europe: { k: 'c_europe', g: [3, 0], en: 'Windmill Island', uk: 'Острів вітряків', c: '#6BAE5A',
+      f_en: 'In the Netherlands, in Europe, windmills have pumped water and ground grain for hundreds of years.', f_uk: 'У Нідерландах, у Європі, вітряки сотні років качали воду й мололи зерно.' },
+    asia: { k: 'c_asia', g: [6, 2], en: 'Pagoda Island', uk: 'Острів пагоди', c: '#E14B3A',
+      f_en: 'In Japan, in Asia, a pagoda is a tall temple tower with many roofs. Mount Fuji is the tallest mountain in Japan.', f_uk: 'В Японії, в Азії, пагода — це висока вежа-храм із багатьма дахами. Гора Фудзі — найвища гора Японії.' },
+    ice: { k: 'c_arctic', g: [3, 4], en: 'Penguin Ice', uk: 'Пінгвінячий лід', c: '#4FA3C7',
+      f_en: 'Penguins live near the South Pole, where it is icy all year. Igloos are snow houses from the far North, so this island borrowed one!', f_uk: 'Пінгвіни живуть біля Південного полюса, де цілий рік лід. Іглу — сніжні хатки з далекої Півночі, тож цей острів позичив одну!' },
+    americas: { k: 'c_americas', g: [0, 2], en: 'Pyramid Jungle', uk: 'Джунглі пірамід', c: '#C9A46A',
+      f_en: 'Long ago, the Maya people of Mexico and Central America built tall step pyramids in the jungle.', f_uk: 'Давним-давно народ мая в Мексиці та Центральній Америці будував у джунглях високі ступінчасті піраміди.' },
+    africa: { k: 'c_africa', g: [6, 4], en: 'Baobab Island', uk: 'Острів баобаба', c: '#E0A21C',
+      f_en: 'Baobab trees grow in Africa. They store water in their huge trunks to last through the dry season. Giraffes live in Africa too.', f_uk: 'Баобаби ростуть в Африці. Вони запасають воду у своїх велетенських стовбурах на посушливу пору. Жирафи теж живуть в Африці.' },
+    home: { k: 'c_lighthouse', g: [0, 0], en: 'Lighthouse Harbor', uk: 'Гавань маяка', c: '#E0544A',
+      f_en: 'A lighthouse shines a bright light so ships can find their way safely at night.', f_uk: 'Маяк світить яскравим світлом, щоб кораблі вночі безпечно знаходили дорогу.' }
+  }; }
+  TRIPS() { return this.state.mode !== 'little' ? ['asia', 'ice', 'americas', 'europe', 'africa', 'home'] : ['europe', 'asia', 'ice', 'americas', 'home']; }
+  DIR() { return { N: [0, -1], S: [0, 1], E: [1, 0], W: [-1, 0] }; }
+  init0() { return { trip: 0, seen: [], boat: [3, 2] }; }
+  progressText() { return (this.uk() ? 'Острови: ' : 'Islands: ') + this.state.seen.length + ' / ' + this.TRIPS().length; }
+  dest() { return this.PLACES()[this.TRIPS()[this.state.trip]]; }
+  bestDirs() { const d = this.dest(), b = this.state.boat, out = []; if (d.g[1] < b[1]) out.push('N'); if (d.g[1] > b[1]) out.push('S'); if (d.g[0] > b[0]) out.push('E'); if (d.g[0] < b[0]) out.push('W'); return out; }
+  say0() { const S = this.state, uk = this.uk(); if (S.screen !== 'play') return ''; const d = this.dest(), name = uk ? d.uk : d.en;
+    if (this.big()) return uk ? 'Наша ціль — ' + name + '. Куди повернути?' : 'Sail to ' + name + '. Which way?';
+    return uk ? 'Наша ціль — ' + name + '. Тисни стрілку, що світиться!' : 'Sail to ' + name + '! Press the glowing arrow.'; }
+  start() { this.bp = null; this.setState({ trip: 0, seen: [], boat: [3, 2] }, () => this.play()); }
+  grid() { const m = this.map; const W = this.W, H = this.H; const x0 = Math.max(m ? m.X(0.05) : 0, 20), x1 = Math.min(m ? m.X(0.95) : W, W - 20), y0 = Math.max(m ? m.Y(0.12) : 0, 70), y1 = Math.min(m ? m.Y(0.92) : H, H - 100);
+    const c = Math.min((x1 - x0) / 7, (y1 - y0) / 5); const gx = (x0 + x1) / 2 - c * 3.5, gy = (y0 + y1) / 2 - c * 2.5; return { c, X: (i) => gx + (i + 0.5) * c, Y: (j) => gy + (j + 0.5) * c, gx, gy }; }
+  go(k) {
+    const S = this.state; if (S.screen !== 'play' || this.moving) return; const t = this.T(), uk = this.uk();
+    const d = this.DIR()[k], nb = [Math.max(0, Math.min(6, S.boat[0] + d[0])), Math.max(0, Math.min(4, S.boat[1] + d[1]))];
+    const good = this.bestDirs().indexOf(k) >= 0;
+    this.heading = { N: 0, E: Math.PI / 2, S: Math.PI, W: -Math.PI / 2 }[k];
+    if (nb[0] === S.boat[0] && nb[1] === S.boat[1]) { this.say(uk ? 'Тут край мапи! Спробуй інший бік.' : "That's the edge of the map! Try another way."); return; }
+    this.moving = 0.0001; this.from = S.boat.slice(); this.setState({ boat: nb, msg: good ? '' : (uk ? 'Це ' + t[k].toLowerCase() + '. Острів в інший бік, але пливти можна куди хочеш!' : "That's " + t[k] + ". The island is another way, but you can sail anywhere!") });
+    if (!good) this.speak(this.state.msg);
+  }
+  arrive() {
+    const S = this.state, d = this.dest(), uk = this.uk(), t = this.T(), last = S.trip >= this.TRIPS().length - 1;
+    const seen = S.seen.concat([this.TRIPS()[S.trip]]); this.setState({ seen });
+    this.showCard({ title: uk ? d.uk : d.en, body: uk ? d.f_uk : d.f_en, img: this.ASSETS()[d.k], color: d.c, next: last ? t.home : t.next }, () => {
+      if (last) { this.finish(); return; } this.setState({ trip: S.trip + 1, turn: S.turn + 1 }, () => this.play()); });
+  }
+  onShowMe() { const dirs = this.bestDirs(); if (!dirs.length) return; this.hint = dirs[0]; this.hintT = 2.2; this.speak(this.T().demo + ' ' + this.T()[dirs[0]] + '!'); this.setState({}); setTimeout(() => { if (!this.dead && this.state.screen === 'play') this.go(dirs[0]); }, 1400); }
+  extraVals() {
+    const t = this.T(), S = this.state, glowOn = S.screen === 'play' && ((!this.big()) || this.hintT > 0); const best = this.bestDirs();
+    const b = (k) => ({ label: t[k], on: glowOn && (this.big() ? this.hint === k : best.indexOf(k) >= 0) ? '#FFC94A' : '#FFFFFF', press: () => this.go(k) });
+    return { padN: b('N'), padS: b('S'), padE: b('E'), padW: b('W'), isPlay: S.screen === 'play' };
+  }
+  frame(x, W, H, dt, now) {
+    this.cover(x, 'bg_ocean', W, H, '#5CC6D0');
+    if (this.hintT > 0) { this.hintT -= dt; if (this.hintT <= 0) this.setState({}); }
+    const G = this.grid(), S = this.state, P = this.PLACES();
+    // faint sea grid
+    x.save(); x.strokeStyle = 'rgba(255,255,255,.22)'; x.lineWidth = 2; x.setLineDash([4, 8]);
+    for (let i = 0; i <= 7; i++) { x.beginPath(); x.moveTo(G.gx + i * G.c, G.gy); x.lineTo(G.gx + i * G.c, G.gy + 5 * G.c); x.stroke(); }
+    for (let j = 0; j <= 5; j++) { x.beginPath(); x.moveTo(G.gx, G.gy + j * G.c); x.lineTo(G.gx + 7 * G.c, G.gy + j * G.c); x.stroke(); } x.restore();
+    // compass rose (centre-top-left corner) showing N up
+    this.spr(x, 'c_rose', G.gx + G.c * 1.5, G.gy + G.c * 0.5 + G.c * 2, G.c * 0.95, { a: 0.55 });
+    const dest = S.screen !== 'start' ? this.TRIPS()[S.trip] : null;
+    Object.keys(P).forEach((k) => { const p = P[k], cx = G.X(p.g[0]), cy = G.Y(p.g[1]);
+      if (k === dest && S.screen === 'play') { x.save(); x.strokeStyle = '#FFC94A'; x.lineWidth = 5; x.globalAlpha = 0.6 + 0.4 * Math.sin(now * 4); x.beginPath(); x.arc(cx, cy, G.c * 0.55, 0, 6.283); x.stroke(); x.restore(); }
+      this.spr(x, p.k, cx, cy + Math.sin(now * 1.5 + p.g[0]) * 2, G.c * 0.95, { a: S.seen.indexOf(k) >= 0 || k === dest ? 1 : 0.85 }); });
+    // compass letters around the map
+    const t = this.T(); this.label(x, t.N, G.gx + 3.5 * G.c, G.gy - 16, 18, '#FFFFFF', 'rgba(30,58,95,.75)'); this.label(x, t.S, G.gx + 3.5 * G.c, G.gy + 5 * G.c + 16, 18, '#FFFFFF', 'rgba(30,58,95,.75)');
+    this.label(x, t.W, G.gx - 4, G.gy + 2.5 * G.c - 30, 18, '#FFFFFF', 'rgba(30,58,95,.75)'); this.label(x, t.E, G.gx + 7 * G.c + 4, G.gy + 2.5 * G.c - 30, 18, '#FFFFFF', 'rgba(30,58,95,.75)');
+    // boat
+    let bx = G.X(S.boat[0]), by = G.Y(S.boat[1]);
+    if (this.moving) { this.moving += dt * 1.6; const k = Math.min(1, this.moving), e = k * k * (3 - 2 * k); bx = G.X(this.from[0] + (S.boat[0] - this.from[0]) * e); by = G.Y(this.from[1] + (S.boat[1] - this.from[1]) * e);
+      x.fillStyle = 'rgba(255,255,255,.5)'; for (let i = 1; i < 5; i++) { x.beginPath(); x.arc(bx - Math.sin(this.heading) * i * 9, by + Math.cos(this.heading) * i * 9, 5 - i, 0, 6.283); x.fill(); }
+      if (k >= 1) { this.moving = 0; const d = this.dest(); if (S.boat[0] === d.g[0] && S.boat[1] === d.g[1]) setTimeout(() => { if (!this.dead) this.arrive(); }, 250); } }
+    const onIsland = Object.keys(P).some((k) => P[k].g[0] === S.boat[0] && P[k].g[1] === S.boat[1]) && !this.moving;
+    this.spr(x, 'c_boat', bx + (onIsland ? G.c * 0.3 : 0), by + (onIsland ? G.c * 0.2 : 0) + Math.sin(now * 2.4) * 2, G.c * 0.62, { rot: (this.heading || 0) + Math.sin(now * 1.7) * 0.05, shadow: true });
+  }
+  recapText() { const uk = this.uk(), n = this.state.seen.length; return uk ? 'Ваша дитина пропливла до ' + n + ' островів світу, обираючи напрямок: північ, південь, схід чи захід.' : 'Your child sailed to ' + n + ' islands around the world by choosing North, South, East or West.'; }
+
+}
+</script>
+</body>
+</html>
