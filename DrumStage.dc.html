@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Drum Stage</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<script src="./_runtime/lai-knowledge.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;family=Nunito:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#2a1450;overflow:hidden}
+.mg{position:fixed;inset:0;overflow:hidden;font-family:Nunito,system-ui,sans-serif;color:#1E3A5F;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.mg *{box-sizing:border-box}
+.mg button{font-family:inherit;cursor:pointer}
+.mg-bg{position:absolute;inset:0;background-size:cover;background-position:center;transform:scale(1.02)}
+.mg-tint{position:absolute;inset:0;pointer-events:none}
+.mg-fx{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.mg-fx i{position:absolute;bottom:-60px;font-style:normal;opacity:.5;text-shadow:0 0 12px currentColor;animation:mgfloat linear infinite}
+@keyframes mgfloat{0%{transform:translateY(0) rotate(-10deg);opacity:0}10%{opacity:.6}90%{opacity:.45}100%{transform:translateY(-110vh) rotate(14deg);opacity:0}}
+.mg-top{position:absolute;left:0;right:0;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:14px 124px 10px max(2vw,12px);pointer-events:none}
+.mg-back{pointer-events:auto;display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;background:rgba(255,255,255,.95);text-decoration:none;font-weight:800;color:#1E3A5F;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.mg-title{flex:1;text-align:center;font-family:Fredoka,Nunito,sans-serif;font-weight:600;font-size:clamp(22px,3.2vw,40px);color:#fff;text-shadow:0 3px 0 var(--ac2,#7a2a8a),0 0 24px var(--ac,#ff7ad1),0 8px 18px rgba(0,0,0,.35);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mg-stars{pointer-events:auto;display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 16px;border-radius:999px;background:rgba(255,255,255,.95);font-weight:800;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.mg-stars img{width:26px;height:26px;object-fit:contain}
+.mg-stars.pop{animation:mgpop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes mgpop{40%{transform:scale(1.35)}}
+.mg-main{position:absolute;left:0;right:0;top:72px;bottom:0;z-index:5}
+.mg-buddy{position:absolute;z-index:30;display:flex;align-items:flex-end;gap:6px;pointer-events:none;left:max(1.2vw,8px);bottom:10px;max-width:min(620px,92vw)}
+.mg-buddy.tl{bottom:auto;top:78px;align-items:flex-start}
+.mg-buddy .bimg{flex:none;height:clamp(120px,24vh,230px);width:auto;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35));transform-origin:50% 100%;animation:mgidle 3.2s ease-in-out infinite}
+.mg-buddy.tl .bimg{height:clamp(110px,22vh,200px)}
+.mg-buddy .bimg.bounce{animation:mgbounce .55s cubic-bezier(.3,1.6,.5,1),mgidle 3.2s .55s ease-in-out infinite}
+@keyframes mgidle{50%{transform:translateY(-6px) rotate(-1.5deg)}}
+@keyframes mgbounce{0%{transform:scale(.9,1.08)}45%{transform:scale(1.08,.94) translateY(-10px)}100%{transform:none}}
+.mg-bub{position:relative;pointer-events:auto;background:#fff;border-radius:24px;padding:10px 46px 11px 16px;margin-bottom:calc(clamp(120px,24vh,230px) * .45);box-shadow:0 5px 0 rgba(0,0,0,.08),0 12px 26px rgba(0,0,0,.28);opacity:0;transform:translateY(10px) scale(.96);transition:opacity .2s,transform .3s cubic-bezier(.3,1.5,.5,1);max-width:min(440px,60vw)}
+.mg-buddy.tl .mg-bub{margin:calc(clamp(110px,22vh,200px) * .25) 0 0}
+.mg-bub.show{opacity:1;transform:none}
+.mg-bub::before{content:"";position:absolute;left:-12px;bottom:22px;border:11px solid transparent;border-right-color:#fff;border-left:0}
+.mg-buddy.tl .mg-bub::before{bottom:auto;top:22px}
+.mg-bub b{display:block;font-family:Fredoka,Nunito,sans-serif;font-weight:600;font-size:clamp(16px,2.1vw,22px);line-height:1.2;color:#2b2340}
+.mg-bub small{display:block;font-weight:800;font-size:12px;color:var(--ac2,#7a2a8a);letter-spacing:.04em;text-transform:uppercase;margin-bottom:2px}
+.mg-say{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;border:0;background:#f2ecff;display:grid;place-items:center;padding:0}
+.mg-say svg{width:18px;height:18px}
+.mg-hub{position:absolute;inset:0;z-index:12;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px 20px 30px;animation:mgin .3s}
+.mg-hub.side{padding-left:min(30vw,330px)}
+@keyframes mgin{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
+.mg-htitle{font-family:Fredoka,Nunito,sans-serif;font-weight:600;font-size:clamp(24px,3.4vw,38px);color:#fff;text-shadow:0 3px 0 var(--ac2,#7a2a8a),0 0 20px var(--ac,#ff7ad1)}
+.mg-cards{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;max-width:980px}
+.mg-card{position:relative;width:clamp(150px,17vw,200px);padding:14px 10px 16px;border-radius:26px;border:4px solid rgba(255,255,255,.95);background:linear-gradient(160deg,rgba(255,255,255,.97),rgba(255,240,250,.92));box-shadow:0 8px 0 var(--cs,#d9b8f5),0 16px 30px rgba(0,0,0,.28);display:flex;flex-direction:column;align-items:center;gap:4px;color:#2b2340;transition:transform .15s}
+.mg-card:hover{transform:translateY(-4px) rotate(-1deg)}
+.mg-card:active{transform:translateY(5px);box-shadow:0 3px 0 var(--cs,#d9b8f5),0 8px 16px rgba(0,0,0,.25)}
+.mg-card .ic{height:clamp(64px,9vw,96px);width:100%;display:grid;place-items:center;font-size:clamp(40px,5vw,58px);line-height:1;flex:none}
+.mg-card .ic img{max-height:100%;max-width:90%;object-fit:contain;filter:drop-shadow(0 6px 8px rgba(0,0,0,.25))}
+.mg-card b{font-family:Fredoka,Nunito,sans-serif;font-weight:600;font-size:clamp(16px,1.9vw,21px);line-height:1.1;text-align:center}
+.mg-card small{font-size:13px;font-weight:700;opacity:.65;line-height:1.2;text-align:center}
+.mg-card em{position:absolute;right:-10px;top:-12px;width:40px;height:40px;display:grid;place-items:center}
+.mg-card em img{width:40px;height:40px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.3))}
+.mg-card.done{background:linear-gradient(160deg,#fff,#fff6d6)}
+.mg-pill{border:4px solid #fff;border-radius:999px;padding:8px 22px;font-family:Fredoka,Nunito,sans-serif;font-weight:600;font-size:clamp(16px,2vw,21px);color:#fff;background:var(--ac,#e44c8a);box-shadow:0 5px 0 var(--ac2,#7a2a8a),0 10px 20px rgba(0,0,0,.25)}
+.mg-pill:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ac2,#7a2a8a)}
+.mg-pill.light{background:#fff;color:#2b2340;border-color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.15),0 10px 20px rgba(0,0,0,.2)}
+.mg-tool{position:absolute;z-index:25;top:78px;right:max(1.2vw,10px);display:flex;gap:8px}
+.mg-confetti{position:absolute;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+.mg-confetti i{position:absolute;top:-60px;font-style:normal;font-size:30px;animation:mgfall linear forwards}
+.mg-confetti img{position:absolute;top:-60px;width:40px;height:40px;object-fit:contain;animation:mgfall linear forwards}
+@keyframes mgfall{to{transform:translateY(115vh) rotate(540deg)}}
+.mg-win{position:absolute;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:rgba(30,10,60,.45);animation:mgin .35s;padding:16px}
+.mg-wcard{position:relative;width:min(560px,100%);max-height:calc(100% - 20px);overflow:auto;background:#fff;border-radius:34px;padding:22px 24px 22px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.45);border-top:12px solid var(--ac,#e44c8a)}
+.mg-wcard .wb{height:150px;margin:-90px auto 0;display:block;filter:drop-shadow(0 10px 12px rgba(0,0,0,.3));animation:mgidle 2.4s ease-in-out infinite}
+.mg-wcard h2{margin:6px 0 4px;font-family:Fredoka,Nunito,sans-serif;font-weight:600;font-size:clamp(28px,4vw,38px);color:#2b2340}
+.mg-wstars{display:flex;justify-content:center;gap:6px;margin:4px 0 10px}
+.mg-wstars img{width:46px;height:46px;animation:mgpop .6s cubic-bezier(.3,1.6,.5,1) both}
+.mg-wstars img.off{filter:grayscale(1) opacity(.3)}
+.mg-recap{text-align:left;background:#f6f1ff;border-radius:20px;padding:12px 16px;margin:6px 0 14px;font-size:15px;line-height:1.45}
+.mg-recap b{display:block;font-size:12px;font-weight:800;color:#6a5aa0;text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px}
+.mg-recap p{margin:0 0 8px}
+.mg-recap .ask{background:#fff1c9;border-radius:14px;padding:8px 12px;margin:0}
+.mg-wbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.mg-wbtns a{text-decoration:none;display:inline-block}
+.mg-rot{position:absolute;inset:0;z-index:70;display:none;align-items:center;justify-content:center;background:rgba(30,10,60,.92);color:#fff;font-family:Fredoka,Nunito,sans-serif;font-size:22px;text-align:center;padding:30px}
+@media (max-width:700px) and (orientation:portrait){.mg-rot.need{display:flex}}
+@media (prefers-reduced-motion:reduce){.mg-fx,.mg-buddy .bimg{animation:none!important}.mg-fx{display:none}}
+
+.dr2{position:absolute;inset:0;display:flex;flex-direction:column;gap:8px;padding:0 14px 10px}
+.dr-top{position:relative;flex:1 1 auto;min-height:0;margin-left:min(31vw,350px);margin-right:min(8vw,90px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.dr-board{background:rgba(255,255,255,.96);border-radius:24px;padding:10px 16px;box-shadow:0 6px 0 #E0484F,0 14px 30px rgba(120,30,40,.22);border:4px solid #fff;max-width:100%}
+.dr-board.empty,.dr-board:empty{display:none}
+.dr-panel:empty{display:none}
+.dr-panel{display:flex;justify-content:center;max-width:100%}
+.dr-tools{position:absolute;right:118px;top:6px;z-index:6}
+.dr-tools .pn2-tool{background:rgba(255,255,255,.92);color:#9C1F2B;border:3px solid #fff;box-shadow:0 3px 0 #f3b3b0}
+.pn2-tool{border:3px solid #fff;font:800 14px Fredoka,sans-serif;border-radius:999px;padding:2px 12px;cursor:pointer}
+/* the kit */
+.dr-stage{position:relative;flex:0 0 auto;height:clamp(170px,40vh,340px);display:flex;align-items:flex-end;justify-content:center;gap:clamp(2px,.8vw,12px);padding:0 10px 6px;border-radius:28px 28px 20px 20px;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,240,235,.55) 55%,rgba(255,226,218,.9) 100%);box-shadow:inset 0 -8px 0 rgba(224,72,79,.35)}
+.dr-pad{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.dr-pad img{display:block;width:auto;max-width:clamp(70px,13vw,190px);object-fit:contain;filter:drop-shadow(0 8px 10px rgba(90,20,30,.28));transition:filter .2s;pointer-events:none}
+.dr-pad b{font:700 clamp(10px,1.1vw,14px) Nunito,sans-serif;color:#5a1d24;background:rgba(255,255,255,.88);border-radius:999px;padding:1px 9px;white-space:nowrap}
+.p-crash img{height:86%}.p-hihat img{height:86%}.p-ride img{height:80%}.p-snare img{height:66%}.p-kick img{height:62%}.p-tom1 img{height:46%}.p-tom2 img{height:52%}.p-floor img{height:70%}
+.dr2:not(.big) .dr-pad img{max-width:clamp(90px,17vw,240px)}
+.dr-pad.hit img{animation:drhit .22s ease-out}
+@keyframes drhit{30%{transform:scale(1.08,.94) translateY(3px)}}
+.dr-pad.want img{animation:drglow 1.1s ease-in-out infinite}
+@keyframes drglow{50%{filter:drop-shadow(0 0 14px #ffd23f) drop-shadow(0 0 4px #fff) brightness(1.1)}}
+.dr-pad.want b{background:#ffd23f}
+.dr-pad.seen b{background:#e3f6ea;color:#2f7a3a}
+/* little lessons */
+.dr-seq{display:flex;gap:10px;background:rgba(255,255,255,.93);border-radius:22px;padding:10px 14px;box-shadow:0 10px 24px rgba(120,30,40,.2)}
+.dr-seq i{width:clamp(56px,7vw,84px);height:clamp(56px,7vw,84px);border-radius:18px;border:3px solid #f6d9d4;background:#fff7f4;display:grid;place-items:center;transition:all .15s}
+.dr-seq i img{max-width:80%;max-height:80%}
+.dr-seq i.now{border-color:#E0484F;transform:translateY(-4px) scale(1.06);box-shadow:0 0 0 5px rgba(224,72,79,.2)}
+.dr-seq i.ok{border-color:#7cc36a;background:#e3f6ea}
+.dr-dots{display:flex;gap:12px;background:rgba(255,255,255,.93);border-radius:999px;padding:14px 20px;box-shadow:0 10px 24px rgba(120,30,40,.2)}
+.dr-dots i{width:clamp(22px,2.6vw,34px);aspect-ratio:1;border-radius:50%;background:#f6d9d4;transition:all .08s}
+.dr-dots i.now{background:#E0484F;transform:scale(1.3)}
+.dr-dots i.ok{background:#4cc36a}
+.dr-choice{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.dr-cbtn{min-width:clamp(120px,14vw,170px);padding:12px 16px;border-radius:22px;border:4px solid #fff;background:rgba(255,255,255,.95);box-shadow:0 6px 0 #f3b3b0,0 12px 24px rgba(120,30,40,.2);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font:inherit;color:#5a1d24}
+.dr-cbtn span{font-size:clamp(34px,4vw,52px);line-height:1}
+.dr-cbtn.ts span{font:600 clamp(30px,3.6vw,46px) Fredoka,sans-serif;color:#E0484F}
+.dr-cbtn b{font:700 clamp(14px,1.5vw,18px) Fredoka,sans-serif}
+.dr-cbtn small{font-weight:700;font-size:12px;color:#8a5a5f}
+.dr-cbtn.ok{border-color:#7cc36a;background:#e3f6ea}
+.dr-cbtn.no{animation:drno .4s;opacity:.55}
+@keyframes drno{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.dr-choice.four .dr-cbtn{min-width:clamp(100px,11vw,140px)}
+/* big lessons: notation, meter, tempo, grid */
+.dr-rhythm{display:block;width:min(64vw,640px);height:auto}
+.dr-rhythm .ln{stroke:#5a1d24;stroke-width:2}
+.dr-rhythm .bar{stroke:#5a1d24;stroke-width:2}.dr-rhythm .bar.end{stroke-width:4}
+.dr-rhythm .ts{font:700 28px Fredoka,sans-serif;fill:#5a1d24;text-anchor:middle}
+.dr-rhythm .fill{fill:#2b1418}.dr-rhythm .open{fill:#fff;stroke:#2b1418;stroke-width:3}
+.dr-rhythm .stem{stroke:#2b1418;stroke-width:2.6}.dr-rhythm .beam{fill:#2b1418}.dr-rhythm .flag{fill:none;stroke:#2b1418;stroke-width:3}
+.dr-rhythm .rest{fill:none;stroke:#2b1418;stroke-width:3.4;stroke-linejoin:round}.dr-rhythm .restb{fill:#2b1418}
+.dr-rhythm .cnt{font:700 15px Nunito,sans-serif;fill:#b9a0a3;text-anchor:middle}
+.dr-rhythm .cnt.play{fill:#5a1d24}.dr-rhythm .cnt.and{font-size:12px}
+.dr-rhythm .cnt.now{fill:#E0484F;font-size:19px}
+.dr-rhythm .cnt.hit{fill:#2f9e5b}.dr-rhythm .cnt.miss{fill:#ff3b3b;text-decoration:underline}
+.dr-rhythm .ph{stroke:#E0484F;stroke-width:3;stroke-linecap:round;opacity:.75}
+.dr-rhythm .tapdot{fill:#E0484F}
+.dr-meter{display:flex;align-items:center;gap:18px;padding:4px 10px}
+.dr-meter .frac{display:flex;flex-direction:column;align-items:center;font:600 clamp(40px,5vw,64px)/.95 Fredoka,sans-serif;color:#E0484F}
+.dr-meter .frac b:first-child{border-bottom:4px solid #E0484F}
+.dr-meter .txt{font:700 clamp(16px,1.8vw,22px) Fredoka,sans-serif;color:#5a1d24;max-width:260px}
+.dr-tempo{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 18px}
+.dr-tempo b{font:600 clamp(34px,4.4vw,56px) Fredoka,sans-serif;color:#E0484F}
+.dr-tempo span{font:800 clamp(16px,1.8vw,22px) Nunito,sans-serif;color:#5a1d24}
+.dr-tempo small{font-weight:700;color:#8a5a5f}
+.dr-grid{display:flex;flex-direction:column;gap:6px}
+.gr-row{display:flex;align-items:center;gap:5px}
+.gr-row .gl{width:clamp(80px,9vw,120px);font:700 clamp(12px,1.2vw,15px) Fredoka,sans-serif;color:#5a1d24;text-align:right;padding-right:6px}
+.gr-row .gh{width:clamp(34px,4.2vw,52px);text-align:center;font:800 clamp(13px,1.4vw,17px) Nunito,sans-serif;font-style:normal;color:#5a1d24}
+.gr-row .gh.and{color:#b9a0a3;font-size:12px}
+.gr-row .gc{width:clamp(34px,4.2vw,52px);aspect-ratio:1;border-radius:10px;border:3px solid #f1d2cd;background:#fff7f4;cursor:default;padding:0}
+.gr-row.act .gc{cursor:pointer;border-color:#E0484F;background:#fff}
+.gr-row:not(.act):not(.hdr){opacity:.75}
+.gr-row .gc.on{background:#E0484F;border-color:#9C1F2B;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18)}
+.gr-row .gc.now,.gr-row .gh.now{outline:3px solid #ffd23f;outline-offset:1px}
+.gr-row .gc:nth-of-type(odd){margin-left:0}
+.dr-metro{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.93);border-radius:999px;padding:8px 16px;box-shadow:0 10px 24px rgba(120,30,40,.2)}
+.dr-metro b{font:700 14px Nunito,sans-serif;color:#5a1d24;min-width:150px}
+.dr-metro .mg-pill.on{background:#E0484F;color:#fff}
+/* hub, age picker, big Boom on menus */
+.dr-hubwrap{position:absolute;inset:0;z-index:12;background:linear-gradient(160deg,rgba(255,150,130,.6) 0%,rgba(240,120,150,.58) 50%,rgba(170,120,230,.6) 100%);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.dr-hubwrap .mg-hub{padding:60px 24px 20px;justify-content:center;align-items:center}
+.dr-hubwrap .mg-cards{gap:12px}.dr-hubwrap .mg-card{width:clamp(120px,12.5vw,170px)}
+.dr-hubbtns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.dr-bighub .mg-cards{display:grid;grid-template-columns:repeat(4,clamp(120px,12vw,165px));gap:10px}
+.dr-bighub .mg-card{width:auto}
+.dr-agehub .mg-card{width:clamp(170px,20vw,240px)}
+.dr-agehub .mg-card .ic{font-size:clamp(44px,5vw,64px);height:auto}
+.mg-buddy.nobub .mg-bub{display:none}
+.mg-buddy.tl{flex-direction:column;align-items:flex-start;gap:4px;max-width:calc(min(31vw,350px) - 24px)}
+.mg-buddy.tl .bimg{height:clamp(90px,19vh,180px)}
+.mg-buddy.tl .mg-bub{margin:0;max-width:none}
+.mg-buddy.tl .mg-bub::before{left:30px;top:-9px;bottom:auto;transform:rotate(45deg)}
+.mg-buddy.tl.nobub{top:auto;bottom:0;left:max(.5vw,4px)}
+.mg-buddy.tl.nobub .bimg{height:clamp(160px,40vh,340px)}
+@media (orientation:portrait){.dr-top{margin-left:0;margin-right:0;margin-top:min(26vh,230px)}.dr-hubwrap .mg-hub{padding-left:20px}}
+@media (max-height:520px) and (orientation:landscape){
+ .dr2{gap:4px;padding-bottom:4px}.dr-stage{height:42vh}.dr-board{padding:4px 10px;border-radius:16px}.dr-rhythm{width:min(58vw,520px)}
+ .dr-hubwrap .mg-hub{gap:6px;padding-top:56px}.dr-hubwrap .mg-cards{gap:8px}.dr-hubwrap .mg-card{padding:6px 6px 8px}.dr-hubwrap .mg-card small{display:none}
+ .dr-bighub .mg-cards{grid-template-columns:repeat(4,clamp(100px,14vw,140px));gap:6px}.dr-bighub .mg-card .ic{height:24px;font-size:20px}
+ .mg-buddy.tl{top:60px}.mg-buddy.tl .bimg{height:62px}.mg-bub b{font-size:12px}
+ .gr-row .gc,.gr-row .gh{width:30px}
+}
+
+</style>
+</helmet>
+<div class="mg" ref="{{rootRef}}" aria-label="Drum Stage"></div>
+<div style="position: fixed; right: 14px; top: 12px; width: 84px; height: 110px; z-index: 40; pointer-events: none"><dc-import name="PlaytimeSun"></dc-import></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  /* ===== Melody shell: stage, buddy with voice, hub, stars, celebrations (built imperatively inside one root) ===== */
+  constructor(props) {
+    super(props);
+    this.timers = []; this.run = 0; this.starsN = 0;
+    this.rootRef = (el) => { if (el && el !== this.rootEl) { this.rootEl = el; setTimeout(() => { if (!this.dead) this.boot(); }, 0); } };
+  }
+  renderVals() { return { rootRef: this.rootRef }; }
+  L() { try { return window.localStorage.getItem('lai_lang') === 'uk' ? 'uk' : 'en'; } catch (e) { return 'en'; } }
+  uk() { return this.L() === 'uk'; }
+  T() { return this.TXT(this.uk()); }
+  A(k) { const a = this.ASSETS()[k]; return a ? './assets/' + a : ''; }
+  componentDidMount() {
+    try { window.__laiGame = this; } catch (e) {}
+    this.onLang = (e) => { if (e && e.key === 'lai_lang') { try { location.reload(); } catch (e2) {} } };
+    try { window.addEventListener('storage', this.onLang); } catch (e) {}
+    this.unlock = () => { this.audio(); };
+    try { window.addEventListener('pointerdown', this.unlock, true); window.addEventListener('keydown', this.unlock, true); } catch (e) {}
+  }
+  componentWillUnmount() {
+    this.dead = true; this.stopAll();
+    try { window.removeEventListener('storage', this.onLang); window.removeEventListener('pointerdown', this.unlock, true); window.removeEventListener('keydown', this.unlock, true); } catch (e) {}
+    try { if (this.onKeyH) window.removeEventListener('keydown', this.onKeyH); if (this.onKeyU) window.removeEventListener('keyup', this.onKeyU); } catch (e) {}
+    try { if (this.ac) this.ac.close(); } catch (e) {}
+    if (this.raf) cancelAnimationFrame(this.raf);
+  }
+  mk(tag, cls, parent, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; if (parent) parent.appendChild(e); return e; }
+  later(fn, ms) { const id = setTimeout(() => { this.timers = this.timers.filter((x) => x !== id); if (!this.dead) fn(); }, ms); this.timers.push(id); return id; }
+  wait(ms) { const r = this.run; return new Promise((res) => this.later(() => res(this.run === r), ms)); }
+  stopAll() { (this.timers || []).forEach((x) => clearTimeout(x)); this.timers = []; this.voStop(); if (this.stopGame) { try { this.stopGame(); } catch (e) {} } }
+  pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  rnd(a, b) { return a + Math.random() * (b - a); }
+  boot() {
+    const G = this.GAME(), t = this.T(), root = this.rootEl; root.innerHTML = '';
+    root.style.setProperty('--ac', G.ac); root.style.setProperty('--ac2', G.ac2); root.style.setProperty('--cs', G.cs || '#e9d5ff');
+    const bg = this.mk('div', 'mg-bg', root); bg.style.backgroundImage = 'url(' + this.A(G.bg) + ')';
+    this.tint = this.mk('div', 'mg-tint', root); if (G.tint) this.tint.style.background = G.tint;
+    const fx = this.mk('div', 'mg-fx', root); this.fxLayer = fx;
+    if (G.fx !== false) for (let i = 0; i < 12; i++) { const n = this.mk('i', '', fx, this.pick(['♪', '♫', '♩', '♬'])); n.style.left = this.rnd(2, 98) + '%'; n.style.animationDelay = -this.rnd(0, 16) + 's'; n.style.animationDuration = this.rnd(11, 19) + 's'; n.style.fontSize = this.rnd(18, 40) + 'px'; n.style.color = this.pick(G.fxCols || ['#fff', '#ffd6f2', '#ffe58a']); }
+    const top = this.mk('div', 'mg-top', root);
+    const back = this.mk('a', 'mg-back', top); back.href = 'MelodyTown.dc.html'; back.innerHTML = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="#1E3A5F" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'; this.mk('span', '', back, t.back);
+    this.mk('div', 'mg-title', top, t.title);
+    const st = this.mk('div', 'mg-stars', top); const si = this.mk('img', '', st); si.src = this.A('star'); si.alt = ''; this.starEl = this.mk('span', '', st, '0'); st.setAttribute('aria-label', t.starsAria || 'Stars');
+    this.main = this.mk('div', 'mg-main', root);
+    const bd = this.mk('div', 'mg-buddy' + (G.buddyPos ? ' ' + G.buddyPos : ''), root); this.buddyEl = bd;
+    this.bimg = this.mk('img', 'bimg', bd); this.bimg.alt = t.buddy; this.bimg.src = this.A(G.buddy + '_talk');
+    ['talk', 'cheer', 'think'].forEach((x) => { const im = new Image(); im.src = this.A(G.buddy + '_' + x); });
+    this.bub = this.mk('div', 'mg-bub', bd); this.bubName = this.mk('small', '', this.bub, t.buddy); this.bubText = this.mk('b', '', this.bub, '');
+    const sayB = this.mk('button', 'mg-say', this.bub); sayB.setAttribute('aria-label', t.sayAgain || 'Say it again'); sayB.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#5b34c4"/><path d="M16 8.5a4.5 4.5 0 010 7M18.5 6a8 8 0 010 12" stroke="#5b34c4" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+    sayB.onclick = () => { if (this.lastLine) this.speak(this.lastLine); };
+    this.tools = this.mk('div', 'mg-tool', root);
+    this.confLayer = this.mk('div', 'mg-confetti', root);
+    const rot = this.mk('div', 'mg-rot need', root, t.rotate || 'Turn your device sideways to play!'); if (!G.needLandscape) rot.classList.remove('need');
+    this.start();
+  }
+  /* ---- buddy ---- */
+  face(expr) { const G = this.GAME(); if (!this.bimg) return; const src = this.A(G.buddy + '_' + (expr || 'talk')); if (this.bimg.getAttribute('src') !== src) this.bimg.src = src; this.bimg.classList.remove('bounce'); void this.bimg.offsetWidth; this.bimg.classList.add('bounce'); }
+  talk(text, expr) {
+    if (!this.bub) return Promise.resolve(); this.lastLine = text; this.bubText.textContent = text; this.bub.classList.remove('show'); void this.bub.offsetWidth; this.bub.classList.add('show'); this.face(expr || 'talk');
+    return this.speak(text);
+  }
+  /* ---- voice: one recorded take per language, cut into clips; browser voice as a fallback ---- */
+  audio() {
+    if (!this.ac) { try { const AC = window.AudioContext || window.webkitAudioContext; this.ac = new AC(); this.out = this.ac.createGain(); this.out.gain.value = 0.9; this.out.connect(this.ac.destination); this.voOut = this.ac.createGain(); this.voOut.gain.value = 1; this.voOut.connect(this.ac.destination); } catch (e) { return null; } }
+    if (this.ac.state === 'suspended') { try { this.ac.resume(); } catch (e) {} }
+    return this.ac;
+  }
+  voLoad(lang) {
+    const V = (this.VO() || {})[lang]; if (!V || !this.audio()) return null; this.voBuf = this.voBuf || {};
+    if (!this.voBuf[lang]) this.voBuf[lang] = fetch('assets/' + V[0]).then((r) => r.arrayBuffer()).then((b) => new Promise((res, rej) => this.ac.decodeAudioData(b, res, rej))).catch(() => null);
+    return this.voBuf[lang];
+  }
+  voStop() { try { if (this.voSrc) { this.voSrc.onended = null; this.voSrc.stop(); } } catch (e) {} this.voSrc = null; try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {} if (this.voDone) { const d = this.voDone; this.voDone = null; d(); } }
+  speak(text) {
+    if (!text) return Promise.resolve(); text = String(text); this.voStop();
+    const lang = this.L(), V = (this.VO() || {})[lang], seg = V && V[1][text], tok = this.voTok = (this.voTok || 0) + 1;
+    return new Promise((res) => {
+      let done = false; const fin = () => { if (done) return; done = true; if (this.voDone === fin) this.voDone = null; res(); }; this.voDone = fin;
+      const est = Math.max(1100, text.length * 62);
+      const tts = () => { try { const ss = window.speechSynthesis; if (!ss) { setTimeout(fin, est); return; } const u = new SpeechSynthesisUtterance(text); u.lang = lang === 'uk' ? 'uk-UA' : 'en-US'; u.rate = 0.95; u.pitch = 1.1; u.onend = fin; u.onerror = fin; ss.speak(u); setTimeout(fin, est + 2500); } catch (e) { setTimeout(fin, est); } };
+      const p = seg ? this.voLoad(lang) : null; if (!p) { tts(); return; }
+      p.then((buf) => { if (tok !== this.voTok) { fin(); return; } if (!buf) { tts(); return; }
+        try { const s = this.ac.createBufferSource(); s.buffer = buf; s.connect(this.voOut); s.onended = fin; s.start(0, seg[0], Math.max(0.05, seg[1] - seg[0])); this.voSrc = s; setTimeout(fin, (seg[1] - seg[0]) * 1000 + 600); } catch (e) { tts(); } });
+    });
+  }
+  /* ---- little sounds ---- */
+  hz(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+  tone(m, dur, type, vol, at, filt) {
+    const ac = this.audio(); if (!ac) return; const t0 = ac.currentTime + (at || 0);
+    const o = ac.createOscillator(), g = ac.createGain(); o.type = type || 'triangle'; o.frequency.value = this.hz(m);
+    let last = o; if (filt) { const f = ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = filt; o.connect(f); last = f; }
+    last.connect(g); g.connect(this.out); const v = vol || 0.2;
+    g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(v, t0 + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.start(t0); o.stop(t0 + dur + 0.05);
+  }
+  chime() { [84, 88, 91, 96].forEach((m, i) => this.tone(m, 0.5, 'sine', 0.12, i * 0.07)); }
+  pop() { this.tone(79, 0.12, 'sine', 0.15); this.tone(86, 0.14, 'sine', 0.1, 0.05); }
+  boop() { this.tone(52, 0.22, 'triangle', 0.18, 0, 900); }
+  /* ---- stars, confetti, hub, win ---- */
+  star() { this.starsN++; this.starEl.textContent = String(this.starsN); const p = this.starEl.parentNode; p.classList.remove('pop'); void p.offsetWidth; p.classList.add('pop'); this.chime(); }
+  confetti(n, imgs) {
+    const L = this.confLayer; if (!L) return;
+    for (let i = 0; i < (n || 18); i++) { const useImg = imgs && imgs.length && Math.random() < 0.6; const e = useImg ? this.mk('img', '', L) : this.mk('i', '', L, this.pick(['♪', '♫', '★', '♬']));
+      if (useImg) e.src = this.A(this.pick(imgs)); else e.style.color = this.pick(['#ff4d5e', '#ffb02e', '#ffd23f', '#4cd964', '#2ec4d6', '#8b5cf6', '#ff6ec7']);
+      e.style.left = this.rnd(0, 100) + '%'; e.style.animationDuration = this.rnd(1.8, 3.4) + 's'; e.style.animationDelay = this.rnd(0, 0.6) + 's'; setTimeout(() => e.remove(), 4200); }
+  }
+  hub(title, cards, onPick, side) {
+    this.clearMain(); const h = this.mk('div', 'mg-hub' + (side ? ' side' : ''), this.main); this.mk('div', 'mg-htitle', h, title);
+    const row = this.mk('div', 'mg-cards', h);
+    cards.forEach((c) => { const b = this.mk('button', 'mg-card' + (c.done ? ' done' : ''), row); const ic = this.mk('div', 'ic', b);
+      if (c.img) { const im = this.mk('img', '', ic); im.src = this.A(c.img); im.alt = ''; } else ic.textContent = c.icon || '♪';
+      this.mk('b', '', b, c.title); if (c.sub) this.mk('small', '', b, c.sub);
+      if (c.done) { const em = this.mk('em', '', b); const s = this.mk('img', '', em); s.src = this.A('star'); s.alt = ''; }
+      b.onclick = () => { this.pop(); onPick(c.id); }; });
+    return h;
+  }
+  clearMain() { this.run++; this.stopAll(); if (this.main) this.main.innerHTML = ''; }
+  win(o) {
+    const t = this.T(), G = this.GAME(), w = this.mk('div', 'mg-win', this.rootEl), c = this.mk('div', 'mg-wcard', w);
+    const im = this.mk('img', 'wb', c); im.src = this.A(G.buddy + '_cheer'); im.alt = '';
+    this.mk('h2', '', c, o.title);
+    const ws = this.mk('div', 'mg-wstars', c); for (let i = 0; i < 3; i++) { const s = this.mk('img', i < (o.stars == null ? 3 : o.stars) ? '' : 'off', ws); s.src = this.A('star'); s.alt = ''; s.style.animationDelay = (0.15 + i * 0.18) + 's'; }
+    if (o.recap) { const r = this.mk('div', 'mg-recap', c); this.mk('b', '', r, t.grownups); this.mk('p', '', r, o.recap); if (t.question) { const q = this.mk('p', 'ask', r); const qb = this.mk('strong', '', q, t.ask + ' '); q.appendChild(document.createTextNode(t.question)); } }
+    const bb = this.mk('div', 'mg-wbtns', c);
+    const again = this.mk('button', 'mg-pill', bb, o.again || t.again); again.onclick = () => { w.remove(); (o.onAgain || (() => this.start()))(); };
+    const home = this.mk('a', 'mg-pill light', bb, t.back); home.href = 'MelodyTown.dc.html';
+    this.confetti(28, ['star', 'note']); this.chime(); this.talk(o.title, 'cheer');
+  }
+  keys(down, up) { this.onKeyH = down; this.onKeyU = up; if (down) window.addEventListener('keydown', down); if (up) window.addEventListener('keyup', up); }
+  unkeys() { try { if (this.onKeyH) window.removeEventListener('keydown', this.onKeyH); if (this.onKeyU) window.removeEventListener('keyup', this.onKeyU); } catch (e) {} this.onKeyH = this.onKeyU = null; }
+
+  /* ===== Drum Stage: Boom the drum teaches the drum kit. Little drummers (4-5): meet the drums, echo, steady beat, fast and slow.
+     Big drummers (6-9): real rhythm theory — the kit, note values, rests, time signatures, tempo words, a rock groove ===== */
+  GAME() { return { bg: 'bg_drum', buddy: 'boom', buddyPos: 'tl', ac: '#E0484F', ac2: '#9C1F2B', cs: '#FFE0D6', tint: 'linear-gradient(180deg,rgba(120,30,40,0) 45%,rgba(120,30,40,.22))', fxCols: ['#ffffff', '#ffd6c8', '#ffe9a8', '#ffc2d0'] }; }
+  PADS() { return [
+    { id: 'crash', img: 'dk_crash', key: 'c' }, { id: 'hihat', img: 'dk_hihat', key: 'h' }, { id: 'snare', img: 'dk_snare', key: 's' }, { id: 'tom1', img: 'dk_tom1', key: '1' },
+    { id: 'kick', img: 'dk_kick', key: 'k' }, { id: 'tom2', img: 'dk_tom2', key: '2' }, { id: 'floor', img: 'dk_floor', key: 'f' }, { id: 'ride', img: 'dk_ride', key: 'r' }]; }
+  LITTLE() { return ['crash', 'hihat', 'snare', 'kick', 'floor']; }
+  BEATS() { return { w: 4, h: 2, q: 1, ee: 1, e: 0.5, hr: 2, qr: 1, er: 0.5 }; }
+  ageGet() { try { const v = localStorage.getItem('dr_age'); return v === 'big' || v === 'little' ? v : null; } catch (e) { return null; } }
+  ageSet(v) { try { if (v) localStorage.setItem('dr_age', v); else localStorage.removeItem('dr_age'); } catch (e) {} }
+  /* ---- drum synth ---- */
+  noiseBuf() { const a = this.audio(); if (!a) return null; if (!this._nb) { const b = a.createBuffer(1, a.sampleRate, a.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; this._nb = b; } return this._nb; }
+  env(g, t, v, dec) { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, t + dec); }
+  noise(t, type, f, q, v, dec) { const a = this.ac, s = a.createBufferSource(); s.buffer = this.noiseBuf(); const fl = a.createBiquadFilter(); fl.type = type; fl.frequency.value = f; if (q) fl.Q.value = q; const g = a.createGain(); s.connect(fl); fl.connect(g); g.connect(this.out); this.env(g, t, v, dec); s.start(t); s.stop(t + dec + 0.05); }
+  sweep(t, f0, f1, v, dec, type) { const a = this.ac, o = a.createOscillator(), g = a.createGain(); o.type = type || 'sine'; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dec * 0.6); o.connect(g); g.connect(this.out); this.env(g, t, v, dec); o.start(t); o.stop(t + dec + 0.05); }
+  hit(id, at, vel) {
+    const a = this.audio(); if (!a) return; const t = a.currentTime + (at || 0) + 0.005, v = vel == null ? 1 : vel;
+    if (id === 'kick') { this.sweep(t, 160, 42, 0.95 * v, 0.42); this.noise(t, 'lowpass', 900, 0, 0.15 * v, 0.03); }
+    else if (id === 'snare') { this.noise(t, 'highpass', 1400, 0, 0.55 * v, 0.2); this.sweep(t, 230, 170, 0.35 * v, 0.12, 'triangle'); }
+    else if (id === 'hihat') { this.noise(t, 'highpass', 7500, 0, 0.32 * v, 0.06); }
+    else if (id === 'crash') { this.noise(t, 'highpass', 4200, 0, 0.45 * v, 1.5); this.noise(t, 'bandpass', 6500, 1, 0.2 * v, 0.8); }
+    else if (id === 'ride') { this.noise(t, 'highpass', 7000, 0, 0.12 * v, 0.5); [540, 780, 1210].forEach((f) => this.sweep(t, f, f * 0.995, 0.05 * v, 0.7)); }
+    else if (id === 'tom1') this.sweep(t, 280, 190, 0.7 * v, 0.38);
+    else if (id === 'tom2') this.sweep(t, 210, 140, 0.75 * v, 0.45);
+    else if (id === 'floor') this.sweep(t, 140, 88, 0.85 * v, 0.6);
+    const el = this.padEl && this.padEl[id]; if (el) this.later(() => { el.classList.remove('hit'); void el.offsetWidth; el.classList.add('hit'); }, Math.max(0, (at || 0) * 1000));
+  }
+  click(at, accent) { this.tone(accent ? 100 : 93, 0.04, 'square', accent ? 0.09 : 0.05, at, 4000); }
+  /* ---- layout ---- */
+  start() {
+    this.doneL = this.doneL || {}; this.doneB = this.doneB || {}; this.clearMain(); const t = this.T(), m = this.main;
+    const age = this.ageGet(); if (!age) { this.agePicker(); return; }
+    this.big = age === 'big'; this.done = this.big ? this.doneB : this.doneL;
+    const root = this.mk('div', 'dr2' + (this.big ? ' big' : ''), m); this.drRoot = root;
+    const top = this.mk('div', 'dr-top', root); this.topEl = top;
+    this.board = this.mk('div', 'dr-board', top); this.panel = this.mk('div', 'dr-panel', top);
+    const tools = this.mk('div', 'dr-tools', root); const lb = this.mk('button', 'pn2-tool', tools, t.lessons); lb.onclick = () => this.showHub();
+    const stage = this.mk('div', 'dr-stage', root); this.stageEl = stage; this.padEl = {};
+    const show = this.big ? this.PADS() : this.PADS().filter((p) => this.LITTLE().indexOf(p.id) >= 0);
+    show.forEach((p) => { const b = this.mk('button', 'dr-pad p-' + p.id, stage); b.dataset.id = p.id; const im = this.mk('img', '', b); im.src = this.A(p.img); im.alt = ''; this.mk('b', '', b, t.pad[p.id]);
+      b.addEventListener('pointerdown', (e) => { e.preventDefault(); this.tap(p.id); }); this.padEl[p.id] = b; });
+    const KEYS = {}; show.forEach((p) => { KEYS[p.key] = p.id; }); KEYS[' '] = this.big ? 'snare' : 'snare';
+    this.unkeys(); this.keys((e) => { if (e.repeat) return; const id = KEYS[(e.key || '').toLowerCase()]; if (id) { e.preventDefault(); this.tap(id); } });
+    this.showHub(true);
+  }
+  agePicker() {
+    const t = this.T(); this.run++; this.voStop(); this.clearMain(); if (this.buddyEl) this.buddyEl.classList.add('nobub');
+    const wrap = this.mk('div', 'dr-hubwrap', this.main); this.hubWrap = wrap; const save = this.main; this.main = wrap;
+    const h = this.hub(t.ageQ, [{ id: 'little', icon: '🐣', title: t.ageLittle, sub: t.ageLittleSub }, { id: 'big', icon: '🎓', title: t.ageBig, sub: t.ageBigSub }], (id) => { this.ageSet(id); this.hubWrap = null; this.start(); });
+    h.classList.add('dr-agehub'); this.main = save; this.talk(t.dr_age, 'talk');
+  }
+  tap(id) { const T = this.ac ? this.ac.currentTime : 0; this.hit(id); if (this.onTap) this.onTap(id, T); }
+  glow(ids) { Object.keys(this.padEl || {}).forEach((k) => this.padEl[k].classList.toggle('want', !!(ids && ids.indexOf(k) >= 0))); }
+  setBoard(html) { this.board.innerHTML = ''; this.board.classList.toggle('empty', html === ''); if (html) this.board.innerHTML = html; return this.board; }
+  /* ---- hub ---- */
+  cards() { const t = this.T(); return this.big ? t.drBigCards : t.drCards; }
+  showHub(first) {
+    if (this.buddyEl) this.buddyEl.classList.add('nobub');
+    this.run++; this.voStop(); this.onTap = null; this.glow(null); this.panel.innerHTML = ''; this.setBoard(''); this.stopLoop();
+    if (this.hubWrap) this.hubWrap.remove(); const wrap = this.mk('div', 'dr-hubwrap', this.main); this.hubWrap = wrap; const t = this.T(), save = this.main; this.main = wrap;
+    const h = this.hub(t.drHub, this.cards().map((c) => ({ id: c[0], icon: c[3], title: c[1], sub: c[2], done: !!this.done[c[0]] })), (id) => this.startLesson(id)); this.main = save;
+    if (this.big) h.classList.add('dr-bighub');
+    const row = this.mk('div', 'dr-hubbtns', h);
+    const ag = this.mk('button', 'mg-pill light', row, (this.big ? '🎓 6–9' : '🐣 4–5') + ' · ' + t.ageChange); ag.onclick = () => { this.ageSet(''); this.agePicker(); };
+    if (Object.keys(this.done).length) { const fin = this.mk('button', 'mg-pill', row, t.doneToday); fin.onclick = () => this.finishAll(); }
+    this.talk(first ? (this.big ? t.dr2_hi : t.dr_hi) : t.dr_pick, first ? 'talk' : 'think');
+  }
+  hideHub() { if (this.buddyEl) this.buddyEl.classList.remove('nobub'); if (this.hubWrap) { this.hubWrap.remove(); this.hubWrap = null; } }
+  startLesson(id) { this.hideHub(); const r = ++this.run; this.onTap = null; this.glow(null); this.panel.innerHTML = ''; this.setBoard('');
+    ({ meet: () => this.lMeet(r), echo: () => this.lEcho(r), beat: () => this.lBeat(r), speed: () => this.lSpeed(r), free: () => this.lFree(r),
+       kit: () => this.lKit(r), notes: () => this.lRead(r, 'notes'), rests: () => this.lRead(r, 'rests'), time: () => this.lTime(r), tempo: () => this.lTempo(r), groove: () => this.lGroove(r) })[id](); }
+  lessonDone(id, text) {
+    const isNew = id !== 'free' && !this.done[id]; if (isNew) { this.done[id] = 1; this.star(); }
+    this.glow(null); this.onTap = null; this.chime(); this.confetti(18, ['note', 'star']); this.talk(text, 'cheer'); const r = this.run, need = this.cards().length - 1;
+    if (isNew && Object.keys(this.done).length === need) { this.later(() => { if (this.run === r) this.finishAll(); }, 3000); return; }
+    this.later(() => { if (this.run === r) this.showHub(); }, 3400);
+  }
+  finishAll() { const t = this.T(), n = Object.keys(this.done).length; this.run++; this.onTap = null; this.stopLoop(); this.setState({ screen: 'win' });
+    this.win({ title: t.dr_bravo, stars: Math.min(3, Math.max(1, n - (this.big ? 3 : 1))), recap: (this.big ? t.recap2 : t.recap).replace('{n}', n), onAgain: () => this.showHub() }); }
+  stopGame() { this.onTap = null; this.stopLoop(); }
+  waitTap(ids) { const r = this.run; return new Promise((res) => { this.onTap = (id) => { if (this.run !== r) return; if (!ids || ids.indexOf(id) >= 0) { this.onTap = null; res(id); } else this.wrongTap(id); }; }); }
+  wrongTap() { this.boop(); if (!this.wtT || Date.now() - this.wtT > 3500) { this.wtT = Date.now(); this.talk(this.T().dr_glowing, 'think'); } }
+  /* ===================== little drummers ===================== */
+  async lMeet(r) {
+    const t = this.T(); await this.talk(t.dr_meet1); if (this.run !== r) return;
+    for (const id of ['kick', 'snare', 'hihat', 'crash', 'floor']) {
+      this.glow([id]); this.hit(id); await this.talk(t.dr_meetPad[id]); if (this.run !== r) return;
+      await this.waitTap([id]); if (this.run !== r) return; this.pop(); this.glow(null); if (!(await this.wait(500))) return;
+    }
+    // quiz by sound only
+    const quiz = ['kick', 'hihat', 'snare']; await this.talk(t.dr_meetQuiz); if (this.run !== r) return;
+    for (const id of quiz) {
+      this._ans = id; this.hit(id); if (!(await this.wait(900))) return; this.hit(id); this.talk(t.dr_whichOne, 'think');
+      let ok = false; while (!ok) { const got = await new Promise((res) => { this.onTap = (x) => { this.onTap = null; res(x); }; }); if (this.run !== r) return;
+        ok = got === id; if (!ok) { this.boop(); this.talk(t.dr_tryAgain, 'think'); if (!(await this.wait(700))) return; this.hit(id); } }
+      this.star(); this.talk(this.pick(t.dr_yes), 'cheer'); if (!(await this.wait(1400))) return;
+    }
+    this.lessonDone('meet', t.dr_meetDone);
+  }
+  async lEcho(r) {
+    const t = this.T(); await this.talk(t.dr_echo1); if (this.run !== r) return;
+    const P = [['kick', 'snare'], ['snare', 'snare', 'kick'], ['kick', 'kick', 'snare'], ['hihat', 'snare', 'kick', 'snare']];
+    for (const p of P) {
+      let good = false;
+      while (!good) {
+        this.drawSeq(p, -1); await this.talk(t.dr_listen); if (this.run !== r) return;
+        for (let i = 0; i < p.length; i++) { this.drawSeq(p, i, true); this.glow([p[i]]); this.hit(p[i]); if (!(await this.wait(620))) return; }
+        this.glow(null); this.drawSeq(p, -1); this._seq = p; this.talk(t.dr_copy);
+        good = true;
+        for (let i = 0; i < p.length; i++) { const got = await new Promise((res) => { this.onTap = (x) => { this.onTap = null; res(x); }; }); if (this.run !== r) return;
+          if (got !== p[i]) { good = false; this.boop(); this.talk(t.dr_echoOops, 'think'); if (!(await this.wait(1800))) return; break; } this.drawSeq(p, -1, false, i + 1); }
+      }
+      this.star(); this.talk(this.pick(t.dr_yes), 'cheer'); if (!(await this.wait(1400))) return;
+    }
+    this.panel.innerHTML = ''; this.lessonDone('echo', t.dr_echoDone);
+  }
+  drawSeq(p, now, playing, okUpTo) { const t = this.T(); this.panel.innerHTML = ''; const row = this.mk('div', 'dr-seq', this.panel);
+    p.forEach((id, i) => { const c = this.mk('i', 's-' + id, row); const im = this.mk('img', '', c); im.src = this.A(this.PADS().find((x) => x.id === id).img); im.alt = t.pad[id];
+      if (i === now) c.classList.add('now'); if (okUpTo != null && i < okUpTo) c.classList.add('ok'); }); }
+  async lBeat(r) {
+    const t = this.T(); await this.talk(t.dr_beat1); if (this.run !== r) return;
+    let ok = false, tries = 0;
+    while (!ok) {
+      const bpm = 72, B = 60 / bpm, N = 8; this.beatDots(N, -1); await this.talk(t.dr_beat2); if (this.run !== r) return;
+      const a = this.audio(); const t0 = a.currentTime + 4 * B; for (let i = 0; i < 4; i++) this.click(i * B, i === 0);
+      const hits = new Array(N).fill(false), taps = []; this.glow(['snare']); this._rt = { t0, B, ons: Array.from({ length: N }, (x, i) => i) };
+      this.onTap = (id, T) => { taps.push(T); const k = Math.round((T - t0) / B); if (k >= 0 && k < N && Math.abs(T - (t0 + k * B)) < 0.28) { hits[k] = true; this.beatDots(N, -1, hits); } };
+      for (let i = 0; i < N; i++) this.hit('kick', 4 * B + i * B, 0.45);
+      const anim = () => { if (this.run !== r) return; const k = Math.floor((this.ac.currentTime - t0) / B); if (k < N) { this.beatDots(N, k, hits); requestAnimationFrame(anim); } }; this.later(anim, 4 * B * 1000);
+      if (!(await this.wait((4 + N) * B * 1000 + 400))) return; this.onTap = null; this.glow(null);
+      const n = hits.filter(Boolean).length; ok = n >= 5 || ++tries >= 3;
+      if (!ok) { this.talk(n < 2 ? t.dr_beatStart : t.dr_beatMore, 'think'); if (!(await this.wait(2400))) return; }
+    }
+    this.panel.innerHTML = ''; this.lessonDone('beat', t.dr_beatDone);
+  }
+  beatDots(N, now, hits) { this.panel.innerHTML = ''; const row = this.mk('div', 'dr-dots', this.panel); for (let i = 0; i < N; i++) { const d = this.mk('i', '', row); if (i === now) d.classList.add('now'); if (hits && hits[i]) d.classList.add('ok'); } }
+  async lSpeed(r) {
+    const t = this.T(); await this.talk(t.dr_speed1); if (this.run !== r) return;
+    const rounds = ['slow', 'fast', 'fast', 'slow'];
+    for (const s of rounds) {
+      this.panel.innerHTML = ''; const row = this.mk('div', 'dr-choice', this.panel); const bs = {};
+      [['slow', '🐢', t.slow], ['fast', '🐇', t.fast]].forEach(([k, ic, lb]) => { const b = this.mk('button', 'dr-cbtn', row); this.mk('span', '', b, ic); this.mk('b', '', b, lb); bs[k] = b; });
+      this._ans = s; const B = s === 'slow' ? 60 / 58 : 60 / 160; for (let i = 0; i < 8; i++) this.hit(i % 2 ? 'snare' : 'kick', i * B, 0.8);
+      this.talk(t.dr_speedQ, 'think');
+      let ok = false; while (!ok) { const got = await new Promise((res) => { Object.keys(bs).forEach((k) => { bs[k].onclick = () => res(k); }); }); if (this.run !== r) return;
+        ok = got === s; if (!ok) { this.boop(); bs[got].classList.add('no'); this.talk(t.dr_tryAgain, 'think'); } else bs[got].classList.add('ok'); }
+      this.star(); this.talk(s === 'slow' ? t.dr_slowYes : t.dr_fastYes, 'cheer'); if (!(await this.wait(2200))) return;
+    }
+    this.panel.innerHTML = ''; this.lessonDone('speed', t.dr_speedDone);
+  }
+  lFree() { const t = this.T(); this.glow(null); this.onTap = null; this.panel.innerHTML = '';
+    if (this.big) { const row = this.mk('div', 'dr-metro', this.panel); const b = this.mk('button', 'mg-pill light', row, '⏱ ' + t.metro); let on = false; const lbl = this.mk('b', '', row, '');
+      let bpm = 90; const sl = this.mk('input', '', row); sl.type = 'range'; sl.min = 50; sl.max = 180; sl.value = bpm; const upd = () => { bpm = +sl.value; lbl.textContent = bpm + ' BPM · ' + this.tempoName(bpm); if (on) { this.stopLoop(); this.metroLoop(bpm); } }; sl.oninput = upd; upd();
+      b.onclick = () => { on = !on; b.classList.toggle('on', on); if (on) this.metroLoop(bpm); else this.stopLoop(); }; }
+    this.talk(this.big ? t.dr2_free : t.dr_free, 'cheer'); }
+  tempoName(bpm) { const N = this.T().tempoNames; return bpm < 66 ? N[0] : bpm < 108 ? N[1] : bpm < 160 ? N[2] : N[3]; }
+  metroLoop(bpm) { this.stopLoop(); const B = 60 / bpm; let k = 0; const tick = () => { this.click(0, k % 4 === 0); k++; }; tick(); this.loopId = setInterval(tick, B * 1000); }
+  stopLoop() { if (this.loopId) { clearInterval(this.loopId); this.loopId = null; } if (this.grooveId) { clearInterval(this.grooveId); this.grooveId = null; } }
+  /* ===================== big drummers: true theory ===================== */
+  async lKit(r) {
+    const t = this.T(); await this.talk(t.dr2_kit1); if (this.run !== r) return;
+    for (const id of ['kick', 'snare', 'hihat', 'tom1', 'tom2', 'floor', 'crash', 'ride']) {
+      this.glow([id]); await this.waitTap([id]); if (this.run !== r) return; this.glow(null); this.padEl[id].classList.add('seen');
+      await this.talk(t.dr2_pad[id]); if (this.run !== r) return;
+    }
+    this.lessonDone('kit', t.dr2_kitDone);
+  }
+  /* rhythm notation: tokens w h q ee e hr qr er; one line staff; count numbers under the beats */
+  drawRhythm(tok, meter, opt) {
+    opt = opt || {}; const BT = this.BEATS(), total = tok.reduce((s, x) => s + BT[x], 0), bars = Math.max(1, Math.round(total / meter)), W = 64, padL = 64, w = padL + total * W + 24;
+    const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', '0 0 ' + w + ' 128'); svg.classList.add('dr-rhythm');
+    const add = (tag, at, txt) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (txt != null) e.textContent = txt; svg.appendChild(e); return e; };
+    add('line', { x1: 10, x2: w - 10, y1: 60, y2: 60, class: 'ln' });
+    add('text', { x: 22, y: 50, class: 'ts' }, String(meter)); add('text', { x: 22, y: 84, class: 'ts' }, '4');
+    for (let b = 0; b <= bars; b++) add('line', { x1: padL - 14 + b * meter * W, x2: padL - 14 + b * meter * W, y1: 36, y2: 84, class: 'bar' + (b === bars ? ' end' : '') });
+    const counts = this.T().andS; let pos = 0; const heads = [];
+    tok.forEach((x) => { const X = padL + pos * W + 6;
+      if (x === 'w' || x === 'h') { add('ellipse', { cx: X, cy: 60, rx: 9, ry: 6.5, class: 'open', transform: 'rotate(-20 ' + X + ' 60)' }); if (x === 'h') add('line', { x1: X + 8, x2: X + 8, y1: 58, y2: 18, class: 'stem' }); heads.push(pos); }
+      else if (x === 'q' || x === 'e') { add('ellipse', { cx: X, cy: 60, rx: 9, ry: 6.5, class: 'fill', transform: 'rotate(-20 ' + X + ' 60)' }); add('line', { x1: X + 8, x2: X + 8, y1: 58, y2: 18, class: 'stem' }); if (x === 'e') add('path', { d: 'M' + (X + 8) + ' 18 q 14 10 8 26', class: 'flag' }); heads.push(pos); }
+      else if (x === 'ee') { [0, W / 2].forEach((dx) => { add('ellipse', { cx: X + dx, cy: 60, rx: 9, ry: 6.5, class: 'fill', transform: 'rotate(-20 ' + (X + dx) + ' 60)' }); add('line', { x1: X + dx + 8, x2: X + dx + 8, y1: 58, y2: 18, class: 'stem' }); });
+        add('rect', { x: X + 7, y: 16, width: W / 2 + 2, height: 6, class: 'beam' }); heads.push(pos, pos + 0.5); }
+      else if (x === 'qr') add('path', { d: 'M' + (X - 4) + ' 40 l 9 10 l -8 8 l 9 10 q -10 -4 -10 6 q -6 -8 4 -10', class: 'rest' });
+      else if (x === 'hr') add('rect', { x: X - 10, y: 53, width: 20, height: 7, class: 'restb' });
+      else if (x === 'er') { add('circle', { cx: X - 2, cy: 52, r: 3.5, class: 'restb' }); add('path', { d: 'M' + (X - 2) + ' 52 q 6 2 10 -4 l -8 22', class: 'rest' }); }
+      pos += BT[x]; });
+    for (let k = 0; k < total * 2; k++) { const beat = k / 2, X = padL + beat * W + 6, on = k % 2 === 0; const lb = on ? String((Math.floor(beat) % meter) + 1) : counts;
+      const tx = add('text', { x: X, y: 112, class: 'cnt' + (on ? '' : ' and') + (heads.indexOf(beat) >= 0 ? ' play' : '') }, lb); tx.dataset.b = beat; }
+    const ph = add('line', { x1: 0, x2: 0, y1: 10, y2: 96, class: 'ph' }); ph.style.display = 'none';
+    svg.__ph = ph; svg.__x = (beat) => padL + beat * W + 6; svg.__heads = heads; svg.__total = total;
+    return svg;
+  }
+  onsets(tok) { const BT = this.BEATS(); let pos = 0; const out = []; tok.forEach((x) => { if (x === 'ee') out.push(pos, pos + 0.5); else if (!/r$/.test(x)) out.push(pos); pos += BT[x]; }); return out; }
+  /* play (demo) or judge (child) one rhythm exercise; returns {ok, missed, extra} */
+  async rhythmRun(r, svg, tok, meter, bpm, demo, pad) {
+    const a = this.audio(), B = 60 / bpm, total = svg.__total, ons = this.onsets(tok), t0 = a.currentTime + meter * B + 0.15;
+    for (let i = 0; i < meter; i++) this.click(0.15 + i * B, i === 0);
+    for (let i = 0; i < Math.ceil(total); i++) this.click(meter * B + 0.15 + i * B, i % meter === 0);
+    this._rt = demo ? null : { t0, B, ons }; const taps = []; if (demo) ons.forEach((o) => this.hit(pad, meter * B + 0.15 + o * B)); else this.onTap = (id, T) => { taps.push(T); this.markTap(svg, (T - t0) / B); };
+    const cnts = svg.querySelectorAll('.cnt'); const ph = svg.__ph;
+    const anim = () => { if (this.run !== r || !svg.isConnected) return; const b = (this.ac.currentTime - t0) / B; if (b > total + 0.3) { ph.style.display = 'none'; return; }
+      if (b >= -0.1) { ph.style.display = ''; const X = svg.__x(Math.max(0, b)); ph.setAttribute('x1', X); ph.setAttribute('x2', X); cnts.forEach((c) => c.classList.toggle('now', Math.abs(+c.dataset.b - b) < 0.25)); }
+      requestAnimationFrame(anim); }; requestAnimationFrame(anim);
+    if (!(await this.wait(((meter + total) * B + 0.15) * 1000 + 450))) return null; this.onTap = null; if (demo) return { ok: true };
+    const tol = Math.min(0.17, B * 0.3), used = new Array(taps.length).fill(false); let missed = 0;
+    ons.forEach((o) => { const T = t0 + o * B; let bi = -1, bd = 9; taps.forEach((x, i) => { if (!used[i] && Math.abs(x - T) < bd) { bd = Math.abs(x - T); bi = i; } }); if (bi >= 0 && bd <= tol) { used[bi] = true; this.markHead(svg, o, true); } else { missed++; this.markHead(svg, o, false); } });
+    const extra = taps.filter((x, i) => !used[i] && x > t0 - 0.25).length;
+    return { ok: missed === 0 && extra === 0, missed, extra };
+  }
+  markTap(svg, b) { if (b < -0.3) return; const NS = 'http://www.w3.org/2000/svg', c = document.createElementNS(NS, 'circle'); c.setAttribute('cx', svg.__x(b)); c.setAttribute('cy', 98); c.setAttribute('r', 4); c.setAttribute('class', 'tapdot'); svg.appendChild(c); }
+  markHead(svg, o, ok) { svg.querySelectorAll('.cnt').forEach((c) => { if (+c.dataset.b === o) c.classList.add(ok ? 'hit' : 'miss'); }); }
+  RHY() { return {
+    notes: [['w', ['w'], 4], ['h', ['h', 'h'], 4], ['q', ['q', 'q', 'q', 'q'], 4], ['ee', ['ee', 'ee', 'ee', 'ee'], 4], ['mix', ['q', 'ee', 'q', 'q'], 4], ['mix2', ['h', 'ee', 'q'], 4]],
+    rests: [['qr', ['q', 'qr', 'q', 'qr'], 4], ['qr2', ['q', 'q', 'qr', 'q'], 4], ['hr', ['h', 'hr'], 4], ['er', ['ee', 'er', 'e', 'q', 'qr'], 4], ['mix', ['ee', 'qr', 'ee', 'q'], 4]] }; }
+  async lRead(r, kind) {
+    const t = this.T(), L = this.RHY()[kind], bpm = kind === 'notes' ? 80 : 76;
+    this.glow(['snare']); await this.talk(t['dr2_' + kind + '1']); if (this.run !== r) return;
+    for (const [key, tok, meter] of L) {
+      const draw = () => { const b = this.setBoard(); const svg = this.drawRhythm(tok, meter); b.appendChild(svg); return svg; };
+      let svg = draw(); const line = t.dr2_rhy[key]; if (line) { await this.talk(line); if (this.run !== r) return; }
+      this.talk(t.dr_listen); if (!(await this.rhythmRun(r, svg, tok, meter, bpm, true, 'snare'))) return;
+      let tries = 0;
+      for (;;) { svg = draw(); this.talk(t.dr2_yourTurn); const res = await this.rhythmRun(r, svg, tok, meter, bpm, false); if (!res) return;
+        if (res.ok) { this.star(); this.talk(this.pick(t.dr_yes), 'cheer'); break; }
+        tries++; if (tries >= 3) { this.talk(t.dr2_goodTry, 'cheer'); break; }
+        this.talk(res.extra && !res.missed ? t.dr2_extra : res.missed && !res.extra ? t.dr2_missed : t.dr2_close, 'think'); if (!(await this.wait(2600))) return; }
+      if (!(await this.wait(1700))) return;
+    }
+    this.setBoard(''); this.lessonDone(kind, t['dr2_' + kind + 'Done']);
+  }
+  async lTime(r) {
+    const t = this.T(); await this.talk(t.dr2_time1); if (this.run !== r) return;
+    // feel the difference: accent on beat 1, crash + kick
+    for (const m of [4, 3]) { this.setBoard(this.meterHtml(m)); await this.talk(m === 4 ? t.dr2_time4 : t.dr2_time3); if (this.run !== r) return; await this.playMeter(r, m, 92, 3); if (this.run !== r) return; }
+    await this.talk(t.dr2_timeQ1); if (this.run !== r) return;
+    for (const m of [3, 4, 4, 3]) {
+      this.setBoard(this.meterHtml(0)); this.panel.innerHTML = ''; const row = this.mk('div', 'dr-choice', this.panel); const bs = {};
+      [[3, '3/4', t.waltz], [4, '4/4', t.march]].forEach(([k, ic, lb]) => { const b = this.mk('button', 'dr-cbtn ts', row); this.mk('span', '', b, ic); this.mk('b', '', b, lb); bs[k] = b; });
+      this._ans = m; this.talk(t.dr2_timeQ, 'think'); this.playMeter(r, m, 100, 3);
+      let ok = false; while (!ok) { const got = await new Promise((res) => { Object.keys(bs).forEach((k) => { bs[k].onclick = () => res(+k); }); }); if (this.run !== r) return;
+        ok = got === m; if (!ok) { this.boop(); bs[got].classList.add('no'); this.talk(t.dr2_timeHint, 'think'); this.playMeter(r, m, 100, 2); } else bs[got].classList.add('ok'); }
+      this.star(); this.setBoard(this.meterHtml(m)); this.talk(m === 3 ? t.dr2_was3 : t.dr2_was4, 'cheer'); if (!(await this.wait(2600))) return;
+    }
+    // play beat one: crash on every "1" in 3/4
+    this.panel.innerHTML = ''; await this.talk(t.dr2_timeTap); if (this.run !== r) return; this.glow(['crash', 'kick']);
+    let tries = 0; for (;;) { const b = this.setBoard(); const tok = ['q', 'hr', 'q', 'hr', 'q', 'hr']; const svg = this.drawRhythm(tok, 3); b.appendChild(svg);
+      const res = await this.rhythmRun(r, svg, tok, 3, 88, false); if (!res) return; if (res.ok || ++tries >= 3) break; this.talk(t.dr2_close, 'think'); if (!(await this.wait(2200))) return; }
+    this.setBoard(''); this.lessonDone('time', t.dr2_timeDone);
+  }
+  meterHtml(m) { const t = this.T(); return '<div class="dr-meter"><div class="frac"><b>' + (m || '?') + '</b><b>4</b></div><div class="txt">' + (m === 3 ? t.meter3 : m === 4 ? t.meter4 : t.meterQ) + '</div></div>'; }
+  async playMeter(r, m, bpm, bars) { const B = 60 / bpm; for (let k = 0; k < m * bars; k++) { const one = k % m === 0; this.hit(one ? 'kick' : 'hihat', k * B, one ? 1 : 0.7); if (one) this.hit('crash', k * B, 0.5); else if (k % m === (m === 4 ? 2 : -1)) this.hit('snare', k * B, 0.6); }
+    await this.wait(m * bars * B * 1000 + 300); }
+  async lTempo(r) {
+    const t = this.T(), T = [['largo', 54], ['andante', 84], ['allegro', 132], ['presto', 184]];
+    await this.talk(t.dr2_tempo1); if (this.run !== r) return;
+    for (const [k, bpm] of T) { this.setBoard('<div class="dr-tempo"><b>' + t.tempo[k][0] + '</b><span>' + bpm + ' BPM</span><small>' + t.tempo[k][1] + '</small></div>'); this.talk(t.dr2_tempoSay[k]);
+      await this.beatLoop(r, bpm, 6); if (this.run !== r) return; if (!(await this.wait(400))) return; }
+    await this.talk(t.dr2_tempoQ1); if (this.run !== r) return;
+    for (const k of ['allegro', 'largo', 'presto', 'andante']) { const bpm = T.find((x) => x[0] === k)[1];
+      this.setBoard('<div class="dr-tempo q"><b>? BPM</b></div>'); this.panel.innerHTML = ''; const row = this.mk('div', 'dr-choice four', this.panel); const bs = {};
+      T.forEach(([kk]) => { const b = this.mk('button', 'dr-cbtn', row); this.mk('b', '', b, t.tempo[kk][0]); this.mk('small', '', b, t.tempo[kk][1]); bs[kk] = b; });
+      this._ans = k; this.talk(t.dr2_tempoQ, 'think'); this.beatLoop(r, bpm, 8);
+      let ok = false; while (!ok) { const got = await new Promise((res) => { Object.keys(bs).forEach((kk) => { bs[kk].onclick = () => res(kk); }); }); if (this.run !== r) return;
+        ok = got === k; if (!ok) { this.boop(); bs[got].classList.add('no'); this.talk(T.find((x) => x[0] === got)[1] < bpm ? t.dr2_faster : t.dr2_slower, 'think'); } else bs[got].classList.add('ok'); }
+      this.star(); this.setBoard('<div class="dr-tempo"><b>' + t.tempo[k][0] + '</b><span>' + bpm + ' BPM</span></div>'); this.talk(this.pick(t.dr_yes), 'cheer'); if (!(await this.wait(2000))) return; }
+    this.panel.innerHTML = ''; this.setBoard(''); this.lessonDone('tempo', t.dr2_tempoDone);
+  }
+  async beatLoop(r, bpm, n) { const B = 60 / bpm; for (let k = 0; k < n; k++) { this.hit(k % 2 ? 'snare' : 'kick', k * B, 0.8); this.hit('hihat', k * B, 0.5); } await this.wait(n * B * 1000 + 200); }
+  /* ---- groove builder: an 8-step grid, the standard rock beat ---- */
+  async lGroove(r) {
+    const t = this.T(), rows = [['hihat', [1, 1, 1, 1, 1, 1, 1, 1]], ['snare', [0, 0, 1, 0, 0, 0, 1, 0]], ['kick', [1, 0, 0, 0, 1, 0, 0, 0]]];
+    this.grid = { hihat: new Array(8).fill(0), snare: new Array(8).fill(0), kick: new Array(8).fill(0) };
+    const draw = (active) => { const b = this.setBoard(); const g = this.mk('div', 'dr-grid', b); const hdr = this.mk('div', 'gr-row hdr', g); this.mk('span', 'gl', hdr, ''); ['1', t.andS, '2', t.andS, '3', t.andS, '4', t.andS].forEach((x, i) => this.mk('i', 'gh' + (i % 2 ? ' and' : ''), hdr, x));
+      rows.forEach(([id]) => { const row = this.mk('div', 'gr-row' + (active === id ? ' act' : ''), g); this.mk('span', 'gl', row, t.pad[id]); for (let i = 0; i < 8; i++) { const c = this.mk('button', 'gc' + (this.grid[id][i] ? ' on' : ''), row); c.dataset.i = i;
+        c.onclick = () => { if (active !== id) return; this.grid[id][i] ^= 1; c.classList.toggle('on', !!this.grid[id][i]); if (this.grid[id][i]) this.hit(id); }; } }); this.gridEl = g; return g; };
+    await this.talk(t.dr2_groove1); if (this.run !== r) return;
+    for (const [id, want] of rows) {
+      draw(id); this.glow([id]); await this.talk(t.dr2_grooveRow[id]); if (this.run !== r) return;
+      this.panel.innerHTML = ''; const chk = this.mk('button', 'mg-pill', this.panel, '✓ ' + t.check);
+      for (;;) { await new Promise((res) => { chk.onclick = res; }); if (this.run !== r) return;
+        if (this.grid[id].join('') === want.join('')) break; this.boop(); this.talk(t.dr2_grooveFix[id], 'think'); }
+      this.star(); this.talk(this.pick(t.dr_yes), 'cheer'); this.playGroove(90, 1); if (!(await this.wait(2600))) return;
+    }
+    this.glow(null); draw(null); this.panel.innerHTML = ''; await this.talk(t.dr2_grooveAll); if (this.run !== r) return;
+    this.playGroove(96, 4); if (!(await this.wait(60 / 96 * 16 * 1000 + 600))) return;
+    this.lessonDone('groove', t.dr2_grooveDone);
+  }
+  playGroove(bpm, bars) { const S = 60 / bpm / 2; let k = 0; const N = 8 * bars; const tick = () => { if (k >= N) { clearInterval(this.grooveId); this.grooveId = null; return; } const i = k % 8;
+      ['hihat', 'snare', 'kick'].forEach((id) => { if (this.grid && this.grid[id][i]) this.hit(id, 0, id === 'hihat' ? 0.7 : 1); });
+      if (this.gridEl) this.gridEl.querySelectorAll('.gr-row').forEach((row) => row.querySelectorAll('.gc, .gh').forEach((c, j) => c.classList.toggle('now', j === i))); k++; };
+    if (this.grooveId) clearInterval(this.grooveId); tick(); this.grooveId = setInterval(tick, S * 1000); }
+
+  VO() { return {"en": ["bda2ef0c67d7a0ff2874964dad2fead5", {"Who is playing today? Pick little drummer or big drummer.": [0, 5.72], "Hi, I'm Boom, the drum! Let's make some noise. Pick a lesson!": [7.42, 11.72], "Pick a lesson!": [14.916, 17.72], "Tap the glowing drum!": [20.21, 21.88], "Listen again and try once more!": [25.62, 27.88], "Yes!": [32.88, 33.64], "Great drumming!": [33.767, 35.16], "You got it!": [38.58, 39.72], "Super!": [41.095, 44.608], "Meet my drum family! Tap each glowing one.": [46.876, 49.848], "This is the big bass drum. It goes boom!": [51.692, 54.927], "This is the snare. It goes tak!": [56.956, 60.048], "This is the hi-hat. It goes tss!": [62.092, 64.528], "This is the crash cymbal. It goes crash!": [66.396, 70.528], "This is the floor tom. It goes dum!": [71.116, 74.048], "Now close your eyes and listen. Which drum is it?": [74.958, 78.768], "Which drum was that? Tap it!": [80.141, 82.21], "You know the drum family!": [85.52, 87.29], "Let's play echo! I play, then you copy me.": [87.87, 93.13], "Listen!": [93.544, 95.25], "Your turn! Copy me.": [96.478, 99.01], "Oops, not quite. Let's hear it again!": [99.925, 102.372], "You are a great echo drummer!": [103.267, 105.252], "Music has a steady beat, like a heartbeat. Boom, boom, boom.": [106.572, 111.012], "I count one, two, three, four. Then tap the snare on every beat with me!": [111.432, 117.812], "Wait for my count, then tap with every beat!": [118.24, 120.932], "Almost! Tap right on the beat, not too early.": [122.292, 125.661], "Your beat was steady like a clock!": [126.249, 128.221], "Beats can be slow like a turtle, or fast like a bunny!": [129.334, 133.261], "Was that slow or fast?": [133.683, 135.343], "Slow, like a sleepy turtle!": [136.123, 139.143], "Fast, like a hopping bunny!": [139.859, 141.551], "You can hear slow and fast!": [142.089, 144.959], "Play any drums you like. You are the drummer now!": [145.203, 148.407], "Bravo! You are a real drummer!": [149.02, 151.157], "Welcome, big drummer! Today we learn real rhythm: note values, rests, time signatures, tempo and a rock groove!": [151.588, 158.908], "This is a real drum kit. Tap each glowing part and I'll tell you its job.": [160.76, 166.108], "The bass drum. You play it with your foot on a pedal. It is the lowest sound in the kit.": [166.87, 172.35], "The snare drum. Wires underneath make it crack. It usually plays on beats two and four.": [173.141, 178.604], "The hi-hat: two cymbals on a stand. Your foot opens and closes them, and it keeps time.": [180.408, 185.803], "The high tom. Toms play fills between the beats.": [187.528, 191.683], "The mid tom. A little lower than the high tom.": [192.328, 195.803], "The floor tom. The lowest tom, standing on its own legs.": [196.683, 200.963], "The crash cymbal. It makes a big accent, often on beat one.": [201.907, 205.563], "The ride cymbal. Drummers ride on it with a steady pattern.": [207.375, 210.603], "You know every piece of the drum kit!": [211.688, 214.203], "In music, every note lasts a number of beats. We count one, two, three, four in each bar.": [214.41, 221.123], "A whole note lasts four beats. Hit once, then count to four.": [221.293, 225.484], "A half note lasts two beats. Two of them fill a bar.": [226.813, 230.443], "A quarter note lasts one beat. Four of them fill a bar.": [231.555, 235.365], "Eighth notes are half a beat. Count one and, two and.": [235.749, 241.375], "Now mix them! Read the notes and count.": [241.75, 244.975], "One more mix. Half note, eighths, then a quarter.": [245.517, 249.897], "This squiggle is a quarter rest. One beat of silence. Do not play!": [250.509, 255.705], "Where is the rest this time? Stay silent on it.": [256.412, 259.905], "A half rest sits on the line. Two beats of silence.": [260.216, 264.277], "An eighth rest is half a beat of silence.": [264.884, 267.197], "Your turn! Listen to the count, then play on the snare.": [268.498, 272.166], "You played on a rest! Rests are silent.": [272.516, 275.447], "You missed a note. Watch the moving line.": [276.356, 279.166], "Close! Count out loud and try again.": [279.789, 282.086], "Good try! Let us move on.": [282.97, 285.214], "You can read whole, half, quarter and eighth notes!": [285.484, 289.734], "Silence is part of music too. Rests tell you when NOT to play.": [290.351, 294.734], "You can count the silence. That is real musicianship!": [295.099, 299.134], "A time signature tells you how many beats are in each bar. The top number is the beats.": [299.424, 304.854], "Four four time: four beats in a bar. One, two, three, four. Most pop and rock songs use it.": [305.242, 312.414], "Three four time: three beats in a bar. One, two, three. It feels like a waltz.": [313.314, 320.174], "Now you be the detective. Listen for the big beat one!": [320.829, 324.494], "Is it three four or four four?": [324.861, 327.854], "Count from one big beat to the next one!": [328.567, 331.374], "Three four! One, two, three. A waltz.": [331.79, 335.863], "Four four! One, two, three, four. A march.": [337.155, 342.583], "Now play only beat one in three four time. Tap the crash on every one!": [343.078, 348.023], "You can feel time signatures!": [349.013, 351.623], "Tempo means speed. We measure it in BPM, beats per minute, and musicians use Italian words.": [352.24, 359.343], "Largo means very slow.": [359.593, 361.703], "Andante means a walking speed.": [362.278, 364.583], "Allegro means fast and happy.": [365.44, 367.623], "Presto means super fast!": [368.32, 370.783], "Now listen and name the tempo.": [371.158, 373.823], "Which tempo is this?": [374.273, 376.143], "Faster than that!": [376.734, 378.383], "Slower than that!": [378.87, 380.463], "You know your tempo words, like a real conductor!": [380.845, 383.945], "Let's build the most famous drum beat in the world: the rock beat! Each box is an eighth note.": [384.775, 390.665], "The hi-hat plays every eighth note. Fill all eight boxes, then press check.": [390.87, 395.945], "The snare plays the backbeat: beats two and four. Fill those boxes.": [396.95, 402.025], "The bass drum plays on beats one and three.": [403.03, 406.385], "The hi-hat needs all eight boxes.": [406.543, 409.073], "Only on two and four! Look for the numbers 2 and 4.": [409.629, 414.033], "Only on one and three!": [414.65, 416.915], "Here is your rock beat! Play along on the kit if you like.": [417.233, 420.877], "That is a real rock beat. You built it yourself!": [421.049, 424.925], "The whole kit is yours. Turn on the metronome and keep a steady tempo!": [425.29, 430.075]}], "uk": ["b2afdcfd031fe8717c5c972dfe697402", {"Хто сьогодні грає? Обери маленького або великого барабанщика.": [0, 7.08], "Привіт, я Бум, барабан! Пошумімо. Обери урок!": [8.007, 11.8], "Обери урок!": [15.433, 17.56], "Торкнись барабана, що світиться!": [19.449, 21.649], "Послухай ще раз і спробуй знову!": [24.079, 27.889], "Так!": [29.874, 31.329], "Чудово граєш!": [33.229, 35.809], "Вийшло!": [37.449, 39.969], "Супер!": [41.177, 43.417], "Знайомся з моєю барабанною родиною! Торкайся тих, що світяться.": [45.317, 49.737], "Це великий бас-барабан. Він робить бум!": [51.45, 54.937], "Це малий барабан. Він робить так!": [56.49, 60.377], "Це хай-хет. Він робить тсс!": [62.197, 65.977], "Це тарілка креш. Вона робить дзень!": [67.37, 70.457], "Це підлоговий том. Він робить дум!": [72.41, 76.497], "А тепер заплющ очі й послухай. Який це барабан?": [77.225, 80.785], "Який барабан це був? Торкнись його!": [82.745, 86.025], "Ти знаєш барабанну родину!": [86.747, 88.634], "Граймо у відлуння! Я граю, а ти повторюєш.": [89.783, 93.043], "Слухай!": [94.053, 94.803], "Твоя черга! Повтори.": [96.853, 99.683], "Ой, не зовсім. Послухаймо ще раз!": [101.403, 103.763], "Ти чудовий барабанщик-відлуння!": [105.49, 108.723], "У музиці є рівний ритм, як биття серця. Бум, бум, бум.": [110.133, 115.683], "Я рахую: раз, два, три, чотири. Потім стукай по малому барабану на кожну долю разом зі мною!": [116.133, 123.203], "Дочекайся мого рахунку, а тоді стукай на кожну долю!": [124.773, 128.483], "Майже! Стукай точно в долю, не раніше.": [130.243, 133.043], "Твій ритм рівний, як годинник!": [134.453, 136.643], "Ритм буває повільний, як черепаха, або швидкий, як зайчик!": [137.091, 141.371], "Це було повільно чи швидко?": [142.773, 144.82], "Повільно, як сонна черепаха!": [146.595, 148.5], "Швидко, як стрибучий зайчик!": [149.969, 152.189], "Ти чуєш, де повільно, а де швидко!": [153.816, 156.352], "Грай на будь-яких барабанах. Тепер барабанщик — ти!": [157.842, 161.392], "Браво! Ти справжній барабанщик!": [162.721, 165.024], "Вітаю, великий барабанщику! Сьогодні вчимо справжній ритм: тривалості, паузи, розмір, темп і рок-ритм!": [165.433, 173.793], "Це справжня ударна установка. Торкайся кожної частини, що світиться, і я розповім, що вона робить.": [175.746, 182.193], "Бас-барабан. На ньому грають ногою, через педаль. Це найнижчий звук установки.": [184.003, 190.073], "Малий барабан. Пружини знизу дають йому тріск. Зазвичай грає на другу й четверту долі.": [190.868, 197.875], "Хай-хет: дві тарілки на стійці. Нога їх відкриває й закриває, і він тримає ритм.": [199.685, 205.235], "Високий том. Томи грають брейки між долями.": [206.885, 210.035], "Середній том. Трохи нижчий за високий.": [211.468, 214.475], "Підлоговий том. Найнижчий том, стоїть на власних ніжках.": [215.105, 219.075], "Тарілка креш. Вона робить великий акцент, часто на першу долю.": [220.165, 224.275], "Тарілка райд. На ній барабанщики грають рівний візерунок.": [225.444, 229.077], "Ти знаєш кожну частину ударної установки!": [230.158, 233.405], "У музиці кожна нота триває певну кількість долей. У кожному такті ми рахуємо: раз, два, три, чотири.": [233.694, 241.887], "Ціла нота триває чотири долі. Вдар один раз і порахуй до чотирьох.": [242.416, 247.776], "Половинна нота триває дві долі. Дві такі заповнюють такт.": [248.186, 252.696], "Четвертна нота триває одну долю. Чотири такі заповнюють такт.": [253.066, 257.736], "Восьмі ноти — по пів долі. Рахуй: раз-і, два-і.": [258.666, 263.576], "Тепер змішаймо! Читай ноти й рахуй.": [264.551, 267.176], "Ще одна суміш. Половинна, восьмі, потім четвертна.": [268.336, 272.136], "Ця закарлючка — четвертна пауза. Одна доля тиші. Не грай!": [272.906, 277.336], "Де тепер пауза? Мовчи на ній.": [278.426, 280.616], "Половинна пауза лежить на лінійці. Дві долі тиші.": [281.724, 285.256], "Восьма пауза — це пів долі тиші.": [286.256, 288.856], "Твоя черга! Послухай рахунок і грай на малому барабані.": [289.772, 293.336], "Ти зіграв на паузі! Паузи — це тиша.": [294.489, 297.496], "Ти пропустив ноту. Стеж за лінією, що рухається.": [298.42, 301.738], "Майже! Рахуй уголос і спробуй ще.": [302.938, 306.058], "Гарна спроба! Ідемо далі.": [306.527, 308.987], "Ти читаєш цілі, половинні, четвертні й восьмі ноти!": [309.443, 313.356], "Тиша — теж частина музики. Паузи кажуть, коли НЕ грати.": [314.029, 318.236], "Ти вмієш рахувати тишу. Це справжня музикальність!": [319.163, 322.996], "Музичний розмір показує, скільки долей у кожному такті. Верхнє число — це кількість долей.": [323.225, 328.886], "Розмір чотири чверті: чотири долі в такті. Раз, два, три, чотири. Так звучить більшість поп- і рок-пісень.": [329.62, 338.965], "Розмір три чверті: три долі в такті. Раз, два, три. Це як вальс.": [339.525, 345.605], "Тепер ти детектив. Слухай велику першу долю!": [346.675, 349.845], "Це три чверті чи чотири чверті?": [350.052, 352.845], "Порахуй від однієї великої долі до наступної!": [353.081, 356.005], "Три чверті! Раз, два, три. Вальс.": [356.855, 361.045], "Чотири чверті! Раз, два, три, чотири. Марш.": [361.975, 367.045], "Тепер грай лише першу долю в розмірі три чверті. Вдаряй креш на кожне «раз»!": [368.013, 373.613], "Ти відчуваєш музичний розмір!": [374.54, 376.493], "Темп — це швидкість. Її міряють у BPM, долях за хвилину, а музиканти кажуть італійськими словами.": [377.563, 384.493], "Ларго — дуже повільно.": [385.103, 386.893], "Анданте — спокійним кроком.": [387.326, 389.373], "Алегро — швидко й весело.": [389.743, 391.893], "Престо — дуже швидко!": [391.98, 393.853], "Тепер послухай і назви темп.": [394.843, 396.893], "Який це темп?": [397.402, 399.102], "Швидше за це!": [399.512, 400.662], "Повільніше за це!": [401.637, 403.502], "Ти знаєш назви темпів, як справжній диригент!": [403.903, 406.99], "Зберімо найвідоміший ритм у світі — рок-ритм! Кожна клітинка — це восьма нота.": [407.92, 413.23], "Хай-хет грає кожну восьму. Заповни всі вісім клітинок і натисни «Перевірити».": [414.16, 419.39], "Малий барабан грає бекбіт — другу й четверту долі. Заповни ці клітинки.": [420.4, 425.23], "Бас-барабан грає на першу й третю долі.": [426.319, 429.312], "Хай-хету потрібні всі вісім клітинок.": [429.362, 431.713], "Тільки на два й чотири! Шукай цифри 2 і 4.": [431.703, 436.323], "Тільки на раз і три!": [436.733, 439.083], "Ось твій рок-ритм! Можеш підігравати на установці.": [439.583, 443.523], "Це справжній рок-ритм. Ти зібрав його сам!": [443.909, 446.905], "Уся установка твоя. Увімкни метроном і тримай рівний темп!": [446.895, 451.115]}]}; }
+  ASSETS() { return {"bg_drum": "6b2d51d16963b84f184af82325415ed2", "boom_talk": "c63226609506af0a17a80287d41530ad", "boom_cheer": "99fee154567252ef60015e6976b37078", "boom_think": "84e5eeec6dda72728ed746193384d7c5", "star": "86e544714cbd8dc3554c7d02647c9fff", "note": "7cc5d0fa8abd2ed9cafcd5e03e789dd9", "dk_kick": "26ef91987945d631285d6cf8814dfa86", "dk_snare": "c363bffb11733777dd1b44a68a7d8dd3", "dk_hihat": "814337d7d4daeb52cf31ae894b2007f2", "dk_crash": "4a87cb972ffa665dcee24bfc7fa916ea", "dk_ride": "81bb72c182ef7539f0e95c9263acdf19", "dk_tom1": "9eb745178338b46dabf609f3acecfafd", "dk_tom2": "a9b8d01fd4b2662c885d2ff55a0c6117", "dk_floor": "6019e4faafc73cd9df9be6abbc6058d5"}; }
+  TXT(uk) { return uk ? {"back": "До Мелодії", "sayAgain": "Скажи ще раз", "starsAria": "Зірочки", "grownups": "Для дорослих", "ask": "Спитайте вдома:", "again": "Грати знову", "rotate": "Поверни пристрій боком, щоб грати!", "title": "Барабанна сцена", "buddy": "Бум", "lessons": "☰ Уроки", "drHub": "Обери урок", "doneToday": "На сьогодні досить ✓", "pad": {"kick": "Бас-барабан", "snare": "Малий барабан", "hihat": "Хай-хет", "crash": "Креш", "ride": "Райд", "tom1": "Високий том", "tom2": "Середній том", "floor": "Підлоговий том"}, "ageQ": "Хто грає?", "ageLittle": "Маленький барабанщик", "ageLittleSub": "4–5 років · ритм, відлуння, швидко й повільно", "ageBig": "Великий барабанщик", "ageBigSub": "6–9 років · справжня теорія ритму", "ageChange": "змінити", "drCards": [["meet", "Знайомство", "Бум, так, тсс!", "🥁"], ["echo", "Відлуння", "Повтори мій ритм", "🔁"], ["beat", "Рівний ритм", "Грай як серце", "💓"], ["speed", "Швидко чи повільно", "Черепаха чи зайчик?", "🐢"], ["free", "Вільна гра", "Грай на всій установці", "✨"]], "drBigCards": [["kit", "Ударна установка", "Кожен барабан і тарілка", "🥁"], ["notes", "Тривалості", "Ціла, половинна, четвертна, восьма", "♩"], ["rests", "Паузи", "Рахуємо тишу", "𝄽"], ["time", "Розмір", "4/4 і 3/4", "🎼"], ["tempo", "Темп", "Від Ларго до Престо, BPM", "⏱"], ["groove", "Рок-ритм", "Збери справжній ритм", "🎸"], ["free", "Вільна гра", "Установка й метроном", "✨"]], "slow": "Повільно", "fast": "Швидко", "waltz": "Вальс", "march": "Марш", "check": "Перевірити", "metro": "Метроном", "andS": "і", "meter3": "3 долі в кожному такті", "meter4": "4 долі в кожному такті", "meterQ": "Скільки долей у такті?", "tempoNames": ["Ларго", "Анданте", "Алегро", "Престо"], "tempo": {"largo": ["Ларго", "дуже повільно"], "andante": ["Анданте", "кроком"], "allegro": ["Алегро", "швидко й весело"], "presto": ["Престо", "дуже швидко"]}, "dr_age": "Хто сьогодні грає? Обери маленького або великого барабанщика.", "dr_hi": "Привіт, я Бум, барабан! Пошумімо. Обери урок!", "dr_pick": "Обери урок!", "dr_glowing": "Торкнись барабана, що світиться!", "dr_tryAgain": "Послухай ще раз і спробуй знову!", "dr_yes": ["Так!", "Чудово граєш!", "Вийшло!", "Супер!"], "dr_meet1": "Знайомся з моєю барабанною родиною! Торкайся тих, що світяться.", "dr_meetPad": {"kick": "Це великий бас-барабан. Він робить бум!", "snare": "Це малий барабан. Він робить так!", "hihat": "Це хай-хет. Він робить тсс!", "crash": "Це тарілка креш. Вона робить дзень!", "floor": "Це підлоговий том. Він робить дум!"}, "dr_meetQuiz": "А тепер заплющ очі й послухай. Який це барабан?", "dr_whichOne": "Який барабан це був? Торкнись його!", "dr_meetDone": "Ти знаєш барабанну родину!", "dr_echo1": "Граймо у відлуння! Я граю, а ти повторюєш.", "dr_listen": "Слухай!", "dr_copy": "Твоя черга! Повтори.", "dr_echoOops": "Ой, не зовсім. Послухаймо ще раз!", "dr_echoDone": "Ти чудовий барабанщик-відлуння!", "dr_beat1": "У музиці є рівний ритм, як биття серця. Бум, бум, бум.", "dr_beat2": "Я рахую: раз, два, три, чотири. Потім стукай по малому барабану на кожну долю разом зі мною!", "dr_beatStart": "Дочекайся мого рахунку, а тоді стукай на кожну долю!", "dr_beatMore": "Майже! Стукай точно в долю, не раніше.", "dr_beatDone": "Твій ритм рівний, як годинник!", "dr_speed1": "Ритм буває повільний, як черепаха, або швидкий, як зайчик!", "dr_speedQ": "Це було повільно чи швидко?", "dr_slowYes": "Повільно, як сонна черепаха!", "dr_fastYes": "Швидко, як стрибучий зайчик!", "dr_speedDone": "Ти чуєш, де повільно, а де швидко!", "dr_free": "Грай на будь-яких барабанах. Тепер барабанщик — ти!", "dr_bravo": "Браво! Ти справжній барабанщик!", "dr2_hi": "Вітаю, великий барабанщику! Сьогодні вчимо справжній ритм: тривалості, паузи, розмір, темп і рок-ритм!", "dr2_kit1": "Це справжня ударна установка. Торкайся кожної частини, що світиться, і я розповім, що вона робить.", "dr2_pad": {"kick": "Бас-барабан. На ньому грають ногою, через педаль. Це найнижчий звук установки.", "snare": "Малий барабан. Пружини знизу дають йому тріск. Зазвичай грає на другу й четверту долі.", "hihat": "Хай-хет: дві тарілки на стійці. Нога їх відкриває й закриває, і він тримає ритм.", "tom1": "Високий том. Томи грають брейки між долями.", "tom2": "Середній том. Трохи нижчий за високий.", "floor": "Підлоговий том. Найнижчий том, стоїть на власних ніжках.", "crash": "Тарілка креш. Вона робить великий акцент, часто на першу долю.", "ride": "Тарілка райд. На ній барабанщики грають рівний візерунок."}, "dr2_kitDone": "Ти знаєш кожну частину ударної установки!", "dr2_notes1": "У музиці кожна нота триває певну кількість долей. У кожному такті ми рахуємо: раз, два, три, чотири.", "dr2_rhy": {"w": "Ціла нота триває чотири долі. Вдар один раз і порахуй до чотирьох.", "h": "Половинна нота триває дві долі. Дві такі заповнюють такт.", "q": "Четвертна нота триває одну долю. Чотири такі заповнюють такт.", "ee": "Восьмі ноти — по пів долі. Рахуй: раз-і, два-і.", "mix": "Тепер змішаймо! Читай ноти й рахуй.", "mix2": "Ще одна суміш. Половинна, восьмі, потім четвертна.", "qr": "Ця закарлючка — четвертна пауза. Одна доля тиші. Не грай!", "qr2": "Де тепер пауза? Мовчи на ній.", "hr": "Половинна пауза лежить на лінійці. Дві долі тиші.", "er": "Восьма пауза — це пів долі тиші."}, "dr2_yourTurn": "Твоя черга! Послухай рахунок і грай на малому барабані.", "dr2_extra": "Ти зіграв на паузі! Паузи — це тиша.", "dr2_missed": "Ти пропустив ноту. Стеж за лінією, що рухається.", "dr2_close": "Майже! Рахуй уголос і спробуй ще.", "dr2_goodTry": "Гарна спроба! Ідемо далі.", "dr2_notesDone": "Ти читаєш цілі, половинні, четвертні й восьмі ноти!", "dr2_rests1": "Тиша — теж частина музики. Паузи кажуть, коли НЕ грати.", "dr2_restsDone": "Ти вмієш рахувати тишу. Це справжня музикальність!", "dr2_time1": "Музичний розмір показує, скільки долей у кожному такті. Верхнє число — це кількість долей.", "dr2_time4": "Розмір чотири чверті: чотири долі в такті. Раз, два, три, чотири. Так звучить більшість поп- і рок-пісень.", "dr2_time3": "Розмір три чверті: три долі в такті. Раз, два, три. Це як вальс.", "dr2_timeQ1": "Тепер ти детектив. Слухай велику першу долю!", "dr2_timeQ": "Це три чверті чи чотири чверті?", "dr2_timeHint": "Порахуй від однієї великої долі до наступної!", "dr2_was3": "Три чверті! Раз, два, три. Вальс.", "dr2_was4": "Чотири чверті! Раз, два, три, чотири. Марш.", "dr2_timeTap": "Тепер грай лише першу долю в розмірі три чверті. Вдаряй креш на кожне «раз»!", "dr2_timeDone": "Ти відчуваєш музичний розмір!", "dr2_tempo1": "Темп — це швидкість. Її міряють у BPM, долях за хвилину, а музиканти кажуть італійськими словами.", "dr2_tempoSay": {"largo": "Ларго — дуже повільно.", "andante": "Анданте — спокійним кроком.", "allegro": "Алегро — швидко й весело.", "presto": "Престо — дуже швидко!"}, "dr2_tempoQ1": "Тепер послухай і назви темп.", "dr2_tempoQ": "Який це темп?", "dr2_faster": "Швидше за це!", "dr2_slower": "Повільніше за це!", "dr2_tempoDone": "Ти знаєш назви темпів, як справжній диригент!", "dr2_groove1": "Зберімо найвідоміший ритм у світі — рок-ритм! Кожна клітинка — це восьма нота.", "dr2_grooveRow": {"hihat": "Хай-хет грає кожну восьму. Заповни всі вісім клітинок і натисни «Перевірити».", "snare": "Малий барабан грає бекбіт — другу й четверту долі. Заповни ці клітинки.", "kick": "Бас-барабан грає на першу й третю долі."}, "dr2_grooveFix": {"hihat": "Хай-хету потрібні всі вісім клітинок.", "snare": "Тільки на два й чотири! Шукай цифри 2 і 4.", "kick": "Тільки на раз і три!"}, "dr2_grooveAll": "Ось твій рок-ритм! Можеш підігравати на установці.", "dr2_grooveDone": "Це справжній рок-ритм. Ти зібрав його сам!", "dr2_free": "Уся установка твоя. Увімкни метроном і тримай рівний темп!", "recap": "Дитина пройшла барабанних уроків: {n}. Вивчила назви й звуки барабанів, повторювала ритмічні візерунки, тримала рівний ритм і розрізняла швидко й повільно.", "recap2": "Дитина пройшла уроків великого барабанщика: {n}. Вивчила частини ударної установки, тривалості нот (ціла, половинна, четвертна, восьма), паузи, розміри 4/4 і 3/4, назви темпів із BPM і зібрала рок-ритм.", "question": "Плескайте разом рівний ритм під час прогулянки. Чи вийде плескати швидко, як зайчик, а потім повільно, як черепаха?"} : {"back": "Back to Melody", "sayAgain": "Say it again", "starsAria": "Stars", "grownups": "For grown-ups", "ask": "Ask at home:", "again": "Play again", "rotate": "Turn your device sideways to play!", "title": "Drum Stage", "buddy": "Boom", "lessons": "☰ Lessons", "drHub": "Pick a lesson", "doneToday": "Done for today ✓", "pad": {"kick": "Bass drum", "snare": "Snare", "hihat": "Hi-hat", "crash": "Crash", "ride": "Ride", "tom1": "High tom", "tom2": "Mid tom", "floor": "Floor tom"}, "ageQ": "Who is playing?", "ageLittle": "Little drummer", "ageLittleSub": "Ages 4–5 · beat, echo, fast and slow", "ageBig": "Big drummer", "ageBigSub": "Ages 6–9 · real rhythm theory", "ageChange": "change", "drCards": [["meet", "Meet the drums", "Boom, tak, tss!", "🥁"], ["echo", "Echo drums", "Copy my pattern", "🔁"], ["beat", "Steady beat", "Play with the heartbeat", "💓"], ["speed", "Fast or slow", "Turtle or bunny?", "🐢"], ["free", "Free play", "Play the whole kit", "✨"]], "drBigCards": [["kit", "The drum kit", "Every drum and cymbal", "🥁"], ["notes", "Note values", "Whole, half, quarter, eighth", "♩"], ["rests", "Rests", "Counting the silence", "𝄽"], ["time", "Time signatures", "4/4 and 3/4", "🎼"], ["tempo", "Tempo", "Largo to Presto, BPM", "⏱"], ["groove", "Rock groove", "Build a real drum beat", "🎸"], ["free", "Free play", "Kit and metronome", "✨"]], "slow": "Slow", "fast": "Fast", "waltz": "Waltz", "march": "March", "check": "Check", "metro": "Metronome", "andS": "&", "meter3": "3 beats in each bar", "meter4": "4 beats in each bar", "meterQ": "How many beats in a bar?", "tempoNames": ["Largo", "Andante", "Allegro", "Presto"], "tempo": {"largo": ["Largo", "very slow"], "andante": ["Andante", "walking"], "allegro": ["Allegro", "fast and happy"], "presto": ["Presto", "super fast"]}, "dr_age": "Who is playing today? Pick little drummer or big drummer.", "dr_hi": "Hi, I'm Boom, the drum! Let's make some noise. Pick a lesson!", "dr_pick": "Pick a lesson!", "dr_glowing": "Tap the glowing drum!", "dr_tryAgain": "Listen again and try once more!", "dr_yes": ["Yes!", "Great drumming!", "You got it!", "Super!"], "dr_meet1": "Meet my drum family! Tap each glowing one.", "dr_meetPad": {"kick": "This is the big bass drum. It goes boom!", "snare": "This is the snare. It goes tak!", "hihat": "This is the hi-hat. It goes tss!", "crash": "This is the crash cymbal. It goes crash!", "floor": "This is the floor tom. It goes dum!"}, "dr_meetQuiz": "Now close your eyes and listen. Which drum is it?", "dr_whichOne": "Which drum was that? Tap it!", "dr_meetDone": "You know the drum family!", "dr_echo1": "Let's play echo! I play, then you copy me.", "dr_listen": "Listen!", "dr_copy": "Your turn! Copy me.", "dr_echoOops": "Oops, not quite. Let's hear it again!", "dr_echoDone": "You are a great echo drummer!", "dr_beat1": "Music has a steady beat, like a heartbeat. Boom, boom, boom.", "dr_beat2": "I count one, two, three, four. Then tap the snare on every beat with me!", "dr_beatStart": "Wait for my count, then tap with every beat!", "dr_beatMore": "Almost! Tap right on the beat, not too early.", "dr_beatDone": "Your beat was steady like a clock!", "dr_speed1": "Beats can be slow like a turtle, or fast like a bunny!", "dr_speedQ": "Was that slow or fast?", "dr_slowYes": "Slow, like a sleepy turtle!", "dr_fastYes": "Fast, like a hopping bunny!", "dr_speedDone": "You can hear slow and fast!", "dr_free": "Play any drums you like. You are the drummer now!", "dr_bravo": "Bravo! You are a real drummer!", "dr2_hi": "Welcome, big drummer! Today we learn real rhythm: note values, rests, time signatures, tempo and a rock groove!", "dr2_kit1": "This is a real drum kit. Tap each glowing part and I'll tell you its job.", "dr2_pad": {"kick": "The bass drum. You play it with your foot on a pedal. It is the lowest sound in the kit.", "snare": "The snare drum. Wires underneath make it crack. It usually plays on beats two and four.", "hihat": "The hi-hat: two cymbals on a stand. Your foot opens and closes them, and it keeps time.", "tom1": "The high tom. Toms play fills between the beats.", "tom2": "The mid tom. A little lower than the high tom.", "floor": "The floor tom. The lowest tom, standing on its own legs.", "crash": "The crash cymbal. It makes a big accent, often on beat one.", "ride": "The ride cymbal. Drummers ride on it with a steady pattern."}, "dr2_kitDone": "You know every piece of the drum kit!", "dr2_notes1": "In music, every note lasts a number of beats. We count one, two, three, four in each bar.", "dr2_rhy": {"w": "A whole note lasts four beats. Hit once, then count to four.", "h": "A half note lasts two beats. Two of them fill a bar.", "q": "A quarter note lasts one beat. Four of them fill a bar.", "ee": "Eighth notes are half a beat. Count one and, two and.", "mix": "Now mix them! Read the notes and count.", "mix2": "One more mix. Half note, eighths, then a quarter.", "qr": "This squiggle is a quarter rest. One beat of silence. Do not play!", "qr2": "Where is the rest this time? Stay silent on it.", "hr": "A half rest sits on the line. Two beats of silence.", "er": "An eighth rest is half a beat of silence."}, "dr2_yourTurn": "Your turn! Listen to the count, then play on the snare.", "dr2_extra": "You played on a rest! Rests are silent.", "dr2_missed": "You missed a note. Watch the moving line.", "dr2_close": "Close! Count out loud and try again.", "dr2_goodTry": "Good try! Let us move on.", "dr2_notesDone": "You can read whole, half, quarter and eighth notes!", "dr2_rests1": "Silence is part of music too. Rests tell you when NOT to play.", "dr2_restsDone": "You can count the silence. That is real musicianship!", "dr2_time1": "A time signature tells you how many beats are in each bar. The top number is the beats.", "dr2_time4": "Four four time: four beats in a bar. One, two, three, four. Most pop and rock songs use it.", "dr2_time3": "Three four time: three beats in a bar. One, two, three. It feels like a waltz.", "dr2_timeQ1": "Now you be the detective. Listen for the big beat one!", "dr2_timeQ": "Is it three four or four four?", "dr2_timeHint": "Count from one big beat to the next one!", "dr2_was3": "Three four! One, two, three. A waltz.", "dr2_was4": "Four four! One, two, three, four. A march.", "dr2_timeTap": "Now play only beat one in three four time. Tap the crash on every one!", "dr2_timeDone": "You can feel time signatures!", "dr2_tempo1": "Tempo means speed. We measure it in BPM, beats per minute, and musicians use Italian words.", "dr2_tempoSay": {"largo": "Largo means very slow.", "andante": "Andante means a walking speed.", "allegro": "Allegro means fast and happy.", "presto": "Presto means super fast!"}, "dr2_tempoQ1": "Now listen and name the tempo.", "dr2_tempoQ": "Which tempo is this?", "dr2_faster": "Faster than that!", "dr2_slower": "Slower than that!", "dr2_tempoDone": "You know your tempo words, like a real conductor!", "dr2_groove1": "Let's build the most famous drum beat in the world: the rock beat! Each box is an eighth note.", "dr2_grooveRow": {"hihat": "The hi-hat plays every eighth note. Fill all eight boxes, then press check.", "snare": "The snare plays the backbeat: beats two and four. Fill those boxes.", "kick": "The bass drum plays on beats one and three."}, "dr2_grooveFix": {"hihat": "The hi-hat needs all eight boxes.", "snare": "Only on two and four! Look for the numbers 2 and 4.", "kick": "Only on one and three!"}, "dr2_grooveAll": "Here is your rock beat! Play along on the kit if you like.", "dr2_grooveDone": "That is a real rock beat. You built it yourself!", "dr2_free": "The whole kit is yours. Turn on the metronome and keep a steady tempo!", "recap": "Your child finished {n} drum lessons: the names and sounds of the drums, copying rhythm patterns, keeping a steady beat, and hearing fast and slow.", "recap2": "Your child finished {n} big-drummer lessons: the parts of the drum kit, note values (whole, half, quarter, eighth), rests, 4/4 and 3/4 time signatures, tempo words with BPM, and building a rock beat.", "question": "Clap a steady beat together while you walk. Can you clap fast like a bunny, then slow like a turtle?"}; }
+}
+</script>
+</body>
+</html>
