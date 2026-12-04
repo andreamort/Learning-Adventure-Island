@@ -99,6 +99,7 @@ a{color:#1E3A5F}a:hover{color:#E8665A}
 <div role="dialog" aria-label="Brainworks intro video" style="position: absolute; inset: 0; z-index: 30; background: #9FD3F2; display: flex; align-items: center; justify-content: center">
 <video ref="{{introRef}}" src="{{introSrc}}" poster="{{introPoster}}" playsinline="playsinline" preload="auto" aria-label="Captain Logic and the feelings welcome you to Brainworks" style="width: 100%; height: 100%; object-fit: contain; display: block; background: #9FD3F2"></video>
 <sc-if value="{{introAsk}}" hint-placeholder-val="{{ true }}"><button onClick="{{introPlay}}" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: 12px; padding: 18px 30px; border-radius: 999px; border: 0; background: #FFD66B; color: #5A4300; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(20px, 2.6vw, 30px); box-shadow: 0 8px 0 #D9A21E, 0 14px 30px rgba(0,0,0,.25)"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="#5A4300"></path></svg>Watch the intro</button></sc-if>
+<sc-if value="{{introMuted}}" hint-placeholder-val="{{ false }}"><button onClick="{{introUnmute}}" aria-label="{{introUnmuteLabel}}" style="position: absolute; left: 50%; top: 22px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 10px; padding: 16px 28px; border-radius: 999px; border: 0; background: #FFD66B; color: #5A4300; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 22px; box-shadow: 0 6px 0 #D9AE3C, 0 10px 24px rgba(0,0,0,.25)"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#5A4300"></path><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="#5A4300" stroke-width="2.2" stroke-linecap="round"></path></svg>{{introUnmuteLabel}}</button></sc-if>
 <button onClick="{{introSkip}}" style="position: absolute; right: 18px; bottom: 18px; padding: 12px 22px; border-radius: 999px; border: 0; background: rgba(255,255,255,.95); cursor: pointer; font: inherit; font-weight: 800; color: #1E3A5F; box-shadow: 0 4px 12px rgba(0,0,0,.2)">Skip</button>
 </div>
 </sc-if>
@@ -172,7 +173,7 @@ class Component extends DCLogic {
   constructor(props) {
     super(props);
     let seen = false; try { seen = window.localStorage.getItem('lai_bw_intro') === '1'; } catch (e) {}
-    this.state = { picked: null, hood: null, loading: true, pct: 0, failed: false, hover: null, touched: false, sound: false, intro: seen ? 'off' : 'ask' };
+    this.state = { picked: null, hood: null, loading: true, pct: 0, failed: false, hover: null, touched: false, sound: false, intro: 'play' };
     this.canvasRef = (el) => { this.canvas = el; };
     this.skyRef = (el) => { this.sky = el; };
     this.introRef = (el) => { if (el && el !== this.introEl) { this.introEl = el; el.addEventListener('ended', () => this.introClose()); } };
@@ -208,7 +209,7 @@ class Component extends DCLogic {
     ['pigs', 'WobblyPigRace', 'The Wobbly Pig Race', 'teal', 'My pig went the wrong way, so I tried again!', 'Handling a loss and deciding what to try next', false],
     ['post', 'KindnessPostOffice', 'Kindness Post Office', 'teal', 'I delivered a surprise to a sad friend.', 'Noticing what a friend needs', false]
   ]; }
-  componentDidMount() { this.i18nInit(); this.skyStart();
+  componentDidMount() { this.i18nInit(); this.skyStart(); setTimeout(() => { if (this.state.intro === 'play') this.introPlay(true); }, 120);
     let tries = 0;
     const go = () => {
       if (this.dead) return;
@@ -343,8 +344,9 @@ class Component extends DCLogic {
   }
 
   /*LAI_INTRO*/ INTRO() { return { en: './assets/947616cd759c56e47a9fdd7f873fafa5.mp4', uk: './assets/05e0fcb87cdc5218fbbe949c71f1a99c.mp4', poster: './assets/44cff3e279b8f3d5f49c2bfe0819b0a4.webp' }; }
-  introPlay() { this.setState({ intro: 'play' }); setTimeout(() => { try { const v = this.introEl; if (v) { v.currentTime = 0; const p = v.play(); if (p && p.catch) p.catch(() => {}); } } catch (e) {} }, 60); }
-  introClose() { try { if (this.introEl) this.introEl.pause(); } catch (e) {} try { window.localStorage.setItem('lai_bw_intro', '1'); } catch (e) {} this.setState({ intro: 'off' }); }
+  introPlay(auto) { this.setState({ intro: 'play' }); setTimeout(() => { try { const v = this.introEl; if (v) { v.currentTime = 0; const p = v.play(); if (p && p.catch) p.catch(() => { if (!auto) return; try { v.muted = true; const q = v.play(); this.setState({ introMuted: true }); if (q && q.catch) q.catch(() => this.setState({ intro: 'ask', introMuted: false })); } catch (e) { this.setState({ intro: 'ask' }); } }); } else if (auto) this.setState({ intro: 'ask' }); } catch (e) {} }, 60); }
+  introUnmute() { try { const v = this.introEl; if (v) { v.muted = false; v.currentTime = 0; const p = v.play(); if (p && p.catch) p.catch(() => {}); } } catch (e) {} this.setState({ introMuted: false }); }
+  introClose() { this.setState({ introMuted: false }); try { if (this.introEl) { this.introEl.pause(); this.introEl.muted = false; } } catch (e) {} try { window.localStorage.setItem('lai_bw_intro', '1'); } catch (e) {} this.setState({ intro: 'off' }); }
   /*LAI_SKY*/ skyStart() {
     let reduce = false; try { reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
     if (reduce) return;
@@ -537,7 +539,7 @@ class Component extends DCLogic {
       soundOn: S.sound ? 'true' : 'false', soundLabel: S.sound ? ((this.L() === 'uk') ? 'Звуки луки' : 'Meadow sounds') : ((this.L() === 'uk') ? 'Без звуку' : 'Sound off'), soundWaves: S.sound ? '1' : '0.25',
       toggleSound: () => { const on = !S.sound; this.userMuted = !on; this.triedSound = true; this.setSound(on); },
       introOn: S.intro !== 'off', introAsk: S.intro === 'ask', introRef: this.introRef, introSrc: (this.L && this.L() === 'uk') ? this.INTRO().uk : this.INTRO().en, introPoster: this.INTRO().poster,
-      introPlay: () => { if (S.sound) this.setSound(false); this.introPlay(); }, introSkip: () => this.introClose(), introReplay: () => { if (S.sound) this.setSound(false); this.introPlay(); },
+      introPlay: () => { if (S.sound) this.setSound(false); this.introPlay(); }, introSkip: () => this.introClose(), introMuted: S.intro === 'play' && !!S.introMuted, introUnmute: () => this.introUnmute(), introUnmuteLabel: (this.L && this.L() === 'uk') ? 'Натисни, щоб увімкнути звук' : 'Tap for sound', introReplay: () => { if (S.sound) this.setSound(false); this.introPlay(); },
       loading: S.loading, failed: S.failed, pct: S.pct ? S.pct + '%' : '',
       showHint: !S.loading && !S.failed && !S.touched && !sel,
       cursor: hv ? 'pointer' : 'grab',

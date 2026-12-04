@@ -709,7 +709,7 @@ class Component extends DCLogic {
     const step = (d) => () => this.pick(list[(Math.max(0, i) + d + list.length) % list.length][0], true);
     const sel = s ? { name: uk ? s[3] : s[2], kind: uk ? s[5] : s[4], game: uk ? s[7] : s[6], learn: uk ? s[9] : s[8],
       color: s[10], soft: '#EAF5E1', status: s[1] ? t.open : t.soon, statusBg: s[1] ? '#E3F6EA' : '#EEF0F6', statusInk: s[1] ? '#1F6B43' : '#4A5A78',
-      href: s[0] === 'adrians_house' ? 'https://claude.ai/artifact/2VQHSvdCZP3XFDm9UKVN5a' : 'Main.dc.html', playLabel: s[0] === 'adrians_house' ? t.door + ': ' + (uk ? s[7] : s[6]) : t.playNow + ': ' + (uk ? s[7] : s[6]),
+      href: s[0] === 'adrians_house' ? 'https://andreamort.github.io/adrians-quests/' : 'Main.dc.html', playLabel: s[0] === 'adrians_house' ? t.door + ': ' + (uk ? s[7] : s[6]) : t.playNow + ': ' + (uk ? s[7] : s[6]),
       go: () => { try { window.localStorage.setItem('ht_game', s[0]); } catch (e) {} } }
       : { name: '', kind: '', game: '', learn: '', color: '#5FAE4E', soft: '#EAF5E1', status: '', statusBg: '#FFFFFF', statusInk: '#1E3A5F', href: 'Main.dc.html', playLabel: '', go: () => {} };
     return {

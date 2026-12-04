@@ -214,6 +214,24 @@ class Component extends DCLogic {
   constructor(props) { super(props); this.state = { picked: null, joined: false }; }
   componentDidMount() { this.i18nInit();
     try { const s = document.querySelector('.scroller'); if (s && s.scrollWidth > s.clientWidth) s.scrollLeft = (s.scrollWidth - s.clientWidth) / 2; } catch (e) {}
+    this.fitMap = () => this.centerHometown();
+    try { window.addEventListener('resize', this.fitMap); document.addEventListener('fullscreenchange', this.fitMap); document.addEventListener('webkitfullscreenchange', this.fitMap); } catch (e) {}
+    this.centerHometown(); setTimeout(this.fitMap, 300);
+  }
+  componentWillUnmount() { try { window.removeEventListener('resize', this.fitMap); document.removeEventListener('fullscreenchange', this.fitMap); document.removeEventListener('webkitfullscreenchange', this.fitMap); } catch (e) {} }
+  /* Keep Hometown (map point 50%, 58.1%) in the middle of the open sky area under the header, zooming in only as much as needed so the map still fills the screen. */
+  centerHometown() {
+    try {
+      const hero = document.querySelector('.hero'), st = document.querySelector('.stage'); if (!hero || !st) return;
+      const vw = hero.clientWidth, vh = hero.clientHeight, R = 3168 / 1344, HX = 0.5, HY = 0.581;
+      if (vw <= vh) { ['width', 'height', 'left', 'top', 'transform'].forEach((p) => st.style.removeProperty(p)); return; }
+      const hd = document.querySelector('.hero header'); const hdr = hd ? Math.min(vh * 0.25, hd.getBoundingClientRect().height) : 0;
+      const tx = vw / 2, ty = (vh + hdr) / 2;
+      let W = Math.max(vw, vh * R, tx / HX, (vw - tx) / (1 - HX), (ty / HY) * R, ((vh - ty) / (1 - HY)) * R), H = W / R;
+      const left = Math.min(0, Math.max(vw - W, tx - W * HX)), top = Math.min(0, Math.max(vh - H, ty - H * HY));
+      Object.assign(st.style, { width: W + 'px', height: H + 'px', left: left + 'px', top: top + 'px', transform: 'none' });
+      const sc = document.querySelector('.scroller'); if (sc) { sc.scrollLeft = 0; sc.scrollTop = 0; }
+    } catch (e) {}
   }
   renderVals0() {
     const B = (id) => 'assets/' + id;
