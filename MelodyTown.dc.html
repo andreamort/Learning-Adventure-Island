@@ -225,7 +225,7 @@ class Component extends DCLogic {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.outputEncoding = T.sRGBEncoding; renderer.setClearColor(0x000000, 0);
     const small = (cv.clientWidth || 800) < 700;
-    renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap;
+    renderer.shadowMap.enabled = false;
     const scene = new T.Scene(); this.scene = scene; scene.background = null;
     const cam = new T.PerspectiveCamera(40, 1, 0.1, 500); this.cam = cam;
     this.home0 = { pos: new T.Vector3(0, 21, 30), tgt: new T.Vector3(0, 0.4, 0.6) };
@@ -234,7 +234,7 @@ class Component extends DCLogic {
     scene.add(new T.HemisphereLight(0xffe6dc, 0xb98a8a, 0.42));
     scene.add(new T.AmbientLight(0xffffff, 0.06));
     const sun = new T.DirectionalLight(0xffcf9e, 1.5); sun.position.set(-22, 22, 14); scene.add(sun); this.sun = sun;
-    sun.castShadow = true; sun.shadow.mapSize.set(small ? 1024 : 2048, small ? 1024 : 2048); sun.shadow.radius = 5; sun.shadow.normalBias = 0.03;
+    sun.castShadow = false; sun.shadow.mapSize.set(small ? 1024 : 2048, small ? 1024 : 2048); sun.shadow.radius = 5; sun.shadow.normalBias = 0.03;
     const sc = sun.shadow.camera; sc.left = -18; sc.right = 18; sc.top = 18; sc.bottom = -18; sc.near = 1; sc.far = 90; sun.shadow.bias = -0.0006;
     const fill = new T.DirectionalLight(0xbfcdff, 0.28); fill.position.set(20, 12, -14); scene.add(fill);
     const rim = new T.DirectionalLight(0xffb0c6, 0.45); rim.position.set(8, 9, -26); scene.add(rim);
@@ -285,14 +285,13 @@ class Component extends DCLogic {
           if (mt.emissive && (mt.emissive.r + mt.emissive.g + mt.emissive.b) > 0.05) { o.castShadow = false; }
           if (mt.transparent || (mt.opacity !== undefined && mt.opacity < 1)) mt.depthWrite = false;
           mt.envMapIntensity = 0.5;
-          if (!/Cloud|SKY|Smoke|Sky/i.test(o.name) && !mt.transparent) { o.castShadow = true; o.receiveShadow = true; }
-          mt.needsUpdate = true;
+                    mt.needsUpdate = true;
         }
         if (id) { (this.groups[id] = this.groups[id] || { meshes: [] }).meshes.push(o); o.userData.gid = id; this.pickables.push(o); }
       });
       // the baked ground is unlit, so lay a see-through shadow catcher on it for live shadows from buildings and props
       { const bx = new T.Box3(); root.traverse((o) => { if (!o.isMesh || !o.castShadow) return; bx.setFromObject(o); if (bx.max.y - bx.min.y < 0.3 && bx.min.y < 0.25) o.castShadow = false; }); }
-      catchers.forEach((o) => { const sm = new T.ShadowMaterial({ color: 0x2a1428, opacity: 0.85, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1, depthWrite: false });
+      if (0) catchers.forEach((o) => { const sm = new T.ShadowMaterial({ color: 0x2a1428, opacity: 0.85, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1, depthWrite: false });
         sm.blending = T.CustomBlending; sm.blendSrc = T.SrcAlphaFactor; sm.blendDst = T.OneMinusSrcAlphaFactor; sm.blendSrcAlpha = T.ZeroFactor; sm.blendDstAlpha = T.OneFactor;
         const sh = new T.Mesh(o.geometry, sm); sh.receiveShadow = true; sh.renderOrder = 1; sh.raycast = () => {}; o.add(sh); });
       // play every loop (clouds, notes, chimney smoke); the record turn is done here so it can pause
