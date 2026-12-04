@@ -154,8 +154,8 @@ body{margin:0;background:#2a1450;overflow:hidden}
 .ft-kite{position:absolute;right:max(4vw,40px);bottom:calc(30% + var(--lv,0) * 9%);width:clamp(60px,7vw,96px);z-index:3;transition:bottom 1.2s cubic-bezier(.3,1.4,.5,1);animation:ftkite 3s ease-in-out infinite;pointer-events:none;filter:drop-shadow(0 8px 10px rgba(70,30,110,.3))}
 .ft-kite svg{width:100%;height:auto}
 @keyframes ftkite{50%{transform:rotate(8deg) translateY(-8px)}}
-.ft-hubwrap{position:absolute;inset:0;z-index:12;background:radial-gradient(ellipse at 50% 55%,rgba(60,25,90,.72),rgba(30,10,50,.88));backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
-.ft-hubwrap .mg-hub{padding-left:min(31vw,350px);padding-right:16px}
+.ft-hubwrap{position:absolute;inset:0;z-index:12;background:linear-gradient(160deg,rgba(120,170,255,.62) 0%,rgba(150,130,245,.6) 50%,rgba(190,130,235,.62) 100%);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.ft-hubwrap .mg-hub{padding:90px 24px 16px;justify-content:center;align-items:center}
 .ft-hubwrap .mg-cards{gap:12px}.ft-hubwrap .mg-card{width:clamp(120px,12.5vw,170px)}
 .pn2-tool{border:3px solid #fff;font:800 14px Fredoka,sans-serif;border-radius:999px;padding:2px 12px;cursor:pointer}
 .mg-buddy.tl{flex-direction:column;align-items:flex-start;gap:4px;max-width:calc(min(31vw,350px) - 24px)}
@@ -167,7 +167,7 @@ body{margin:0;background:#2a1450;overflow:hidden}
 @media (max-height:520px) and (orientation:landscape){
  .ft2{gap:6px;padding-bottom:6px}.ft-card{padding:6px 10px;border-radius:18px}.ft-nbig{font-size:28px}.ft-nsub{font-size:11px}.ft-staff{width:120px}
  .ft-stage{padding:8px 10px 6px;border-radius:18px}.ft-blow{width:78px}.ft-flute{height:80px}.ft-aimbox{width:110px;height:90px}
- .ft-hubwrap .mg-hub{gap:6px;padding-top:30px}.ft-hubwrap .mg-cards{flex-wrap:nowrap;gap:8px}.ft-hubwrap .mg-card{width:auto;flex:1 1 0;min-width:0;max-width:140px;padding:6px 6px 8px}.ft-hubwrap .mg-card small{display:none}
+ .ft-hubwrap .mg-hub{gap:6px;padding-top:120px}.ft-hubwrap .mg-cards{flex-wrap:nowrap;gap:8px}.ft-hubwrap .mg-card{width:auto;flex:1 1 0;min-width:0;max-width:140px;padding:6px 6px 8px}.ft-hubwrap .mg-card small{display:none}
  .mg-buddy.tl{top:60px}.mg-buddy.tl .bimg{height:62px}.mg-bub b{font-size:12px}
 }
 
