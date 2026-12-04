@@ -16,7 +16,7 @@
 body{margin:0;background:#76C0F0}
 a{color:#1E3A5F}a:hover{color:#E8665A}
 .hero{position:relative;height:100vh;min-height:560px;overflow:hidden;background:#76C0F0}
-.scroller{position:absolute;inset:0;overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.scroller{position:absolute;inset:0;overflow:hidden}
 .scroller.drag{cursor:grabbing}
 .scroller.drag .stage{transition:none}
 .stage{position:absolute;left:50%;top:50%;width:max(100vw,calc(100vh * 2.357));aspect-ratio:3168/1344;transform:translate(-50%,-50%);transform-origin:0 0;will-change:transform;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
@@ -60,7 +60,6 @@ a{color:#1E3A5F}a:hover{color:#E8665A}
 <img class="cloud" src="./assets/493ab37343043f7e326e1e85101f2734.webp" alt="" aria-hidden="true" style="top: 91%; width: clamp(110px, 12vw, 220px); opacity: .9; animation-duration: 85s; animation-delay: -10s">
 <img class="cloud" src="./assets/405e8e553e14e9057bbc1f68fc5842cf.webp" alt="" aria-hidden="true" style="top: 3%; width: clamp(100px, 10vw, 190px); opacity: .85; animation-duration: 140s; animation-delay: -100s">
 </div>
-<div class="zoomctl"><button onClick="{{zoomIn}}" aria-label="{{zInAria}}">+</button><button onClick="{{zoomOut}}" aria-label="{{zOutAria}}">−</button><button onClick="{{zoomHome}}" aria-label="{{zHomeAria}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7" stroke="#1E3A5F" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10v9h12v-9" stroke="#1E3A5F" stroke-width="2.6" fill="none" stroke-linejoin="round"/></svg></button></div>
 
 <header style="position: absolute; top: 0; left: 0; right: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 124px 16px max(3vw, 14px)">
 <div style="display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,.92); padding: 8px 16px 8px 10px; border-radius: 999px; box-shadow: 0 4px 14px rgba(30,58,95,.15)">
@@ -73,11 +72,11 @@ a{color:#1E3A5F}a:hover{color:#E8665A}
 <button onClick="{{toggleLang}}" aria-label="{{langAria}}" style="display: inline-flex; align-items: center; gap: 2px; padding: 4px; border-radius: 999px; border: 0; background: rgba(255,255,255,.92); cursor: pointer; font: inherit; font-weight: 800"><span style="padding: 7px 11px; border-radius: 999px; background: {{enBg}}; color: {{enInk}}">EN</span><span style="padding: 7px 11px; border-radius: 999px; background: {{ukBg}}; color: {{ukInk}}">УКР</span></button>
 <a href="GrownUps.dc.html" style="display: inline-flex; align-items: center; gap: 6px; padding: 11px 16px; border-radius: 999px; text-decoration: none; font-weight: 700; color: #8A5A00; background: rgba(255,255,255,.92)"><svg width="13" height="15" viewBox="0 0 16 18" aria-hidden="true"><rect x="1" y="8" width="14" height="10" rx="2.5" fill="#8A5A00"></rect><path d="M4 8V5.5a4 4 0 0 1 8 0V8" fill="none" stroke="#8A5A00" stroke-width="2.2"></path></svg>Grown-ups</a>
 <a href="Create.dc.html" style="display: inline-flex; align-items: center; gap: 6px; padding: 11px 18px; border-radius: 999px; text-decoration: none; font-weight: 700; background: #FFD66B; color: #5A4300; box-shadow: 0 4px 14px rgba(200,150,30,.3)"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5l1.9 4 4.4.5-3.3 3 .9 4.3L8 11.2l-3.9 2.1.9-4.3-3.3-3 4.4-.5z" fill="#5A4300"></path></svg>Create your hero</a>
-<a href="#waitlist" style="display: inline-block; padding: 11px 18px; border-radius: 999px; text-decoration: none; font-weight: 700; background: #FF8A7A; color: #FFFFFF; box-shadow: 0 4px 14px rgba(232,102,90,.35)">Join the waitlist</a>
+<a href="#waitlist" style="display: none !important; display: inline-block; padding: 11px 18px; border-radius: 999px; text-decoration: none; font-weight: 700; background: #FF8A7A; color: #FFFFFF; box-shadow: 0 4px 14px rgba(232,102,90,.35)">Join the waitlist</a>
 </nav>
 </header>
 
-<a href="Create.dc.html" aria-label="Create your hero" style="position: absolute; left: max(3vw, 14px); bottom: 22px; display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px 14px 16px; border-radius: 999px; background: #FFD66B; color: #5A4300; text-decoration: none; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 20px; box-shadow: 0 6px 0 #D9AE3C, 0 10px 24px rgba(30,58,95,.2)"><span style="width: 34px; height: 34px; border-radius: 50%; background: #FFFFFF; display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5l1.9 4 4.4.5-3.3 3 .9 4.3L8 11.2l-3.9 2.1.9-4.3-3.3-3 4.4-.5z" fill="#F2B632"></path></svg></span>Create your hero</a>
+<a href="Create.dc.html" aria-label="Create your hero" style="display: none !important; position: absolute; left: max(3vw, 14px); bottom: 22px; display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px 14px 16px; border-radius: 999px; background: #FFD66B; color: #5A4300; text-decoration: none; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 20px; box-shadow: 0 6px 0 #D9AE3C, 0 10px 24px rgba(30,58,95,.2)"><span style="width: 34px; height: 34px; border-radius: 50%; background: #FFFFFF; display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5l1.9 4 4.4.5-3.3 3 .9 4.3L8 11.2l-3.9 2.1.9-4.3-3.3-3 4.4-.5z" fill="#F2B632"></path></svg></span>Create your hero</a>
 <sc-if value="{{noSel}}" hint-placeholder-val="{{ true }}">
 <div class="hint" style="position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); background: rgba(255,255,255,.94); padding: 12px 20px; border-radius: 999px; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 18px; white-space: nowrap; box-shadow: 0 6px 18px rgba(30,58,95,.18)">Point at an island to see its name</div>
 </sc-if>
@@ -228,7 +227,7 @@ class Component extends DCLogic {
     this.cam = { z: 1, cx: 0.5, cy: 0.5, px: 0, py: 0 };
     this.fitMap = () => this.camApply();
     try { window.addEventListener('resize', this.fitMap); document.addEventListener('fullscreenchange', this.fitMap); document.addEventListener('webkitfullscreenchange', this.fitMap); } catch (e) {}
-    this.camBind(); this.camApply(); setTimeout(this.fitMap, 300);
+    this.camApply(true); setTimeout(this.fitMap, 300);
   }
   componentWillUnmount() { try { window.removeEventListener('resize', this.fitMap); document.removeEventListener('fullscreenchange', this.fitMap); document.removeEventListener('webkitfullscreenchange', this.fitMap); if (this.camOff) this.camOff(); } catch (e) {} }
   /* Map camera: the whole island map fits under the header at zoom 1 (with room for the island name tags),
