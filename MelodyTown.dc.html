@@ -86,7 +86,7 @@ a{color:#1E3A5F}a:hover{color:#E8665A}
 <div style="font-size: 18px; font-family: Fredoka, sans-serif; font-weight: 600; margin-bottom: 8px">{{sel.game}}</div>
 <div style="font-size: 13px; font-weight: 800; color: #6A7FA0; margin-bottom: 2px">{{t.learn}}</div>
 <div style="font-size: 16px">{{sel.learn}}</div>
-<sc-if value="{{selPlay}}" hint-placeholder-val="{{ false }}"><a href="MelodyGames.dc.html" onClick="{{sel.go}}" style="display: inline-block; margin-top: 12px; padding: 12px 22px; border-radius: 999px; background: #FF8A7A; color: #FFFFFF; text-decoration: none; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 19px; box-shadow: 0 5px 0 #D9675A">{{t.playNow}}: {{sel.game}}</a></sc-if>
+<sc-if value="{{selPlay}}" hint-placeholder-val="{{ false }}"><a href="{{sel.href}}" onClick="{{sel.go}}" style="display: inline-block; margin-top: 12px; padding: 12px 22px; border-radius: 999px; background: #FF8A7A; color: #FFFFFF; text-decoration: none; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 19px; box-shadow: 0 5px 0 #D9675A">{{t.playNow}}: {{sel.game}}</a></sc-if>
 <div style="display: flex; gap: 8px; margin-top: 14px">
 <button onClick="{{prev}}" style="flex: 1; min-height: 44px; border: 0; border-radius: 14px; background: #FDEEEF; cursor: pointer; font: inherit; font-weight: 700; color: #1E3A5F">{{t.prev}}</button>
 <button onClick="{{next}}" style="flex: 1; min-height: 44px; border: 0; border-radius: 14px; background: #FDEEEF; cursor: pointer; font: inherit; font-weight: 700; color: #1E3A5F">{{t.next}}</button>
@@ -428,8 +428,9 @@ class Component extends DCLogic {
     const step = (d) => () => this.pick(list[(Math.max(0, i) + d + list.length) % list.length][0], true);
     const sel = s ? { name: uk ? s[3] : s[2], kind: uk ? s[5] : s[4], game: uk ? s[7] : s[6], learn: uk ? s[9] : s[8],
       color: s[10], soft: '#FDEEEF', status: s[1] ? t.open : t.soon, statusBg: s[1] ? '#E3F6EA' : '#EEF0F6', statusInk: s[1] ? '#1F6B43' : '#4A5A78',
+      href: ({ piano_hall: 'PianoHall.dc.html' })[s[0]] || 'MelodyGames.dc.html',
       go: () => { try { window.localStorage.setItem('ml_game', s[0]); } catch (e) {} } }
-      : { name: '', kind: '', game: '', learn: '', color: '#EE8A45', soft: '#FDEEEF', status: '', statusBg: '#FFFFFF', statusInk: '#1E3A5F', go: () => {} };
+      : { name: '', kind: '', game: '', learn: '', color: '#EE8A45', soft: '#FDEEEF', status: '', statusBg: '#FFFFFF', statusInk: '#1E3A5F', href: 'MelodyGames.dc.html', go: () => {} };
     return {
       t, places, chips, sel, hasSel: !!s, canvasRef: this.canvasRef,
       selPlay: !!s && !!s[1],

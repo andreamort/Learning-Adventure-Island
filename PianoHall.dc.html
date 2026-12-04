@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Piano Hall</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;family=Nunito:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#2a1450;overflow:hidden}
+.mg{position:fixed;inset:0;overflow:hidden;font-family:Nunito,system-ui,sans-serif;color:#1E3A5F;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.mg *{box-sizing:border-box}
+.mg button{font-family:inherit;cursor:pointer}
+.mg-bg{position:absolute;inset:0;background-size:cover;background-position:center;transform:scale(1.02)}
+.mg-tint{position:absolute;inset:0;pointer-events:none}
+.mg-fx{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.mg-fx i{position:absolute;bottom:-60px;font-style:normal;opacity:.5;text-shadow:0 0 12px currentColor;animation:mgfloat linear infinite}
+@keyframes mgfloat{0%{transform:translateY(0) rotate(-10deg);opacity:0}10%{opacity:.6}90%{opacity:.45}100%{transform:translateY(-110vh) rotate(14deg);opacity:0}}
+.mg-top{position:absolute;left:0;right:0;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:14px 124px 10px max(2vw,12px);pointer-events:none}
+.mg-back{pointer-events:auto;display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;background:rgba(255,255,255,.95);text-decoration:none;font-weight:800;color:#1E3A5F;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.mg-title{flex:1;text-align:center;font-family:Fredoka,Nunito,sans-serif;font-weight:600;font-size:clamp(22px,3.2vw,40px);color:#fff;text-shadow:0 3px 0 var(--ac2,#7a2a8a),0 0 24px var(--ac,#ff7ad1),0 8px 18px rgba(0,0,0,.35);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mg-stars{pointer-events:auto;display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 16px;border-radius:999px;background:rgba(255,255,255,.95);font-weight:800;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.mg-stars img{width:26px;height:26px;object-fit:contain}
+.mg-stars.pop{animation:mgpop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes mgpop{40%{transform:scale(1.35)}}
+.mg-main{position:absolute;left:0;right:0;top:72px;bottom:0;z-index:5}
+.mg-buddy{position:absolute;z-index:30;display:flex;align-items:flex-end;gap:6px;pointer-events:none;left:max(1.2vw,8px);bottom:10px;max-width:min(620px,92vw)}
+.mg-buddy.tl{bottom:auto;top:78px;align-items:flex-start}
+.mg-buddy .bimg{flex:none;height:clamp(120px,24vh,230px);width:auto;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35));transform-origin:50% 100%;animation:mgidle 3.2s ease-in-out infinite}
+.mg-buddy.tl .bimg{height:clamp(110px,22vh,200px)}
+.mg-buddy .bimg.bounce{animation:mgbounce .55s cubic-bezier(.3,1.6,.5,1),mgidle 3.2s .55s ease-in-out infinite}
+@keyframes mgidle{50%{transform:translateY(-6px) rotate(-1.5deg)}}
+@keyframes mgbounce{0%{transform:scale(.9,1.08)}45%{transform:scale(1.08,.94) translateY(-10px)}100%{transform:none}}
+.mg-bub{position:relative;pointer-events:auto;background:#fff;border-radius:24px;padding:10px 46px 11px 16px;margin-bottom:calc(clamp(120px,24vh,230px) * .45);box-shadow:0 5px 0 rgba(0,0,0,.08),0 12px 26px rgba(0,0,0,.28);opacity:0;transform:translateY(10px) scale(.96);transition:opacity .2s,transform .3s cubic-bezier(.3,1.5,.5,1);max-width:min(440px,60vw)}
+.mg-buddy.tl .mg-bub{margin:calc(clamp(110px,22vh,200px) * .25) 0 0}
+.mg-bub.show{opacity:1;transform:none}
+.mg-bub::before{content:"";position:absolute;left:-12px;bottom:22px;border:11px solid transparent;border-right-color:#fff;border-left:0}
+.mg-buddy.tl .mg-bub::before{bottom:auto;top:22px}
+.mg-bub b{display:block;font-family:Fredoka,Nunito,sans-serif;font-weight:600;font-size:clamp(16px,2.1vw,22px);line-height:1.2;color:#2b2340}
+.mg-bub small{display:block;font-weight:800;font-size:12px;color:var(--ac2,#7a2a8a);letter-spacing:.04em;text-transform:uppercase;margin-bottom:2px}
+.mg-say{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;border:0;background:#f2ecff;display:grid;place-items:center;padding:0}
+.mg-say svg{width:18px;height:18px}
+.mg-hub{position:absolute;inset:0;z-index:12;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px 20px 30px;animation:mgin .3s}
+.mg-hub.side{padding-left:min(30vw,330px)}
+@keyframes mgin{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
+.mg-htitle{font-family:Fredoka,Nunito,sans-serif;font-weight:600;font-size:clamp(24px,3.4vw,38px);color:#fff;text-shadow:0 3px 0 var(--ac2,#7a2a8a),0 0 20px var(--ac,#ff7ad1)}
+.mg-cards{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;max-width:980px}
+.mg-card{position:relative;width:clamp(150px,17vw,200px);padding:14px 10px 16px;border-radius:26px;border:4px solid rgba(255,255,255,.95);background:linear-gradient(160deg,rgba(255,255,255,.97),rgba(255,240,250,.92));box-shadow:0 8px 0 var(--cs,#d9b8f5),0 16px 30px rgba(0,0,0,.28);display:flex;flex-direction:column;align-items:center;gap:4px;color:#2b2340;transition:transform .15s}
+.mg-card:hover{transform:translateY(-4px) rotate(-1deg)}
+.mg-card:active{transform:translateY(5px);box-shadow:0 3px 0 var(--cs,#d9b8f5),0 8px 16px rgba(0,0,0,.25)}
+.mg-card .ic{height:clamp(64px,9vw,96px);width:100%;display:grid;place-items:center;font-size:clamp(40px,5vw,58px)}
+.mg-card .ic img{max-height:100%;max-width:90%;object-fit:contain;filter:drop-shadow(0 6px 8px rgba(0,0,0,.25))}
+.mg-card b{font-family:Fredoka,Nunito,sans-serif;font-weight:600;font-size:clamp(16px,1.9vw,21px);line-height:1.1;text-align:center}
+.mg-card small{font-size:13px;font-weight:700;opacity:.65;line-height:1.2;text-align:center}
+.mg-card em{position:absolute;right:-10px;top:-12px;width:40px;height:40px;display:grid;place-items:center}
+.mg-card em img{width:40px;height:40px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.3))}
+.mg-card.done{background:linear-gradient(160deg,#fff,#fff6d6)}
+.mg-pill{border:4px solid #fff;border-radius:999px;padding:8px 22px;font-family:Fredoka,Nunito,sans-serif;font-weight:600;font-size:clamp(16px,2vw,21px);color:#fff;background:var(--ac,#e44c8a);box-shadow:0 5px 0 var(--ac2,#7a2a8a),0 10px 20px rgba(0,0,0,.25)}
+.mg-pill:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ac2,#7a2a8a)}
+.mg-pill.light{background:#fff;color:#2b2340;border-color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.15),0 10px 20px rgba(0,0,0,.2)}
+.mg-tool{position:absolute;z-index:25;top:78px;right:max(1.2vw,10px);display:flex;gap:8px}
+.mg-confetti{position:absolute;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+.mg-confetti i{position:absolute;top:-60px;font-style:normal;font-size:30px;animation:mgfall linear forwards}
+.mg-confetti img{position:absolute;top:-60px;width:40px;height:40px;object-fit:contain;animation:mgfall linear forwards}
+@keyframes mgfall{to{transform:translateY(115vh) rotate(540deg)}}
+.mg-win{position:absolute;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:rgba(30,10,60,.45);animation:mgin .35s;padding:16px}
+.mg-wcard{position:relative;width:min(560px,100%);max-height:calc(100% - 20px);overflow:auto;background:#fff;border-radius:34px;padding:22px 24px 22px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.45);border-top:12px solid var(--ac,#e44c8a)}
+.mg-wcard .wb{height:150px;margin:-90px auto 0;display:block;filter:drop-shadow(0 10px 12px rgba(0,0,0,.3));animation:mgidle 2.4s ease-in-out infinite}
+.mg-wcard h2{margin:6px 0 4px;font-family:Fredoka,Nunito,sans-serif;font-weight:600;font-size:clamp(28px,4vw,38px);color:#2b2340}
+.mg-wstars{display:flex;justify-content:center;gap:6px;margin:4px 0 10px}
+.mg-wstars img{width:46px;height:46px;animation:mgpop .6s cubic-bezier(.3,1.6,.5,1) both}
+.mg-wstars img.off{filter:grayscale(1) opacity(.3)}
+.mg-recap{text-align:left;background:#f6f1ff;border-radius:20px;padding:12px 16px;margin:6px 0 14px;font-size:15px;line-height:1.45}
+.mg-recap b{display:block;font-size:12px;font-weight:800;color:#6a5aa0;text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px}
+.mg-recap p{margin:0 0 8px}
+.mg-recap .ask{background:#fff1c9;border-radius:14px;padding:8px 12px;margin:0}
+.mg-wbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.mg-wbtns a{text-decoration:none;display:inline-block}
+.mg-rot{position:absolute;inset:0;z-index:70;display:none;align-items:center;justify-content:center;background:rgba(30,10,60,.92);color:#fff;font-family:Fredoka,Nunito,sans-serif;font-size:22px;text-align:center;padding:30px}
+@media (max-width:700px) and (orientation:portrait){.mg-rot.need{display:flex}}
+@media (prefers-reduced-motion:reduce){.mg-fx,.mg-buddy .bimg{animation:none!important}.mg-fx{display:none}}
+
+@keyframes bob{50%{transform:translateY(-8px)}}
+@keyframes bob{50%{transform:translateY(-10px) rotate(-2deg)}}
+.pn2-stand{position:relative;flex:1 1 auto;min-height:0;margin:4px 14px 10px min(31vw,350px);background:linear-gradient(#fffdf7,#f6efe0);border-radius:18px;box-shadow:0 10px 24px rgba(40,20,0,.28),inset 0 0 0 3px #fff;display:flex;flex-direction:column;align-items:stretch;padding:6px 10px 4px}
+.pn2-staff{flex:1 1 auto;min-height:0;width:100%}
+.pn2-staff .sl{stroke:#2b2340;stroke-width:2}
+.pn2-staff .clef{fill:#2b2340}
+.pn2-staff .ledger{stroke:#2b2340;stroke-width:2.2}
+.pn2-staff .head{fill:#2b2340}
+.pn2-staff .head.hollow{fill:#fffdf7;stroke:#2b2340;stroke-width:3.4}
+.pn2-staff .stem{stroke:#2b2340;stroke-width:2.6}
+.pn2-staff .flag{fill:#2b2340}
+.pn2-staff .dot{fill:#2b2340}
+.pn2-staff .acc{font:700 30px Fredoka,serif;fill:#2b2340}
+.pn2-staff .lab{font:800 22px Fredoka,sans-serif;fill:#8b5cf6;text-anchor:middle}
+.pn2-staff .fing{font:800 24px Fredoka,sans-serif;fill:#e44c8a;text-anchor:middle}
+.pn2-staff .nt.past{opacity:.35}
+.pn2-staff .nt.now .head,.pn2-staff .nt.now .stem,.pn2-staff .nt.now .flag,.pn2-staff .nt.now .dot{fill:#e414b4;stroke:#e414b4}
+.pn2-staff .nt.now .head.hollow{fill:#ffe3f6}
+.pn2-staff .nt.good .head{fill:#2fae5a;stroke:#2fae5a}
+.pn2-staff .nt.ghost{opacity:.45}
+.pn2-staff .nt.ghost .head{fill:#e8423a;stroke:#e8423a}
+.pn2-staff .nt.ghost .lab{fill:#e8423a}
+.pn2-cap{text-align:center;font-weight:800;font-size:clamp(14px,2vw,20px);color:#5b34c4;min-height:1.3em}
+.pn2-tools{position:absolute;right:10px;top:8px;display:flex;gap:6px}
+.pn2-tool{border:3px solid #fff;background:#efe7ff;color:#5b34c4;font:800 14px Fredoka,sans-serif;border-radius:999px;padding:2px 12px;box-shadow:0 3px 0 #c9b8f5;cursor:pointer}
+.pn2-tool.on{background:#8b5cf6;color:#fff}
+.pn2-piano{position:relative;flex:0 0 auto;height:min(44vh,330px);background:linear-gradient(#2a2a2e,#0c0c0f 14%,#141418);padding:0 min(2vw,20px) 10px;box-shadow:0 -6px 20px rgba(0,0,0,.35)}
+.pn2-fall{height:min(5.5vh,40px);display:flex;align-items:center;justify-content:center;background:linear-gradient(#1a1a1e,#050507);border-bottom:1px solid #333}
+.pn2-fall span{font:italic 700 clamp(14px,2.2vw,22px) Georgia,serif;letter-spacing:.12em;background:linear-gradient(#f7dc8c,#b8872e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pn2-felt{display:block;height:6px;background:linear-gradient(#b3243a,#7c1426)}
+.pn2-kb{position:relative;display:flex;height:calc(100% - min(5.5vh,40px) - 6px);touch-action:none;user-select:none}
+.pk{border:0;padding:0;margin:0;cursor:pointer;font-family:Fredoka,sans-serif;-webkit-tap-highlight-color:transparent}
+.pk.w{position:relative;flex:1 1 0;background:linear-gradient(#fffefa 0%,#f7f3ea 78%,#e7e0d1 100%);border-left:1px solid #d3cbbb;border-right:1px solid #fff;border-radius:0 0 7px 7px;box-shadow:inset 0 -9px 0 #ddd5c3,inset 0 6px 8px rgba(0,0,0,.18);transition:background .06s}
+.pk.w.down{background:linear-gradient(#efe9dc,#e4dccb);box-shadow:inset 0 -3px 0 #cfc6b2,inset 0 8px 10px rgba(0,0,0,.26)}
+.pk.b{position:absolute;top:0;height:62%;z-index:2;background:linear-gradient(90deg,#000,#2b2b2f 18%,#141416 50%,#000);border-radius:0 0 5px 5px;box-shadow:0 4px 5px rgba(0,0,0,.55),inset 0 -10px 0 #26262a,inset 2px 0 1px rgba(255,255,255,.12)}
+.pk.b.down{height:60.5%;box-shadow:0 2px 3px rgba(0,0,0,.5),inset 0 -4px 0 #303035}
+.pk-l{position:absolute;left:0;right:0;bottom:14px;text-align:center;font-weight:800;font-size:clamp(11px,1.7vw,19px);color:#8a8070;line-height:1;pointer-events:none}
+.pk-l.c{color:#5b34c4}
+.pk-l small{font-size:.62em;opacity:.7}
+.pk.b .pk-l{display:none;bottom:10px;color:#ddd;font-size:clamp(8px,1.1vw,12px)}
+.pn2-kb.nolabels .pk.w .pk-l{opacity:0}
+.pk.show .pk-l{opacity:1!important}
+.pk-mid{position:absolute;left:50%;bottom:min(6vh,42px);width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#e414b4;pointer-events:none}
+.pk.w.hint{background:linear-gradient(#fffefa 40%,#ffe98a);box-shadow:inset 0 -9px 0 #f1c83a,inset 0 0 0 3px #ffd23f}
+.pk.b.hint{background:linear-gradient(#3a3200,#8a6d00);box-shadow:0 0 0 3px #ffd23f,0 0 14px #ffd23f}
+.pk.w.ok{background:linear-gradient(#fffefa 30%,#9ee6ad);box-shadow:inset 0 -9px 0 #5cc16a}
+.pk.b.ok{background:#2fae5a}
+.pk.w.bad{background:linear-gradient(#fffefa 30%,#ffb3b3)}
+.pk.b.bad{background:#a32020}
+.pk.b.grp.g2{box-shadow:0 0 0 3px #4aa3ef,0 0 16px #4aa3ef;animation:bob .9s infinite}
+.pk.b.grp.g3{box-shadow:0 0 0 3px #ff9a2e,0 0 16px #ff9a2e;animation:bob .9s .3s infinite}
+@keyframes pnfloat{0%{transform:translateY(0) rotate(-10deg);opacity:0}10%{opacity:.6}90%{opacity:.5}100%{transform:translateY(-110vh) rotate(14deg);opacity:0}}
+.pn2-stand{background:linear-gradient(160deg,rgba(30,18,80,.92),rgba(52,22,110,.92));box-shadow:0 0 0 3px rgba(255,255,255,.22),0 0 40px rgba(180,92,255,.45),0 14px 30px rgba(0,0,0,.35)}
+.pn2-staff .sl,.pn2-staff .ledger{stroke:rgba(255,255,255,.85)}
+.pn2-staff .clef{fill:#fff;filter:drop-shadow(0 0 6px rgba(255,255,255,.6))}
+.pn2-staff .head{fill:var(--nc,#fff);filter:drop-shadow(0 0 5px var(--nc))}
+.pn2-staff .head.hollow{fill:rgba(30,18,80,.9);stroke:var(--nc,#fff);stroke-width:3.6}
+.pn2-staff .stem,.pn2-staff .dot{stroke:var(--nc,#fff);fill:var(--nc,#fff)}
+.pn2-staff .flag{fill:var(--nc,#fff)}
+.pn2-staff .acc{fill:#fff}
+.pn2-staff .lab{fill:var(--nc,#fff)}
+.pn2-staff .fing{fill:#fff;font-size:26px}
+.pn2-staff .nt.past{opacity:.3}
+.pn2-staff .nt.now .head,.pn2-staff .nt.now .stem,.pn2-staff .nt.now .flag,.pn2-staff .nt.now .dot{fill:var(--nc);stroke:var(--nc)}
+.pn2-staff .nt.now .head{filter:drop-shadow(0 0 10px var(--nc)) drop-shadow(0 0 4px #fff)}
+.pn2-staff .nt.now{animation:pnpulse .9s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.pn2-staff .nt.good .head{fill:#4cd964;stroke:#4cd964}
+.pn2-staff .nt.ghost .head{fill:#ff4d5e;stroke:#ff4d5e}
+.pn2-staff .nt.ghost .lab{fill:#ff8a95}
+.pn2-cap{color:#ffe36b;text-shadow:0 2px 6px rgba(0,0,0,.4)}
+.pn2-tool{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.5);box-shadow:none}
+.pn2-tool.on{background:#ffd23f;color:#3b1d8f;border-color:#fff}
+.pn2-piano{background:linear-gradient(#26262c,#060608 12%,#111116);box-shadow:0 -4px 0 rgba(255,255,255,.08),0 -10px 40px rgba(180,92,255,.55)}
+.pn2-piano::before{content:"";position:absolute;left:0;right:0;top:-5px;height:5px;background:linear-gradient(90deg,#ff4d5e,#ff9a2e,#ffd23f,#4cd964,#2ec4d6,#4a7dff,#b45cff);box-shadow:0 0 16px rgba(255,255,255,.6)}
+.pn2-felt{background:linear-gradient(#d8264a,#8c1230)}
+.pk-l{color:var(--kc)!important;font-size:clamp(12px,1.9vw,21px);text-shadow:0 1px 0 rgba(0,0,0,.08)}
+.pk.w::after{content:"";position:absolute;left:14%;right:14%;bottom:5px;height:5px;border-radius:3px;background:var(--kc);opacity:.85}
+.pn2-kb.nolabels .pk.w::after{opacity:.0}
+.pk.w.down{background:linear-gradient(#fff,color-mix(in srgb,var(--kc) 55%,#fff))!important;box-shadow:inset 0 -3px 0 color-mix(in srgb,var(--kc) 70%,#000),0 0 22px var(--kc)!important}
+.pk.b.down{background:linear-gradient(90deg,#000,color-mix(in srgb,var(--kc) 70%,#000) 40%,#000)!important;box-shadow:0 0 18px var(--kc)!important}
+.pk-burst{position:absolute;top:-10px;font-style:normal;font-size:clamp(24px,3.4vw,40px);font-weight:800;pointer-events:none;z-index:6;transform:translateX(-50%);text-shadow:0 0 14px currentColor,0 2px 0 rgba(0,0,0,.3);animation:pkburst 1.1s ease-out forwards}
+@keyframes pkburst{0%{transform:translate(-50%,10px) scale(.6);opacity:1}100%{transform:translate(calc(-50% + var(--dx)),-120px) scale(1.25);opacity:0}}
+.pk.w.hint{background:linear-gradient(#fff 30%,color-mix(in srgb,var(--kc) 60%,#fff))!important;box-shadow:inset 0 -9px 0 var(--kc),0 0 24px var(--kc)!important;animation:pnhint 1s ease-in-out infinite}
+.pk.b.hint{background:linear-gradient(90deg,#000,var(--kc) 45%,#000)!important;box-shadow:0 0 0 3px #fff,0 0 20px var(--kc)!important}
+@keyframes pnhint{50%{filter:brightness(1.12)}}.pn2{position:absolute;inset:0;display:flex;flex-direction:column}
+.pn2-stand{margin:4px 14px 12px min(32vw,360px)!important;border-radius:22px!important}
+.pn2-tools{z-index:3}
+.pn2-fall span{letter-spacing:.18em}
+.mg-hub.pn-hub{bottom:calc(min(44vh,330px) + 12px);top:0;height:auto;inset:auto 0 auto 0;position:absolute}
+.pn-hubwrap{position:absolute;left:0;right:0;top:0;bottom:calc(min(44vh,330px) + 10px);z-index:12}
+.pn-hubwrap .mg-hub{position:absolute;inset:0;padding-left:min(32vw,360px)}
+.pn-hubwrap .mg-card{width:clamp(130px,14vw,180px)}
+.pk-burst{z-index:7}
+@media (max-height:640px){.pn2-piano{height:min(40vh,300px)!important}.pn-hubwrap{bottom:calc(min(40vh,300px) + 8px)}}
+@media (orientation:portrait){.pn2-stand{margin:6px 8px 8px!important}.pn-hubwrap .mg-hub{padding-left:20px}}
+.pn2-tools{right:64px!important}
+@media (max-height:520px){
+ .pn-hubwrap .mg-hub{gap:6px;padding-top:58px;padding-bottom:8px;padding-right:12px}
+ .pn-hubwrap .mg-htitle{font-size:20px}
+ .pn-hubwrap .mg-cards{flex-wrap:nowrap;gap:8px}
+ .pn-hubwrap .mg-card{width:auto;flex:1 1 0;min-width:0;max-width:140px;padding:6px 6px 8px;border-radius:18px;border-width:3px}
+ .pn-hubwrap .mg-card .ic{height:34px;font-size:28px}
+ .pn-hubwrap .mg-card b{font-size:14px}
+ .pn-hubwrap .mg-card small{display:none}
+}
+@media (max-height:520px) and (orientation:landscape){
+ .mg-buddy.tl{flex-direction:column;align-items:flex-start;gap:2px;top:60px;max-width:calc(min(32vw,360px) - 16px)}
+ .mg-buddy.tl .bimg{height:74px}
+ .mg-buddy.tl .mg-bub{margin:0;padding:6px 36px 7px 10px;max-width:none;border-radius:16px}
+ .mg-buddy.tl .mg-bub::before{display:none}
+ .mg-bub b{font-size:13px}
+ .mg-bub small{font-size:10px}
+ .mg-say{width:26px;height:26px;right:5px}
+}
+
+</style>
+</helmet>
+<div class="mg" ref="{{rootRef}}" aria-label="Piano Hall"></div>
+<div style="position: fixed; right: 14px; top: 12px; width: 84px; height: 110px; z-index: 40; pointer-events: none"><dc-import name="PlaytimeSun"></dc-import></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  /* ===== Melody shell: stage, buddy with voice, hub, stars, celebrations (built imperatively inside one root) ===== */
+  constructor(props) {
+    super(props);
+    this.timers = []; this.run = 0; this.starsN = 0;
+    this.rootRef = (el) => { if (el && el !== this.rootEl) { this.rootEl = el; setTimeout(() => { if (!this.dead) this.boot(); }, 0); } };
+  }
+  renderVals() { return { rootRef: this.rootRef }; }
+  L() { try { return window.localStorage.getItem('lai_lang') === 'uk' ? 'uk' : 'en'; } catch (e) { return 'en'; } }
+  uk() { return this.L() === 'uk'; }
+  T() { return this.TXT(this.uk()); }
+  A(k) { const a = this.ASSETS()[k]; return a ? './assets/' + a : ''; }
+  componentDidMount() {
+    try { window.__laiGame = this; } catch (e) {}
+    this.onLang = (e) => { if (e && e.key === 'lai_lang') { try { location.reload(); } catch (e2) {} } };
+    try { window.addEventListener('storage', this.onLang); } catch (e) {}
+    this.unlock = () => { this.audio(); };
+    try { window.addEventListener('pointerdown', this.unlock, true); window.addEventListener('keydown', this.unlock, true); } catch (e) {}
+  }
+  componentWillUnmount() {
+    this.dead = true; this.stopAll();
+    try { window.removeEventListener('storage', this.onLang); window.removeEventListener('pointerdown', this.unlock, true); window.removeEventListener('keydown', this.unlock, true); } catch (e) {}
+    try { if (this.onKeyH) window.removeEventListener('keydown', this.onKeyH); if (this.onKeyU) window.removeEventListener('keyup', this.onKeyU); } catch (e) {}
+    try { if (this.ac) this.ac.close(); } catch (e) {}
+    if (this.raf) cancelAnimationFrame(this.raf);
+  }
+  mk(tag, cls, parent, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; if (parent) parent.appendChild(e); return e; }
+  later(fn, ms) { const id = setTimeout(() => { this.timers = this.timers.filter((x) => x !== id); if (!this.dead) fn(); }, ms); this.timers.push(id); return id; }
+  wait(ms) { const r = this.run; return new Promise((res) => this.later(() => res(this.run === r), ms)); }
+  stopAll() { (this.timers || []).forEach((x) => clearTimeout(x)); this.timers = []; this.voStop(); if (this.stopGame) { try { this.stopGame(); } catch (e) {} } }
+  pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  rnd(a, b) { return a + Math.random() * (b - a); }
+  boot() {
+    const G = this.GAME(), t = this.T(), root = this.rootEl; root.innerHTML = '';
+    root.style.setProperty('--ac', G.ac); root.style.setProperty('--ac2', G.ac2); root.style.setProperty('--cs', G.cs || '#e9d5ff');
+    const bg = this.mk('div', 'mg-bg', root); bg.style.backgroundImage = 'url(' + this.A(G.bg) + ')';
+    this.tint = this.mk('div', 'mg-tint', root); if (G.tint) this.tint.style.background = G.tint;
+    const fx = this.mk('div', 'mg-fx', root); this.fxLayer = fx;
+    if (G.fx !== false) for (let i = 0; i < 12; i++) { const n = this.mk('i', '', fx, this.pick(['♪', '♫', '♩', '♬'])); n.style.left = this.rnd(2, 98) + '%'; n.style.animationDelay = -this.rnd(0, 16) + 's'; n.style.animationDuration = this.rnd(11, 19) + 's'; n.style.fontSize = this.rnd(18, 40) + 'px'; n.style.color = this.pick(G.fxCols || ['#fff', '#ffd6f2', '#ffe58a']); }
+    const top = this.mk('div', 'mg-top', root);
+    const back = this.mk('a', 'mg-back', top); back.href = 'MelodyTown.dc.html'; back.innerHTML = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="#1E3A5F" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'; this.mk('span', '', back, t.back);
+    this.mk('div', 'mg-title', top, t.title);
+    const st = this.mk('div', 'mg-stars', top); const si = this.mk('img', '', st); si.src = this.A('star'); si.alt = ''; this.starEl = this.mk('span', '', st, '0'); st.setAttribute('aria-label', t.starsAria || 'Stars');
+    this.main = this.mk('div', 'mg-main', root);
+    const bd = this.mk('div', 'mg-buddy' + (G.buddyPos ? ' ' + G.buddyPos : ''), root); this.buddyEl = bd;
+    this.bimg = this.mk('img', 'bimg', bd); this.bimg.alt = t.buddy; this.bimg.src = this.A(G.buddy + '_talk');
+    ['talk', 'cheer', 'think'].forEach((x) => { const im = new Image(); im.src = this.A(G.buddy + '_' + x); });
+    this.bub = this.mk('div', 'mg-bub', bd); this.bubName = this.mk('small', '', this.bub, t.buddy); this.bubText = this.mk('b', '', this.bub, '');
+    const sayB = this.mk('button', 'mg-say', this.bub); sayB.setAttribute('aria-label', t.sayAgain || 'Say it again'); sayB.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#5b34c4"/><path d="M16 8.5a4.5 4.5 0 010 7M18.5 6a8 8 0 010 12" stroke="#5b34c4" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+    sayB.onclick = () => { if (this.lastLine) this.speak(this.lastLine); };
+    this.tools = this.mk('div', 'mg-tool', root);
+    this.confLayer = this.mk('div', 'mg-confetti', root);
+    const rot = this.mk('div', 'mg-rot need', root, t.rotate || 'Turn your device sideways to play!'); if (!G.needLandscape) rot.classList.remove('need');
+    this.start();
+  }
+  /* ---- buddy ---- */
+  face(expr) { const G = this.GAME(); if (!this.bimg) return; const src = this.A(G.buddy + '_' + (expr || 'talk')); if (this.bimg.getAttribute('src') !== src) this.bimg.src = src; this.bimg.classList.remove('bounce'); void this.bimg.offsetWidth; this.bimg.classList.add('bounce'); }
+  talk(text, expr) {
+    if (!this.bub) return Promise.resolve(); this.lastLine = text; this.bubText.textContent = text; this.bub.classList.remove('show'); void this.bub.offsetWidth; this.bub.classList.add('show'); this.face(expr || 'talk');
+    return this.speak(text);
+  }
+  /* ---- voice: one recorded take per language, cut into clips; browser voice as a fallback ---- */
+  audio() {
+    if (!this.ac) { try { const AC = window.AudioContext || window.webkitAudioContext; this.ac = new AC(); this.out = this.ac.createGain(); this.out.gain.value = 0.9; this.out.connect(this.ac.destination); this.voOut = this.ac.createGain(); this.voOut.gain.value = 1; this.voOut.connect(this.ac.destination); } catch (e) { return null; } }
+    if (this.ac.state === 'suspended') { try { this.ac.resume(); } catch (e) {} }
+    return this.ac;
+  }
+  voLoad(lang) {
+    const V = (this.VO() || {})[lang]; if (!V || !this.audio()) return null; this.voBuf = this.voBuf || {};
+    if (!this.voBuf[lang]) this.voBuf[lang] = fetch('assets/' + V[0]).then((r) => r.arrayBuffer()).then((b) => new Promise((res, rej) => this.ac.decodeAudioData(b, res, rej))).catch(() => null);
+    return this.voBuf[lang];
+  }
+  voStop() { try { if (this.voSrc) { this.voSrc.onended = null; this.voSrc.stop(); } } catch (e) {} this.voSrc = null; try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {} if (this.voDone) { const d = this.voDone; this.voDone = null; d(); } }
+  speak(text) {
+    if (!text) return Promise.resolve(); text = String(text); this.voStop();
+    const lang = this.L(), V = (this.VO() || {})[lang], seg = V && V[1][text], tok = this.voTok = (this.voTok || 0) + 1;
+    return new Promise((res) => {
+      let done = false; const fin = () => { if (done) return; done = true; if (this.voDone === fin) this.voDone = null; res(); }; this.voDone = fin;
+      const est = Math.max(1100, text.length * 62);
+      const tts = () => { try { const ss = window.speechSynthesis; if (!ss) { setTimeout(fin, est); return; } const u = new SpeechSynthesisUtterance(text); u.lang = lang === 'uk' ? 'uk-UA' : 'en-US'; u.rate = 0.95; u.pitch = 1.1; u.onend = fin; u.onerror = fin; ss.speak(u); setTimeout(fin, est + 2500); } catch (e) { setTimeout(fin, est); } };
+      const p = seg ? this.voLoad(lang) : null; if (!p) { tts(); return; }
+      p.then((buf) => { if (tok !== this.voTok) { fin(); return; } if (!buf) { tts(); return; }
+        try { const s = this.ac.createBufferSource(); s.buffer = buf; s.connect(this.voOut); s.onended = fin; s.start(0, seg[0], Math.max(0.05, seg[1] - seg[0])); this.voSrc = s; setTimeout(fin, (seg[1] - seg[0]) * 1000 + 600); } catch (e) { tts(); } });
+    });
+  }
+  /* ---- little sounds ---- */
+  hz(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+  tone(m, dur, type, vol, at, filt) {
+    const ac = this.audio(); if (!ac) return; const t0 = ac.currentTime + (at || 0);
+    const o = ac.createOscillator(), g = ac.createGain(); o.type = type || 'triangle'; o.frequency.value = this.hz(m);
+    let last = o; if (filt) { const f = ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = filt; o.connect(f); last = f; }
+    last.connect(g); g.connect(this.out); const v = vol || 0.2;
+    g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(v, t0 + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.start(t0); o.stop(t0 + dur + 0.05);
+  }
+  chime() { [84, 88, 91, 96].forEach((m, i) => this.tone(m, 0.5, 'sine', 0.12, i * 0.07)); }
+  pop() { this.tone(79, 0.12, 'sine', 0.15); this.tone(86, 0.14, 'sine', 0.1, 0.05); }
+  boop() { this.tone(52, 0.22, 'triangle', 0.18, 0, 900); }
+  /* ---- stars, confetti, hub, win ---- */
+  star() { this.starsN++; this.starEl.textContent = String(this.starsN); const p = this.starEl.parentNode; p.classList.remove('pop'); void p.offsetWidth; p.classList.add('pop'); this.chime(); }
+  confetti(n, imgs) {
+    const L = this.confLayer; if (!L) return;
+    for (let i = 0; i < (n || 18); i++) { const useImg = imgs && imgs.length && Math.random() < 0.6; const e = useImg ? this.mk('img', '', L) : this.mk('i', '', L, this.pick(['♪', '♫', '★', '♬']));
+      if (useImg) e.src = this.A(this.pick(imgs)); else e.style.color = this.pick(['#ff4d5e', '#ffb02e', '#ffd23f', '#4cd964', '#2ec4d6', '#8b5cf6', '#ff6ec7']);
+      e.style.left = this.rnd(0, 100) + '%'; e.style.animationDuration = this.rnd(1.8, 3.4) + 's'; e.style.animationDelay = this.rnd(0, 0.6) + 's'; setTimeout(() => e.remove(), 4200); }
+  }
+  hub(title, cards, onPick, side) {
+    this.clearMain(); const h = this.mk('div', 'mg-hub' + (side ? ' side' : ''), this.main); this.mk('div', 'mg-htitle', h, title);
+    const row = this.mk('div', 'mg-cards', h);
+    cards.forEach((c) => { const b = this.mk('button', 'mg-card' + (c.done ? ' done' : ''), row); const ic = this.mk('div', 'ic', b);
+      if (c.img) { const im = this.mk('img', '', ic); im.src = this.A(c.img); im.alt = ''; } else ic.textContent = c.icon || '♪';
+      this.mk('b', '', b, c.title); if (c.sub) this.mk('small', '', b, c.sub);
+      if (c.done) { const em = this.mk('em', '', b); const s = this.mk('img', '', em); s.src = this.A('star'); s.alt = ''; }
+      b.onclick = () => { this.pop(); onPick(c.id); }; });
+    return h;
+  }
+  clearMain() { this.run++; this.stopAll(); if (this.main) this.main.innerHTML = ''; }
+  win(o) {
+    const t = this.T(), G = this.GAME(), w = this.mk('div', 'mg-win', this.rootEl), c = this.mk('div', 'mg-wcard', w);
+    const im = this.mk('img', 'wb', c); im.src = this.A(G.buddy + '_cheer'); im.alt = '';
+    this.mk('h2', '', c, o.title);
+    const ws = this.mk('div', 'mg-wstars', c); for (let i = 0; i < 3; i++) { const s = this.mk('img', i < (o.stars == null ? 3 : o.stars) ? '' : 'off', ws); s.src = this.A('star'); s.alt = ''; s.style.animationDelay = (0.15 + i * 0.18) + 's'; }
+    if (o.recap) { const r = this.mk('div', 'mg-recap', c); this.mk('b', '', r, t.grownups); this.mk('p', '', r, o.recap); if (t.question) { const q = this.mk('p', 'ask', r); const qb = this.mk('strong', '', q, t.ask + ' '); q.appendChild(document.createTextNode(t.question)); } }
+    const bb = this.mk('div', 'mg-wbtns', c);
+    const again = this.mk('button', 'mg-pill', bb, o.again || t.again); again.onclick = () => { w.remove(); (o.onAgain || (() => this.start()))(); };
+    const home = this.mk('a', 'mg-pill light', bb, t.back); home.href = 'MelodyTown.dc.html';
+    this.confetti(28, ['star', 'note']); this.chime(); this.talk(o.title, 'cheer');
+  }
+  keys(down, up) { this.onKeyH = down; this.onKeyU = up; if (down) window.addEventListener('keydown', down); if (up) window.addEventListener('keyup', up); }
+  unkeys() { try { if (this.onKeyH) window.removeEventListener('keydown', this.onKeyH); if (this.onKeyU) window.removeEventListener('keyup', this.onKeyU); } catch (e) {} this.onKeyH = this.onKeyU = null; }
+
+  /* ===== Piano Hall: Mr. Grand's piano lesson (real keyboard, Salamander Grand Piano samples, notes on the staff) ===== */
+  GAME() { return { bg: 'bg_piano', buddy: 'grand', buddyPos: 'tl', ac: '#e44c8a', ac2: '#5b1ea8', cs: '#d9b8f5', tint: 'linear-gradient(180deg,rgba(40,10,70,.15),rgba(40,10,70,.35))', fxCols: ['#ff4d5e', '#ff9a2e', '#ffd23f', '#4cd964', '#2ec4d6', '#4a7dff', '#b45cff'] }; }
+  PN_COL() { return { C: '#ff4d5e', D: '#ff9a2e', E: '#ffd23f', F: '#4cd964', G: '#2ec4d6', A: '#4a7dff', B: '#b45cff' }; }
+  pnLetter(m) { return ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B'][m % 12]; }
+  pnIsBlack(m) { return [0, 2, 4, 5, 7, 9, 11].indexOf(m % 12) < 0; }
+  pnIdx(m) { return [0, 2, 4, 5, 7, 9, 11].indexOf(this.pnIsBlack(m) ? m % 12 - 1 : m % 12); }
+  pnName(m) { return this.T().notes[this.pnIdx(m)] + (this.pnIsBlack(m) ? '♯' : ''); }
+  pnOct(m) { return Math.floor(m / 12) - 1; }
+  pnDia(m) { return this.pnOct(m) * 7 + this.pnIdx(m); }
+  SONGS() { return [
+    { id: 'buns', notes: [[64, 1], [62, 1], [60, 2], [64, 1], [62, 1], [60, 2], [60, .5], [60, .5], [60, .5], [60, .5], [62, .5], [62, .5], [62, .5], [62, .5], [64, 1], [62, 1], [60, 2]] },
+    { id: 'mary', notes: [[64, 1.5], [62, .5], [60, 1], [62, 1], [64, 1], [64, 1], [64, 2], [62, 1], [62, 1], [62, 2], [64, 1], [67, 1], [67, 2], [64, 1.5], [62, .5], [60, 1], [62, 1], [64, 1], [64, 1], [64, 1], [64, 1], [62, 1], [62, 1], [64, 1], [62, 1], [60, 4]] },
+    { id: 'twinkle', notes: [[60, 1], [60, 1], [67, 1], [67, 1], [69, 1], [69, 1], [67, 2], [65, 1], [65, 1], [64, 1], [64, 1], [62, 1], [62, 1], [60, 2], [67, 1], [67, 1], [65, 1], [65, 1], [64, 1], [64, 1], [62, 2], [67, 1], [67, 1], [65, 1], [65, 1], [64, 1], [64, 1], [62, 2], [60, 1], [60, 1], [67, 1], [67, 1], [69, 1], [69, 1], [67, 2], [65, 1], [65, 1], [64, 1], [64, 1], [62, 1], [62, 1], [60, 2]] },
+    { id: 'ode', notes: [[64, 1], [64, 1], [65, 1], [67, 1], [67, 1], [65, 1], [64, 1], [62, 1], [60, 1], [60, 1], [62, 1], [64, 1], [64, 1.5], [62, .5], [62, 2], [64, 1], [64, 1], [65, 1], [67, 1], [67, 1], [65, 1], [64, 1], [62, 1], [60, 1], [60, 1], [62, 1], [64, 1], [62, 1.5], [60, .5], [60, 2]] },
+    { id: 'jingle', notes: [[64, 1], [64, 1], [64, 2], [64, 1], [64, 1], [64, 2], [64, 1], [67, 1], [60, 1.5], [62, .5], [64, 4], [65, 1], [65, 1], [65, 1.5], [65, .5], [65, 1], [64, 1], [64, 1], [64, .5], [64, .5], [64, 1], [62, 1], [62, 1], [64, 1], [62, 2], [67, 2]] }
+  ]; }
+  FINGER() { return { 60: 1, 62: 2, 64: 3, 65: 4, 67: 5, 69: 5, 71: 5, 72: 5 }; }
+  pnLoad() {
+    if (this.pnP) return this.pnP; const ac = this.audio(); if (!ac) return Promise.resolve();
+    const M = { C: 0, 'D#': 3, 'F#': 6, A: 9 };
+    this.pnP = fetch('./assets/' + this.ASSETS().piano_pack).then((r) => r.json()).then((j) => Promise.all(Object.keys(j).map((k) => {
+      const mm = k.match(/^([A-G]#?)(\d)$/), midi = (+mm[2] + 1) * 12 + M[mm[1]];
+      const bin = atob(j[k]), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+      return new Promise((res) => { try { ac.decodeAudioData(u.buffer, (b) => res([midi, b]), () => res(null)); } catch (e) { res(null); } });
+    }))).then((list) => { this.pnBuf = list.filter(Boolean).sort((a, b) => a[0] - b[0]); }).catch(() => { this.pnBuf = []; });
+    return this.pnP;
+  }
+  pnPlay(m, vel, dur) {
+    const a = this.audio(); if (!a) return; this.pnLoad(); vel = vel || 0.8; dur = dur || 1.6;
+    if (!this.pnBuf || !this.pnBuf.length) { this.tone(m, 0.9, 'triangle', 0.25, 0, 2400); return; }
+    let best = this.pnBuf[0]; this.pnBuf.forEach((x) => { if (Math.abs(x[0] - m) < Math.abs(best[0] - m)) best = x; });
+    const src = a.createBufferSource(); src.buffer = best[1]; src.playbackRate.value = Math.pow(2, (m - best[0]) / 12);
+    const g = a.createGain(), t = a.currentTime; g.gain.setValueAtTime(vel, t); g.gain.setTargetAtTime(0, t + dur, 0.25);
+    src.connect(g); g.connect(this.out); src.start(t); src.stop(t + dur + 1.4);
+  }
+  start() {
+    this.pnLoad(); this.done = this.done || {};
+    const t = this.T(), m = this.main; this.clearMain(); this.narrow = innerWidth < 760 || innerHeight > innerWidth;
+    this.VW = this.narrow ? 600 : 1000; const CX = this.VW / 2;
+    const root = this.mk('div', 'pn2', m); this.pnRoot = root;
+    const stand = this.mk('div', 'pn2-stand', root);
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('viewBox', '0 22 ' + this.VW + ' 228'); svg.classList.add('pn2-staff'); stand.appendChild(svg); this.svg = svg;
+    this.cap = this.mk('div', 'pn2-cap', stand);
+    const tools = this.mk('div', 'pn2-tools', stand);
+    const lblBtn = this.mk('button', 'pn2-tool', tools, t.abc); const backBtn = this.mk('button', 'pn2-tool', tools, t.lessons);
+    const body = this.mk('div', 'pn2-piano', root); const fall = this.mk('div', 'pn2-fall', body); this.mk('span', '', fall, t.brand); this.mk('i', 'pn2-felt', body);
+    const kb = this.mk('div', 'pn2-kb', body); this.kb = kb; this.pbody = body;
+    const LO = this.narrow ? 60 : 48, HI = 83, keys = {}, whites = []; this.keysEl = keys;
+    for (let n = LO; n <= HI; n++) if (!this.pnIsBlack(n)) whites.push(n);
+    const C = this.PN_COL();
+    whites.forEach((n) => { const k = this.mk('button', 'pk w', kb); k.dataset.m = n; k.setAttribute('aria-label', this.pnName(n) + this.pnOct(n)); k.style.setProperty('--kc', C[this.pnLetter(n)[0]]); const l = this.mk('span', 'pk-l', k, this.pnName(n)); if (n % 12 === 0) { l.classList.add('c'); this.mk('small', '', l, String(this.pnOct(n))); } if (n === 60) this.mk('i', 'pk-mid', k); keys[n] = k; });
+    for (let n = LO; n <= HI; n++) if (this.pnIsBlack(n)) { const i = whites.indexOf(n - 1); const k = this.mk('button', 'pk b', kb); k.dataset.m = n; k.setAttribute('aria-label', this.pnName(n)); k.style.setProperty('--kc', C[this.pnLetter(n)[0]]); k.style.left = 'calc(' + ((i + 1) / whites.length * 100) + '% - ' + (0.31 / whites.length * 100) + '%)'; k.style.width = (0.62 / whites.length * 100) + '%'; this.mk('span', 'pk-l', k, this.pnName(n)); keys[n] = k; }
+    this.labels = true; const setLabels = (on) => { this.labels = on; kb.classList.toggle('nolabels', !on); lblBtn.classList.toggle('on', on); }; this.setLabels = setLabels; setLabels(true);
+    lblBtn.onclick = () => setLabels(!this.labels);
+    kb.addEventListener('pointerdown', (e) => { const k = e.target.closest('.pk'); if (!k) return; e.preventDefault(); this.press(+k.dataset.m); });
+    const KMAP = { a: 60, w: 61, s: 62, e: 63, d: 64, f: 65, t: 66, g: 67, y: 68, h: 69, u: 70, j: 71, k: 72, o: 73, l: 74 };
+    this.unkeys(); this.keys((e) => { const n = KMAP[(e.key || '').toLowerCase()]; if (n && !e.repeat && keys[n]) this.press(n); });
+    backBtn.onclick = () => this.showHub();
+    this.staff(); this.showHub(true);
+  }
+  press(n, fromUser) {
+    this.pnPlay(n); const k = this.keysEl[n];
+    if (k) { k.classList.add('down'); setTimeout(() => k.classList.remove('down'), 220);
+      const r = k.getBoundingClientRect(), br = this.pbody.getBoundingClientRect(); const bu = this.mk('i', 'pk-burst', this.pbody, this.pick(['♪', '♫', '♩'])); bu.style.left = (r.left - br.left + r.width / 2) + 'px'; bu.style.color = this.PN_COL()[this.pnLetter(n)[0]]; bu.style.setProperty('--dx', this.rnd(-30, 30) + 'px'); setTimeout(() => bu.remove(), 1100); }
+    if (fromUser !== false && this.onKey) this.onKey(n);
+  }
+  glow(n, cls, ms) { const k = this.keysEl[n]; if (!k) return; k.classList.add(cls); if (ms) setTimeout(() => k.classList.remove(cls), ms); }
+  clearGlow() { Object.keys(this.keysEl).forEach((n) => this.keysEl[n].classList.remove('hint', 'ok', 'bad', 'grp', 'g2', 'g3', 'show')); }
+  /* ---- staff ---- */
+  yOf(n) { return 170 - (this.pnDia(n) - 30) * 10; }
+  staff() {
+    const svg = this.svg, NS = 'http://www.w3.org/2000/svg'; svg.innerHTML = '';
+    for (let i = 0; i < 5; i++) { const l = document.createElementNS(NS, 'line'); l.setAttribute('x1', 20); l.setAttribute('x2', this.VW - 10); l.setAttribute('y1', 90 + i * 20); l.setAttribute('y2', 90 + i * 20); l.classList.add('sl'); svg.appendChild(l); }
+    const c = document.createElementNS(NS, 'path'); c.setAttribute('d', this.CLEF()); c.setAttribute('transform', 'translate(14 150) scale(0.132 -0.132)'); c.classList.add('clef'); svg.appendChild(c);
+  }
+  note(n, x, o) {
+    o = o || {}; const NS = 'http://www.w3.org/2000/svg', svg = this.svg, beats = o.beats || 1;
+    const g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'nt ' + (o.cls || '')); g.style.setProperty('--nc', this.PN_COL()[this.pnLetter(n)[0]]); const y = this.yOf(n), d = this.pnDia(n);
+    const add = (tag, at, txt) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (txt != null) e.textContent = txt; g.appendChild(e); return e; };
+    for (let ly = 190; ly <= y; ly += 20) add('line', { x1: x - 20, x2: x + 20, y1: ly, y2: ly, class: 'ledger' });
+    for (let ly = 70; ly >= y; ly -= 20) add('line', { x1: x - 20, x2: x + 20, y1: ly, y2: ly, class: 'ledger' });
+    if (this.pnIsBlack(n)) add('text', { x: x - 34, y: y + 8, class: 'acc' }, '♯');
+    add('ellipse', { cx: x, cy: y, rx: 12.5, ry: 9, transform: 'rotate(-22 ' + x + ' ' + y + ')', class: beats >= 2 ? 'head hollow' : 'head' });
+    if (beats < 4) { const up = d < 34; add('line', { x1: up ? x + 11.5 : x - 11.5, x2: up ? x + 11.5 : x - 11.5, y1: y, y2: up ? y - 64 : y + 64, class: 'stem' });
+      if (beats === 0.5) add('path', { d: up ? 'M' + (x + 11.5) + ' ' + (y - 64) + ' q 4 18 18 30 q -6 -16 -18 -18' : 'M' + (x - 11.5) + ' ' + (y + 64) + ' q 4 -18 18 -30 q -6 16 -18 18', class: 'flag' }); }
+    if (beats === 1.5 || beats === 3) add('circle', { cx: x + 20, cy: y - (d % 2 ? 0 : 6), r: 3.5, class: 'dot' });
+    if (o.label) add('text', { x, y: 238, class: 'lab' }, o.label);
+    if (o.finger) add('text', { x, y: 46, class: 'fing' }, o.finger);
+    svg.appendChild(g); return g;
+  }
+  waitKey(ok, miss) { const r = this.run; return new Promise((res) => { this.onKey = (n) => { if (this.run !== r) return; if (ok(n)) { this.onKey = null; res(n); } else if (miss) miss(n); }; }); }
+  /* ---- hub ---- */
+  showHub(first) {
+    this.run++; this.voStop(); this.onKey = null; this.clearGlow(); this.setLabels(true); this.staff(); this.cap.textContent = '';
+    if (this.hubWrap) this.hubWrap.remove(); const wrap = this.mk('div', 'pn-hubwrap', this.main); this.hubWrap = wrap;
+    const t = this.T(), save = this.main; this.main = wrap;
+    const cards = t.pnCards.map((c) => ({ id: c[0], icon: c[3], title: c[1], sub: c[2], done: !!this.done[c[0]] }));
+    const h = this.hub(t.pnHub, cards, (id) => this.startLesson(id)); this.main = save;
+    if (Object.keys(this.done).length) { const fin = this.mk('button', 'mg-pill', h, t.doneToday); fin.onclick = () => this.finishAll(); }
+    this.talk(first ? t.pn_hi : t.pn_pick, first ? 'talk' : 'think');
+  }
+  hideHub() { if (this.hubWrap) { this.hubWrap.remove(); this.hubWrap = null; } }
+  startLesson(id) { this.hideHub(); const r = ++this.run; this.pnLoad(); ({ keys: () => this.lessonKeys(r), read: () => this.lessonRead(r), songs: () => this.songPicker(), free: () => this.lessonFree(r) })[id](); }
+  lessonDone(id, text) {
+    const isNew = id !== 'free' && !this.done[id]; if (isNew) { this.done[id] = 1; this.star(); }
+    this.chime(); this.confetti(16, ['note', 'star']); this.talk(text, 'cheer'); const r = this.run;
+    if (isNew && Object.keys(this.done).length === 3) { this.later(() => { if (this.run === r) this.finishAll(); }, 2600); return; }
+    this.later(() => { if (this.run === r) this.showHub(); }, 2800);
+  }
+  finishAll() { const t = this.T(), n = Object.keys(this.done).length; this.run++; this.onKey = null; this.win({ title: t.pn_pianist, stars: Math.max(1, n), recap: t.recap.replace('{n}', n), onAgain: () => this.showHub() }); }
+  async lessonKeys(r) {
+    const t = this.T(), CX = this.VW / 2; this.setLabels(false); this.staff(); this.cap.textContent = t.capGroups;
+    Object.keys(this.keysEl).forEach((n) => { if (this.pnIsBlack(+n)) this.keysEl[n].classList.add('grp', [1, 3].indexOf(+n % 12) >= 0 ? 'g2' : 'g3'); });
+    await this.talk(t.pn_keys); if (this.run !== r) return; if (!(await this.wait(500))) return; this.clearGlow();
+    this.cap.textContent = t.capMiddle; this.glow(60, 'hint'); this.note(60, CX, { beats: 4, label: t.middleC }); this.talk(t.pn_middlec);
+    await this.waitKey((n) => n === 60, (n) => { this.glow(n, 'bad', 400); this.boop(); }); if (this.run !== r) return;
+    this.clearGlow(); this.glow(60, 'ok', 900); this.pop();
+    const ORDER = ['c', 'd', 'e', 'f', 'g', 'a', 'b'];
+    for (let i = 0; i < ORDER.length; i++) {
+      if (this.run !== r) return; const pc = [0, 2, 4, 5, 7, 9, 11][i], nm = t.notes[i];
+      this.cap.textContent = t.capFind.replace('{n}', nm); this.staff(); this.note(60 + pc, CX, { beats: 4, label: nm }); this.talk(t.pn_find[ORDER[i]]); let miss = 0;
+      await this.waitKey((n) => n % 12 === pc, (n) => { this.glow(n, 'bad', 450); this.keysEl[n].classList.add('show'); setTimeout(() => this.keysEl[n] && this.keysEl[n].classList.remove('show'), 800); this.boop();
+        if (++miss >= 2) { this.talk(t.pn_help, 'think'); Object.keys(this.keysEl).forEach((k) => { if (+k % 12 === pc) this.glow(+k, 'hint', 2600); }); } else this.talk(t.pn_try, 'think'); });
+      if (this.run !== r) return; this.glow(60 + pc, 'ok', 900); this.pop(); this.talk(t.pn_found, 'cheer'); if (!(await this.wait(1100))) return;
+    }
+    this.lessonDone('keys', t.pn_keysDone);
+  }
+  async lessonRead(r) {
+    const t = this.T(), CX = this.VW / 2, pool = [60, 62, 64, 65, 67, 69, 71, 72], seq = [];
+    while (seq.length < 10) { const n = this.pick(pool); if (n !== seq[seq.length - 1]) seq.push(n); }
+    this.setLabels(false); this.staff(); await this.talk(t.pn_read); if (this.run !== r) return;
+    for (let i = 0; i < seq.length; i++) {
+      if (this.run !== r) return; const want = seq[i]; this.staff(); this.note(want, CX, { beats: 4 }); let miss = 0;
+      this.cap.textContent = i >= 3 ? (this.yOf(want) % 20 === 10 ? t.capLine : t.capSpace) : t.capNote.replace('{i}', i + 1).replace('{n}', seq.length);
+      if (i === 3) await this.talk(t.pn_lines); else if (i === 6) await this.talk(t.pn_spaces); if (this.run !== r) return;
+      await this.waitKey((n) => n === want, (n) => { this.staff(); this.note(want, CX, { beats: 4 }); this.note(n, CX + 120, { beats: 4, cls: 'ghost', label: this.pnName(n) }); this.glow(n, 'bad', 450); this.boop();
+        this.talk(n < want ? t.pn_higher : t.pn_lower, 'think'); if (++miss >= 2) this.glow(want, 'hint', 3000); });
+      if (this.run !== r) return; this.staff(); this.note(want, CX, { beats: 4, cls: 'good', label: this.pnName(want) }); this.glow(want, 'ok', 900); this.pop();
+      this.talk(i % 3 === 2 ? t.pn_great : t.pn_is[this.pnIdx(want)], 'cheer'); if (!(await this.wait(1000))) return;
+    }
+    this.lessonDone('read', t.pn_readDone);
+  }
+  songPicker() {
+    const t = this.T(); if (this.hubWrap) this.hubWrap.remove(); const wrap = this.mk('div', 'pn-hubwrap', this.main); this.hubWrap = wrap; const save = this.main; this.main = wrap;
+    this.hub(t.pickSong, this.SONGS().map((s) => ({ id: s.id, icon: '🎵', title: t.songs[s.id], sub: t.songSubs[s.id] })), (id) => { this.hideHub(); this.playSong(this.SONGS().find((s) => s.id === id)); });
+    this.main = save; this.talk(t.pn_pickSong);
+  }
+  async playSong(sg) {
+    const t = this.T(), N = sg.notes, SP = 78, F = this.FINGER(), r = ++this.run; let i = 0; this.setLabels(true);
+    const draw = () => { this.staff(); const x0 = 150 - Math.max(0, i - 3) * SP;
+      N.forEach((nb, j) => { const x = x0 + j * SP; if (x < 110 || x > this.VW - 20) return; this.note(nb[0], x, { beats: nb[1], cls: j < i ? 'past' : j === i ? 'now' : '', label: this.pnName(nb[0]), finger: j === i ? String(F[nb[0]] || '') : '' }); });
+      this.clearGlow(); if (i < N.length) this.glow(N[i][0], 'hint'); this.cap.textContent = t.songs[sg.id] + ' · ' + i + ' / ' + N.length; };
+    draw(); this.talk(t.pn_song);
+    await new Promise((res) => { this.onKey = (n) => { if (this.run !== r) return; if (n === N[i][0]) { i++; draw(); if (i === Math.floor(N.length / 2)) this.talk(t.pn_fingers, 'cheer'); if (i === N.length) { this.onKey = null; res(); } } else this.glow(n, 'bad', 350); }; });
+    if (this.run !== r) return; this.clearGlow(); await this.talk(t.pn_listen, 'cheer'); if (this.run !== r) return;
+    let tt = 300; const beat = 520; i = 0; draw();
+    N.forEach((nb, j) => { this.later(() => { if (this.run !== r) return; i = j; draw(); this.press(nb[0], false); }, tt); tt += nb[1] * beat; });
+    if (!(await this.wait(tt + 400))) return; i = N.length; draw(); this.lessonDone('songs', t.pn_songDone);
+  }
+  lessonFree(r) {
+    const t = this.T(), played = []; this.setLabels(true); this.staff(); this.cap.textContent = t.capFree; this.talk(t.pn_free, 'cheer');
+    this.onKey = (n) => { if (this.run !== r) return; played.push(n); if (played.length > (this.narrow ? 6 : 11)) played.shift(); this.staff();
+      played.forEach((p, j) => this.note(p, 150 + j * 76, { beats: 1, label: this.pnName(p), cls: j === played.length - 1 ? 'now' : '' })); this.cap.textContent = this.pnName(n) + this.pnOct(n) + (n === 60 ? ' · ' + t.middleC : ''); };
+  }
+  stopGame() { this.onKey = null; }
+  CLEF() { return 'M434 2Q464 -103 464 -170Q464 -223 427.0 -257.0Q390 -291 337 -291Q287 -291 250.0 -261.5Q213 -232 213 -190Q213 -160 233.5 -133.5Q254 -107 283.5 -107.0Q313 -107 331.5 -128.5Q350 -150 350 -178Q350 -240 280 -240Q298 -268 338 -268Q353 -268 368.5 -263.5Q384 -259 401.0 -248.0Q418 -237 428.5 -213.5Q439 -190 439 -157Q439 -136 411 -6Q389 -12 356 -12Q259 -12 189.5 60.0Q120 132 120 232Q120 267 131.5 303.0Q143 339 157.5 366.5Q172 394 200.5 428.5Q229 463 248.5 483.5Q268 504 303 539Q280 621 280 689Q280 779 313.0 839.5Q346 900 379 900Q389 900 401.5 887.0Q414 874 426.0 851.0Q438 828 446.5 790.5Q455 753 455 710Q455 551 342 447L368 329Q384 332 397 332Q458 332 500.0 282.5Q542 233 542 162Q542 44 434 2ZM426 746Q426 801 394 801Q358 801 333.0 748.0Q308 695 308 630Q308 588 321 557Q359 580 392.5 639.5Q426 699 426 746ZM498 128Q498 183 466.0 216.0Q434 249 383 249L428 23Q498 52 498 128ZM407 17 361 247Q334 241 311.5 214.0Q289 187 289 158Q289 143 295.0 128.5Q301 114 309.5 104.0Q318 94 327.0 86.0Q336 78 342.0 74.5Q348 71 348 71L340 66Q307 75 277.5 106.0Q248 137 248 184Q248 231 277.5 270.5Q307 310 343 323L325 430Q168 299 168 177Q168 104 223.0 55.0Q278 6 348 6Q365 6 407 17Z'; }
+
+  VO() { return {"en": ["c6962dff6622943866e5c6bd4f5f5041", {"Hello, I'm Mr. Grand! Ready to make music? Pick a lesson.": [0.253, 5.0], "Pick a lesson!": [7.984, 9.08], "Which song shall we play?": [10.927, 12.36], "Black keys come in groups of 2 and 3!": [13.47, 16.12], "This is middle C. Put your thumb there!": [17.144, 19.969], "Find C, right before the 2 black keys.": [21.064, 23.808], "Find D, between the 2 black keys.": [24.744, 27.328], "Find E, right after the 2 black keys.": [28.2, 31.088], "Find F, right before the 3 black keys.": [31.888, 35.096], "Find G!": [35.952, 37.376], "Find A!": [37.833, 38.865], "Find B, right after the 3 black keys.": [39.897, 43.025], "You found it!": [43.85, 45.105], "Almost! Try again.": [45.905, 47.345], "Look at the black keys to help you.": [48.009, 49.825], "Read the note, then play it!": [50.617, 52.465], "Lines: E G B D F. Every Good Boy Does Fine!": [53.508, 61.585], "Spaces spell F A C E!": [62.242, 66.985], "Higher!": [67.451, 68.794], "Lower!": [69.551, 69.994], "Great reading!": [70.902, 71.842], "That is C!": [72.266, 73.282], "That is D!": [73.994, 75.082], "That is E!": [75.948, 77.604], "That is F!": [78.012, 79.044], "That is G!": [80.012, 80.964], "That is A!": [81.948, 83.404], "That is B!": [83.996, 85.724], "Follow the music and play the glowing note!": [86.233, 89.364], "Now listen to your song!": [89.773, 91.773], "Nice fingers!": [92.245, 93.213], "Play anything and watch the notes appear!": [94.005, 96.333], "You are a real pianist!": [97.223, 98.813], "You know every white key!": [99.478, 101.293], "You can read music!": [102.118, 103.533], "What a beautiful song!": [104.421, 106.013]}], "uk": ["aa7f196970ff0c77e3b220b7d14aff47", {"Привіт, я Пан Рояль! Готовий музикувати? Обери урок.": [0.059, 5.0], "Обери урок!": [7.246, 9.362], "Яку пісню заграємо?": [10.072, 12.562], "Чорні клавіші живуть групами: по дві й по три!": [13.352, 16.922], "Це середнє До. Постав туди великий палець!": [17.648, 21.004], "Знайди До: одразу перед двома чорними клавішами.": [21.594, 25.564], "Знайди Ре: між двома чорними клавішами.": [26.613, 30.453], "Знайди Мі: одразу після двох чорних клавіш.": [31.443, 35.573], "Знайди Фа: одразу перед трьома чорними клавішами.": [36.483, 41.533], "Знайди Соль!": [41.989, 43.493], "Знайди Ля!": [44.873, 46.853], "Знайди Сі: одразу після трьох чорних клавіш.": [47.361, 51.661], "Знайшов!": [52.651, 53.581], "Майже! Спробуй ще раз.": [54.523, 56.543], "Подивись на чорні клавіші, вони підкажуть.": [57.121, 59.991], "Прочитай ноту й зіграй її!": [60.658, 63.711], "Лінії: Мі Соль Сі Ре Фа.": [64.178, 69.271], "Між лініями: Фа Ля До Мі.": [70.001, 74.551], "Вище!": [75.444, 76.151], "Нижче!": [77.461, 78.831], "Чудово читаєш!": [79.162, 80.802], "Це До!": [81.122, 82.642], "Це Ре!": [83.189, 84.802], "Це Мі!": [85.429, 87.122], "Це Фа!": [87.602, 89.322], "Це Соль!": [89.922, 91.722], "Це Ля!": [92.242, 93.362], "Це Сі!": [94.722, 96.282], "Дивись на ноти й грай ту, що світиться!": [96.587, 99.922], "А тепер послухай свою пісню!": [100.592, 103.602], "Гарні пальчики!": [103.852, 105.202], "Грай що завгодно, ноти з’являтимуться на нотному стані!": [105.41, 109.363], "Ти справжній піаніст!": [110.255, 112.082], "Ти знаєш усі білі клавіші!": [113.386, 116.124], "Ти вмієш читати ноти!": [116.271, 118.164], "Яка гарна пісня!": [118.892, 120.412]}]}; }
+  ASSETS() { return {"bg_piano": "15b95e0a96a5eefddb808b683fe916f3", "grand_talk": "2327d43fcf29b768dca1f4afd4a20bc8", "grand_cheer": "68d319f54c5ced458ac2ecd09deca218", "grand_think": "b6ac3b7177c6f877e90c4268d26805c0", "star": "86e544714cbd8dc3554c7d02647c9fff", "note": "7cc5d0fa8abd2ed9cafcd5e03e789dd9", "piano_pack": "2c50a35646a6389c20fa8798aa8ac05d.json"}; }
+  TXT(uk) { return uk ? {"back": "До Мелодії", "sayAgain": "Скажи ще раз", "starsAria": "Зірочки", "grownups": "Для дорослих", "ask": "Спитайте вдома:", "again": "Грати знову", "rotate": "Поверни пристрій боком, щоб грати!", "title": "Фортепіанна зала", "buddy": "Пан Рояль", "brand": "Пан Рояль", "abc": "АБВ", "lessons": "☰ Уроки", "notes": ["До", "Ре", "Мі", "Фа", "Соль", "Ля", "Сі"], "pnHub": "Обери урок", "pickSong": "Обери пісню", "doneToday": "На сьогодні досить ✓", "pnCards": [["keys", "Знайди клавіші", "Чорні клавіші, середнє До, До Ре Мі Фа Соль Ля Сі", "🎹"], ["read", "Читай ноти", "Ноти на нотному стані", "🎼"], ["songs", "Пісні", "Читай і грай справжні пісні", "🎵"], ["free", "Вільна гра", "Бачиш кожну ноту, яку граєш", "✨"]], "pn_hi": "Привіт, я Пан Рояль! Готовий музикувати? Обери урок.", "pn_pick": "Обери урок!", "pn_pickSong": "Яку пісню заграємо?", "pn_keys": "Чорні клавіші живуть групами: по дві й по три!", "pn_middlec": "Це середнє До. Постав туди великий палець!", "pn_find": {"c": "Знайди До: одразу перед двома чорними клавішами.", "d": "Знайди Ре: між двома чорними клавішами.", "e": "Знайди Мі: одразу після двох чорних клавіш.", "f": "Знайди Фа: одразу перед трьома чорними клавішами.", "g": "Знайди Соль!", "a": "Знайди Ля!", "b": "Знайди Сі: одразу після трьох чорних клавіш."}, "pn_found": "Знайшов!", "pn_try": "Майже! Спробуй ще раз.", "pn_help": "Подивись на чорні клавіші, вони підкажуть.", "pn_read": "Прочитай ноту й зіграй її!", "pn_lines": "Лінії: Мі Соль Сі Ре Фа.", "pn_spaces": "Між лініями: Фа Ля До Мі.", "pn_higher": "Вище!", "pn_lower": "Нижче!", "pn_great": "Чудово читаєш!", "pn_is": ["Це До!", "Це Ре!", "Це Мі!", "Це Фа!", "Це Соль!", "Це Ля!", "Це Сі!"], "pn_song": "Дивись на ноти й грай ту, що світиться!", "pn_listen": "А тепер послухай свою пісню!", "pn_fingers": "Гарні пальчики!", "pn_free": "Грай що завгодно, ноти з’являтимуться на нотному стані!", "pn_pianist": "Ти справжній піаніст!", "pn_keysDone": "Ти знаєш усі білі клавіші!", "pn_readDone": "Ти вмієш читати ноти!", "pn_songDone": "Яка гарна пісня!", "capGroups": "Чорні клавіші групами по 2 і 3", "capMiddle": "Середнє До", "capFind": "Знайди {n}", "capNote": "Нота {i} з {n}", "capLine": "Нота на лінії", "capSpace": "Нота між лініями", "capFree": "Грай що завгодно!", "middleC": "середнє До", "songs": {"buns": "Гарячі булочки", "mary": "У Марійки є ягнятко", "twinkle": "Зірочка, засяй", "ode": "Ода до радості", "jingle": "Дзвіночки"}, "songSubs": {"buns": "3 ноти · легко", "mary": "4 ноти · легко", "twinkle": "6 нот", "ode": "5 нот", "jingle": "5 нот"}, "recap": "Дитина пройшла уроків фортепіано: {n}. Шукала клавіші за групами чорних клавіш, читала ноти на нотному стані й грала справжні пісні.", "question": "Знайдіть разом піаніно або застосунок із клавіатурою. Чи знайдете середнє До, одразу перед двома чорними клавішами?"} : {"back": "Back to Melody", "sayAgain": "Say it again", "starsAria": "Stars", "grownups": "For grown-ups", "ask": "Ask at home:", "again": "Play again", "rotate": "Turn your device sideways to play!", "title": "Piano Hall", "buddy": "Mr. Grand", "brand": "Mr. Grand", "abc": "ABC", "lessons": "☰ Lessons", "notes": ["C", "D", "E", "F", "G", "A", "B"], "pnHub": "Pick a lesson", "pickSong": "Pick a song", "doneToday": "Done for today ✓", "pnCards": [["keys", "Find the keys", "Black keys, middle C, C D E F G A B", "🎹"], ["read", "Read notes", "Notes on the staff", "🎼"], ["songs", "Songs", "Read and play real songs", "🎵"], ["free", "Free play", "See every note you play", "✨"]], "pn_hi": "Hello, I'm Mr. Grand! Ready to make music? Pick a lesson.", "pn_pick": "Pick a lesson!", "pn_pickSong": "Which song shall we play?", "pn_keys": "Black keys come in groups of 2 and 3!", "pn_middlec": "This is middle C. Put your thumb there!", "pn_find": {"c": "Find C, right before the 2 black keys.", "d": "Find D, between the 2 black keys.", "e": "Find E, right after the 2 black keys.", "f": "Find F, right before the 3 black keys.", "g": "Find G!", "a": "Find A!", "b": "Find B, right after the 3 black keys."}, "pn_found": "You found it!", "pn_try": "Almost! Try again.", "pn_help": "Look at the black keys to help you.", "pn_read": "Read the note, then play it!", "pn_lines": "Lines: E G B D F. Every Good Boy Does Fine!", "pn_spaces": "Spaces spell F A C E!", "pn_higher": "Higher!", "pn_lower": "Lower!", "pn_great": "Great reading!", "pn_is": ["That is C!", "That is D!", "That is E!", "That is F!", "That is G!", "That is A!", "That is B!"], "pn_song": "Follow the music and play the glowing note!", "pn_listen": "Now listen to your song!", "pn_fingers": "Nice fingers!", "pn_free": "Play anything and watch the notes appear!", "pn_pianist": "You are a real pianist!", "pn_keysDone": "You know every white key!", "pn_readDone": "You can read music!", "pn_songDone": "What a beautiful song!", "capGroups": "Black keys come in groups of 2 and 3", "capMiddle": "Middle C", "capFind": "Find {n}", "capNote": "Note {i} of {n}", "capLine": "Line note: E G B D F", "capSpace": "Space note: F A C E", "capFree": "Play anything!", "middleC": "middle C", "songs": {"buns": "Hot Cross Buns", "mary": "Mary Had a Little Lamb", "twinkle": "Twinkle, Twinkle", "ode": "Ode to Joy", "jingle": "Jingle Bells"}, "songSubs": {"buns": "3 notes · easy", "mary": "4 notes · easy", "twinkle": "6 notes", "ode": "5 notes", "jingle": "5 notes"}, "recap": "Your child finished {n} piano lessons: finding keys by the black-key groups, reading notes on the staff and playing real songs.", "question": "Find a piano or keyboard app together. Can you find middle C, right before the two black keys?"}; }
+}
+</script>
+</body>
+</html>
