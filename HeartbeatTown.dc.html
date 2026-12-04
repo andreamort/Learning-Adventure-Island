@@ -228,7 +228,7 @@ class Component extends DCLogic {
   }
   setSound(on) {
     try {
-      if (!this.audio) { this.audio = new Audio('./assets/cdcd43056266d4eb5f9469f5683a7975.webm'); this.audio.loop = true; this.audio.volume = 0.45; }
+      if (!this.audio) { this.audio = new Audio('./assets/554c013535ee6e887bc412c7537e9d08.webm'); this.audio.loop = true; this.audio.volume = 0.6; }
       if (on) { const p = this.audio.play(); if (p && p.catch) p.catch(() => this.setState({ sound: false })); } else this.audio.pause();
     } catch (e) {}
     this.setState({ sound: on });
