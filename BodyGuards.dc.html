@@ -38,6 +38,7 @@ a{color:#1E3A5F}
 .tool{transition:transform .12s ease}.tool:hover{transform:translateY(-3px)}
 @media (prefers-reduced-motion:reduce){.popin,.bob,.wig,.jit,.wob,.fx,.shiver,.ready,.flipin,.wave{animation:none}.tool{transition:none}}
 @media (max-width:760px){.bubble{font-size:14px !important}.coachimg{width:40px !important;height:40px !important}.hidesm{display:none !important}}
+.tapHint{animation:taphint .9s ease-in-out infinite}@keyframes taphint{50%{transform:translate(-8%,-14%) scale(.9)}}
 </style>
 </helmet>
 <div style="position: relative; min-height: 100vh; font-family: Nunito, system-ui, sans-serif; color: #2A2F45; overflow: hidden; background: #F7D3D6">
@@ -136,6 +137,7 @@ a{color:#1E3A5F}
 <sc-for list="{{drops}}" as="d" hint-placeholder-count="0">
 <button class="bob" onClick="{{d.tap}}" aria-label="Water drop. Tap to sip" style="position: absolute; left: {{d.x}}; top: {{d.y}}; width: 7vmin; transform: translate(-50%, -50%); border: 0; padding: 0; background: transparent; cursor: pointer; z-index: 2"><img src="./assets/2a98f90a1d8d67f500543b5c33e8eac8.png" alt="" style="width: 100%; height: auto"></button>
 </sc-for>
+<sc-if value="{{hint}}" hint-placeholder-val="{{ false }}"><div class="tapHint" aria-hidden="true" style="position: absolute; left: {{hint.x}}; top: {{hint.y}}; z-index: 5; font-size: 9vmin; pointer-events: none; filter: drop-shadow(0 4px 6px rgba(0,0,0,.3))">👆</div></sc-if>
 <sc-for list="{{ents}}" as="e" hint-placeholder-count="0">
 <button class="{{e.cls}}" onClick="{{e.tap}}" aria-label="{{e.aria}}" style="position: absolute; left: {{e.x}}; top: {{e.y}}; width: {{e.w}}; transform: translate(-50%, -50%); border: 0; padding: 0; background: transparent; cursor: pointer; opacity: {{e.op}}; pointer-events: {{e.pe}}">
 <img src="{{e.src}}" alt="" style="width: 100%; height: auto; filter: {{e.filter}}">
@@ -315,7 +317,7 @@ class Component extends DCLogic {
       try { if (this.i18nMO) this.i18nMO.disconnect(); this.i18nMO = new MutationObserver((ms) => { if (!this.i18nOn) return; ms.forEach((m) => { if (m.type === 'characterData') this.i18nNode(m.target); else if (m.type === 'attributes') this.i18nAttr(m.target); else m.addedNodes.forEach((n) => this.i18nWalk(n)); }); }); this.i18nMO.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['aria-label', 'placeholder', 'alt', 'title', 'src'] }); } catch (e) {}
     };
     if (this.i18nD) { go(this.i18nD); return; }
-    fetch('./assets/321301fe047196ac25ff1003afb2ae8c.json').then((r) => r.json()).then((D) => { D.rx = D.r.map((p) => [new RegExp(p[0]), p[1]]); go(D); }).catch(() => {});
+    fetch('./assets/e8e59fe510e76abaee2550c8f9975401.json').then((r) => r.json()).then((D) => { D.rx = D.r.map((p) => [new RegExp(p[0]), p[1]]); go(D); }).catch(() => {});
   }
   i18nStop() {
     if (!this.i18nOn) return; this.i18nOn = false;
@@ -535,24 +537,28 @@ class Component extends DCLogic {
   }
   tGates(dt, R) {
     const g = this.g, X = [19.5, 49.5, 79.5];
-    g.gates.forEach((gt) => { if (gt.on > 0) { gt.on -= dt; if (gt.on <= 0) gt.cd = gt.k === 'nose' ? 1.6 : 3.5; } else if (gt.cd > 0) gt.cd -= dt; });
     g.ents.forEach((e) => {
       const gt = g.gates[e.lane];
       if (e.stuck) { e.stuck -= dt; if (e.stuck <= 0) { e.dead = true; this.addFx(e.x, e.y, 'trapped!', '#2E9C85'); } return; }
       if (e.cling !== undefined) { e.cling -= dt; e.x = X[e.lane] + Math.sin(g.t * 6 + e.age) * 3; if (e.cling <= 0) { e.dead = true; g.sick += 9; this.addFx(e.x, 72, 'got in!', '#D0404E'); this.sfx('nope'); } return; }
       e.age += dt; e.y += e.vy * dt; e.x += Math.sin(e.age * 2 + e.vy) * dt * 2;
-      if (gt.k === 'nose' && gt.on > 0 && e.y > 54 && e.y < 76) { e.stuck = 0.8; this.sfx('chomp'); return; }
       if (gt.k === 'hands' && e.y >= 64) { e.cling = 6; e.y = 66 + R(-3, 3); this.once('soap', 'm1_soap', 'Scrub, scrub! Soap washes germs right off your hands.'); return; }
       if (e.y >= 72) { e.dead = true; if (gt.k === 'scrape' && gt.on > 0) { this.addFx(e.x, 66, 'blocked!', '#2E9C85'); this.sfx('shield'); } else { g.sick += 9; this.addFx(e.x, 66, 'got in!', '#D0404E'); this.sfx('nope'); } }
     });
   }
+  gateZap(e) {
+    const g = this.g; if (!g || g.over || this.state.count || !e || e.dead) return; const k = g.gates[e.lane].k, I = this.IMG();
+    e.dead = true; g.zaps = (g.zaps || 0) + 1;
+    if (k === 'nose') { this.addFx(e.x, e.y, 'trapped!', '#2E9C85', I.drop); this.sfx('chomp'); this.once('mucus', 'm1_mucus', 'Sticky mucus traps germs in your nose!'); }
+    else if (k === 'hands') { this.addFx(e.x, e.y, 'washed!', '#1E6FB0', I.bubble); this.sfx('pop'); this.once('soap', 'm1_soap', 'Scrub, scrub! Soap washes germs right off your hands.'); }
+    else { this.addFx(e.x, e.y, 'blocked!', '#B4783C', I.wbc); this.sfx('shield'); this.once('band', 'm1_band', "A bandage covers the scrape, so germs can't get in."); }
+    g.ents = g.ents.filter((q) => !q.dead); this.setState({ n: this.state.n + 1 });
+  }
   gateTap(i) {
-    const g = this.g; if (!g || g.over || this.state.count) return; const gt = g.gates[i];
-    if (gt.k === 'hands') { const c = g.ents.filter((e) => e.lane === i && e.cling !== undefined); if (!c.length) { this.addFx(49.5, 62, 'scrub!', '#5FA8E3', this.IMG().bubble); return; } c[0].dead = true; this.addFx(c[0].x, 60, 'washed!', '#1E6FB0', this.IMG().bubble); this.sfx('pop'); g.ents = g.ents.filter((e) => !e.dead); return; }
-    if (gt.on > 0 || gt.cd > 0) { this.sfx('nope'); return; }
-    if (gt.k === 'nose') { gt.on = 3.2; this.sfx('whoosh'); this.once('mucus', 'm1_mucus', 'Sticky mucus traps germs in your nose!'); }
-    if (gt.k === 'scrape') { gt.on = 8; this.sfx('shield'); this.once('band', 'm1_band', "A bandage covers the scrape, so germs can't get in."); }
-    this.setState({ n: this.state.n + 1 });
+    const g = this.g; if (!g || g.over || this.state.count) return;
+    const lane = g.ents.filter((e) => e.lane === i && !e.dead).sort((a, b) => b.y - a.y);
+    if (!lane.length) { this.addFx([19.5, 49.5, 79.5][i], 66, 'all clear!', '#2E9C85'); this.setState({ n: this.state.n + 1 }); return; }
+    this.gateZap(lane[0]);
   }
   tScrape(dt, R, AX) {
     const g = this.g, p = g.player; let rate = 0;
@@ -705,7 +711,7 @@ class Component extends DCLogic {
   pt(ev) { const r = ev.currentTarget.getBoundingClientRect(); return { x: (ev.clientX - r.left) / r.width * 100, y: (ev.clientY - r.top) / r.height * 100 }; }
   renderVals() {
     const S = this.state, MS = this.MS(), TL = this.TOOLS(), I = this.IMG(), V = this.VAR(), g = this.g, set = (o) => this.setState(o), pct = (v) => v.toFixed(2) + '%';
-    const unlocked = (i) => i === 0 || (i === 7 ? (S.save.m2 || 0) > 0 : (S.save['m' + i] || 0) > 0);
+    const unlocked = () => true;
     const total = MS.reduce((a, m) => a + (S.save['m' + m.n] || 0), 0);
     const M = MS[S.mi], play = S.screen === 'play' && g ? g : null, mi = play ? g.mi : -1;
     const specials = [];
@@ -713,7 +719,7 @@ class Component extends DCLogic {
       tap: () => { if (g.callCD > 0 || g.over) return; g.callCD = 16; g.redT = 5; for (let k = 0; k < 3; k++) g.helpers.push({ x: [5, 95, 50][k], y: [30, 30, 95][k], life: 4.5 }); this.sfx('whoosh'); this.once('red', 'm2_red', "See how it turns red, and warm, and puffy? That's extra blood bringing guards. It means your body is working!"); } });
     if (play && mi === 2) specials.push({ label: g.sneezeCD > 0 ? 'Achoo in ' + Math.ceil(g.sneezeCD) : 'Achoo!', bg: '#9ED9B4', ink: '#14532D', op: g.sneezeCD > 0 ? 0.55 : 1, cls: g.sneezeCD > 0 ? '' : 'ready', aria: 'Sneeze the viruses out',
       tap: () => { if (g.sneezeCD > 0 || g.over) return; g.sneezeCD = 14; g.ents.forEach((e) => { if (e.k === 'vir' && !e.tag) e.push = 1.2; }); this.addFx(50, 40, 'ACHOO!', '#2E9C85'); this.sfx('whoosh'); this.once('sn', 'm3_sneeze', 'Achoo! Sneezes and runny noses push germs out of your body.'); } });
-    const gateIcons = [{ icon: I.drop, f: 'hue-rotate(-90deg) saturate(.8)', label: 'Nose', act: 'tap: sticky mucus' }, { icon: I.bubble, f: 'none', label: 'Hands', act: 'tap: scrub' }, { icon: I.wbc, f: 'sepia(.6)', label: 'Scrape', act: 'tap: bandage' }];
+    const gateIcons = [{ icon: I.drop, f: 'hue-rotate(-90deg) saturate(.8)', label: 'Nose', act: 'sticky mucus' }, { icon: I.bubble, f: 'none', label: 'Hands', act: 'soap' }, { icon: I.wbc, f: 'sepia(.6)', label: 'Scrape', act: 'bandage' }];
     const zone = play && mi === 3 ? (g.temp < 35 ? 'cold' : g.temp > 70 ? 'hot' : 'ok') : 'ok';
     const sick = play ? g.sick : 0;
     const meterName = mi === 3 ? 'Germs' : 'Feeling sick';
@@ -741,15 +747,16 @@ class Component extends DCLogic {
       arenaDown: (ev) => { if (!play) return; const p = this.pt(ev); this.down = p; this.dragging = true; try { ev.currentTarget.setPointerCapture(ev.pointerId); } catch (e) {} if (mi === 7) g.shipTX = Math.max(8, Math.min(92, p.x)); if (mi === 1) { g.player.tx = p.x; g.player.ty = p.y; } },
       arenaMove: (ev) => { if (!play || !this.dragging) return; const p = this.pt(ev); if (mi === 7) g.shipTX = Math.max(8, Math.min(92, p.x)); if (mi === 1) { g.player.tx = p.x; g.player.ty = p.y; } },
       arenaUp: (ev) => { if (play && mi === 4 && this.down && ev && ev.clientX !== undefined) { const p = this.pt(ev); this.swipe(this.down.x, this.down.y, p.x, p.y); } this.dragging = false; this.down = null; },
-      gates: play && mi === 0 ? g.gates.map((gt, i) => { const cl = g.ents.filter((e) => e.lane === i && e.cling !== undefined).length; const ready = gt.k === 'hands' ? true : !(gt.on > 0 || gt.cd > 0);
-        return { x: pct([19.5, 49.5, 79.5][i]), icon: gateIcons[i].icon, iconFilter: gateIcons[i].f, label: gateIcons[i].label, ring: gt.on > 0 ? '#62B583' : (cl ? '#F2796B' : (ready ? '#FFD24A' : '#FFFFFF')), bg: gt.on > 0 ? '#E3F6EA' : '#FFFFFF', cls: (ready && gt.k !== 'hands') || cl ? 'ready' : '',
-          state: gt.k === 'hands' ? (cl ? cl + ' germs on hands! scrub!' : 'tap to scrub') : gt.on > 0 ? (gt.k === 'nose' ? 'mucus on!' : 'bandage on!') : gt.cd > 0 ? 'ready in ' + Math.ceil(gt.cd) : gateIcons[i].act, aria: gateIcons[i].label + ' door. ' + gateIcons[i].act, tap: () => this.gateTap(i) }; }) : [],
+      gates: play && mi === 0 ? g.gates.map((gt, i) => { const cl = g.ents.filter((e) => e.lane === i && e.cling !== undefined).length; const ready = g.ents.some((e) => e.lane === i);
+        return { x: pct([19.5, 49.5, 79.5][i]), icon: gateIcons[i].icon, iconFilter: gateIcons[i].f, label: gateIcons[i].label, ring: cl ? '#F2796B' : (ready ? '#FFD24A' : '#FFFFFF'), bg: '#FFFFFF', cls: cl ? 'ready' : '',
+          state: gateIcons[i].act, aria: gateIcons[i].label + ' door. ' + gateIcons[i].act, tap: () => this.gateTap(i) }; }) : [],
       blobs: play && mi === 0 ? g.gates.map((gt, i) => gt.on > 0 ? { x: pct([19.5, 49.5, 79.5][i]), y: gt.k === 'nose' ? '64%' : '62%', w: gt.k === 'nose' ? '16vmin' : '20vmin', h: gt.k === 'nose' ? '22vmin' : '9vmin', r: gt.k === 'nose' ? '40%' : '16px', bg: gt.k === 'nose' ? 'rgba(190,235,170,.75)' : 'rgba(240,205,160,.95)', ring: gt.k === 'nose' ? '#8CCB74' : '#D9A878', ink: '#5A4A2A', t: gt.k === 'nose' ? 'sticky!' : 'bandage' } : null).filter(Boolean) : [],
       cells: play && mi === 2 ? g.cells.map((c) => ({ x: pct(c.x), y: pct(c.y), inf: c.st === 'inf', sleep: c.st === 'sleep', timer: Math.ceil(c.t), cls: c.st === 'inf' ? 'wob' : '', filter: c.st === 'inf' ? 'hue-rotate(230deg) saturate(1.4)' : c.st === 'sleep' ? 'grayscale(.7) opacity(.6)' : 'none', aria: c.st === 'inf' ? 'A cell with a virus inside. Shoot it with Shield' : 'A cell', tap: () => this.fire(c.x, c.y) })) : [],
       drops: play ? g.drops.map((d) => ({ x: pct(d.x), y: pct(d.y), tap: () => { g.drops = g.drops.filter((q) => q.id !== d.id); if (mi === 4) g.water = Math.min(100, g.water + 22); else g.energy = Math.min(100, g.energy + 24); this.addFx(d.x, d.y, 'sip!', '#1E6FB0'); this.sfx('drink'); this.setState({ n: S.n + 1 }); } })) : [],
-      ents: play && mi !== 3 && mi !== 5 ? g.ents.map((e) => { const v = V[e.k] || V.bac; return { pe: mi === 2 || mi === 6 ? 'auto' : 'none', x: pct(e.x), y: pct(e.y), w: mi === 0 ? '8vmin' : '9vmin', src: I[v.src], tagged: !!e.tag, op: e.tag || e.stuck ? 0.75 : 1, hasHp: mi === 6 && e.hp > 1, hp: e.hp + ' taps',
+      ents: play && mi !== 3 && mi !== 5 ? g.ents.map((e) => { const v = V[e.k] || V.bac; return { pe: mi === 0 || mi === 2 || mi === 6 ? 'auto' : 'none', x: pct(e.x), y: pct(e.y), w: mi === 0 ? '11vmin' : '9vmin', src: I[v.src], tagged: !!e.tag, op: e.tag || e.stuck ? 0.75 : 1, hasHp: mi === 6 && e.hp > 1, hp: e.hp + ' taps',
         cls: e.wig ? (e.wig % 2 ? 'wig' : 'jit') : (e.k === 'vir' || e.k === 'virB' ? 'jit' : 'wob'), filter: (e.stuck ? 'hue-rotate(60deg) saturate(.6) ' : '') + (v.f === 'none' ? '' : v.f) || 'none', aria: v.name,
-        tap: () => { if (mi === 2) this.fire(e.x, e.y); else if (mi === 6) this.spotTap(e); else if (mi === 7) g.shipTX = e.x; else if (mi === 1) { g.player.tx = e.x; g.player.ty = e.y; } } }; }) : [],
+        tap: () => { if (mi === 0) this.gateZap(e); else if (mi === 2) this.fire(e.x, e.y); else if (mi === 6) this.spotTap(e); else if (mi === 7) g.shipTX = e.x; else if (mi === 1) { g.player.tx = e.x; g.player.ty = e.y; } } }; }) : [],
+      hint: (() => { if (!play || mi !== 0 || (g.zaps || 0) > 0 || S.count) return null; const e = g.ents.filter((q) => !q.dead && q.y > 8).sort((a, b) => b.y - a.y)[0]; return e ? { x: pct(e.x + 2.5), y: pct(e.y + 6) } : null; })(),
       hasPlayer: mi === 1, player: play ? { x: pct(g.player.x), y: pct(g.player.y) } : { x: '50%', y: '50%' },
       helpers: play ? g.helpers.map((h) => ({ x: pct(h.x), y: pct(h.y) })) : [],
       shots: play ? g.shots.map((sh) => ({ x: pct(sh.x), y: pct(sh.y), bg: { gob: '#FFFFFF', tag: '#FFD24A', shield: '#F7A1AE' }[sh.tool] || '#FFFFFF', ring: { gob: '#7FB8E8', tag: '#C99A1E', shield: '#E2505C' }[sh.tool] || '#7FB8E8' })) : [],
