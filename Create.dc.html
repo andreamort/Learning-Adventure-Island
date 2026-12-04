@@ -77,7 +77,7 @@ a{color:#1E3A5F}
 <sc-if value="{{isHero}}" hint-placeholder-val="{{ true }}">
 <div style="flex: 1 1 400px; min-width: 0; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center">
 <sc-for list="{{heroes}}" as="o" hint-placeholder-count="12">
-<button class="cr-b" onClick="{{o.pick}}" aria-label="{{o.label}}" aria-pressed="{{o.on}}" style="width: 64px; height: 64px; padding: 0; border-radius: 50%; cursor: pointer; border: 4px solid {{o.ring}}; background-color: #EAF5FD; background-image: url({{o.img}}); background-size: 230% auto; background-position: 50% 8%; background-repeat: no-repeat; box-shadow: {{o.glow}}"></button>
+<button class="cr-b" onClick="{{o.pick}}" aria-label="{{o.label}}" aria-pressed="{{o.on}}" style="width: 64px; height: 64px; padding: 0; border-radius: 50%; cursor: pointer; border: 4px solid {{o.ring}}; background-color: #EAF5FD; background-image: {{o.bgi}}; background-size: {{o.bgs}}; background-position: {{o.bgp}}; background-repeat: no-repeat; box-shadow: {{o.glow}}"></button>
 </sc-for>
 <a class="cr-b" href="DressUp.dc.html" aria-label="{{t.makeOwn}}" style="height: 64px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 8px; padding: 0 18px 0 8px; border-radius: 999px; text-decoration: none; background: linear-gradient(135deg, #C9B6FF, #FFB8D9); border: 4px solid #FFFFFF; box-shadow: 0 4px 12px rgba(120,80,200,.3); font-family: Fredoka, sans-serif; font-weight: 600; font-size: 18px; color: #3A2470"><span style="width: 44px; height: 44px; border-radius: 50%; background: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; font-size: 24px" aria-hidden="true">👗</span>{{t.makeOwn}}</a>
 </div>
@@ -149,22 +149,22 @@ class Component extends DCLogic {
   NAMES(uk) { return uk ? ['Сонечко', 'Зірочка', 'Ромашка', 'Котик', 'Бджілка', 'Іскорка', 'Вітрик', 'Ясочка'] : ['Sunny', 'Pip', 'Juniper', 'Milo', 'Kiki', 'Bo', 'Ziggy', 'Luna']; }
   TXT(uk) { return uk ? {
     back: 'До мапи', makeOwn: 'Створи свого!', steps: 'Кроки', sayIt: 'Скажи ще раз', surprise: 'Сюрприз!', backStep: 'Назад', next: 'Далі', done: 'Готово!', explore: 'Досліджувати!',
-    titles: ['Обери героя', 'Капелюшок', 'Друг', 'Ім’я', 'Усе готово!'], stepNames: ['Герой', 'Капелюшок', 'Друг', 'Ім’я', 'Готово'],
+    titles: ['Обери героя', 'Друг', 'Ім’я', 'Усе готово!'], stepNames: ['Герой', 'Друг', 'Ім’я', 'Готово'],
     typeLabel: 'Для дорослих: введіть ім’я (необов’язково)', typePh: 'Ім’я або прізвисько', privacy: 'Ім’я зберігається лише на цьому пристрої.',
     hello: 'Привіт, ', heroN: 'Герой ', doneWith: ' іде з тобою. Куди вирушимо спершу?'
   } : {
     back: 'Back to the map', makeOwn: 'Make your own!', steps: 'Steps', sayIt: 'Say it again', surprise: 'Surprise me', backStep: 'Back', next: 'Next', done: 'Done!', explore: 'Go explore!',
-    titles: ['Pick your hero', 'Pick a hat', 'Pick a buddy', 'Pick a name', "You're ready!"], stepNames: ['Hero', 'Hat', 'Buddy', 'Name', 'Ready'],
+    titles: ['Pick your hero', 'Pick a buddy', 'Pick a name', "You're ready!"], stepNames: ['Hero', 'Buddy', 'Name', 'Ready'],
     typeLabel: 'Grown-ups: type a name (optional)', typePh: 'First name or nickname', privacy: 'The name stays on this device only.',
     hello: 'Hi, ', heroN: 'Hero ', doneWith: ' is coming too. Where will you go first?'
   }; }
   constructor(props) {
     super(props);
     let h = null; try { h = JSON.parse(localStorage.getItem('lai_hero') || 'null'); } catch (e) {}
-    this.state = { step: (function () { try { return window.location.hash === '#hat' ? 1 : 0; } catch (e) { return 0; } })(), hero: (h && h.h) || 'hero_b0', hat: h ? (h.hat || null) : null, pet: (h && h.pet) || 'pet_puppy', name: (h && h.preset) || '', typed: (h && h.typed) || '', tick: 0 };
+    this.state = { step: (function () { try { return (window.location.hash === '#hat' || window.location.hash === '#buddy') ? 1 : 0; } catch (e) { return 0; } })(), hero: (h && h.h) || 'hero_b0', hat: h ? (h.hat || null) : null, pet: (h && h.pet) || 'pet_puppy', name: (h && h.preset) || '', typed: (h && h.typed) || '', tick: 0 };
   }
   K() { return window.LAIK; }
-  VOKEY(step) { return ['h_who', 'h_hat', 'h_buddy', 'h_name', 'h_ready'][step]; }
+  VOKEY(step) { return ['h_who', 'h_buddy', 'h_name', 'h_ready'][step]; }
   componentDidMount() {
     this.onSt = (e) => { if (!e || e.key === 'lai_lang') this.setState({ tick: this.state.tick + 1 }); };
     try { window.addEventListener('storage', this.onSt); } catch (e) {}
@@ -175,11 +175,11 @@ class Component extends DCLogic {
   persist(o) {
     const S = Object.assign({}, this.state, o || {}), uk = this.L() === 'uk';
     const name = (S.typed || '').trim() || S.name || this.NAMES(uk)[0];
-    try { localStorage.setItem('lai_hero', JSON.stringify({ h: S.hero, hat: S.hat, pet: S.pet, name, preset: S.name, typed: S.typed })); } catch (e) {}
+    try { localStorage.setItem('lai_hero', JSON.stringify({ h: S.hero, hat: null, pet: S.pet, name, preset: S.name, typed: S.typed })); } catch (e) {}
     try { this.K() && this.K().refresh(); } catch (e) {}
   }
   set(o) { this.setState(o, () => this.persist()); }
-  goStep(n) { n = Math.max(0, Math.min(4, n)); this.setState({ step: n }, () => { this.persist(); try { const K = this.K(); if (K) { K.say(this.VOKEY(n)); if (n === 4) K.chime(true); } } catch (e) {} }); }
+  goStep(n) { n = Math.max(0, Math.min(3, n)); this.setState({ step: n }, () => { this.persist(); try { const K = this.K(); if (K) { K.say(this.VOKEY(n)); if (n === 3) K.chime(true); } } catch (e) {} }); }
   renderVals() {
     const S = this.state, uk = this.L() === 'uk', t = this.TXT(uk), K = this.K();
     const a = (k) => (K && k ? K.asset(k) : '');
@@ -189,27 +189,26 @@ class Component extends DCLogic {
     const ring = (on) => (on ? '#FFB020' : '#E1EEF7');
     const bgs = ['./assets/54ee95b4bd9ecf6168f94250a575268a', './assets/d036e375d31982f1df75ef554eac8f48', './assets/8ecaccb5e6329fe5abeb070335d978c3'];
     return {
-      t, title: t.titles[S.step], bgImg: S.step === 0 || S.step === 4 ? bgs[0] : (S.hero.indexOf('_g') > 0 ? bgs[1] : bgs[2]),
+      t, title: t.titles[S.step], bgImg: S.step === 0 || S.step === 3 ? bgs[0] : (S.hero.indexOf('_g') > 0 ? bgs[1] : bgs[2]),
       dots: t.stepNames.map((label, i) => ({ label, bg: i <= S.step ? '#FF8A7A' : 'rgba(255,255,255,.55)', go: () => this.goStep(i) })),
       heroImg: a(S.hero), heroAlt: t.heroN, heroAR: K ? String(K.heroAR(S.hero)) : '.37',
-      hasHat: !!(S.hat && K), hatImg: a(S.hat), hatCss: K && S.hat ? K.hatStyle(S.hero, S.hat) : 'display:none',
-      hasPet: S.step >= 2 && !!K, petImg: a(S.pet), petName: uk ? pet[2] : pet[1],
-      isHero: S.step === 0, isHat: S.step === 1, isPet: S.step === 2, isName: S.step === 3, isDone: S.step === 4,
-      heroes: ((K && K.A.hero_custom) ? ['hero_custom'] : []).concat(this.HEROES()).map((h, i) => ({ img: a(h), label: h === 'hero_custom' ? t.makeOwn : t.heroN + (i + 1), on: S.hero === h ? 'true' : 'false', ring: ring(S.hero === h), glow: S.hero === h ? '0 0 0 4px #FFF1C9, 0 6px 14px rgba(240,170,30,.45)' : 'none', pick: () => this.set({ hero: h }) })),
+      hasHat: false, hatImg: a(S.hat), hatCss: K && S.hat ? K.hatStyle(S.hero, S.hat) : 'display:none',
+      hasPet: S.step >= 1 && !!K, petImg: a(S.pet), petName: uk ? pet[2] : pet[1],
+      isHero: S.step === 0, isHat: false, isPet: S.step === 1, isName: S.step === 2, isDone: S.step === 3,
+      heroes: ((K && K.A.hero_custom) ? ['hero_custom'] : []).concat(this.HEROES()).map((h, i) => ({ img: a(h), bgi: h === 'hero_custom' ? (function () { try { const f = localStorage.getItem('lai_hero_face'); return f ? 'url(' + f + ')' : 'url(' + a(h) + ')'; } catch (e) { return 'none'; } })() : 'url(' + a(h) + ')', bgs: h === 'hero_custom' ? 'cover' : '230% auto', bgp: h === 'hero_custom' ? '50% 50%' : '50% 8%', label: h === 'hero_custom' ? t.makeOwn : t.heroN + (i + 1), on: S.hero === h ? 'true' : 'false', ring: ring(S.hero === h), glow: S.hero === h ? '0 0 0 4px #FFF1C9, 0 6px 14px rgba(240,170,30,.45)' : 'none', pick: () => this.set({ hero: h }) })),
       hats: this.HATS().map((h) => ({ img: a(h[0]), hasImg: !!h[0], none: !h[0], label: uk ? h[2] : h[1], on: S.hat === h[0] ? 'true' : 'false', ring: ring(S.hat === h[0]), pick: () => this.set({ hat: h[0] }) })),
       pets: this.PETS().map((p) => ({ img: a(p[0]), label: uk ? p[2] : p[1], on: S.pet === p[0] ? 'true' : 'false', ring: ring(S.pet === p[0]), pick: () => this.set({ pet: p[0] }) })),
       names: names.map((n) => { const on = (S.name || names[0]) === n && !S.typed; return { label: n, on: on ? 'true' : 'false', bg: on ? '#1E3A5F' : '#EEF6FC', ink: on ? '#FFFFFF' : '#1E3A5F', pick: () => this.set({ name: n, typed: '' }) }; }),
       typed: S.typed, type: (e) => this.set({ typed: e && e.target ? String(e.target.value).slice(0, 14) : '' }),
       hello: t.hello + name + '!', doneText: (uk ? pet[2] : pet[1]) + t.doneWith,
-      showSurprise: S.step < 4, canBack: S.step > 0 && S.step < 4, showNext: S.step < 4, nextLabel: S.step === 3 ? t.done : t.next,
+      showSurprise: S.step < 3, canBack: S.step > 0 && S.step < 3, showNext: S.step < 3, nextLabel: S.step === 2 ? t.done : t.next,
       next: () => this.goStep(S.step + 1), back: () => this.goStep(S.step - 1),
       sayIt: () => { try { K && K.say(this.VOKEY(S.step)); } catch (e) {} },
       surprise: () => {
         const H = this.HEROES(), HT = this.HATS(), P = this.PETS();
         if (S.step === 0) return this.set({ hero: H[r(H.length)] });
-        if (S.step === 1) return this.set({ hat: HT[r(HT.length)][0] });
-        if (S.step === 2) return this.set({ pet: P[r(P.length)][0] });
-        if (S.step === 3) return this.set({ name: names[r(names.length)], typed: '' });
+        if (S.step === 1) return this.set({ pet: P[r(P.length)][0] });
+        if (S.step === 2) return this.set({ name: names[r(names.length)], typed: '' });
       }
     };
   }
