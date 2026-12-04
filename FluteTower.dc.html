@@ -324,12 +324,13 @@ class Component extends DCLogic {
     const o2 = a.createOscillator(); o2.type = 'sine'; o2.frequency.value = f * 2; const g2 = a.createGain(); g2.gain.value = 0.05;
     const lfo = a.createOscillator(); lfo.frequency.value = 5; const lg = a.createGain(); lg.gain.value = f * 0.005; lfo.connect(lg); lg.connect(o1.frequency); lg.connect(o2.frequency);
     const nb = a.createBuffer(1, a.sampleRate * 2, a.sampleRate), d = nb.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
-    const ns = a.createBufferSource(); ns.buffer = nb; ns.loop = true; const bp = a.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 2600; bp.Q.value = 0.7; const ng = a.createGain(); ng.gain.value = 0.06;
+    const ns = a.createBufferSource(); ns.buffer = nb; ns.loop = true; const bp = a.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1700; bp.Q.value = 1.1; const ng = a.createGain(); ng.gain.value = 0;
     o1.connect(g1); g1.connect(out); o2.connect(g2); g2.connect(out); ns.connect(bp); bp.connect(ng); ng.connect(out);
     [o1, o2, lfo, ns].forEach((n) => n.start(t)); out.gain.linearRampToValueAtTime(0.9, t + 0.08);
-    this.vc = { out, g1, g2, ng, nodes: [o1, o2, lfo, ns] }; this.voicePure(pure == null ? 1 : pure);
+    this.vc = { out, g1, g2, ng, nodes: [o1, o2, lfo, ns] }; this.voicePure(pure == null ? 1 : pure, true);
   }
-  voicePure(p) { const v = this.vc; if (!v) return; const t = this.ac.currentTime; v.g1.gain.setTargetAtTime(0.3 * p, t, 0.05); v.g2.gain.setTargetAtTime(0.05 * p, t, 0.05); v.ng.gain.setTargetAtTime(0.05 + 0.25 * (1 - p), t, 0.05); }
+  voicePure(p, start) { const v = this.vc; if (!v) return; const t = this.ac.currentTime; v.g1.gain.setTargetAtTime(0.3 * p, t, 0.05); v.g2.gain.setTargetAtTime(0.05 * p, t, 0.05);
+    const hiss = p >= 1 ? 0 : 0.12 * (1 - p); if (start && p >= 1) { v.ng.gain.setValueAtTime(0.03, t); v.ng.gain.setTargetAtTime(0, t + 0.05, 0.04); } else v.ng.gain.setTargetAtTime(hiss, t, 0.05); }
   voiceOff(fast) { const v = this.vc; if (!v) return; this.vc = null; const t = this.ac.currentTime; v.out.gain.cancelScheduledValues(t); v.out.gain.setValueAtTime(v.out.gain.value, t); v.out.gain.linearRampToValueAtTime(0, t + (fast ? 0.02 : 0.12)); v.nodes.forEach((n) => { try { n.stop(t + 0.2); } catch (e) {} }); }
   note(n, dur) { this.voiceOn(this.FN()[n].m, 1); this.later(() => this.voiceOff(), dur * 1000); this.wave(n); }
   wave(n) { if (!this.fluteEl) return; const w = this.mk('i', 'ft-wave', this.fluteEl, this.pick(['♪', '♫'])); w.style.color = n ? this.FN()[n].col : '#fff'; setTimeout(() => w.remove(), 1300); }
@@ -396,7 +397,7 @@ class Component extends DCLogic {
     const N = this.FN();
     if (this.mode === 'aim') { this.voiceOn(69, 0); this.aimFeel(); this.aimHold(); return; }
     if (this.mode === 'kite') { this.voiceOn(N.A.m, 1); this.kiteFill(); return; }
-    if (this.mode === 'free' || this.mode === 'play') { const got = this.sounding(); if (got) { this.voiceOn(N[got].m, 1); this.wave(got); if (this.mode === 'free') { this.nbig.textContent = this.nName(got); this.cardEl.style.setProperty('--nc', N[got].col); this.drawStaff(got); } } else this.voiceOn(70, 0.15); this.checkPlay(got); }
+    if (this.mode === 'free' || this.mode === 'play') { const got = this.sounding(); if (got) { this.voiceOn(N[got].m, 1); this.wave(got); if (this.mode === 'free') { this.nbig.textContent = this.nName(got); this.cardEl.style.setProperty('--nc', N[got].col); this.drawStaff(got); } } else this.boop(); this.checkPlay(got); }
   }
   blowEnd(sec) { this.voiceOff(); this.meter.style.width = '0%'; cancelAnimationFrame(this.mraf); if (this.onRelease) { const f = this.onRelease; f(sec); } }
   kiteFill() { const t0 = performance.now(); const step = () => { if (!this.blowing) return; const s = (performance.now() - t0) / 1000; this.meter.style.width = Math.min(100, s / 1.6 * 100) + '%'; this.mraf = requestAnimationFrame(step); }; step(); }
