@@ -54,7 +54,7 @@ body{margin:0;background:#2a1450;overflow:hidden}
 .mg-card{position:relative;width:clamp(150px,17vw,200px);padding:14px 10px 16px;border-radius:26px;border:4px solid rgba(255,255,255,.95);background:linear-gradient(160deg,rgba(255,255,255,.97),rgba(255,240,250,.92));box-shadow:0 8px 0 var(--cs,#d9b8f5),0 16px 30px rgba(0,0,0,.28);display:flex;flex-direction:column;align-items:center;gap:4px;color:#2b2340;transition:transform .15s}
 .mg-card:hover{transform:translateY(-4px) rotate(-1deg)}
 .mg-card:active{transform:translateY(5px);box-shadow:0 3px 0 var(--cs,#d9b8f5),0 8px 16px rgba(0,0,0,.25)}
-.mg-card .ic{height:clamp(64px,9vw,96px);width:100%;display:grid;place-items:center;font-size:clamp(40px,5vw,58px)}
+.mg-card .ic{height:clamp(64px,9vw,96px);width:100%;display:grid;place-items:center;font-size:clamp(40px,5vw,58px);line-height:1;flex:none}
 .mg-card .ic img{max-height:100%;max-width:90%;object-fit:contain;filter:drop-shadow(0 6px 8px rgba(0,0,0,.25))}
 .mg-card b{font-family:Fredoka,Nunito,sans-serif;font-weight:600;font-size:clamp(16px,1.9vw,21px);line-height:1.1;text-align:center}
 .mg-card small{font-size:13px;font-weight:700;opacity:.65;line-height:1.2;text-align:center}
@@ -117,7 +117,7 @@ body{margin:0;background:#2a1450;overflow:hidden}
 .sp-meter{position:absolute;right:0;bottom:4px;display:flex;gap:5px;background:rgba(60,30,10,.35);padding:6px 9px;border-radius:999px}
 .sp-meter i{width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,.25)}
 .sp-meter i.on{background:radial-gradient(circle,#fff6c0,#ffc24a);box-shadow:0 0 10px #ffd66b}
-.sp-tools{position:absolute;right:64px;top:6px}
+.sp-tools{position:absolute;right:118px;top:6px}
 .sp-tools .pn2-tool{background:rgba(255,255,255,.9);color:#7d2016;border:3px solid #fff;box-shadow:0 3px 0 #e3b48c}
 .sp-stage{position:relative;flex:0 0 auto;display:flex;align-items:center;gap:clamp(8px,2vw,22px);background:linear-gradient(180deg,rgba(255,248,236,.96),rgba(250,232,208,.96));border-radius:28px;padding:14px clamp(10px,2vw,22px) 10px;box-shadow:0 8px 0 #d9a678,0 18px 34px rgba(80,30,0,.3);border:4px solid #fff}
 .sp-blow{flex:none;width:clamp(86px,11vw,128px);aspect-ratio:1;border-radius:50%;border:5px solid #fff;background:radial-gradient(circle at 35% 30%,#ff8a7a,#d6453d 60%,#a52a22);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 7px 0 #7d2016,0 14px 24px rgba(0,0,0,.3);cursor:pointer;transition:transform .1s}
@@ -168,6 +168,13 @@ body{margin:0;background:#2a1450;overflow:hidden}
  .mg-buddy.tl{flex-direction:column;align-items:flex-start;gap:2px;top:60px;max-width:calc(min(31vw,350px) - 16px)}.mg-buddy.tl .bimg{height:74px}.mg-buddy.tl .mg-bub{margin:0;padding:6px 36px 7px 10px;max-width:none;border-radius:16px}.mg-buddy.tl .mg-bub::before{display:none}.mg-bub b{font-size:13px}.mg-bub small{font-size:10px}.mg-say{width:26px;height:26px;right:5px}
 }
 .pn2-tool{border:3px solid #fff;font:800 14px Fredoka,sans-serif;border-radius:999px;padding:2px 12px;cursor:pointer}
+.mg-buddy.tl{flex-direction:column;align-items:flex-start;gap:4px;max-width:calc(min(31vw,350px) - 24px)}
+.mg-buddy.tl .bimg{height:clamp(90px,19vh,180px)}
+.mg-buddy.tl .mg-bub{margin:0;max-width:none}
+.mg-buddy.tl .mg-bub::before{left:30px;top:-9px;bottom:auto;transform:rotate(45deg)}
+.mg-bub b{font-size:clamp(14px,1.6vw,19px)}
+.sp-nbig.word{font-size:clamp(24px,3vw,36px)}
+@media (max-height:520px) and (orientation:landscape){.sp-blow b{font-size:12px}.sp-blow .ic{font-size:22px}.mg-buddy.tl .bimg{height:62px}.mg-bub b{font-size:12px}}
 
 </style>
 </helmet>
@@ -363,7 +370,7 @@ class Component extends DCLogic {
     this.thEl.forEach((b, i) => { const on = !!this.th[i]; b.classList.toggle('on', on); b.classList.toggle('want', !on && (this.wantThumbs || !!tg)); });
     const show = tg || (this.free ? this.sounding() : null);
     if (show) { const S = N[show]; this.cardEl.style.setProperty('--nc', S.col); this.nbig.textContent = this.nName(show); this.nsub.textContent = S.k === 0 ? t.cnt0 : S.k === 1 ? t.cnt1 : t.cntN.replace('{k}', S.k); }
-    else { this.cardEl.style.setProperty('--nc', '#9a6234'); this.nbig.textContent = t.sopilka; this.nsub.textContent = t.cntIntro; }
+    else { this.cardEl.style.setProperty('--nc', '#9a6234'); this.nbig.textContent = t.sopilka; this.nsub.textContent = t.cntIntro; } this.nbig.classList.toggle('word', !show);
     this.drawStaff(show); this.dots.innerHTML = ''; const k = show ? N[show].k : -1; for (let i = 0; i < 8; i++) this.mk('i', i < k ? 'on' : '', this.dots);
     this.lampMeter.innerHTML = ''; for (let i = 0; i < 7; i++) this.mk('i', i < this.lit ? 'on' : '', this.lampMeter);
   }
