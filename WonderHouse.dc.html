@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wonder House</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<script src="./_runtime/lai-knowledge.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;family=Nunito:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#2A2347}
+a{color:#1E3A5F}
+.wh-b:focus-visible{outline:3px solid #FFC94A;outline-offset:3px}
+.wh-dome{transition:transform .25s ease}.wh-dome:hover{transform:translateY(-6px) scale(1.03)}
+@keyframes whbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.wh-bob{animation:whbob 2.6s ease-in-out infinite}
+@keyframes whglow{0%,100%{opacity:.55}50%{opacity:1}}
+.wh-glow{animation:whglow 1.8s ease-in-out infinite}
+@keyframes whin{from{transform:translate(-50%,-50%) scale(.6);opacity:0}to{transform:translate(-50%,-50%) scale(1);opacity:1}}
+.wh-in{animation:whin .45s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes whchest{from{transform:translateY(40px) scale(.4);opacity:0}to{transform:none;opacity:1}}
+.wh-chest{animation:whchest .7s cubic-bezier(.2,1.4,.4,1) both}
+@media (prefers-reduced-motion:reduce){.wh-bob,.wh-glow,.wh-in,.wh-chest{animation:none}}
+@media (max-width:700px){.wh-hero{display:none !important}}
+</style>
+</helmet>
+<div style="font-family: Nunito, system-ui, sans-serif; color: #1E3A5F">
+<section aria-label="{{title}}" style="position: relative; height: 100vh; min-height: 520px; overflow: hidden; background: #2A2347">
+<img src="{{roomImg}}" alt="{{roomAlt}}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%">
+<div style="position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 85%, rgba(255,240,200,.25), rgba(0,0,0,0) 60%)"></div>
+
+<div style="position: absolute; top: 0; left: 0; right: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 124px 14px max(2vw, 12px)">
+<a href="{{backHref}}" style="display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 999px; background: rgba(255,255,255,.95); text-decoration: none; font-weight: 700; box-shadow: 0 4px 12px rgba(0,0,0,.25)">
+<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="#1E3A5F" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>{{backLabel}}</a>
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(24px, 3vw, 40px); color: #FFFFFF; text-shadow: 0 3px 0 #B07AE0, 0 8px 18px rgba(0,0,0,.45)">{{title}}</div>
+<div style="display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: 999px; background: rgba(255,255,255,.92); font-weight: 800; font-size: 15px">✨ {{progress}}</div>
+</div>
+
+<sc-if value="{{hasHero}}" hint-placeholder-val="{{ false }}">
+<div class="wh-hero" style="position: absolute; left: 3%; bottom: 4%; height: 46%; display: flex; align-items: flex-end; pointer-events: none">
+<div class="wh-bob" style="position: relative; height: 100%; aspect-ratio: {{heroAR}}"><img src="{{heroImg}}" alt="{{heroName}}" style="height: 100%; width: 100%; display: block; filter: drop-shadow(0 10px 12px rgba(0,0,0,.35))"><sc-if value="{{hasHat}}" hint-placeholder-val="{{ false }}"><img src="{{hatImg}}" alt="" style="{{hatCss}}"></sc-if></div>
+<sc-if value="{{hasPet}}" hint-placeholder-val="{{ false }}"><img src="{{petImg}}" alt="" style="height: 38%; width: auto; margin-left: -4%; filter: drop-shadow(0 8px 10px rgba(0,0,0,.3))"></sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{isOpen}}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; left: 22%; right: 8%; bottom: 7%; display: flex; justify-content: space-around; align-items: flex-end; gap: 2%">
+<sc-for list="{{domes}}" as="d" hint-placeholder-count="3">
+<button class="wh-b wh-dome" onClick="{{d.pick}}" aria-label="{{d.label}}" style="position: relative; width: clamp(110px, 14vw, 200px); aspect-ratio: 220 / 270; border: 0; background: none; cursor: pointer; padding: 0">
+<div class="wh-glow" style="position: absolute; left: 10%; right: 10%; top: 20%; bottom: 10%; border-radius: 50%; background: radial-gradient(circle, {{d.glow}}, rgba(255,255,255,0) 70%)"></div>
+<img src="{{pedestal}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain">
+<img class="wh-bob" src="{{d.obj}}" alt="" style="position: absolute; left: 20%; width: 60%; top: 20%; height: 50%; object-fit: contain; opacity: {{d.op}}; filter: {{d.filter}}">
+<sc-if value="{{d.mystery}}" hint-placeholder-val="{{ true }}"><div class="wh-glow" style="position: absolute; left: 0; right: 0; top: 30%; text-align: center; font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(40px, 5vw, 72px); color: #FFFFFF; text-shadow: 0 0 18px rgba(255,220,140,.95), 0 3px 0 rgba(176,122,224,.8)">?</div></sc-if>
+<sc-if value="{{d.found}}" hint-placeholder-val="{{ false }}"><img src="{{sparkle}}" alt="" style="position: absolute; right: -6%; top: -4%; width: 34%; height: auto"></sc-if>
+</button>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{allFound}}" hint-placeholder-val="{{ false }}">
+<img class="wh-chest" src="{{chest}}" alt="" style="position: absolute; right: 2.5%; bottom: 30%; width: clamp(90px, 11vw, 160px); height: auto; filter: drop-shadow(0 10px 12px rgba(0,0,0,.35))">
+</sc-if>
+
+<sc-if value="{{isLocked}}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-label="{{lockedTitle}}" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(460px, calc(100% - 28px)); background: #FFFFFF; border-radius: 30px; padding: 24px; box-shadow: 0 20px 50px rgba(0,0,0,.45); text-align: center; box-sizing: border-box">
+<img src="{{houseLocked}}" alt="" style="width: 180px; height: auto">
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 26px; margin: 6px 0">{{lockedTitle}}</div>
+<div style="font-size: 17px; margin-bottom: 16px">{{lockedText}}</div>
+<a href="{{backHref}}" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; border-radius: 999px; background: #FF8A7A; color: #FFFFFF; text-decoration: none; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 20px">{{backLabel}}</a>
+</div>
+</sc-if>
+
+<sc-if value="{{hasCard}}" hint-placeholder-val="{{ false }}">
+<div onClick="{{closeBg}}" style="position: absolute; inset: 0; background: rgba(20,14,40,.55)"></div>
+<div class="wh-in" role="dialog" aria-label="{{card.name}}" style="position: absolute; left: 50%; top: 52%; width: min(620px, calc(100% - 28px)); background: #FFFFFF; border-radius: 32px; padding: 22px 24px 20px; box-shadow: 0 24px 60px rgba(0,0,0,.5); box-sizing: border-box; text-align: center; border-top: 10px solid #FFC94A">
+<img class="wh-bob" src="{{card.img}}" alt="{{card.name}}" style="width: min(240px, 46vw); height: min(200px, 30vh); object-fit: contain">
+<div style="font-size: 13px; font-weight: 800; color: #B07A00; letter-spacing: .04em; text-transform: uppercase; margin-top: 4px">{{card.kicker}}</div>
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(19px, 2.4vw, 24px); line-height: 1.25; margin: 6px 0 16px">{{card.fact}}</div>
+<div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap">
+<button class="wh-b" onClick="{{sayAgain}}" aria-label="{{sayLabel}}" style="display: inline-flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 50%; border: 0; background: #FFF6E8; cursor: pointer">
+<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#1E3A5F"></path><path d="M16 8.5a4.5 4.5 0 010 7M18.5 6a8 8 0 010 12" stroke="#1E3A5F" stroke-width="2" fill="none" stroke-linecap="round"></path></svg></button>
+<button class="wh-b" onClick="{{close}}" style="min-height: 56px; padding: 0 30px; border: 0; border-radius: 999px; background: #FF8A7A; color: #FFFFFF; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 21px; box-shadow: 0 5px 0 #D9675A">{{okLabel}}</button>
+</div>
+</div>
+</sc-if>
+</section>
+<div style="position: fixed; right: 14px; top: 12px; width: 84px; height: 110px; z-index: 40; pointer-events: none"><dc-import name="PlaytimeSun"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  L() { try { return window.localStorage.getItem('lai_lang') === 'uk' ? 'uk' : 'en'; } catch (e) { return 'en'; } }
+  FACTS() { return {"w_piggy": {"en": "When you keep money in a bank, the bank pays you a little extra, called interest. Over time, your money can grow by itself!", "uk": "Коли гроші лежать у банку, банк доплачує трохи більше. Це називається відсотки. З часом твої гроші можуть рости самі!", "name_en": "piggy"}, "w_can": {"en": "A recycled can can be melted down and come back as a brand-new can in about two months!", "uk": "Перероблену бляшанку можна переплавити, і приблизно за два місяці вона повернеться як зовсім нова!", "name_en": "can"}, "w_bike": {"en": "A bicycle is one of the most energy-saving ways to travel ever invented. Your legs do all the work!", "uk": "Велосипед — один із найощадливіших способів подорожувати, які коли-небудь винайшли. Усю роботу роблять твої ноги!", "name_en": "bike"}, "w_heart": {"en": "Your heart beats about one hundred thousand times every single day, even while you sleep!", "uk": "Твоє серце б’ється приблизно сто тисяч разів щодня, навіть коли ти спиш!", "name_en": "heart"}, "w_bone": {"en": "Babies are born with about three hundred bones. As you grow, some join together, so grown-ups have two hundred and six.", "uk": "Немовлята народжуються приблизно з трьомастами кістками. Коли ти ростеш, деякі зростаються, тож у дорослих їх двісті шість.", "name_en": "bone"}, "w_cell": {"en": "A red blood cell can zoom all the way around your body in about one minute, delivering oxygen!", "uk": "Червона кров’яна клітинка може промчати через усе тіло приблизно за одну хвилину, розносячи кисень!", "name_en": "cell"}, "w_brain": {"en": "Your brain is only a small part of your body, but it uses about one fifth of all your energy!", "uk": "Мозок — лише маленька частина тіла, але він використовує приблизно п’яту частину всієї твоєї енергії!", "name_en": "brain"}, "w_neuron": {"en": "Messages in your nerves can zoom faster than a race car — over four hundred kilometers an hour!", "uk": "Сигнали в нервах можуть мчати швидше за гоночну машину — понад чотириста кілометрів на годину!", "name_en": "neuron"}, "w_moonpillow": {"en": "While you sleep, your brain sorts the day's memories and saves the important ones. Sleep helps you learn!", "uk": "Поки ти спиш, мозок перебирає спогади за день і зберігає найважливіші. Сон допомагає вчитися!", "name_en": "moonpillow"}, "w_footprint": {"en": "Footprints on the Moon can last for millions of years, because there is no wind or rain to blow them away.", "uk": "Сліди астронавтів на Місяці можуть зберегтися мільйони років, бо там немає ні вітру, ні дощу.", "name_en": "footprint"}, "w_saturnbath": {"en": "Saturn is so light for its size that it would float in water — if you had a bathtub big enough!", "uk": "Сатурн такий легкий для свого розміру, що плавав би у воді — якби знайшлася така велика ванна!", "name_en": "saturnbath"}, "w_sunearths": {"en": "The Sun is so big that about one million Earths could fit inside it!", "uk": "Сонце таке велике, що всередині нього вмістилося б приблизно мільйон Земель!", "name_en": "sunearths"}, "w_globe": {"en": "Oceans cover about seven tenths of our planet. That's why Earth looks blue from space!", "uk": "Океани вкривають приблизно сім десятих нашої планети. Ось чому Земля з космосу здається блакитною!", "name_en": "globe"}, "w_everest": {"en": "Mount Everest is the tallest mountain above the sea. It is almost nine kilometers high!", "uk": "Еверест — найвища гора над рівнем моря. Вона заввишки майже дев’ять кілометрів!", "name_en": "everest"}, "w_compass": {"en": "A compass needle points north because the whole Earth acts like a giant magnet!", "uk": "Стрілка компаса показує на північ, бо вся Земля — наче величезний магніт!", "name_en": "compass"}, "w_drum": {"en": "Sound travels through the air at about three hundred and forty meters every second, and even faster through water!", "uk": "Звук летить у повітрі зі швидкістю приблизно триста сорок метрів за секунду, а у воді — ще швидше!", "name_en": "drum"}, "w_piano": {"en": "A piano has eighty-eight keys. Inside, little hammers hit strings to make the sound!", "uk": "У піаніно вісімдесят вісім клавіш. Усередині маленькі молоточки б’ють по струнах — так народжується звук!", "name_en": "piano"}, "w_whale": {"en": "Humpback whales sing long songs, and whales that live near each other learn the same song!", "uk": "Горбаті кити співають довгі пісні, і кити, що живуть поруч, вивчають ту саму пісню!", "name_en": "whale"}, "w_trex": {"en": "A T. rex tooth could be as long as a banana!", "uk": "Зуб тиранозавра міг бути завдовжки як банан!", "name_en": "trex"}, "w_pyramid": {"en": "The Great Pyramid of Egypt was built about four thousand five hundred years ago, and it is still standing today!", "uk": "Велику піраміду в Єгипті збудували приблизно чотири з половиною тисячі років тому, і вона стоїть досі!", "name_en": "pyramid"}, "w_amber": {"en": "Amber is tree sap that hardened over millions of years. Sometimes tiny insects got trapped inside!", "uk": "Бурштин — це смола дерев, яка затверділа за мільйони років. Іноді всередині застрягали крихітні комахи!", "name_en": "amber"}, "w_bee": {"en": "Honey bees dance to tell their friends where the best flowers are!", "uk": "Медоносні бджоли танцюють, щоб показати подругам, де найкращі квіти!", "name_en": "bee"}, "w_sunflower": {"en": "Young sunflowers turn to follow the Sun across the sky each day!", "uk": "Молоді соняшники щодня повертаються слідом за Сонцем по небу!", "name_en": "sunflower"}, "w_rings": {"en": "Each ring inside a tree trunk is one year of growing. Count the rings to find the tree's age!", "uk": "Кожне кільце всередині стовбура — це один рік росту. Порахуй кільця, і дізнаєшся вік дерева!", "name_en": "rings"}}; }
+  constructor(props) {
+    super(props);
+    let id = 'hometown'; try { id = new URLSearchParams(location.search).get('island') || 'hometown'; } catch (e) {}
+    this.state = { id, card: null, tick: 0 };
+  }
+  K() { return window.LAIK; }
+  componentDidMount() {
+    this.onSt = (e) => { if (!e || e.key === 'lai_lang' || e.key === 'lai_knowledge' || e.key === 'lai_hero') this.setState({ tick: this.state.tick + 1 }); };
+    try { window.addEventListener('storage', this.onSt); } catch (e) {}
+    const go = () => { const K = this.K(); if (!K) { this.w = setTimeout(go, 100); return; } this.setState({ tick: 1 }); if (this.isl() && this.isOpen()) this.introT = setTimeout(() => K.say('k_intro'), 700); };
+    go();
+  }
+  componentWillUnmount() { clearTimeout(this.w); clearTimeout(this.introT); try { window.removeEventListener('storage', this.onSt); } catch (e) {} try { this.K() && this.K().stop(); } catch (e) {} }
+  isl() { const K = this.K(); return K ? K.ISL.find((i) => i.id === this.state.id && i.house) : null; }
+  isOpen() { const K = this.K(); return !!(K && K.load().open[this.state.id]); }
+  pick(w) {
+    const K = this.K(); if (!K) return;
+    const s = K.load(), first = !s.wonders[w];
+    if (first) { s.wonders[w] = Date.now(); K.save(s); }
+    this.setState({ card: w });
+    K.say(w);
+    if (first) setTimeout(() => { K.add(1, 'wonder'); const isl = this.isl(); const s2 = K.load(); if (isl && isl.w.every((x) => s2.wonders[x])) this.allT = setTimeout(() => K.say('k_all'), 400); }, 200);
+  }
+  renderVals() {
+    const uk = this.L() === 'uk', K = this.K(), isl = this.isl(), F = this.FACTS();
+    const a = (k) => (K ? K.asset(k) : '');
+    const name = isl ? (uk ? isl.uk : isl.en) : '';
+    const s = K ? K.load() : { wonders: {}, open: {} };
+    const open = !!(isl && s.open[isl.id]);
+    const ws = isl ? isl.w : [];
+    const found = ws.filter((w) => s.wonders[w]).length;
+    const h = K ? K.hero() : null;
+    const glows = ['rgba(255,225,140,.9)', 'rgba(170,230,255,.9)', 'rgba(255,190,230,.9)'];
+    const card = this.state.card ? { img: a(this.state.card), name: (F[this.state.card] || {}).name_en || '', fact: (F[this.state.card] || {})[uk ? 'uk' : 'en'] || '', kicker: uk ? 'Диво знайдено!' : 'You found a wonder!' } : { img: '', name: '', fact: '', kicker: '' };
+    return {
+      title: uk ? ('Дім чудес · ' + name) : (name + ' Wonder House'),
+      roomImg: isl ? a('room_' + isl.id) : '', roomAlt: uk ? 'Затишна чарівна кімната' : 'A cozy magical treasure room',
+      backHref: isl ? isl.town + '.dc.html' : 'Main.dc.html', backLabel: uk ? ('Назад: ' + name) : ('Back to ' + name),
+      progress: found + ' / ' + ws.length,
+      hasHero: !!(h && K && K.A[h.h]) && open, heroImg: h ? a(h.h) : '', heroName: h ? (h.name || '') : '', heroAR: K && h ? String(K.heroAR(h.h)) : '.37', hasHat: !!(h && h.hat && K && K.A[h.hat]), hatImg: h && h.hat ? a(h.hat) : '', hatCss: K && h && h.hat ? K.hatStyle(h.h, h.hat) : 'display:none', hasPet: !!(h && h.pet && K && K.A[h.pet]), petImg: h && h.pet ? a(h.pet) : '',
+      isOpen: open, isLocked: !!isl && !open && !!K, allFound: open && ws.length && found === ws.length,
+      lockedTitle: uk ? 'Дім чудес зачинено' : 'This Wonder House is locked',
+      lockedText: uk ? 'Збирай жетони знань в іграх. Кожні 10 жетонів дають ключ!' : 'Collect knowledge tokens in games. Every 10 tokens makes a key!',
+      houseLocked: a('house_locked'), pedestal: a('pedestal'), sparkle: a('sparkle'), chest: a('chest'),
+      domes: ws.map((w, i) => ({ obj: a(w), found: !!s.wonders[w], glow: glows[i % 3], filter: s.wonders[w] ? 'drop-shadow(0 6px 8px rgba(0,0,0,.3))' : 'blur(6px) brightness(1.6)', op: s.wonders[w] ? '1' : '.35', mystery: !s.wonders[w], label: (uk ? 'Скляний купол ' : 'Glass dome ') + (i + 1), pick: () => this.pick(w) })),
+      hasCard: !!this.state.card, card,
+      sayAgain: () => { if (K && this.state.card) K.say(this.state.card); }, sayLabel: uk ? 'Скажи ще раз' : 'Say it again',
+      okLabel: uk ? 'Чудово!' : 'Wow!',
+      close: () => { try { K && K.stop(); } catch (e) {} this.setState({ card: null }); }, closeBg: () => { try { K && K.stop(); } catch (e) {} this.setState({ card: null }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

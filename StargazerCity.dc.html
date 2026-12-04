@@ -6,6 +6,7 @@
 <script src="./_runtime/react.js"></script>
 <script src="./_runtime/react-dom.js"></script>
 <script src="./_runtime/support.js"></script>
+<script src="./_runtime/lai-knowledge.js"></script>
 <script src="./assets/8368cef67b5cb2009c4e4164fdfb6777.js"></script>
 <script src="./assets/f29a4733abbdd36badc741e40633cb92.js"></script>
 <script src="./assets/b69151966dad1cc480dd43e860b44a09.js"></script>
@@ -614,7 +615,7 @@ class Component extends DCLogic {
       : { name: '', kind: '', here: '', fact: '', factLabel: '', color: '#FFC94A', soft: '#FFF1C9' };
     return {
       t, places, chips, sel, hasSel: !!s, canvasRef: this.canvasRef,
-      selPlay: !!s && s[0] === 'sun', selHref: 'RaceSunbeam.dc.html', selGame: uk ? 'Перегони сонячного променя' : 'Race the Sunbeam',
+      selPlay: !!s && (s[0] === 'sun' || s[0] === 'mars'), selHref: s && s[0] === 'mars' ? 'MarsRover.dc.html' : 'RaceSunbeam.dc.html', selGame: s && s[0] === 'mars' ? (uk ? 'Місія марсохода' : 'Mars Rover Mission') : (uk ? 'Перегони сонячного променя' : 'Race the Sunbeam'),
       loading: S.loading, failed: S.failed, pct: S.pct ? S.pct + '%' : '',
       showHint: !S.loading && !S.failed && !S.touched && !s,
       playing: S.playing ? 'true' : 'false', motionLabel: S.playing ? t.pause : t.play,

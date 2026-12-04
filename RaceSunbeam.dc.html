@@ -6,6 +6,7 @@
 <script src="./_runtime/react.js"></script>
 <script src="./_runtime/react-dom.js"></script>
 <script src="./_runtime/support.js"></script>
+<script src="./_runtime/lai-knowledge.js"></script>
 </head>
 <body>
 <x-dc>
@@ -14,54 +15,77 @@
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;family=Nunito:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:#0B1131}
-a{color:#1E3A5F}a:hover{color:#E8665A}
+a{color:#1E3A5F}
+.rs-btn{transition:transform .15s}.rs-btn:hover{transform:translateY(-2px)}
 .rs-btn:focus-visible{outline:3px solid #FFC94A;outline-offset:3px}
 @keyframes rspulse{50%{transform:scale(1.06)}}
 .rs-pulse{animation:rspulse 1.6s ease-in-out infinite}
-@media (prefers-reduced-motion:reduce){.rs-pulse{animation:none}}
+@keyframes rsin{from{transform:translate(-50%,-50%) scale(.7);opacity:0}to{transform:translate(-50%,-50%) scale(1);opacity:1}}
+.rs-in{animation:rsin .45s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes rsfloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-10px) rotate(3deg)}}
+.rs-float{animation:rsfloat 3s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.rs-pulse,.rs-in,.rs-float{animation:none}}
+@media (max-width:640px){.rs-title{font-size:22px !important}}
 </style>
 </helmet>
 <div style="font-family: Nunito, system-ui, sans-serif; color: #1E3A5F">
 <section aria-label="{{t.title}}" style="position: relative; height: 100vh; min-height: 560px; overflow: hidden; background: #0B1131">
-<canvas ref="{{canvasRef}}" aria-label="{{t.canvas}}" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none"></canvas>
+<canvas ref="{{canvasRef}}" aria-label="{{t.canvas}}" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: pointer"></canvas>
 
 <div style="position: absolute; top: 0; left: 0; right: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 124px 14px max(2vw, 12px); pointer-events: none">
 <a href="StargazerCity.dc.html" style="pointer-events: auto; display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 999px; background: rgba(255,255,255,.95); text-decoration: none; font-weight: 700; box-shadow: 0 4px 12px rgba(0,0,0,.25)">
 <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="#1E3A5F" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>{{t.back}}</a>
-<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(24px, 3vw, 40px); color: #FFFFFF; text-shadow: 0 3px 0 #E0A21C, 0 8px 18px rgba(0,0,0,.4)">{{t.title}}</div>
-<div style="width: 10px"></div>
+<div class="rs-title" style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(24px, 3vw, 40px); color: #FFFFFF; text-shadow: 0 3px 0 #E0A21C, 0 8px 18px rgba(0,0,0,.4)">{{t.title}}</div>
+<div style="display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px 0 6px; border-radius: 999px; background: rgba(255,255,255,.92); font-weight: 800; font-size: 17px"><img src="{{orbImg}}" alt="" style="width: 30px; height: 30px; object-fit: contain">{{sparks}}</div>
 </div>
 
-<div style="position: absolute; left: max(2vw, 12px); bottom: 18px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; max-width: calc(100% - 24px)">
+<sc-if value="{{showClock}}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; left: 50%; top: 74px; transform: translateX(-50%); width: min(560px, calc(100% - 40px)); padding: 8px 16px 10px; border-radius: 22px; background: rgba(255,255,255,.93); box-shadow: 0 6px 18px rgba(0,0,0,.3); box-sizing: border-box; pointer-events: none">
+<div style="display: flex; align-items: center; justify-content: space-between; font-weight: 800; font-size: 15px; margin-bottom: 6px">
+<span>☀️ → {{legName}}</span><span style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 20px">⏱ {{clock}}</span></div>
+<div style="position: relative; height: 14px; border-radius: 999px; background: #E9EEF8; overflow: visible">
+<div style="position: absolute; left: 0; top: 0; bottom: 0; width: {{progW}}; border-radius: 999px; background: linear-gradient(90deg, #FFD34A, #FF9A3C); box-shadow: 0 0 12px rgba(255,190,60,.8)"></div>
+<img src="{{legPlanet}}" alt="" style="position: absolute; right: -10px; top: 50%; width: 30px; height: 30px; transform: translateY(-50%); object-fit: contain">
+</div>
+</div>
+</sc-if>
+
+<div style="position: absolute; left: max(2vw, 12px); bottom: 18px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; max-width: calc(100% - 70px)">
 <button class="rs-btn" onClick="{{showMe}}" aria-label="{{t.showMe}}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 56px; padding: 8px 18px 8px 10px; border-radius: 999px; border: 0; background: #FFF6E8; cursor: pointer; font: inherit; font-weight: 800; color: #1E3A5F; box-shadow: 0 4px 14px rgba(0,0,0,.3)">
 <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 6c-7 0-13 7-13 15 0 4 2 8 5 10h16c3-2 5-6 5-10 0-8-6-15-13-15z" fill="#FFB6A3"></path><path d="M20 8v22M13 12l4 18M27 12l-4 18M9 19l7 11M31 19l-7 11" stroke="#E8665A" stroke-width="1.6" fill="none" stroke-linecap="round"></path><rect x="12" y="30" width="16" height="4" rx="2" fill="#E8665A"></rect></svg>{{t.showMe}}</button>
 <button class="rs-btn" onClick="{{sayIt}}" aria-label="{{t.sayIt}}" style="display: inline-flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 50%; border: 0; background: #FFF6E8; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.3)">
 <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#1E3A5F"></path><path d="M16 8.5a4.5 4.5 0 010 7M18.5 6a8 8 0 010 12" stroke="#1E3A5F" stroke-width="2" fill="none" stroke-linecap="round"></path></svg></button>
-<div style="padding: 10px 16px; border-radius: 18px; background: rgba(255,255,255,.94); font-weight: 800; font-size: 17px; max-width: min(520px, 70vw); box-shadow: 0 4px 14px rgba(0,0,0,.3)">{{instruction}}</div>
+<div style="padding: 10px 16px; border-radius: 18px; background: rgba(255,255,255,.94); font-weight: 800; font-size: 17px; max-width: min(520px, 64vw); box-shadow: 0 4px 14px rgba(0,0,0,.3)">{{instruction}}</div>
 </div>
 
 <sc-if value="{{isStart}}" hint-placeholder-val="{{ true }}">
-<div role="dialog" aria-label="{{t.who}}" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(560px, calc(100% - 28px)); background: #FFFFFF; border-radius: 30px; padding: 26px 24px; box-shadow: 0 20px 50px rgba(0,0,0,.45); text-align: center; box-sizing: border-box">
+<div class="rs-in" role="dialog" aria-label="{{t.who}}" style="position: absolute; left: 50%; top: 52%; width: min(580px, calc(100% - 28px)); background: #FFFFFF; border-radius: 30px; padding: 22px 24px 24px; box-shadow: 0 20px 50px rgba(0,0,0,.45); text-align: center; box-sizing: border-box">
+<div style="display: flex; justify-content: center; align-items: center; gap: 4px; margin-top: -78px; margin-bottom: 2px">
+<img class="rs-float" src="{{sunImg}}" alt="" style="width: 130px; height: 130px; object-fit: contain">
+<img class="rs-float" src="{{beamImg}}" alt="" style="width: 150px; height: 80px; object-fit: contain; animation-delay: -1.2s">
+</div>
 <div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 30px; line-height: 1.1; margin-bottom: 6px">{{t.title}}</div>
-<div style="font-size: 17px; margin-bottom: 18px; color: #3D5A7A">{{t.intro}}</div>
+<div style="font-size: 17px; margin-bottom: 16px; color: #3D5A7A">{{t.intro}}</div>
 <div style="font-weight: 800; margin-bottom: 10px">{{t.who}}</div>
 <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
-<button class="rs-btn" onClick="{{pickLittle}}" style="min-height: 84px; border: 0; border-radius: 20px; background: #FFE9B8; cursor: pointer; font: inherit; font-weight: 800; font-size: 17px; color: #5A4300">🧒<br>{{t.little}}</button>
-<button class="rs-btn" onClick="{{pickBig}}" style="min-height: 84px; border: 0; border-radius: 20px; background: #DDEFFB; cursor: pointer; font: inherit; font-weight: 800; font-size: 17px; color: #1E3A5F">👦<br>{{t.big}}</button>
-<button class="rs-btn" onClick="{{pickBoth}}" style="min-height: 84px; border: 0; border-radius: 20px; background: #DDF7EA; cursor: pointer; font: inherit; font-weight: 800; font-size: 17px; color: #14532D">🧒👦<br>{{t.both}}</button>
+<button class="rs-btn" onClick="{{pickLittle}}" style="min-height: 84px; border: 0; border-radius: 20px; background: #FFE9B8; cursor: pointer; font: inherit; font-weight: 800; font-size: 17px; color: #5A4300">{{t.little}}<br><span style="font-size: 13px; font-weight: 700">{{t.littleAge}}</span></button>
+<button class="rs-btn" onClick="{{pickBig}}" style="min-height: 84px; border: 0; border-radius: 20px; background: #DDEFFB; cursor: pointer; font: inherit; font-weight: 800; font-size: 17px; color: #1E3A5F">{{t.big}}<br><span style="font-size: 13px; font-weight: 700">{{t.bigAge}}</span></button>
+<button class="rs-btn" onClick="{{pickBoth}}" style="min-height: 84px; border: 0; border-radius: 20px; background: #DDF7EA; cursor: pointer; font: inherit; font-weight: 800; font-size: 17px; color: #14532D">{{t.both}}<br><span style="font-size: 13px; font-weight: 700">{{t.bothSub}}</span></button>
 </div>
-<sc-if value="{{hasProgress}}" hint-placeholder-val="{{ false }}"><button class="rs-btn" onClick="{{reset}}" style="margin-top: 14px; min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: #EEF2F6; cursor: pointer; font: inherit; font-weight: 700; color: #1E3A5F">{{t.restart}}</button></sc-if>
 </div>
 </sc-if>
 
 <sc-if value="{{isPredict}}" hint-placeholder-val="{{ false }}">
-<div role="dialog" aria-label="{{predictQ}}" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(600px, calc(100% - 28px)); background: #FFFFFF; border-radius: 30px; padding: 24px; box-shadow: 0 20px 50px rgba(0,0,0,.45); text-align: center; box-sizing: border-box">
-<div style="font-size: 13px; font-weight: 800; color: #6A7FA0; margin-bottom: 4px">👦 {{t.bigTurn}}</div>
-<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 25px; line-height: 1.15; margin-bottom: 14px">{{predictQ}}</div>
-<div style="position: relative; height: 46px; margin: 0 6px 16px; border-radius: 999px; background: {{barBg}}; box-shadow: {{barGlow}}">
-<div style="position: absolute; left: 8px; top: 50%; transform: translateY(-50%); width: 28px; height: 28px; border-radius: 50%; background: #FFC23D"></div>
-<sc-for list="{{barDots}}" as="d" hint-placeholder-count="5">
-<div style="position: absolute; left: {{d.left}}; top: 50%; transform: translate(-50%, -50%); width: {{d.size}}; height: {{d.size}}; border-radius: 50%; background: {{d.color}}; outline: {{d.ring}}"></div>
+<div class="rs-in" role="dialog" aria-label="{{predictQ}}" style="position: absolute; left: 50%; top: 54%; width: min(620px, calc(100% - 28px)); background: #FFFFFF; border-radius: 30px; padding: 22px 24px; box-shadow: 0 20px 50px rgba(0,0,0,.45); text-align: center; box-sizing: border-box">
+<div style="font-size: 13px; font-weight: 800; color: #6A7FA0; margin-bottom: 4px">{{turnLabel}}</div>
+<div style="display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 8px">
+<img src="{{legPlanet}}" alt="" style="width: 70px; height: 70px; object-fit: contain">
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 24px; line-height: 1.15; text-align: left">{{predictQ}}</div>
+</div>
+<div style="position: relative; height: 46px; margin: 6px 8px 16px; border-radius: 999px; background: #EEF2FA">
+<div style="position: absolute; left: 6px; top: 50%; transform: translateY(-50%); width: 34px; height: 34px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #FFE78A, #FF9A2A); box-shadow: 0 0 12px rgba(255,170,40,.8)"></div>
+<sc-for list="{{barDots}}" as="d" hint-placeholder-count="6">
+<img src="{{d.img}}" alt="{{d.name}}" style="position: absolute; left: {{d.left}}; top: 50%; transform: translate(-50%, -50%); width: {{d.size}}; height: {{d.size}}; object-fit: contain; opacity: {{d.op}}; filter: {{d.glow}}">
 </sc-for>
 </div>
 <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
@@ -70,17 +94,21 @@ a{color:#1E3A5F}a:hover{color:#E8665A}
 </sc-for>
 </div>
 <sc-if value="{{revealed}}" hint-placeholder-val="{{ false }}">
-<div style="margin-top: 14px; font-size: 17px; font-weight: 700">{{revealText}}</div>
-<button class="rs-btn rs-pulse" onClick="{{fly}}" style="margin-top: 14px; min-height: 56px; padding: 0 34px; border: 0; border-radius: 999px; background: #FF8A7A; color: #FFFFFF; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 22px; box-shadow: 0 5px 0 #D9675A">{{t.fly}}</button>
+<div style="margin-top: 12px; font-size: 17px; font-weight: 700">{{revealText}}</div>
+<button class="rs-btn rs-pulse" onClick="{{fly}}" style="margin-top: 12px; min-height: 56px; padding: 0 34px; border: 0; border-radius: 999px; background: #FF8A7A; color: #FFFFFF; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 22px; box-shadow: 0 5px 0 #D9675A">{{t.fly}}</button>
 </sc-if>
 </div>
 </sc-if>
 
 <sc-if value="{{isArrive}}" hint-placeholder-val="{{ false }}">
-<div role="dialog" aria-label="{{arriveTitle}}" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(520px, calc(100% - 28px)); background: #FFFFFF; border-radius: 30px; padding: 24px; box-shadow: 0 20px 50px rgba(0,0,0,.45); text-align: center; box-sizing: border-box; border-top: 10px solid {{arriveColor}}">
+<div class="rs-in" role="dialog" aria-label="{{arriveTitle}}" style="position: absolute; left: 50%; top: 55%; width: min(560px, calc(100% - 28px)); background: #FFFFFF; border-radius: 30px; padding: 20px 24px 22px; box-shadow: 0 20px 50px rgba(0,0,0,.45); text-align: center; box-sizing: border-box; border-top: 10px solid #FFC94A">
+<img class="rs-float" src="{{legPlanet}}" alt="" style="width: 150px; height: 130px; object-fit: contain; margin-top: -84px">
 <div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 30px; line-height: 1.1; margin-bottom: 8px">{{arriveTitle}}</div>
-<div style="display: inline-block; padding: 8px 16px; border-radius: 999px; background: #FFF1C9; font-weight: 800; font-size: 18px; margin-bottom: 12px">⏱ {{arriveTime}}</div>
-<div style="font-size: 17px; margin-bottom: 16px">{{arriveFact}}</div>
+<div style="display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 12px">
+<div style="display: inline-flex; align-items: center; padding: 8px 16px; border-radius: 999px; background: #FFF1C9; font-weight: 800; font-size: 18px">⏱ {{arriveTime}}</div>
+<div style="display: inline-flex; align-items: center; gap: 4px; padding: 4px 14px 4px 6px; border-radius: 999px; background: #FFF6E0; font-weight: 800; font-size: 18px"><img src="{{orbImg}}" alt="" style="width: 30px; height: 30px; object-fit: contain">+{{legSparks}}</div>
+</div>
+<div style="font-size: 18px; font-weight: 700; margin-bottom: 16px">{{arriveFact}}</div>
 <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap">
 <sc-if value="{{hasNext}}" hint-placeholder-val="{{ true }}"><button class="rs-btn rs-pulse" onClick="{{next}}" style="min-height: 56px; padding: 0 26px; border: 0; border-radius: 999px; background: #FF8A7A; color: #FFFFFF; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 20px; box-shadow: 0 5px 0 #D9675A">{{nextLabel}}</button></sc-if>
 <button class="rs-btn" onClick="{{finish}}" style="min-height: 56px; padding: 0 22px; border: 0; border-radius: 999px; background: #EEF6FC; cursor: pointer; font: inherit; font-weight: 800; font-size: 17px; color: #1E3A5F">{{t.finish}}</button>
@@ -89,11 +117,16 @@ a{color:#1E3A5F}a:hover{color:#E8665A}
 </sc-if>
 
 <sc-if value="{{isRecap}}" hint-placeholder-val="{{ false }}">
-<div role="dialog" aria-label="{{t.grownups}}" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(540px, calc(100% - 28px)); background: #FFFFFF; border-radius: 30px; padding: 24px; box-shadow: 0 20px 50px rgba(0,0,0,.45); box-sizing: border-box">
-<div style="font-size: 13px; font-weight: 800; color: #6A7FA0; margin-bottom: 4px">{{t.grownups}}</div>
-<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 24px; line-height: 1.15; margin-bottom: 12px">{{recapSeen}}</div>
+<div class="rs-in" role="dialog" aria-label="{{t.grownups}}" style="position: absolute; left: 50%; top: 52%; width: min(580px, calc(100% - 28px)); background: #FFFFFF; border-radius: 30px; padding: 22px 24px; box-shadow: 0 20px 50px rgba(0,0,0,.45); box-sizing: border-box">
+<div style="display: flex; gap: 6px; justify-content: center; margin-bottom: 8px">
+<sc-for list="{{reachedList}}" as="p" hint-placeholder-count="4">
+<div style="text-align: center; font-size: 12px; font-weight: 800"><img src="{{p.img}}" alt="" style="width: 54px; height: 54px; object-fit: contain; display: block; margin: 0 auto"><span>{{p.time}}</span></div>
+</sc-for>
+</div>
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 24px; line-height: 1.15; margin-bottom: 4px; text-align: center">{{recapSeen}}</div>
+<div style="font-size: 13px; font-weight: 800; color: #6A7FA0; margin: 10px 0 4px">{{t.grownups}}</div>
 <div style="padding: 14px 16px; border-radius: 18px; background: #FFF1C9; font-size: 17px; margin-bottom: 16px"><span style="font-weight: 800">{{t.ask}} </span>{{t.question}}</div>
-<div style="display: flex; gap: 10px; flex-wrap: wrap">
+<div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center">
 <button class="rs-btn" onClick="{{again}}" style="min-height: 52px; padding: 0 22px; border: 0; border-radius: 999px; background: #FF8A7A; color: #FFFFFF; cursor: pointer; font: inherit; font-weight: 800; font-size: 17px">{{t.again}}</button>
 <a href="StargazerCity.dc.html" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 22px; border-radius: 999px; background: #EEF6FC; text-decoration: none; font-weight: 800; font-size: 17px">{{t.back}}</a>
 </div>
@@ -105,245 +138,288 @@ a{color:#1E3A5F}a:hover{color:#E8665A}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
 class Component extends DCLogic {
-  /*LAI_I18N*/ L() { try { return window.localStorage.getItem('lai_lang') === 'uk' ? 'uk' : 'en'; } catch (e) { return 'en'; } }
-  VOUK() { return null; }
-  i18nInit() {
-    if (!this.i18nL) { this.i18nL = (e) => { if (!e || e.key === 'lai_lang') this.i18nApply(); }; try { window.addEventListener('storage', this.i18nL); } catch (e) {} }
-    if (this.L() === 'uk') this.i18nStart();
-  }
-  i18nApply() {
-    try { if (this.voStop) this.voStop(); } catch (e) {} this.voP = null;
-    if (this.L() === 'uk') this.i18nStart(); else this.i18nStop();
-    try { this.setState({}); } catch (e) { try { this.forceUpdate(); } catch (e2) {} }
-  }
-  i18nStart() {
-    if (this.i18nOn) return; this.i18nOn = true; this.i18nOrig = new Map();
-    try { document.documentElement.lang = 'uk'; if (!this.i18nSt) { const st = document.createElement('style'); st.textContent = '[style*="Fredoka"]{font-family:Fredoka,Nunito,system-ui,sans-serif!important}'; this.i18nSt = st; } document.head.appendChild(this.i18nSt); } catch (e) {}
-    const go = (D) => {
-      if (this.dead || !this.i18nOn) return; this.i18nD = D;
-      this.i18nWalk(document.body);
-      try { if (this.i18nMO) this.i18nMO.disconnect(); this.i18nMO = new MutationObserver((ms) => { if (!this.i18nOn) return; ms.forEach((m) => { if (m.type === 'characterData') this.i18nNode(m.target); else if (m.type === 'attributes') this.i18nAttr(m.target); else m.addedNodes.forEach((n) => this.i18nWalk(n)); }); }); this.i18nMO.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['aria-label', 'placeholder', 'alt', 'title', 'src'] }); } catch (e) {}
-    };
-    if (this.i18nD) { go(this.i18nD); return; }
-    fetch('./assets/e8e59fe510e76abaee2550c8f9975401.json').then((r) => r.json()).then((D) => { D.rx = D.r.map((p) => [new RegExp(p[0]), p[1]]); go(D); }).catch(() => {});
-  }
-  i18nStop() {
-    if (!this.i18nOn) return; this.i18nOn = false;
-    try { if (this.i18nMO) this.i18nMO.disconnect(); } catch (e) {} this.i18nMO = null;
-    try { (this.i18nOrig || new Map()).forEach((v, n) => { try { if (n.nodeType === 3) { if (n.nodeValue === v.uk) n.nodeValue = v.en; } else Object.keys(v).forEach((a) => { if (n.getAttribute(a) === v[a].uk) n.setAttribute(a, v[a].en); }); } catch (e) {} }); } catch (e) {}
-    this.i18nOrig = new Map();
-    try { document.documentElement.lang = 'en'; if (this.i18nSt && this.i18nSt.parentNode) this.i18nSt.parentNode.removeChild(this.i18nSt); } catch (e) {}
-  }
-  i18nTx(s) {
-    const D = this.i18nD; if (!D || typeof s !== 'string') return null; const t = s.trim(); if (!t || !/[A-Za-z]/.test(t)) return null;
-    if (Object.prototype.hasOwnProperty.call(D.x, t)) return s.replace(t, D.x[t]);
-    for (const [re, tpl] of D.rx) { const m = t.match(re); if (m) { const out = tpl.replace(/\{(\d)\}/g, (_, i) => { const v = this.i18nTx(m[i] || ''); return v ? v.trim() : (m[i] || ''); }).replace(/\$(\d)/g, (_, i) => m[i] || ''); return s.replace(t, out); } }
-    let out = t, hit = false; for (const [en, uk] of D.f) { if (out.indexOf(en) >= 0) { out = out.split(en).join(uk); hit = true; } }
-    return hit ? s.replace(t, out) : null;
-  }
-  i18nNode(n) { if (!this.i18nOn || !n || n.nodeType !== 3) return; const p = n.parentNode; if (p && /^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)) return; const o = n.nodeValue; const v = this.i18nTx(o); if (v !== null && v !== o) { this.i18nOrig.set(n, { en: o, uk: v }); n.nodeValue = v; } }
-  i18nAttr(el) { if (!this.i18nOn || !el || el.nodeType !== 1) return; ['aria-label', 'placeholder', 'alt', 'title'].forEach((a) => { const o = el.getAttribute && el.getAttribute(a); if (o) { const v = this.i18nTx(o); if (v !== null && v !== o) { const r = this.i18nOrig.get(el) || {}; r[a] = { en: o, uk: v }; this.i18nOrig.set(el, r); el.setAttribute(a, v); } } }); if (el.nodeName === 'IMG' && this.i18nD && this.i18nD.img) { const o = el.getAttribute('src'); const m = o && o.match(/[0-9a-f]{32}/); if (m && this.i18nD.img[m[0]]) { const v = o.replace(m[0], this.i18nD.img[m[0]]); const r = this.i18nOrig.get(el) || {}; r.src = { en: o, uk: v }; this.i18nOrig.set(el, r); el.setAttribute('src', v); } } }
-  i18nWalk(root) {
-    if (!root) return; if (root.nodeType === 3) { this.i18nNode(root); return; } if (root.nodeType !== 1) return;
-    this.i18nAttr(root); const w = document.createTreeWalker(root, 5); let n = w.nextNode(); while (n) { if (n.nodeType === 3) this.i18nNode(n); else this.i18nAttr(n); n = w.nextNode(); }
-  }
-  constructor(props) {
-    super(props);
-    let reached = 0; try { reached = Math.max(0, Math.min(5, parseInt(window.localStorage.getItem('lai_sunbeam_reached') || '0', 10) || 0)); } catch (e) {}
-    this.state = { screen: 'start', mode: 'little', leg: 0, pick: -1, reached, bumps: 0, last: -1 };
-    this.canvasRef = (el) => { this.canvas = el; };
-  }
+  L() { try { return window.localStorage.getItem('lai_lang') === 'uk' ? 'uk' : 'en'; } catch (e) { return 'en'; } }
+  ASSETS() { return {"bg_space": "5179d6bcc6024625b4064d5eef0bc265.webp", "sun_happy": "c1ac975a6082093737b4559240b7121e.webp", "sun_surprised": "7ff664aaf582d5ce6f4ef2be7ecc4101.webp", "sun_cheer": "b4198742424cefb77ae75b67b9d3e6d2.webp", "sun_curious": "786a77abb0de4f9e1c41f08ff630739d.webp", "beam_fly": "fd3c56bd330a5087bc02033f163e6fba.webp", "beam_joy": "9125052a733f39d91d089cc2746122a4.webp", "rocket": "0ddee8ce0bdb44fc02e8adcc711bdcf9.webp", "ast1": "ea5a07cec9b2b78e580242c03bf5acc4.webp", "ast2": "3f5c88ecb339bbe6237c1a0f0baa17de.webp", "ast3": "58e20898fa3b02721cdf57a3db543a81.webp", "comet": "8499d331bc7673c4f68dcd93a0ba0e14.webp", "ring": "73b1cfc27417db08708a16d197cd1deb.webp", "orb": "8d67c58a8498103d7cf3830967531767.webp", "boost": "c469a7bb5a3c2a36c61939538d42f223.webp", "p_mercury": "fcc6b9e4f1fe97318f4ced3985b36d04.webp", "p_venus": "5a2c3e529b79b32c63f39e74061a8757.webp", "p_earth": "c9bf5cc3b39c100d7718738bb38785d2.webp", "p_mars": "4461378e7ff2fd438b10446c33b1e2c8.webp", "p_jupiter": "56db8e6aa74d3de47d825248d81075b5.webp", "p_saturn": "d620474cb11c1d43b0184e89b76000ab.webp"}; }
+  VO() { return {"en": {"who": ["382b8b6d6a58eb1322e7df370e1dd97a.mp3", 0, 4.617], "s_intro": ["382b8b6d6a58eb1322e7df370e1dd97a.mp3", 5.055, 10.834], "s_hold": ["382b8b6d6a58eb1322e7df370e1dd97a.mp3", 11.031, 15.002], "s_demo": ["382b8b6d6a58eb1322e7df370e1dd97a.mp3", 15.36, 21.431], "s_collect": ["382b8b6d6a58eb1322e7df370e1dd97a.mp3", 21.782, 26.423], "s_pick": ["382b8b6d6a58eb1322e7df370e1dd97a.mp3", 26.752, 29.849], "s_hint": ["382b8b6d6a58eb1322e7df370e1dd97a.mp3", 30.133, 34.745], "right": ["382b8b6d6a58eb1322e7df370e1dd97a.mp3", 35.01, 36.32], "wrong": ["382b8b6d6a58eb1322e7df370e1dd97a.mp3", 36.598, 38.762], "s_rocket": ["382b8b6d6a58eb1322e7df370e1dd97a.mp3", 39.05, 44.937], "s_bump": ["382b8b6d6a58eb1322e7df370e1dd97a.mp3", 45.211, 46.959], "s_boost": ["382b8b6d6a58eb1322e7df370e1dd97a.mp3", 47.147, 49.205], "s_mercury": ["382b8b6d6a58eb1322e7df370e1dd97a.mp3", 49.575, 56.663], "s_venus": ["382b8b6d6a58eb1322e7df370e1dd97a.mp3", 56.99, 64.424], "s_earth": ["382b8b6d6a58eb1322e7df370e1dd97a.mp3", 64.799, 70.986], "s_mars": ["382b8b6d6a58eb1322e7df370e1dd97a.mp3", 71.312, 77.588], "s_jupiter": ["382b8b6d6a58eb1322e7df370e1dd97a.mp3", 77.889, 86.133], "s_saturn": ["382b8b6d6a58eb1322e7df370e1dd97a.mp3", 86.485, 93.68], "s_done": ["382b8b6d6a58eb1322e7df370e1dd97a.mp3", 93.975, 97.708]}, "uk": {"who": ["09a99fef9dead6e032270fdaa045ba69.mp3", 0, 3.87], "s_intro": ["09a99fef9dead6e032270fdaa045ba69.mp3", 4.288, 10.242], "s_hold": ["09a99fef9dead6e032270fdaa045ba69.mp3", 10.54, 15.02], "s_demo": ["09a99fef9dead6e032270fdaa045ba69.mp3", 15.323, 20.7], "s_collect": ["09a99fef9dead6e032270fdaa045ba69.mp3", 20.979, 26.003], "s_pick": ["09a99fef9dead6e032270fdaa045ba69.mp3", 26.326, 28.899], "s_hint": ["09a99fef9dead6e032270fdaa045ba69.mp3", 29.171, 34.283], "right": ["09a99fef9dead6e032270fdaa045ba69.mp3", 34.539, 35.748], "wrong": ["09a99fef9dead6e032270fdaa045ba69.mp3", 36.009, 38.678], "s_rocket": ["09a99fef9dead6e032270fdaa045ba69.mp3", 38.968, 44.332], "s_bump": ["09a99fef9dead6e032270fdaa045ba69.mp3", 44.618, 45.839], "s_boost": ["09a99fef9dead6e032270fdaa045ba69.mp3", 46.016, 48.535], "s_mercury": ["09a99fef9dead6e032270fdaa045ba69.mp3", 48.831, 56.738], "s_venus": ["09a99fef9dead6e032270fdaa045ba69.mp3", 57.031, 65.151], "s_earth": ["09a99fef9dead6e032270fdaa045ba69.mp3", 65.48, 74.129], "s_mars": ["09a99fef9dead6e032270fdaa045ba69.mp3", 74.427, 80.931], "s_jupiter": ["09a99fef9dead6e032270fdaa045ba69.mp3", 81.232, 89.169], "s_saturn": ["09a99fef9dead6e032270fdaa045ba69.mp3", 89.494, 97.515], "s_done": ["09a99fef9dead6e032270fdaa045ba69.mp3", 97.785, 103.339]}}; }
   STOPS() { return [
-    { en: 'Mercury', uk: 'Меркурій', to_en: 'Mercury', to_uk: 'Меркурія', au: 0.39, sec: 193, r: 13, c1: '#D6D1CA', c2: '#8B8681', choices: [1, 3, 10], dur: 13,
-      fact_en: 'Mercury is so close to the Sun that sunlight gets there in just over 3 minutes.', fact_uk: 'Меркурій так близько до Сонця, що світло долітає туди трохи більше ніж за 3 хвилини.' },
-    { en: 'Venus', uk: 'Венера', to_en: 'Venus', to_uk: 'Венери', au: 0.72, sec: 361, r: 20, c1: '#FFE9C2', c2: '#E5A85E', choices: [2, 6, 20], dur: 13,
-      fact_en: 'Venus is the brightest planet in our night sky because its clouds bounce back lots of sunlight.', fact_uk: 'Венера — найяскравіша планета на нашому нічному небі, бо її хмари відбивають багато сонячного світла.' },
-    { en: 'Earth', uk: 'Земля', to_en: 'Earth', to_uk: 'Землі', au: 1.0, sec: 499, r: 22, c1: '#8FD6FF', c2: '#2F7FE0', land: '#5CC96B', choices: [1, 8, 30], dur: 14,
-      fact_en: 'We always see the Sun as it was about 8 minutes ago, because that is how long its light takes to reach us!', fact_uk: 'Ми завжди бачимо Сонце таким, яким воно було приблизно 8 хвилин тому, бо стільки летить до нас його світло!' },
-    { en: 'Mars', uk: 'Марс', to_en: 'Mars', to_uk: 'Марса', au: 1.52, sec: 760, r: 16, c1: '#F4A577', c2: '#B8462A', choices: [5, 13, 60], dur: 15,
-      fact_en: 'On Mars, sunsets look blue instead of orange!', fact_uk: 'На Марсі заходи сонця не помаранчеві, а блакитні!' },
-    { en: 'Jupiter', uk: 'Юпітер', to_en: 'Jupiter', to_uk: 'Юпітера', au: 5.2, sec: 2596, r: 44, c1: '#FFF0D8', c2: '#C68A5C', band: '#D9A877', choices: [8, 43, 120], dur: 20,
-      fact_en: 'Out at Jupiter the Sun looks much smaller and dimmer, so it is very, very cold.', fact_uk: 'Біля Юпітера Сонце здається набагато меншим і тьмянішим, тому там дуже-дуже холодно.' }
+    { id: 'mercury', img: 'p_mercury', en: 'Mercury', uk: 'Меркурій', to_en: 'Mercury', to_uk: 'Меркурія', sec: 193, size: 0.15, choices: [1, 3, 10], dur: 13, vo: 's_mercury' },
+    { id: 'venus', img: 'p_venus', en: 'Venus', uk: 'Венера', to_en: 'Venus', to_uk: 'Венери', sec: 361, size: 0.19, choices: [2, 6, 20], dur: 13, vo: 's_venus' },
+    { id: 'earth', img: 'p_earth', en: 'Earth', uk: 'Земля', to_en: 'Earth', to_uk: 'Землі', sec: 499, size: 0.2, choices: [1, 8, 30], dur: 14, vo: 's_earth' },
+    { id: 'mars', img: 'p_mars', en: 'Mars', uk: 'Марс', to_en: 'Mars', to_uk: 'Марса', sec: 760, size: 0.17, choices: [5, 13, 60], dur: 15, vo: 's_mars' },
+    { id: 'jupiter', img: 'p_jupiter', en: 'Jupiter', uk: 'Юпітер', to_en: 'Jupiter', to_uk: 'Юпітера', sec: 2596, size: 0.3, choices: [8, 43, 120], dur: 18, vo: 's_jupiter' },
+    { id: 'saturn', img: 'p_saturn', en: 'Saturn', uk: 'Сатурн', to_en: 'Saturn', to_uk: 'Сатурна', sec: 4760, size: 0.34, choices: [20, 79, 300], dur: 20, vo: 's_saturn', wide: true }
   ]; }
   TXT(uk) { return uk ? {
     title: 'Перегони сонячного променя', back: 'До Зорегляду', showMe: 'Покажи', sayIt: 'Скажи ще раз',
-    intro: 'Стань променем світла й мчи від Сонця до планет!', who: 'Хто грає?', little: 'Малюк', big: 'Старший', both: 'Граємо разом', restart: 'Почати спочатку',
-    bigTurn: 'Хід старшого', fly: 'Лети!', finish: 'Завершити', grownups: 'Для дорослих', ask: 'Спитайте вдома:', again: 'Грати знову',
+    intro: 'Стань промінчиком світла й мчи від Сонця до планет!', who: 'Хто грає?', little: 'Малюк', big: 'Старший', both: 'Граємо разом',
+    littleAge: '4–5 років', bigAge: '6–8 років', bothSub: 'По черзі', turnBig: 'Хід старшого', turnLittle: 'Хід малюка',
+    fly: 'Лети!', finish: 'Завершити', grownups: 'Для дорослих', ask: 'Спитайте вдома:', again: 'Грати знову',
     question: 'Якби Сонце раптом згасло, через скільки ми б це помітили? (Приблизно через 8 хвилин!)',
-    hold: 'Тримай палець, щоб злетіти вгору. Відпусти, щоб пливти вниз.', holdDemo: 'Дивись: тримаю — промінь летить угору, відпускаю — пливе вниз.',
-    pickTime: 'Обери, скільки летітиме світло.', farther: 'Що далі планета, то довше летить світло. Подивись, де вона на смужці!',
-    chooseWho: 'Обери, хто грає: малюк, старший чи разом.', min: 'хв', s: 'с', about: 'приблизно',
-    canvas: 'Сонячний промінь летить від Сонця до планет. Тримай, щоб злетіти, відпусти, щоб опуститися.'
+    hold: 'Тримай палець, щоб злетіти вгору. Відпусти, щоб пливти вниз.', demo: 'Дивись: тримаю — промінь летить угору, відпускаю — пливе вниз.',
+    collect: 'Лови золоті іскорки й пролітай крізь кільця! Оминай космічні камені.',
+    pick: 'Скільки летітиме моє світло? Обери!', hint: 'Що далі планета, то довше летить світло. Подивись, де вона на смужці!',
+    right: 'Так, правильно!', wrong: 'Не зовсім. Спробуй іншу відповідь!', chooseWho: 'Обери, хто грає: малюк, старший чи разом.',
+    min: 'хв', s: 'с', h: 'год', predictTo: 'Скільки летітиме світло від Сонця до ', reveal: 'Світло долітає приблизно за ',
+    next: 'Далі: ', seen: 'Твоє світло пролетіло ', seen2: ' планет!', seen1: ' планету!', canvas: 'Сонячний промінь летить від Сонця до планет. Тримай, щоб злетіти, відпусти, щоб опуститися.'
   } : {
     title: 'Race the Sunbeam', back: 'Back to Stargazer', showMe: 'Show me', sayIt: 'Say it again',
-    intro: 'Be a beam of light and race from the Sun to the planets!', who: "Who's playing?", little: 'Little player', big: 'Big player', both: 'Play together', restart: 'Start from the Sun again',
-    bigTurn: "Big player's turn", fly: 'Fly!', finish: 'Finish', grownups: 'For grown-ups', ask: 'Ask at home:', again: 'Play again',
+    intro: 'Be a beam of sunlight and race from the Sun to the planets!', who: "Who's playing?", little: 'Little player', big: 'Big player', both: 'Play together',
+    littleAge: 'Ages 4–5', bigAge: 'Ages 6–8', bothSub: 'Take turns', turnBig: "Big player's turn", turnLittle: "Little player's turn",
+    fly: 'Fly!', finish: 'Finish', grownups: 'For grown-ups', ask: 'Ask at home:', again: 'Play again',
     question: 'If the Sun suddenly went dark, how long until we would notice? (About 8 minutes!)',
-    hold: 'Hold your finger down to fly up. Let go to float down.', holdDemo: 'Watch: I hold, the beam flies up. I let go, it floats down.',
-    pickTime: 'Pick how long the light will take.', farther: 'The farther the planet, the longer light takes. Look where it is on the bar!',
-    chooseWho: 'Choose who is playing: little, big or together.', min: 'min', s: 's', about: 'about',
-    canvas: 'A sunbeam races from the Sun to the planets. Hold to fly up, let go to float down.'
+    hold: 'Hold your finger down to fly up. Let go to float down.', demo: 'Watch: I hold, and the beam flies up. I let go, and it floats down.',
+    collect: 'Catch the golden sparks and fly through the rings! Dodge the space rocks.',
+    pick: 'How long will my light take to get there? Pick one!', hint: 'The farther the planet, the longer light takes. Look where it is on the bar!',
+    right: "Yes, that's right!", wrong: 'Not quite. Try another one!', chooseWho: 'Choose who is playing: little, big or together.',
+    min: 'min', s: 's', h: 'h', predictTo: 'How long does sunlight take to reach ', reveal: 'Light gets there in about ',
+    next: 'Next: ', seen: 'Your light reached ', seen2: ' planets!', seen1: ' planet!', canvas: 'A sunbeam races from the Sun to the planets. Hold to fly up, let go to float down.'
   }; }
-  fmt(sec) { const t = this.TXT(this.L() === 'uk'), m = Math.floor(sec / 60), s = Math.round(sec % 60); return m + ' ' + t.min + ' ' + (s < 10 ? '0' : '') + s + ' ' + t.s; }
-  speak(text) {
-    try { const ss = window.speechSynthesis; if (!ss || !text) return; ss.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = this.L() === 'uk' ? 'uk-UA' : 'en-US'; u.rate = 0.92; u.pitch = 1.05; ss.speak(u); } catch (e) {}
+  T() { return this.TXT(this.L() === 'uk'); }
+  // ---- voice: ElevenLabs takes cut into clips ----
+  voInit() { if (this.ac) return; try { const C = window.AudioContext || window.webkitAudioContext; if (C) this.ac = new C(); } catch (e) {} this.vb = {}; }
+  voBuf(f) { if (!this.ac) return Promise.resolve(null); if (!this.vb[f]) this.vb[f] = fetch('./assets/' + f).then((r) => r.arrayBuffer()).then((b) => new Promise((res, rej) => this.ac.decodeAudioData(b, res, rej))).catch(() => null); return this.vb[f]; }
+  voStop() { try { if (this.vs) { this.vs.onended = null; this.vs.stop(); } } catch (e) {} this.vs = null; try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {} }
+  say(key, fallback) {
+    this.voInit(); this.voStop(); this.lastSay = key;
+    const lang = this.L() === 'uk' ? 'uk' : 'en', seg = (this.VO()[lang] || {})[key], my = this.vt = (this.vt || 0) + 1;
+    const tts = () => { try { const ss = window.speechSynthesis; if (!ss || !fallback) return; const u = new SpeechSynthesisUtterance(fallback); u.lang = lang === 'uk' ? 'uk-UA' : 'en-US'; u.rate = 0.95; ss.speak(u); } catch (e) {} };
+    if (!seg || !this.ac) { tts(); return; }
+    try { if (this.ac.state === 'suspended') this.ac.resume(); } catch (e) {}
+    this.voBuf(seg[0]).then((buf) => { if (my !== this.vt) return; if (!buf) { tts(); return; } try { const s = this.ac.createBufferSource(); s.buffer = buf; s.connect(this.ac.destination); s.start(0, seg[1], Math.max(0.05, seg[2] - seg[1])); this.vs = s; } catch (e) { tts(); } });
   }
+  sfx(kind) {
+    if (!this.ac) return; try {
+      const a = this.ac, t = a.currentTime, o = a.createOscillator(), g = a.createGain();
+      if (kind === 'spark') { o.type = 'triangle'; o.frequency.setValueAtTime(880 + Math.random() * 300, t); o.frequency.exponentialRampToValueAtTime(1760, t + 0.12); g.gain.setValueAtTime(0.08, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.2); }
+      else if (kind === 'ring') { o.type = 'sine'; o.frequency.setValueAtTime(523, t); o.frequency.exponentialRampToValueAtTime(1568, t + 0.35); g.gain.setValueAtTime(0.12, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.45); }
+      else { o.type = 'sawtooth'; o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(60, t + 0.25); g.gain.setValueAtTime(0.08, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.3); }
+      o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + 0.5);
+    } catch (e) {}
+  }
+  constructor(props) {
+    super(props);
+    this.state = { screen: 'start', mode: 'little', leg: 0, pick: -1, picked: [], sparks: 0, legSparks: 0, reached: [], tick: 0 };
+    this.canvasRef = (el) => { this.canvas = el; };
+    this.img = {}; const A = this.ASSETS();
+    Object.keys(A).forEach((k) => { try { const im = new Image(); im.decoding = 'async'; im.src = './assets/' + A[k]; this.img[k] = im; } catch (e) {} });
+  }
+  a(k) { return './assets/' + this.ASSETS()[k]; }
   componentDidMount() {
-    this.i18nInit();
+    try { window.__laiGame = this; } catch (e) {}
+    this.onSt = (e) => { if (!e || e.key === 'lai_lang') this.setState({ tick: this.state.tick + 1 }); }; try { window.addEventListener('storage', this.onSt); } catch (e) {}
     this.reduce = false; try { this.reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
     const R = (a, b) => a + Math.random() * (b - a);
-    this.stars = Array.from({ length: 140 }, () => ({ x: Math.random(), y: Math.random(), r: R(0.6, 1.8), sp: R(0.03, 0.12), ph: R(0, 6.3), gold: Math.random() < 0.4 }));
-    this.beam = { y: 0.5, vy: 0 }; this.trail = []; this.rocks = []; this.dust = []; this.hold = false; this.prog = 0; this.wob = 0; this.blinkAt = 2;
+    this.stars = Array.from({ length: 110 }, () => ({ x: Math.random(), y: Math.random(), r: R(0.6, 2), sp: R(0.15, 0.6), gold: Math.random() < 0.35 }));
+    this.resetLeg();
     this.fit = () => { const c = this.canvas; if (!c) return; this.dpr = Math.min(window.devicePixelRatio || 1, 2); this.W = c.clientWidth; this.H = c.clientHeight; c.width = Math.max(1, this.W * this.dpr); c.height = Math.max(1, this.H * this.dpr); };
     try { this.ro = new ResizeObserver(this.fit); if (this.canvas) this.ro.observe(this.canvas); } catch (e) {}
     this.fit();
     const c = this.canvas;
     if (c) {
-      this.onDown = (e) => { if (this.state.screen === 'fly') { this.hold = true; this.demo = 0; } };
+      this.onDown = () => { this.voInit(); try { this.ac && this.ac.state === 'suspended' && this.ac.resume(); } catch (e) {} if (this.state.screen === 'fly') { this.hold = true; this.demo = 0; } };
       this.onUp = () => { this.hold = false; };
       c.addEventListener('pointerdown', this.onDown); window.addEventListener('pointerup', this.onUp); c.addEventListener('pointerleave', this.onUp);
+      this.onKey = (e) => { if (e.code === 'Space' || e.key === 'ArrowUp') { if (e.type === 'keydown') this.onDown(); else this.onUp(); if (this.state.screen === 'fly') e.preventDefault(); } };
+      window.addEventListener('keydown', this.onKey); window.addEventListener('keyup', this.onKey);
     }
     this.last = performance.now();
     const loop = (now) => { if (this.dead) return; const dt = Math.min(0.05, (now - this.last) / 1000); this.last = now; try { this.frame(dt, now / 1000); } catch (e) {} this.raf = requestAnimationFrame(loop); };
     this.raf = requestAnimationFrame(loop);
-    setTimeout(() => this.speak(this.instruction()), 600);
+    this.t0 = setTimeout(() => this.say('who', this.T().chooseWho), 700);
   }
   componentWillUnmount() {
-    this.dead = true; if (this.raf) cancelAnimationFrame(this.raf);
+    this.dead = true; if (this.raf) cancelAnimationFrame(this.raf); clearTimeout(this.t0); clearTimeout(this.t1); clearTimeout(this.t2);
     try { this.ro && this.ro.disconnect(); } catch (e) {}
-    try { window.removeEventListener('pointerup', this.onUp); } catch (e) {}
-    try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {}
-    try { if (this.i18nL) window.removeEventListener('storage', this.i18nL); } catch (e) {}
+    try { window.removeEventListener('pointerup', this.onUp); window.removeEventListener('keydown', this.onKey); window.removeEventListener('keyup', this.onKey); window.removeEventListener('storage', this.onSt); } catch (e) {}
+    this.voStop();
   }
+  role() { const S = this.state; return S.mode === 'both' ? (S.leg % 2 ? 'big' : 'little') : S.mode; }
+  fmt(sec) { const t = this.T(); sec = Math.max(0, Math.round(sec)); const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60; return (h ? h + ' ' + t.h + ' ' : '') + m + ' ' + t.min + ' ' + (s < 10 ? '0' : '') + s + ' ' + t.s; }
   instruction() {
-    const uk = this.L() === 'uk', t = this.TXT(uk), S = this.state, st = this.STOPS()[S.leg];
+    const S = this.state, t = this.T();
     if (S.screen === 'start') return t.chooseWho;
-    if (S.screen === 'predict') return t.pickTime;
-    if (S.screen === 'fly') return t.hold;
-    if (S.screen === 'arrive') return (uk ? st.uk : st.en) + '! ' + (uk ? st.fact_uk : st.fact_en);
+    if (S.screen === 'predict') return t.pick;
+    if (S.screen === 'fly') return this.prog < 0.15 ? t.hold : t.collect;
+    if (S.screen === 'arrive') return this.arriveFact();
     return t.question;
   }
+  arriveFact() { const st = this.STOPS()[this.state.leg], V = this.VO()[this.L() === 'uk' ? 'uk' : 'en']; return (this.FACTS()[this.L()] || {})[st.vo] || ''; }
+  FACTS() { return {"en": {"s_intro": "Hi! I'm the Sun. Be my sunbeam and race my light all the way to the planets!", "s_hold": "Hold your finger down to fly up. Let go to float down.", "s_demo": "Watch: I hold, and the beam flies up. I let go, and it floats down.", "s_collect": "Catch the golden sparks and fly through the rings! Dodge the space rocks.", "s_pick": "How long will my light take to get there? Pick one!", "s_hint": "The farther the planet, the longer light takes. Look where it is on the bar!", "s_rocket": "Look! The rocket can't keep up. Light is the fastest thing in the whole universe!", "s_bump": "Oops! A bumpy rock!", "s_boost": "Zoom! Super speed!", "s_mercury": "Mercury! My light got here in about three minutes. Mercury is the closest planet to me, and the smallest.", "s_venus": "Venus! Six minutes! Venus is the hottest planet, because its thick clouds trap my heat like a blanket.", "s_earth": "Earth! About eight minutes! So when you look at me, you see light that left me eight minutes ago!", "s_mars": "Mars! Almost thirteen minutes! On Mars, sunsets look blue instead of orange.", "s_jupiter": "Jupiter! Forty-three minutes! Out here I look small and far away, so it's very, very cold.", "s_saturn": "Saturn! One hour and nineteen minutes! Saturn's rings are made of billions of pieces of ice and rock.", "s_done": "Amazing! You raced my light across the solar system!"}, "uk": {"s_intro": "Привіт! Я Сонце. Стань моїм промінчиком і домчи моє світло аж до планет!", "s_hold": "Тримай палець, щоб злетіти вгору. Відпусти, щоб пливти вниз.", "s_demo": "Дивись: тримаю — промінь летить угору, відпускаю — пливе вниз.", "s_collect": "Лови золоті іскорки й пролітай крізь кільця! Оминай космічні камені.", "s_pick": "Скільки летітиме моє світло? Обери!", "s_hint": "Що далі планета, то довше летить світло. Подивись, де вона на смужці!", "s_rocket": "Дивись! Ракета не встигає. Світло — найшвидше в усьому Всесвіті!", "s_bump": "Ой! Камінчик!", "s_boost": "Ж-ж-жух! Супершвидкість!", "s_mercury": "Меркурій! Моє світло долетіло сюди приблизно за три хвилини. Меркурій — найближча до мене планета і найменша.", "s_venus": "Венера! Шість хвилин! Венера — найгарячіша планета, бо її густі хмари тримають моє тепло, як ковдра.", "s_earth": "Земля! Приблизно вісім хвилин! Тож коли ти дивишся на мене, ти бачиш світло, яке вилетіло з мене вісім хвилин тому!", "s_mars": "Марс! Майже тринадцять хвилин! На Марсі заходи сонця не помаранчеві, а блакитні.", "s_jupiter": "Юпітер! Сорок три хвилини! Звідси я здаюся маленьким і далеким, тому тут дуже-дуже холодно.", "s_saturn": "Сатурн! Одна година і дев’ятнадцять хвилин! Кільця Сатурна складаються з мільярдів шматочків льоду й каменю.", "s_done": "Неймовірно! Моє світло пролетіло з тобою через усю Сонячну систему!"}}; }
+  resetLeg() {
+    this.beam = { y: 0.5, vy: 0 }; this.trail = []; this.objs = []; this.fx = []; this.prog = 0; this.hold = false; this.spawnT = 0.6; this.speed = 1; this.boostT = 0; this.bumpT = 0;
+    this.sunMood = 'sun_curious'; this.moodT = 0; this.rocket = { x: 0.34, y: 0.66, on: false }; this.bumped = false; this.scroll = this.scroll || 0; this.demo = 0; this.shake = 0;
+  }
   startLeg(leg) {
-    this.beam = { y: 0.5, vy: 0 }; this.trail = []; this.rocks = []; this.dust = []; this.prog = 0; this.hold = false; this.wob = 0; this.spawnT = 0.8; this.legT = 0;
-    this.setState({ screen: 'fly', leg, bumps: 0 }, () => this.speak(this.instruction()));
+    this.resetLeg();
+    const first = leg === 0 && !this.rocketShown;
+    if (first) { this.rocket.on = true; this.rocketShown = true; }
+    this.setState({ screen: 'fly', leg, legSparks: 0 }, () => {
+      this.say('s_hold', this.T().hold);
+      if (first) this.t1 = setTimeout(() => { if (this.state.screen === 'fly') this.say('s_rocket'); }, 4200);
+      else this.t1 = setTimeout(() => { if (this.state.screen === 'fly') this.say('s_collect', this.T().collect); }, 3500);
+    });
+  }
+  beginLeg(leg) {
+    if (this.role() === 'big' && this.state.mode !== 'little') { this.setState({ screen: 'predict', leg, pick: -1 }, () => this.say('s_pick', this.T().pick)); }
+    else this.startLeg(leg);
+  }
+  arrive() {
+    const S = this.state, st = this.STOPS()[S.leg];
+    this.sunMood = 'sun_cheer'; this.moodT = 99;
+    for (let i = 0; i < 40; i++) this.fx.push({ x: 0.7 + Math.random() * 0.2, y: 0.3 + Math.random() * 0.4, vx: (Math.random() - 0.5) * 0.5, vy: (Math.random() - 0.5) * 0.5, life: 1.2, k: 'orb', s: 0.4 + Math.random() * 0.5 });
+    const reached = S.reached.indexOf(S.leg) >= 0 ? S.reached : S.reached.concat([S.leg]);
+    this.setState({ screen: 'arrive', reached }, () => this.say(st.vo));
+  }
+  spawn() {
+    const r = Math.random(), mode = this.state.mode, little = this.role() === 'little';
+    const y = 0.26 + Math.random() * 0.5;
+    if (r < 0.46) { const n = 3 + Math.floor(Math.random() * 3), wav = Math.random() < 0.5; for (let i = 0; i < n; i++) this.objs.push({ k: 'orb', x: 1.08 + i * 0.06, y: Math.max(0.25, Math.min(0.77, y + (wav ? Math.sin(i) * 0.08 : 0))), r: 0.035 }); }
+    else if (r < 0.62) this.objs.push({ k: 'ring', x: 1.1, y, r: 0.07 });
+    else if (r < 0.7) this.objs.push({ k: 'boost', x: 1.1, y, r: 0.04 });
+    else { const kk = ['ast1', 'ast2', 'ast3'][Math.floor(Math.random() * 3)]; this.objs.push({ k: kk, x: 1.1, y, r: little ? 0.05 : 0.06, rot: Math.random() * 6, vr: (Math.random() - 0.5) * 1.5, rock: 1 }); }
+    if (Math.random() < 0.08) this.objs.push({ k: 'comet', x: 1.15, y: 0.1 + Math.random() * 0.2, r: 0.04, vy: 0.08, deco: 1 });
+    this.spawnT = little ? 1.15 : 0.85;
+  }
+  draw(x, k, cx, cy, w, h, rot) {
+    const im = this.img[k]; if (!im || !im.complete || !im.naturalWidth) return false;
+    if (!h) h = w * im.naturalHeight / im.naturalWidth;
+    if (rot) { x.save(); x.translate(cx, cy); x.rotate(rot); x.drawImage(im, -w / 2, -h / 2, w, h); x.restore(); }
+    else x.drawImage(im, cx - w / 2, cy - h / 2, w, h);
+    return true;
   }
   frame(dt, now) {
     const c = this.canvas; if (!c) return; if (c.clientWidth !== this.W || c.clientHeight !== this.H) this.fit();
-    const x = c.getContext('2d'), W = this.W, H = this.H, S = this.state, ST = this.STOPS(), st = ST[S.leg], mode = S.mode;
+    const x = c.getContext('2d'), W = this.W, H = this.H, S = this.state, ST = this.STOPS(), st = ST[S.leg], flying = S.screen === 'fly', M = Math.min(W, H);
     x.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
-    const bg = x.createLinearGradient(0, 0, W, H); bg.addColorStop(0, '#0B1131'); bg.addColorStop(0.6, '#171C4E'); bg.addColorStop(1, '#2A1E5C'); x.fillStyle = bg; x.fillRect(0, 0, W, H);
-    const flying = S.screen === 'fly', speed = mode === 'little' ? 0.75 : 1;
-    for (const s of this.stars) { if (flying && !this.reduce) { s.x -= s.sp * dt * speed * 1.6; if (s.x < 0) s.x += 1; }
-      x.globalAlpha = 0.35 + 0.65 * Math.pow(0.5 + 0.5 * Math.sin(now * 1.6 + s.ph), 2); x.fillStyle = s.gold ? '#FFE3A0' : '#FFFFFF'; x.beginPath(); x.arc(s.x * W, s.y * H, s.r, 0, 6.283); x.fill(); }
-    x.globalAlpha = 1;
-    // the curious Sun at the left edge, eyes on the beam
-    const sunR = Math.min(H * 0.3, W * 0.2), sx = -sunR * 0.2, sy = H * 0.5, bx = W * 0.24, by = this.beam.y * H;
-    const sg = x.createRadialGradient(sx, sy, sunR * 0.2, sx, sy, sunR * 1.5); sg.addColorStop(0, 'rgba(255,214,90,0.9)'); sg.addColorStop(0.6, 'rgba(255,140,40,0.35)'); sg.addColorStop(1, 'rgba(255,90,30,0)');
-    x.fillStyle = sg; x.beginPath(); x.arc(sx, sy, sunR * 1.5, 0, 6.283); x.fill();
-    const sb = x.createRadialGradient(sx + sunR * 0.2, sy - sunR * 0.25, sunR * 0.1, sx, sy, sunR); sb.addColorStop(0, '#FFE78A'); sb.addColorStop(0.6, '#FFB12E'); sb.addColorStop(1, '#FF7A1A');
-    x.fillStyle = sb; x.beginPath(); x.arc(sx, sy, sunR, 0, 6.283); x.fill();
-    this.blinkAt -= dt; let bl = 1; if (this.blinkAt < 0) { const k = -this.blinkAt / 0.18; bl = k < 1 ? Math.max(0.1, Math.abs(1 - 2 * k)) : 1; if (k >= 1) this.blinkAt = 2.5 + Math.random() * 3; }
-    const fcx = sx + sunR * 0.5, fcy = sy - sunR * 0.06, lx = bx - fcx, ly = by - fcy, ll = Math.hypot(lx, ly) || 1;
-    [-1, 1].forEach((sd) => { const ex = fcx + sd * sunR * 0.17, ey = fcy - sunR * 0.06;
-      x.fillStyle = '#FFF6E0'; x.beginPath(); x.ellipse(ex, ey, sunR * 0.085, sunR * 0.1 * bl, 0, 0, 6.283); x.fill();
-      x.fillStyle = '#5A2A08'; x.beginPath(); x.ellipse(ex + lx / ll * sunR * 0.035, ey + ly / ll * sunR * 0.04, sunR * 0.045, sunR * 0.052 * bl, 0, 0, 6.283); x.fill(); });
-    x.strokeStyle = '#8A3A0C'; x.lineWidth = Math.max(2, sunR * 0.028); x.lineCap = 'round'; x.beginPath(); x.arc(fcx, fcy + sunR * 0.02, sunR * 0.2, 0.55, Math.PI - 0.55); x.stroke();
-    // destination planet slides in near the end of the leg
-    const pr = Math.min(H, W) * (st.r / 200), px = W + pr * 1.3 - Math.max(0, (this.prog - 0.7) / 0.3) * (W * 0.28 + pr * 1.3), py = H * 0.5;
-    if (S.screen === 'fly' || S.screen === 'arrive') {
-      const pg = x.createRadialGradient(px - pr * 0.35, py - pr * 0.35, pr * 0.1, px, py, pr); pg.addColorStop(0, st.c1); pg.addColorStop(1, st.c2);
-      x.fillStyle = pg; x.beginPath(); x.arc(px, py, pr, 0, 6.283); x.fill();
-      if (st.land) { x.save(); x.beginPath(); x.arc(px, py, pr, 0, 6.283); x.clip(); x.fillStyle = st.land; x.beginPath(); x.ellipse(px - pr * 0.3, py - pr * 0.2, pr * 0.4, pr * 0.28, 0.4, 0, 6.283); x.fill(); x.beginPath(); x.ellipse(px + pr * 0.35, py + pr * 0.35, pr * 0.3, pr * 0.22, -0.3, 0, 6.283); x.fill(); x.restore(); }
-      if (st.band) { x.save(); x.beginPath(); x.arc(px, py, pr, 0, 6.283); x.clip(); x.fillStyle = st.band; [-0.45, -0.1, 0.3].forEach((k) => x.fillRect(px - pr, py + k * pr, pr * 2, pr * 0.16)); x.fillStyle = '#D9573A'; x.beginPath(); x.ellipse(px + pr * 0.25, py + pr * 0.42, pr * 0.2, pr * 0.11, 0, 0, 6.283); x.fill(); x.restore(); }
-    }
-    // gameplay
-    if (flying) {
-      this.legT += dt; const dur = st.dur * (mode === 'little' ? 1.15 : 1);
-      if (this.demo > 0) { this.demo -= dt; this.hold = (this.demo % 1.4) > 0.7; if (this.demo <= 0) this.hold = false; }
-      const b = this.beam, g = mode === 'little' ? 0.55 : 0.75, lift = mode === 'little' ? 1.3 : 1.7;
-      b.vy += (this.hold ? -lift : g) * dt; b.vy *= Math.pow(0.35, dt); b.y += b.vy * dt;
-      if (mode === 'little') b.vy += (0.5 - b.y) * 0.25 * dt;
-      if (b.y < 0.1) { b.y = 0.1; b.vy = Math.max(0, b.vy); } if (b.y > 0.9) { b.y = 0.9; b.vy = Math.min(0, b.vy); }
-      this.prog = Math.min(1, this.legT / dur);
-      this.spawnT -= dt;
-      if (this.spawnT <= 0 && this.prog < 0.8) {
-        const rockRate = mode === 'little' ? 1.9 : 1.2;
-        if (Math.random() < 0.6) this.rocks.push({ x: 1.08, y: 0.15 + Math.random() * 0.7, r: 0.035 + Math.random() * 0.03, vy: (Math.random() - 0.5) * 0.08, rot: Math.random() * 6, hit: false });
-        else this.dust.push({ x: 1.05, y: 0.15 + Math.random() * 0.7, got: false });
-        this.spawnT = rockRate * (0.7 + Math.random() * 0.6);
-      }
-      const vx = 0.22 * speed;
-      this.rocks.forEach((r) => { r.x -= vx * dt; r.y += r.vy * dt; r.rot += dt;
-        const dx = (r.x * W - bx), dy = (r.y * H - by); if (!r.hit && Math.hypot(dx, dy) < r.r * Math.min(W, H) + 12) { r.hit = true; this.wob = 0.6; b.vy += (dy > 0 ? -0.35 : 0.35); this.bumps = (this.bumps || 0) + 1; } });
-      this.dust.forEach((d) => { d.x -= vx * dt; if (!d.got && Math.hypot(d.x * W - bx, d.y * H - by) < 26) { d.got = true; } });
-      this.rocks = this.rocks.filter((r) => r.x > -0.1); this.dust = this.dust.filter((d) => d.x > -0.1 && !d.got);
-      this.trail.push({ x: bx, y: by }); if (this.trail.length > 28) this.trail.shift(); this.trail.forEach((p) => { p.x -= vx * dt * W * 1.4; });
-      if (this.prog >= 1) {
-        const reached = Math.max(this.state.reached, S.leg + 1);
-        try { window.localStorage.setItem('lai_sunbeam_reached', String(reached)); } catch (e) {}
-        this.setState({ screen: 'arrive', reached, last: S.leg, bumps: this.bumps || 0 }, () => this.speak(this.instruction()));
+    // timers
+    if (this.boostT > 0) this.boostT -= dt; if (this.bumpT > 0) this.bumpT -= dt; if (this.moodT > 0) { this.moodT -= dt; if (this.moodT <= 0) this.sunMood = 'sun_curious'; }
+    const little = this.role() === 'little';
+    this.speed = this.bumpT > 0 ? 0.55 : this.boostT > 0 ? 1.8 : 1;
+    const sp = flying ? this.speed : 0.25;
+    this.scroll += dt * sp * (this.reduce ? 0.2 : 1);
+    // background (mirrored tiling so seams match)
+    const bg = this.img.bg_space;
+    let ox = 0, oy = 0; if (this.shake > 0) { this.shake -= dt; ox = (Math.random() - 0.5) * 10; oy = (Math.random() - 0.5) * 10; }
+    x.save(); x.translate(ox, oy);
+    x.fillStyle = '#0B1131'; x.fillRect(-20, -20, W + 40, H + 40);
+    if (bg && bg.complete && bg.naturalWidth) {
+      const bh = H + 40, bw = bh * bg.naturalWidth / bg.naturalHeight, off = (this.scroll * 60) % (bw * 2);
+      for (let i = -1; i < Math.ceil(W / bw) + 2; i++) {
+        const px = i * bw - off; const flip = ((i % 2) + 2) % 2 === 1;
+        if (px > W + 20 || px + bw < -20) continue;
+        if (flip) { x.save(); x.translate(px + bw, -20); x.scale(-1, 1); x.drawImage(bg, 0, 0, bw, bh); x.restore(); } else x.drawImage(bg, px, -20, bw, bh);
       }
     }
-    // rocks & dust
-    this.rocks.forEach((r) => { const rr = r.r * Math.min(W, H); x.save(); x.translate(r.x * W, r.y * H); x.rotate(r.rot); x.fillStyle = r.hit ? '#9C8F84' : '#7E7469';
-      x.beginPath(); for (let i = 0; i < 8; i++) { const a = i / 8 * 6.283, k = rr * (0.8 + 0.25 * Math.sin(i * 2.3 + r.r * 50)); i ? x.lineTo(Math.cos(a) * k, Math.sin(a) * k) : x.moveTo(Math.cos(a) * k, Math.sin(a) * k); } x.closePath(); x.fill();
-      x.fillStyle = '#6A6158'; x.beginPath(); x.arc(rr * 0.2, -rr * 0.15, rr * 0.22, 0, 6.283); x.fill(); x.restore(); });
-    this.dust.forEach((d) => { const dx = d.x * W, dy = d.y * H, k = 7 + 2 * Math.sin(now * 5 + d.y * 20); x.fillStyle = '#FFE38A'; x.beginPath(); x.moveTo(dx, dy - k); x.lineTo(dx + k * 0.3, dy - k * 0.3); x.lineTo(dx + k, dy); x.lineTo(dx + k * 0.3, dy + k * 0.3); x.lineTo(dx, dy + k); x.lineTo(dx - k * 0.3, dy + k * 0.3); x.lineTo(dx - k, dy); x.lineTo(dx - k * 0.3, dy - k * 0.3); x.closePath(); x.fill(); });
-    // the sunbeam
-    if (flying || S.screen === 'arrive') {
-      this.trail.forEach((p, i) => { const a = i / this.trail.length; x.globalAlpha = a * 0.6; x.fillStyle = '#FFD86B'; x.beginPath(); x.arc(p.x, p.y, 4 + a * 10, 0, 6.283); x.fill(); });
-      x.globalAlpha = 1; this.wob = Math.max(0, this.wob - dt); const wy = this.wob > 0 ? Math.sin(now * 40) * 6 * this.wob : 0;
-      const hb = x.createRadialGradient(bx, by + wy, 2, bx, by + wy, 34); hb.addColorStop(0, 'rgba(255,255,240,1)'); hb.addColorStop(0.35, 'rgba(255,224,120,0.9)'); hb.addColorStop(1, 'rgba(255,170,40,0)');
-      x.fillStyle = hb; x.beginPath(); x.arc(bx, by + wy, 34, 0, 6.283); x.fill();
+    x.fillStyle = 'rgba(8,12,40,.42)'; x.fillRect(-20, -20, W + 40, H + 40);
+    // star streaks
+    for (const s of this.stars) {
+      if (!this.reduce) { s.x -= s.sp * dt * sp * 0.6; if (s.x < -0.05) { s.x += 1.1; s.y = Math.random(); } }
+      const len = flying ? (this.boostT > 0 ? 40 : 10) * s.sp : 0;
+      x.strokeStyle = s.gold ? 'rgba(255,227,160,.8)' : 'rgba(255,255,255,.75)'; x.lineWidth = s.r; x.lineCap = 'round';
+      x.beginPath(); x.moveTo(s.x * W, s.y * H); x.lineTo(s.x * W + len, s.y * H); x.stroke();
     }
-    // light clock + progress (drawn, so it can tick every frame)
+    // the Sun on the left edge
+    const sunS = Math.min(H * 0.62, W * 0.34), sx = sunS * 0.08, sy = H * 0.52 + Math.sin(now * 1.1) * 6;
+    const gl = x.createRadialGradient(sx, sy, sunS * 0.2, sx, sy, sunS * 0.95);
+    gl.addColorStop(0, 'rgba(255,214,90,.55)'); gl.addColorStop(0.55, 'rgba(255,140,40,.22)'); gl.addColorStop(1, 'rgba(255,90,30,0)');
+    x.fillStyle = gl; x.beginPath(); x.arc(sx, sy, sunS * 0.95, 0, 6.283); x.fill();
+    const pulse = 1 + Math.sin(now * 2.2) * 0.015;
+    this.draw(x, this.sunMood, sx, sy, sunS * pulse, sunS * pulse);
+    // beam physics
+    const bx = W * 0.3;
     if (flying) {
-      const prevSec = S.leg > 0 ? ST[S.leg - 1].sec : 0, sec = prevSec + (st.sec - prevSec) * this.prog;
-      const label = this.fmt(sec), bw = Math.min(420, W * 0.5), bx0 = W / 2 - bw / 2, by0 = 86;
-      x.fillStyle = 'rgba(255,255,255,0.94)'; this.rr(x, bx0, by0, bw, 58, 29); x.fill();
-      x.fillStyle = '#1E3A5F'; x.font = '600 24px Fredoka, Nunito, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('\u23F1 ' + label, W / 2, by0 + 21);
-      x.fillStyle = '#E6EEF7'; this.rr(x, bx0 + 20, by0 + 40, bw - 40, 8, 4); x.fill(); x.fillStyle = '#FFC23D'; this.rr(x, bx0 + 20, by0 + 40, (bw - 40) * this.prog, 8, 4); x.fill();
-      if (this.demo > 0) { const fx = bx + 70, fy = by + (this.hold ? 20 : 34); x.globalAlpha = 0.95; x.fillStyle = '#FFF6E8'; x.beginPath(); x.arc(fx, fy, this.hold ? 18 : 22, 0, 6.283); x.fill(); x.fillStyle = '#E8665A'; x.beginPath(); x.arc(fx, fy, 7, 0, 6.283); x.fill(); x.globalAlpha = 1; }
+      if (this.demo > 0) { this.demo -= dt; this.hold = Math.floor(this.demo / 0.7) % 2 === 0; if (this.demo <= 0) this.hold = false; }
+      const up = little ? 1.25 : 1.7, grav = little ? 0.95 : 1.25;
+      this.beam.vy += (this.hold ? -up : grav) * dt; this.beam.vy *= 0.92; this.beam.y += this.beam.vy * dt * 1.6;
+      if (this.beam.y < 0.24) { this.beam.y = 0.24; this.beam.vy = 0; } if (this.beam.y > 0.78) { this.beam.y = 0.78; this.beam.vy = 0; }
+      this.prog = Math.min(1, this.prog + dt / st.dur * this.speed);
+      this.spawnT -= dt; if (this.spawnT <= 0 && this.prog < 0.8) this.spawn();
+      this.trail.push({ x: bx, y: this.beam.y * H, life: 0.6 }); if (this.trail.length > 40) this.trail.shift();
     }
+    const by = this.beam.y * H;
+    // rocket racer: starts beside the beam, falls far behind
+    if (this.rocket.on && flying) {
+      this.rocket.x -= dt * (this.rocket.x > 0.22 ? 0.012 : 0.05); const rw = M * 0.17;
+      this.draw(x, 'rocket', this.rocket.x * W, this.rocket.y * H + Math.sin(now * 6) * 3, rw);
+      if (this.rocket.x < -0.2) this.rocket.on = false;
+    }
+    // objects
+    const scale = M, beamR = M * 0.045;
+    for (const o of this.objs) {
+      if (flying) { o.x -= dt * 0.32 * this.speed * (o.deco ? 1.6 : 1); if (o.vy) o.y += o.vy * dt; if (o.vr) o.rot += o.vr * dt; }
+      const ox2 = o.x * W, oy2 = o.y * H, r = o.r * scale;
+      if (o.k === 'orb') this.draw(x, 'orb', ox2, oy2, r * 2.4 * (1 + Math.sin(now * 5 + o.x * 20) * 0.08));
+      else if (o.k === 'ring') this.draw(x, 'ring', ox2, oy2, r * 2.2);
+      else if (o.k === 'boost') this.draw(x, 'boost', ox2, oy2, r * 3.2);
+      else if (o.k === 'comet') this.draw(x, 'comet', ox2, oy2, r * 4.5, 0, -0.2);
+      else this.draw(x, o.k, ox2, oy2, r * 2.3, 0, o.rot);
+      if (flying && !o.hit && !o.deco) {
+        const d = Math.hypot(ox2 - bx, oy2 - by);
+        if (d < r + beamR * (o.rock ? 0.7 : 1.1)) {
+          o.hit = true;
+          if (o.k === 'orb') { this.addSpark(1); this.sfx('spark'); this.fx.push({ x: o.x, y: o.y, vx: -0.1, vy: -0.25, life: 0.6, k: 'orb', s: 0.5 }); }
+          else if (o.k === 'ring') { this.addSpark(3); this.boostT = 1.2; this.sfx('ring'); this.sunMood = 'sun_cheer'; this.moodT = 1.2; }
+          else if (o.k === 'boost') { this.boostT = 2.2; this.sfx('ring'); this.sunMood = 'sun_cheer'; this.moodT = 1.4; if (!this.boostSaid) { this.boostSaid = true; this.say('s_boost'); } }
+          else if (o.rock) { this.bumpT = 1.1; this.shake = 0.35; this.sfx('bump'); this.sunMood = 'sun_surprised'; this.moodT = 1.4; if (!this.bumped) { this.bumped = true; this.say('s_bump'); } }
+        }
+      }
+    }
+    this.objs = this.objs.filter((o) => o.x > -0.2 && !(o.hit && (o.k === 'orb' || o.k === 'ring' || o.k === 'boost')));
+    // trail + beam
+    for (let i = 0; i < this.trail.length; i++) { const tp = this.trail[i]; tp.x -= dt * W * 0.5 * (flying ? this.speed : 0.3); tp.life -= dt;
+      const a = Math.max(0, tp.life / 0.6) * (i / this.trail.length); x.fillStyle = 'rgba(255,220,110,' + (a * 0.55) + ')'; x.beginPath(); x.arc(tp.x, tp.y, beamR * 0.55 * a + 2, 0, 6.283); x.fill(); }
+    this.trail = this.trail.filter((tp) => tp.life > 0);
+    if (S.screen !== 'start' && S.screen !== 'recap') {
+      const bw = M * (this.boostT > 0 ? 0.3 : 0.26), tilt = Math.max(-0.35, Math.min(0.35, this.beam.vy * 0.5));
+      const glow = x.createRadialGradient(bx, by, 2, bx, by, beamR * 2.6); glow.addColorStop(0, 'rgba(255,240,170,.75)'); glow.addColorStop(1, 'rgba(255,200,80,0)');
+      x.fillStyle = glow; x.beginPath(); x.arc(bx, by, beamR * 2.6, 0, 6.283); x.fill();
+      this.draw(x, S.screen === 'arrive' ? 'beam_joy' : 'beam_fly', bx - bw * 0.32, by, bw, 0, tilt);
+    }
+    // destination planet slides in
+    if (S.screen === 'fly' || S.screen === 'arrive' || S.screen === 'predict') {
+      const k = S.screen === 'predict' ? 0 : Math.max(0, Math.min(1, (this.prog - 0.78) / 0.22)), e = 1 - Math.pow(1 - k, 3);
+      const pw = M * st.size * (st.wide ? 1.6 : 1) * 1.6, px = W + pw * 0.6 - e * (W * 0.3 + pw * 0.6), py = H * 0.52;
+      if (k > 0 || S.screen === 'arrive') { const g2 = x.createRadialGradient(px, py, pw * 0.2, px, py, pw * 0.9); g2.addColorStop(0, 'rgba(255,255,255,.18)'); g2.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g2; x.beginPath(); x.arc(px, py, pw * 0.9, 0, 6.283); x.fill(); this.draw(x, st.img, px, py + Math.sin(now) * 4, pw); }
+      if (flying && this.prog >= 1) this.arrive();
+    }
+    // fx
+    for (const f of this.fx) { f.x += f.vx * dt; f.y += f.vy * dt; f.life -= dt; x.globalAlpha = Math.max(0, Math.min(1, f.life)); this.draw(x, f.k, f.x * W, f.y * H, M * 0.06 * f.s); }
+    x.globalAlpha = 1; this.fx = this.fx.filter((f) => f.life > 0);
+    x.restore();
+    // keep the clock fresh
+    if (flying) { this.uiT = (this.uiT || 0) + dt; if (this.uiT > 0.1) { this.uiT = 0; this.setState({ tick: this.state.tick + 1 }); } }
   }
-  rr(x, X, Y, W, H, R) { x.beginPath(); x.moveTo(X + R, Y); x.arcTo(X + W, Y, X + W, Y + H, R); x.arcTo(X + W, Y + H, X, Y + H, R); x.arcTo(X, Y + H, X, Y, R); x.arcTo(X, Y, X + W, Y, R); x.closePath(); }
-  begin(mode) {
-    const leg = Math.min(this.state.reached, 4);
-    this.setState({ mode, leg, pick: -1 }, () => { if (mode === 'little') this.startLeg(leg); else this.setState({ screen: 'predict' }, () => this.speak(this.predictQ())); });
-  }
-  predictQ() { const uk = this.L() === 'uk', st = this.STOPS()[this.state.leg]; return uk ? 'Скільки часу сонячне світло летить до ' + st.to_uk + '?' : 'How long does sunlight take to reach ' + st.to_en + '?'; }
+  addSpark(n) { this.setState({ sparks: this.state.sparks + n, legSparks: this.state.legSparks + n }); }
   renderVals() {
-    const S = this.state, uk = this.L() === 'uk', t = this.TXT(uk), ST = this.STOPS(), st = ST[S.leg];
-    const maxAU = 5.2, posOf = (au) => 6 + 88 * Math.sqrt(au / maxAU);
-    const barDots = ST.map((p, i) => ({ left: posOf(p.au) + '%', size: Math.round(10 + p.r * 0.35) + 'px', color: p.c2, ring: i === S.leg ? '3px solid #FF8A7A' : 'none' }));
-    const correct = st.choices[1];
-    const choices = st.choices.map((m) => { const picked = S.pick === m, show = S.pick >= 0;
-      return { label: t.about + ' ' + m + ' ' + t.min, pick: () => { if (S.pick < 0) { this.setState({ pick: m }); const msg = (m === correct ? (uk ? 'Так! ' : 'Yes! ') : '') + (uk ? 'Світло летить до ' + st.to_uk + ' ' : 'Light takes ') + this.fmt(st.sec) + (uk ? '.' : ' to reach ' + st.to_en + '.'); this.speak(msg); } },
-        bg: show && m === correct ? '#DDF7EA' : picked ? '#FFE3DD' : '#F4F7FB', ring: show && m === correct ? '#2F9E5B' : picked ? '#E8665A' : '#DCE6F0' }; });
-    const revealText = S.pick < 0 ? '' : (S.pick === correct ? (uk ? 'Так! ' : 'Yes! ') : '') + (uk ? 'Світло летить до ' + st.to_uk + ' ' + this.fmt(st.sec) + '.' : 'Light takes ' + this.fmt(st.sec) + ' to reach ' + st.to_en + '.');
-    const reachedStop = ST[Math.max(0, (S.last >= 0 ? S.last : S.reached - 1))];
-    const hasNext = S.leg < ST.length - 1;
-    const nst = hasNext ? ST[S.leg + 1] : null;
+    const S = this.state, uk = this.L() === 'uk', t = this.T(), ST = this.STOPS(), st = ST[S.leg] || ST[0];
+    const nm = (s) => (uk ? s.uk : s.en);
+    const right = S.pick >= 0 && st.choices[S.pick] === Math.round(st.sec / 60);
+    const maxSec = ST[ST.length - 1].sec;
     return {
       t, canvasRef: this.canvasRef, instruction: this.instruction(),
+      sunImg: this.a('sun_happy'), beamImg: this.a('beam_fly'), orbImg: this.a('orb'), sparks: String(S.sparks),
       isStart: S.screen === 'start', isPredict: S.screen === 'predict', isArrive: S.screen === 'arrive', isRecap: S.screen === 'recap',
-      hasProgress: S.reached > 0,
-      pickLittle: () => this.begin('little'), pickBig: () => this.begin('big'), pickBoth: () => this.begin('both'),
-      reset: () => { try { window.localStorage.setItem('lai_sunbeam_reached', '0'); } catch (e) {} this.setState({ reached: 0 }); },
-      predictQ: this.predictQ(), barDots, barBg: this.state.hint ? '#FFF1C9' : '#EEF3FA', barGlow: this.state.hint ? '0 0 0 4px #FFC94A' : 'none',
-      choices, revealed: S.pick >= 0, revealText, fly: () => this.startLeg(S.leg),
-      arriveTitle: (uk ? st.uk : st.en) + '!', arriveColor: st.c2, arriveTime: this.fmt(st.sec), arriveFact: uk ? st.fact_uk : st.fact_en,
-      hasNext, nextLabel: nst ? (uk ? 'Далі: ' + nst.uk : 'Next stop: ' + nst.en) : '',
-      next: () => { const l = S.leg + 1; if (S.mode === 'little') this.startLeg(l); else this.setState({ leg: l, pick: -1, screen: 'predict' }, () => this.speak(this.predictQ())); },
-      finish: () => this.setState({ screen: 'recap' }, () => this.speak(this.TXT(this.L() === 'uk').question)),
-      recapSeen: uk ? 'Ваша дитина домчала сонячний промінь до ' + reachedStop.to_uk + ' і побачила, що світло летить туди ' + this.fmt(reachedStop.sec) + '.' : 'Your child raced a sunbeam all the way to ' + reachedStop.en + ' and saw that light takes ' + this.fmt(reachedStop.sec) + ' to get there.',
-      again: () => this.setState({ screen: 'start', pick: -1 }),
-      showMe: () => {
-        if (S.screen === 'fly') { this.demo = 2.8; this.speak(t.holdDemo); }
-        else if (S.screen === 'predict') { this.setState({ hint: true }); this.speak(t.farther); setTimeout(() => { if (!this.dead) this.setState({ hint: false }); }, 2600); }
-        else this.speak(this.instruction());
-      },
-      sayIt: () => this.speak(S.screen === 'predict' ? this.predictQ() : this.instruction())
+      showClock: S.screen === 'fly', legName: nm(st), legPlanet: this.a(st.img), clock: this.fmt(this.prog * st.sec), progW: Math.round(this.prog * 100) + '%',
+      turnLabel: S.mode === 'both' ? (this.role() === 'big' ? t.turnBig : t.turnLittle) : t.turnBig,
+      predictQ: t.predictTo + (uk ? st.to_uk : st.to_en) + '?',
+      barDots: ST.map((p, i) => ({ img: this.a(p.img), name: nm(p), left: (10 + 86 * Math.sqrt(p.sec / maxSec)) + '%', size: (i === S.leg ? 40 : 26) + 'px', op: i === S.leg ? '1' : '.55', glow: i === S.leg ? 'drop-shadow(0 0 6px rgba(255,190,60,.9))' : 'none' })),
+      choices: st.choices.map((m, i) => ({ label: (m >= 60 ? Math.floor(m / 60) + ' ' + t.h + ' ' + (m % 60) + ' ' + t.min : m + ' ' + t.min),
+        ring: S.pick === i ? (st.choices[i] === Math.round(st.sec / 60) ? '#3BB273' : '#E8665A') : '#DCE6F2',
+        bg: S.pick === i ? (st.choices[i] === Math.round(st.sec / 60) ? '#E2F7EA' : '#FDE7E4') : '#F7FAFE',
+        pick: () => { if (right) return; const ok = st.choices[i] === Math.round(st.sec / 60); this.setState({ pick: i }); this.say(ok ? 'right' : (S.pick >= 0 ? 's_hint' : 'wrong'), ok ? t.right : t.wrong); } })),
+      revealed: right, revealText: t.reveal + this.fmt(st.sec) + '!', fly: () => this.startLeg(S.leg),
+      arriveTitle: nm(st) + '!', arriveTime: this.fmt(st.sec), arriveFact: (this.FACTS()[uk ? 'uk' : 'en'] || {})[st.vo] || '', legSparks: String(S.legSparks),
+      hasNext: S.leg < ST.length - 1, nextLabel: S.leg < ST.length - 1 ? t.next + nm(ST[S.leg + 1]) : '',
+      next: () => this.beginLeg(S.leg + 1),
+      finish: () => { this.setState({ screen: 'recap' }, () => this.say('s_done')); },
+      reachedList: S.reached.map((i) => ({ img: this.a(ST[i].img), time: Math.round(ST[i].sec / 60) + ' ' + t.min })),
+      recapSeen: t.seen + S.reached.length + (S.reached.length === 1 ? t.seen1 : t.seen2),
+      again: () => { this.setState({ screen: 'start', reached: [], sparks: 0 }, () => this.say('who', t.chooseWho)); },
+      pickLittle: () => { this.voInit(); this.setState({ mode: 'little' }, () => { this.say('s_intro'); this.t2 = setTimeout(() => this.startLeg(0), 4200); }); },
+      pickBig: () => { this.voInit(); this.setState({ mode: 'big' }, () => this.beginLeg(0)); },
+      pickBoth: () => { this.voInit(); this.setState({ mode: 'both' }, () => { this.say('s_intro'); this.t2 = setTimeout(() => this.beginLeg(0), 4200); }); },
+      showMe: () => { this.voInit(); if (S.screen === 'fly') { this.demo = 3.5; this.say('s_demo', t.demo); } else if (S.screen === 'predict') this.say('s_hint', t.hint); else this.say(S.screen === 'start' ? 'who' : (S.screen === 'arrive' ? st.vo : 's_done')); },
+      sayIt: () => { this.voInit(); const k = S.screen === 'start' ? 'who' : S.screen === 'predict' ? 's_pick' : S.screen === 'fly' ? (this.prog < 0.15 ? 's_hold' : 's_collect') : S.screen === 'arrive' ? st.vo : 's_done'; this.say(k, this.instruction()); }
     };
   }
 }

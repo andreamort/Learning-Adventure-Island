@@ -6,283 +6,209 @@
 <script src="./_runtime/react.js"></script>
 <script src="./_runtime/react-dom.js"></script>
 <script src="./_runtime/support.js"></script>
+<script src="./_runtime/lai-knowledge.js"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;family=Nunito:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;family=Nunito:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
 <style>
 body{margin:0;background:#76C0F0}
-a{color:#1E3A5F}a:hover{color:#E8665A}
-.root{position:relative;min-height:100vh;overflow:hidden;background:#76C0F0}
-.scene{position:absolute;inset:0}
-.tray{position:absolute;left:max(2vw,12px);right:max(2vw,12px);bottom:max(2vh,12px)}
-.stagefig{position:absolute;left:50%;bottom:30%;height:41%;transform:translateX(-50%);display:flex;align-items:flex-end}
-.chip{transition:transform .15s ease}.chip:hover{transform:translateY(-3px)}
-.hero-fig{animation:bob 3s ease-in-out infinite}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-.pop{animation:pop .7s cubic-bezier(.2,1.4,.4,1) both, spin 30s linear infinite .7s}
-@keyframes pop{from{transform:translate(-50%,-50%) scale(.2);opacity:0}to{transform:translate(-50%,-50%) scale(1);opacity:1}}
-@keyframes spin{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.hero-fig,.pop{animation:none}.chip{transition:none}}
-@media (max-width:760px){.scene{position:relative;height:64vh;min-height:420px}.stagefig{bottom:9%;height:56%}.tray{position:relative;left:auto;right:auto;bottom:auto;margin:-28px 10px 14px}}
+a{color:#1E3A5F}
+.cr-root{position:relative;height:100vh;min-height:600px;overflow:hidden;background:#76C0F0;font-family:Nunito,system-ui,sans-serif;color:#1E3A5F}
+.cr-b{transition:transform .15s ease}.cr-b:hover{transform:translateY(-3px)}
+.cr-b:focus-visible{outline:3px solid #FFC94A;outline-offset:3px}
+@keyframes crbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.cr-bob{animation:crbob 3s ease-in-out infinite}
+@keyframes crpop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+.cr-pop{animation:crpop .45s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes crhat{0%{transform:translateY(-60%);opacity:0}100%{transform:none;opacity:1}}
+.cr-hat{animation:crhat .45s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes crspin{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+.cr-rays{animation:crspin 30s linear infinite}
+.cr-tray{position:absolute;left:max(2vw,12px);right:max(2vw,12px);bottom:max(2vh,12px)}
+.cr-stage{position:absolute;left:50%;bottom:calc(max(2vh,12px) + 118px);height:calc(100vh - 330px);max-height:520px;transform:translateX(-50%);display:flex;align-items:flex-end}
+@media (prefers-reduced-motion:reduce){.cr-bob,.cr-pop,.cr-hat,.cr-rays{animation:none}.cr-b{transition:none}}
+@media (max-width:760px){.cr-stage{height:calc(100vh - 360px);bottom:220px}}
 </style>
 </helmet>
-<div class="root" style="font-family: Nunito, system-ui, sans-serif; color: #1E3A5F">
-<div class="scene">
-<img src="{{bgImg}}" alt="{{bgAlt}}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: {{bgPos}}">
-<div style="position: absolute; top: 0; left: 0; right: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 124px 14px max(2vw, 12px)">
+<div class="cr-root">
+<img src="{{bgImg}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%">
+<div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(118,192,240,0) 55%, rgba(30,58,95,.25))"></div>
+
+<div style="position: absolute; top: 0; left: 0; right: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 124px 14px max(2vw, 12px); z-index: 5">
 <a href="Main.dc.html" style="display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 999px; background: rgba(255,255,255,.94); text-decoration: none; font-weight: 700; box-shadow: 0 4px 12px rgba(30,58,95,.15)">
-<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="#1E3A5F" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>Back to the map</a>
-<div style="display: flex; gap: 6px" aria-label="Steps">
-<sc-for list="{{steps}}" as="st" hint-placeholder-count="4">
-<span aria-label="{{st.label}}" style="width: 14px; height: 14px; border-radius: 50%; border: 3px solid #FFFFFF; background: {{st.bg}}; box-shadow: 0 2px 6px rgba(30,58,95,.2)"></span>
+<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="#1E3A5F" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>{{t.back}}</a>
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(26px, 3.4vw, 44px); color: #FFFFFF; text-shadow: 0 3px 0 #B07AE0, 0 8px 18px rgba(30,58,95,.35)">{{title}}</div>
+<div style="display: flex; gap: 6px" aria-label="{{t.steps}}">
+<sc-for list="{{dots}}" as="st" hint-placeholder-count="5">
+<button class="cr-b" onClick="{{st.go}}" aria-label="{{st.label}}" style="width: 18px; height: 18px; padding: 0; border-radius: 50%; border: 3px solid #FFFFFF; background: {{st.bg}}; cursor: pointer; box-shadow: 0 2px 6px rgba(30,58,95,.25)"></button>
 </sc-for>
 </div>
 </div>
-<img src="{{titleImg}}" alt="{{titleText}}" style="position: absolute; left: 50%; top: 6%; transform: translateX(-50%); width: clamp(200px, 22vw, 360px); height: auto; filter: drop-shadow(0 6px 10px rgba(30,58,95,.2))">
+
 <sc-if value="{{isDone}}" hint-placeholder-val="{{ false }}">
-<img class="pop" src="./assets/52a7f2e34f3253b7d58301d45ea1b54d.webp" alt="" aria-hidden="true" style="position: absolute; left: 50%; top: 44%; width: min(80vh, 80vw); height: auto; pointer-events: none">
+<img class="cr-rays" src="./assets/52a7f2e34f3253b7d58301d45ea1b54d.webp" alt="" aria-hidden="true" style="position: absolute; left: 50%; top: 44%; width: min(80vh, 80vw); height: auto; pointer-events: none; opacity: .9">
 </sc-if>
-<sc-if value="{{notWho}}" hint-placeholder-val="{{ true }}">
-<div class="stagefig">
-<div class="hero-fig" style="height: 100%; aspect-ratio: 240 / 300"><dc-import name="Kid" skin="{{v.skin}}" hair-color="{{v.hair}}" outfit="{{v.outfit}}" hair-style="{{v.hairStyle}}" extra="{{v.extra}}" hint-size="100%,100%"></dc-import></div>
-<sc-if value="{{hasBuddy}}" hint-placeholder-val="{{ false }}">
-<img src="{{buddyImg}}" alt="{{buddyName}}" style="height: 46%; width: auto; margin-left: -4%; filter: drop-shadow(0 8px 10px rgba(30,58,95,.2))">
+
+<div class="cr-stage">
+<div style="position: absolute; left: 50%; bottom: -14px; width: 120%; height: 40px; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(ellipse, rgba(30,58,95,.35), rgba(30,58,95,0) 70%)"></div>
+<div class="cr-bob" style="position: relative; height: 100%; aspect-ratio: {{heroAR}}">
+<img class="cr-pop" src="{{heroImg}}" alt="{{heroAlt}}" style="display: block; width: 100%; height: 100%; filter: drop-shadow(0 10px 14px rgba(30,58,95,.3))">
+<sc-if value="{{hasHat}}" hint-placeholder-val="{{ false }}"><img class="cr-hat" src="{{hatImg}}" alt="" style="{{hatCss}}"></sc-if>
+</div>
+<sc-if value="{{hasPet}}" hint-placeholder-val="{{ false }}">
+<img class="cr-pop" src="{{petImg}}" alt="{{petName}}" style="height: 40%; width: auto; margin-left: -2%; filter: drop-shadow(0 8px 10px rgba(30,58,95,.3))">
 </sc-if>
 </div>
+
+<sc-if value="{{isDone}}" hint-placeholder-val="{{ false }}">
+<div class="cr-pop" style="position: absolute; left: 50%; top: 92px; transform: translateX(-50%); padding: 10px 26px; border-radius: 999px; background: #FFFFFF; font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(24px, 3vw, 36px); box-shadow: 0 8px 20px rgba(30,58,95,.25); white-space: nowrap">{{hello}}</div>
 </sc-if>
-<sc-if value="{{isWho}}" hint-placeholder-val="{{ false }}">
-<div class="stagefig" style="gap: 6vw">
-<sc-for list="{{genders}}" as="g" hint-placeholder-count="2">
-<div class="hero-fig" style="height: 100%; aspect-ratio: 240 / 300"><dc-import name="Kid" skin="{{g.skin}}" hair-color="{{g.hairC}}" outfit="{{g.outfitC}}" hair-style="{{g.hs}}" extra="{{g.ex}}" hint-size="100%,100%"></dc-import></div>
+
+<div class="cr-tray" style="background: #FFFFFF; border-radius: 28px; padding: 12px 14px; box-shadow: 0 14px 40px rgba(30,58,95,.25); display: flex; flex-wrap: wrap; gap: 12px; align-items: center; z-index: 6">
+
+<div style="display: flex; align-items: center; gap: 8px">
+<button class="cr-b" onClick="{{sayIt}}" aria-label="{{t.sayIt}}" style="width: 52px; height: 52px; flex: 0 0 auto; border-radius: 50%; border: 0; background: #FFF6E8; cursor: pointer; display: flex; align-items: center; justify-content: center">
+<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#1E3A5F"></path><path d="M16 8.5a4.5 4.5 0 010 7M18.5 6a8 8 0 010 12" stroke="#1E3A5F" stroke-width="2" fill="none" stroke-linecap="round"></path></svg></button>
+</div>
+
+<sc-if value="{{isHero}}" hint-placeholder-val="{{ true }}">
+<div style="flex: 1 1 400px; min-width: 0; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center">
+<sc-for list="{{heroes}}" as="o" hint-placeholder-count="12">
+<button class="cr-b" onClick="{{o.pick}}" aria-label="{{o.label}}" aria-pressed="{{o.on}}" style="width: 64px; height: 64px; padding: 0; border-radius: 50%; cursor: pointer; border: 4px solid {{o.ring}}; background-color: #EAF5FD; background-image: url({{o.img}}); background-size: 230% auto; background-position: 50% 8%; background-repeat: no-repeat; box-shadow: {{o.glow}}"></button>
 </sc-for>
 </div>
 </sc-if>
-</div>
-</div>
 
-<div class="tray" style="background: #FFFFFF; border-radius: 28px; padding: 14px; box-shadow: 0 14px 40px rgba(30,58,95,.25); display: flex; flex-wrap: wrap; gap: 14px; align-items: center">
-
-<sc-if value="{{isWho}}" hint-placeholder-val="{{ false }}">
-<div style="flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: 14px; justify-content: center">
-<sc-for list="{{genders}}" as="g" hint-placeholder-count="2">
-<button class="chip" onClick="{{g.pick}}" style="width: min(260px, 44%); border-radius: 26px; cursor: pointer; padding: 10px 14px; background: {{g.bg}}; border: 4px solid {{g.ring}}; display: flex; align-items: center; gap: 12px; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 26px; color: #1E3A5F; box-shadow: inset 0 -6px 0 rgba(30,58,95,.1)">
-<span style="width: 72px; height: 72px; flex: 0 0 auto"><dc-import name="Kid" head-only="{{ true }}" skin="{{g.skin}}" hair-color="{{g.hairC}}" outfit="{{g.outfitC}}" hair-style="{{g.hs}}" extra="{{g.ex}}" hint-size="72px,72px"></dc-import></span>
-<span>{{g.label}}</span>
+<sc-if value="{{isHat}}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1 1 400px; min-width: 0; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center">
+<sc-for list="{{hats}}" as="o" hint-placeholder-count="7">
+<button class="cr-b" onClick="{{o.pick}}" aria-label="{{o.label}}" aria-pressed="{{o.on}}" style="width: 86px; height: 86px; padding: 8px; border-radius: 22px; cursor: pointer; border: 4px solid {{o.ring}}; background: #F4F9FE; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; color: #6A7FA0">
+<sc-if value="{{o.hasImg}}" hint-placeholder-val="{{ true }}"><img src="{{o.img}}" alt="" style="max-width: 100%; max-height: 100%; object-fit: contain"></sc-if>
+<sc-if value="{{o.none}}" hint-placeholder-val="{{ false }}"><span>{{o.label}}</span></sc-if>
 </button>
 </sc-for>
 </div>
 </sc-if>
 
-<sc-if value="{{isLook}}" hint-placeholder-val="{{ true }}">
-<div style="display: flex; gap: 6px; flex-wrap: wrap; padding-right: 14px; border-right: 2px dashed #DCEBF6" role="tablist" aria-label="What to change">
-<sc-for list="{{cats}}" as="c" hint-placeholder-count="5">
-<button class="chip" onClick="{{c.pick}}" role="tab" aria-selected="{{c.on}}" aria-label="{{c.label}}" style="width: 74px; padding: 6px 4px 4px; border-radius: 18px; cursor: pointer; font: inherit; font-size: 12px; font-weight: 700; color: #1E3A5F; background: {{c.bg}}; border: 3px solid {{c.ring}}; display: flex; flex-direction: column; align-items: center; gap: 2px">
-<img src="{{c.img}}" alt="" style="width: 44px; height: 44px; object-fit: contain">
-<span>{{c.label}}</span>
-</button>
-</sc-for>
-</div>
-<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-wrap: wrap; gap: 10px">
-<sc-for list="{{opts}}" as="o" hint-placeholder-count="6">
-<button class="chip" onClick="{{o.pick}}" aria-label="{{o.label}}" aria-pressed="{{o.on}}" style="width: 70px; height: 70px; border-radius: 22px; cursor: pointer; padding: 4px; display: flex; align-items: center; justify-content: center; background: {{o.bg}}; border: 4px solid {{o.ring}}; box-shadow: inset 0 -6px 0 rgba(30,58,95,.12)">
-<sc-if value="{{o.isKid}}" hint-placeholder-val="{{ false }}"><span style="width: 56px; height: 56px; display: block"><dc-import name="Kid" head-only="{{ true }}" skin="{{o.skinC}}" hair-color="{{o.hairC}}" outfit="{{o.outfitC}}" hair-style="{{o.hs}}" extra="{{o.ex}}" hint-size="56px,56px"></dc-import></span></sc-if>
-</button>
-</sc-for>
-</div>
-</sc-if>
-
-<sc-if value="{{isBuddy}}" hint-placeholder-val="{{ false }}">
-<div style="flex: 1 1 400px; min-width: 0; display: flex; flex-wrap: wrap; gap: 10px">
-<sc-for list="{{buddies}}" as="b" hint-placeholder-count="5">
-<button class="chip" onClick="{{b.pick}}" aria-pressed="{{b.on}}" aria-label="{{b.name}}" style="width: 96px; border-radius: 22px; cursor: pointer; padding: 6px; background: #F2F9FE; border: 4px solid {{b.ring}}; font: inherit; font-weight: 700; color: #1E3A5F; display: flex; flex-direction: column; align-items: center">
-<img src="{{b.img}}" alt="" style="width: 100%; height: 72px; object-fit: contain">
-<span style="font-size: 14px">{{b.name}}</span>
-</button>
+<sc-if value="{{isPet}}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1 1 400px; min-width: 0; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center">
+<sc-for list="{{pets}}" as="o" hint-placeholder-count="6">
+<button class="cr-b" onClick="{{o.pick}}" aria-label="{{o.label}}" aria-pressed="{{o.on}}" style="width: 96px; padding: 6px 6px 4px; border-radius: 22px; cursor: pointer; border: 4px solid {{o.ring}}; background: #F4F9FE; display: flex; flex-direction: column; align-items: center; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 15px; color: #1E3A5F">
+<img src="{{o.img}}" alt="" style="height: 72px; width: auto; max-width: 100%; object-fit: contain"><span>{{o.label}}</span></button>
 </sc-for>
 </div>
 </sc-if>
 
 <sc-if value="{{isName}}" hint-placeholder-val="{{ false }}">
-<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-wrap: wrap; gap: 14px; align-items: center">
+<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
 <div style="display: flex; flex-wrap: wrap; gap: 8px; flex: 1 1 300px; min-width: 0">
 <sc-for list="{{names}}" as="n" hint-placeholder-count="8">
-<button class="chip" onClick="{{n.pick}}" aria-pressed="{{n.on}}" style="padding: 11px 17px; min-height: 48px; border-radius: 999px; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 18px; background: {{n.bg}}; color: {{n.ink}}; border: 0; box-shadow: inset 0 -4px 0 rgba(30,58,95,.12)">{{n.label}}</button>
+<button class="cr-b" onClick="{{n.pick}}" aria-pressed="{{n.on}}" style="padding: 10px 17px; min-height: 48px; border-radius: 999px; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 18px; background: {{n.bg}}; color: {{n.ink}}; border: 0; box-shadow: inset 0 -4px 0 rgba(30,58,95,.12)">{{n.label}}</button>
 </sc-for>
 </div>
-<div style="flex: 1 1 240px; min-width: 0; background: #FFF4D6; border-radius: 18px; padding: 10px 12px">
-<label for="own-name" style="display: block; font-weight: 700; font-size: 14px; margin-bottom: 6px">Grown-ups: type a name (optional)</label>
-<input id="own-name" type="text" maxlength="14" value="{{typed}}" onInput="{{type}}" placeholder="First name or nickname" style="width: 100%; box-sizing: border-box; padding: 11px 12px; border-radius: 12px; border: 2px solid #F0D58A; font: inherit; font-size: 16px">
-<div style="margin-top: 4px; font-size: 12px; color: #6B5A20">Draft: names aren't saved or sent anywhere.</div>
+<div style="flex: 1 1 220px; min-width: 0; background: #FFF4D6; border-radius: 18px; padding: 10px 12px">
+<label for="own-name" style="display: block; font-weight: 700; font-size: 14px; margin-bottom: 6px">{{t.typeLabel}}</label>
+<input id="own-name" type="text" maxlength="14" value="{{typed}}" onInput="{{type}}" placeholder="{{t.typePh}}" style="width: 100%; box-sizing: border-box; padding: 11px 12px; border-radius: 12px; border: 2px solid #F0D58A; font: inherit; font-size: 16px">
+<div style="margin-top: 4px; font-size: 12px; color: #6B5A20">{{t.privacy}}</div>
 </div>
 </div>
 </sc-if>
 
 <sc-if value="{{isDone}}" hint-placeholder-val="{{ false }}">
-<div style="flex: 1 1 300px; min-width: 0">
-<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(24px, 3vw, 34px); line-height: 1.1">Hi, {{name}}!</div>
-<div style="font-size: 17px; color: #3D5A7A">{{buddyName}} is coming too. Where will you go first?</div>
-</div>
-<div style="display: flex; flex-wrap: wrap; gap: 10px">
-<button onClick="{{restart}}" style="padding: 15px 22px; border-radius: 999px; border: 0; background: #EEF6FC; cursor: pointer; font: inherit; font-weight: 700; font-size: 16px; color: #1E3A5F">Change my look</button>
-<a href="Main.dc.html" style="display: inline-flex; align-items: center; padding: 15px 26px; border-radius: 999px; background: #FF8A7A; color: #FFFFFF; text-decoration: none; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 21px; box-shadow: 0 5px 0 #D9675A">Fly to Hometown</a>
-</div>
+<div style="flex: 1 1 300px; min-width: 0; font-size: 17px; font-weight: 700; color: #3D5A7A">{{doneText}}</div>
 </sc-if>
 
-<sc-if value="{{showNav}}" hint-placeholder-val="{{ true }}">
 <div style="display: flex; gap: 10px; align-items: center; margin-left: auto">
-<button class="chip" onClick="{{surprise}}" aria-label="Surprise me" style="width: 66px; height: 66px; border-radius: 20px; border: 0; background: #F3ECFF; cursor: pointer; padding: 6px"><img src="./assets/2667ddbd7be233d3d3d412c5b8cff724.webp" alt="" style="width: 100%; height: 100%; object-fit: contain"></button>
+<sc-if value="{{showSurprise}}" hint-placeholder-val="{{ true }}">
+<button class="cr-b" onClick="{{surprise}}" aria-label="{{t.surprise}}" title="{{t.surprise}}" style="width: 60px; height: 60px; border-radius: 20px; border: 0; background: #F3ECFF; cursor: pointer; padding: 6px"><img src="./assets/2667ddbd7be233d3d3d412c5b8cff724.webp" alt="" style="width: 100%; height: 100%; object-fit: contain"></button>
+</sc-if>
 <sc-if value="{{canBack}}" hint-placeholder-val="{{ false }}">
-<button onClick="{{back}}" style="padding: 15px 20px; border-radius: 999px; border: 0; background: #EEF6FC; cursor: pointer; font: inherit; font-weight: 700; font-size: 16px; color: #1E3A5F">Back</button>
+<button class="cr-b" onClick="{{back}}" style="padding: 15px 20px; border-radius: 999px; border: 0; background: #EEF6FC; cursor: pointer; font: inherit; font-weight: 700; font-size: 16px; color: #1E3A5F">{{t.backStep}}</button>
 </sc-if>
-<button onClick="{{next}}" style="padding: 15px 28px; border-radius: 999px; border: 0; background: #6EC1F2; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 21px; color: #0F2A47; box-shadow: 0 5px 0 #4E9FD0">Next</button>
+<sc-if value="{{showNext}}" hint-placeholder-val="{{ true }}">
+<button class="cr-b" onClick="{{next}}" style="padding: 15px 30px; border-radius: 999px; border: 0; background: #6EC1F2; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 21px; color: #0F2A47; box-shadow: 0 5px 0 #4E9FD0">{{nextLabel}}</button>
+</sc-if>
+<sc-if value="{{isDone}}" hint-placeholder-val="{{ false }}">
+<a class="cr-b" href="Main.dc.html" style="display: inline-flex; align-items: center; padding: 15px 28px; border-radius: 999px; background: #FF8A7A; color: #FFFFFF; text-decoration: none; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 21px; box-shadow: 0 5px 0 #D9675A">{{t.explore}}</a>
+</sc-if>
 </div>
-</sc-if>
 </div>
 <div style="position: fixed; right: 14px; top: 12px; width: 84px; height: 110px; z-index: 40; pointer-events: none"><dc-import name="PlaytimeSun"></dc-import></div>
-
+</div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":900}}'>
 class Component extends DCLogic {
-  /*LAI_I18N*/ L() { try { return window.localStorage.getItem('lai_lang') === 'uk' ? 'uk' : 'en'; } catch (e) { return 'en'; } }
-  VOUK() { return null; }
-  i18nInit() {
-    if (!this.i18nL) { this.i18nL = (e) => { if (!e || e.key === 'lai_lang') this.i18nApply(); }; try { window.addEventListener('storage', this.i18nL); } catch (e) {} }
-    if (this.L() === 'uk') this.i18nStart();
-  }
-  i18nApply() {
-    try { if (this.voStop) this.voStop(); } catch (e) {} this.voP = null;
-    if (this.L() === 'uk') this.i18nStart(); else this.i18nStop();
-    try { this.setState({}); } catch (e) { try { this.forceUpdate(); } catch (e2) {} }
-  }
-  i18nStart() {
-    if (this.i18nOn) return; this.i18nOn = true; this.i18nOrig = new Map();
-    try { document.documentElement.lang = 'uk'; if (!this.i18nSt) { const st = document.createElement('style'); st.textContent = '[style*="Fredoka"]{font-family:Fredoka,Nunito,system-ui,sans-serif!important}'; this.i18nSt = st; } document.head.appendChild(this.i18nSt); } catch (e) {}
-    const go = (D) => {
-      if (this.dead || !this.i18nOn) return; this.i18nD = D;
-      this.i18nWalk(document.body);
-      try { if (this.i18nMO) this.i18nMO.disconnect(); this.i18nMO = new MutationObserver((ms) => { if (!this.i18nOn) return; ms.forEach((m) => { if (m.type === 'characterData') this.i18nNode(m.target); else if (m.type === 'attributes') this.i18nAttr(m.target); else m.addedNodes.forEach((n) => this.i18nWalk(n)); }); }); this.i18nMO.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['aria-label', 'placeholder', 'alt', 'title', 'src'] }); } catch (e) {}
-    };
-    if (this.i18nD) { go(this.i18nD); return; }
-    fetch('./assets/e8e59fe510e76abaee2550c8f9975401.json').then((r) => r.json()).then((D) => { D.rx = D.r.map((p) => [new RegExp(p[0]), p[1]]); go(D); }).catch(() => {});
-  }
-  i18nStop() {
-    if (!this.i18nOn) return; this.i18nOn = false;
-    try { if (this.i18nMO) this.i18nMO.disconnect(); } catch (e) {} this.i18nMO = null;
-    try { (this.i18nOrig || new Map()).forEach((v, n) => { try { if (n.nodeType === 3) { if (n.nodeValue === v.uk) n.nodeValue = v.en; } else Object.keys(v).forEach((a) => { if (n.getAttribute(a) === v[a].uk) n.setAttribute(a, v[a].en); }); } catch (e) {} }); } catch (e) {}
-    this.i18nOrig = new Map();
-    try { document.documentElement.lang = 'en'; if (this.i18nSt && this.i18nSt.parentNode) this.i18nSt.parentNode.removeChild(this.i18nSt); } catch (e) {}
-  }
-  i18nTx(s) {
-    const D = this.i18nD; if (!D || typeof s !== 'string') return null; const t = s.trim(); if (!t || !/[A-Za-z]/.test(t)) return null;
-    if (Object.prototype.hasOwnProperty.call(D.x, t)) return s.replace(t, D.x[t]);
-    for (const [re, tpl] of D.rx) { const m = t.match(re); if (m) { const out = tpl.replace(/\{(\d)\}/g, (_, i) => { const v = this.i18nTx(m[i] || ''); return v ? v.trim() : (m[i] || ''); }).replace(/\$(\d)/g, (_, i) => m[i] || ''); return s.replace(t, out); } }
-    let out = t, hit = false; for (const [en, uk] of D.f) { if (out.indexOf(en) >= 0) { out = out.split(en).join(uk); hit = true; } }
-    return hit ? s.replace(t, out) : null;
-  }
-  i18nNode(n) { if (!this.i18nOn || !n || n.nodeType !== 3) return; const p = n.parentNode; if (p && /^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)) return; const o = n.nodeValue; const v = this.i18nTx(o); if (v !== null && v !== o) { this.i18nOrig.set(n, { en: o, uk: v }); n.nodeValue = v; } }
-  i18nAttr(el) { if (!this.i18nOn || !el || el.nodeType !== 1) return; ['aria-label', 'placeholder', 'alt', 'title'].forEach((a) => { const o = el.getAttribute && el.getAttribute(a); if (o) { const v = this.i18nTx(o); if (v !== null && v !== o) { const r = this.i18nOrig.get(el) || {}; r[a] = { en: o, uk: v }; this.i18nOrig.set(el, r); el.setAttribute(a, v); } } }); if (el.nodeName === 'IMG' && this.i18nD && this.i18nD.img) { const o = el.getAttribute('src'); const m = o && o.match(/[0-9a-f]{32}/); if (m && this.i18nD.img[m[0]]) { const v = o.replace(m[0], this.i18nD.img[m[0]]); const r = this.i18nOrig.get(el) || {}; r.src = { en: o, uk: v }; this.i18nOrig.set(el, r); el.setAttribute('src', v); } } }
-  componentDidMount() { this.i18nInit(); }
-  i18nWalk(root) {
-    if (!root) return; if (root.nodeType === 3) { this.i18nNode(root); return; } if (root.nodeType !== 1) return;
-    this.i18nAttr(root); const w = document.createTreeWalker(root, 5); let n = w.nextNode(); while (n) { if (n.nodeType === 3) this.i18nNode(n); else this.i18nAttr(n); n = w.nextNode(); }
-  }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+  L() { try { return window.localStorage.getItem('lai_lang') === 'uk' ? 'uk' : 'en'; } catch (e) { return 'en'; } }
+  HEROES() { return ['hero_b0', 'hero_g0', 'hero_b1', 'hero_g1', 'hero_b2', 'hero_g2', 'hero_b3', 'hero_g3', 'hero_b4', 'hero_g4', 'hero_b5', 'hero_g5']; }
+  HATS() { return [[null, 'No hat', 'Без'], ['hat_cap', 'Cap', 'Кепка'], ['hat_crown', 'Crown', 'Корона'], ['hat_flowers', 'Flower crown', 'Віночок'], ['hat_explorer', 'Explorer hat', 'Капелюх дослідника'], ['hat_beanie', 'Beanie', 'Шапка'], ['hat_wizard', 'Wizard hat', 'Капелюх чарівника']]; }
+  PETS() { return [['pet_puppy', 'Puppy', 'Цуценя'], ['pet_kitten', 'Kitten', 'Кошеня'], ['pet_bunny', 'Bunny', 'Зайчик'], ['pet_dino', 'Dino', 'Динозаврик'], ['pet_owl', 'Owl', 'Совеня'], ['pet_robot', 'Robot', 'Робот']]; }
+  NAMES(uk) { return uk ? ['Сонечко', 'Зірочка', 'Ромашка', 'Котик', 'Бджілка', 'Іскорка', 'Вітрик', 'Ясочка'] : ['Sunny', 'Pip', 'Juniper', 'Milo', 'Kiki', 'Bo', 'Ziggy', 'Luna']; }
+  TXT(uk) { return uk ? {
+    back: 'До мапи', steps: 'Кроки', sayIt: 'Скажи ще раз', surprise: 'Сюрприз!', backStep: 'Назад', next: 'Далі', done: 'Готово!', explore: 'Досліджувати!',
+    titles: ['Обери героя', 'Капелюшок', 'Друг', 'Ім’я', 'Усе готово!'], stepNames: ['Герой', 'Капелюшок', 'Друг', 'Ім’я', 'Готово'],
+    typeLabel: 'Для дорослих: введіть ім’я (необов’язково)', typePh: 'Ім’я або прізвисько', privacy: 'Ім’я зберігається лише на цьому пристрої.',
+    hello: 'Привіт, ', heroN: 'Герой ', doneWith: ' іде з тобою. Куди вирушимо спершу?'
+  } : {
+    back: 'Back to the map', steps: 'Steps', sayIt: 'Say it again', surprise: 'Surprise me', backStep: 'Back', next: 'Next', done: 'Done!', explore: 'Go explore!',
+    titles: ['Pick your hero', 'Pick a hat', 'Pick a buddy', 'Pick a name', "You're ready!"], stepNames: ['Hero', 'Hat', 'Buddy', 'Name', 'Ready'],
+    typeLabel: 'Grown-ups: type a name (optional)', typePh: 'First name or nickname', privacy: 'The name stays on this device only.',
+    hello: 'Hi, ', heroN: 'Hero ', doneWith: ' is coming too. Where will you go first?'
+  }; }
   constructor(props) {
     super(props);
-    this.state = { step: 0, gender: null, cat: 'skin', skin: 1, hair: 0, hairColor: 1, outfit: 0, extra: 0, buddy: 0, name: 'Sunny', typed: '' };
+    let h = null; try { h = JSON.parse(localStorage.getItem('lai_hero') || 'null'); } catch (e) {}
+    this.state = { step: 0, hero: (h && h.h) || 'hero_b0', hat: h ? (h.hat || null) : null, pet: (h && h.pet) || 'pet_puppy', name: (h && h.preset) || '', typed: (h && h.typed) || '', tick: 0 };
   }
+  K() { return window.LAIK; }
+  VOKEY(step) { return ['h_who', 'h_hat', 'h_buddy', 'h_name', 'h_ready'][step]; }
+  componentDidMount() {
+    this.onSt = (e) => { if (!e || e.key === 'lai_lang') this.setState({ tick: this.state.tick + 1 }); };
+    try { window.addEventListener('storage', this.onSt); } catch (e) {}
+    const go = () => { if (!this.K()) { this.w = setTimeout(go, 100); return; } this.setState({ tick: 1 }); this.t0 = setTimeout(() => this.K().say(this.VOKEY(0)), 600); };
+    go();
+  }
+  componentWillUnmount() { clearTimeout(this.w); clearTimeout(this.t0); try { window.removeEventListener('storage', this.onSt); } catch (e) {} try { this.K() && this.K().stop(); } catch (e) {} }
+  persist(o) {
+    const S = Object.assign({}, this.state, o || {}), uk = this.L() === 'uk';
+    const name = (S.typed || '').trim() || S.name || this.NAMES(uk)[0];
+    try { localStorage.setItem('lai_hero', JSON.stringify({ h: S.hero, hat: S.hat, pet: S.pet, name, preset: S.name, typed: S.typed })); } catch (e) {}
+    try { this.K() && this.K().refresh(); } catch (e) {}
+  }
+  set(o) { this.setState(o, () => this.persist()); }
+  goStep(n) { n = Math.max(0, Math.min(4, n)); this.setState({ step: n }, () => { this.persist(); try { const K = this.K(); if (K) { K.say(this.VOKEY(n)); if (n === 4) K.chime(true); } } catch (e) {} }); }
   renderVals() {
-    const S = this.state;
-    const skins = ['#FDE0C5', '#F1C27D', '#D9A066', '#A86B3C', '#6B4226'];
-    const hairs = ['Short', 'Curly', 'Long', 'Buns', 'Ponytail'];
-    const hairColors = ['#2B1B14', '#6B3E26', '#C68642', '#F2C75C', '#E0613A', '#8E6CD8'];
-    const outfits = ['#FF8A7A', '#6EC1F2', '#8ED9A8', '#FFD66B', '#C9A7F0', '#FFB86B'];
-    const extras = ['None', 'Glasses', 'Cap', 'Bow', 'Headphones'];
-    const B = (id) => 'assets/' + id;
-    const buddyList = [
-      { name: 'Puppy', img: B('383d45921977df51d04ca83284625483') }, { name: 'Kitten', img: B('38e26d673b2cbd222536dc42f61e2d24') }, { name: 'Bunny', img: B('89b1f9bef55a7c53f89fd548969a97b0') },
-      { name: 'Dino', img: B('d325ff655a3a08fdbc4ece01dec0a872') }, { name: 'Owl', img: B('748b24c7066efb9a4652ee137575da77') }
-    ];
-    const genders = [
-      { id: 'boy', label: 'Boy', d: { skin: 2, hair: 0, hairColor: 1, outfit: 1, extra: 0 } },
-      { id: 'girl', label: 'Girl', d: { skin: 1, hair: 3, hairColor: 1, outfit: 0, extra: 0 } }
-    ];
-    const namePresets = ['Sunny', 'Pip', 'Juniper', 'Milo', 'Kiki', 'Bo', 'Ziggy', 'Luna'];
-    const set = (o) => this.setState(o);
-    const on = (a, b) => (a === b ? 'inline' : 'none');
-    const h = hairs[S.hair];
-    const ex = extras[S.extra];
-    const v = {
-      skin: skins[S.skin], hair: hairColors[S.hairColor], outfit: outfits[S.outfit], hairStyle: S.hair, extra: S.extra,
-      hCap: (h === 'Short' || h === 'Long' || h === 'Buns' || h === 'Ponytail') && ex !== 'Cap' ? 'inline' : 'none',
-      hCurly: h === 'Curly' && ex !== 'Cap' ? 'inline' : 'none',
-      hLong: on(h, 'Long'), hBuns: h === 'Buns' && ex !== 'Cap' ? 'inline' : 'none', hPony: on(h, 'Ponytail'),
-      xGlasses: on(ex, 'Glasses'), xCap: on(ex, 'Cap'), xBow: on(ex, 'Bow'), xPhones: on(ex, 'Headphones')
-    };
-    const catDefs = [['skin', 'Skin', '58bbd3145b1fdca65ab9dd74911719f0'], ['hair', 'Hair', '7d88f33d9dc5a46171b7e134c095850d'], ['hairColor', 'Color', '67eebf7fb829a43007dbbcd125f5a785'], ['outfit', 'Outfit', 'ff8cda4b11434f6667c2c3edcc2fa070'], ['extra', 'Extras', 'd06dc73d123a000b961a13df7c864e13']];
-    const cats = catDefs.map(([id, label, img]) => ({ label, img: B(img), on: S.cat === id ? 'true' : 'false',
-      bg: S.cat === id ? '#FFF4D6' : '#F7FBFE', ring: S.cat === id ? '#F2B632' : 'transparent', pick: () => set({ cat: id }) }));
-    const hairImgs = ['a8d74b3540f074ba321eb69d56c7f3ce', 'a137b8583f950cdf3a83600eb1d2fbf8', 'd45793a03bf4b7f03c7335e3a8728db5', '33bba9a43c020e12dfddec51fa4aebb9', '3597a7951ec6037ce3f24cdb94b5a3a9'];
-    const extraImgs = [null, '0c402ea18b23147177156885782eec6b', '440bbea49762d7a6009d5c2ca1b2efe3', '6d8e39ec119883b4e4fd21e792f8b83f', '7d5708b4a2623ef36b624a1f0b8f9f9f'];
-    const clay = (c) => 'radial-gradient(circle at 34% 28%, rgba(255,255,255,.6), rgba(255,255,255,0) 46%), ' + c;
-    const mk = (key, list, kind) => list.map((x, i) => {
-      const kid = kind === 'hair' || kind === 'extra';
-      return { label: kind === 'color' ? key + ' ' + (i + 1) : x, isKid: kid,
-        skinC: skins[S.skin], hairC: hairColors[S.hairColor], outfitC: outfits[S.outfit],
-        hs: kind === 'hair' ? i : S.hair, ex: kind === 'extra' ? i : (kind === 'hair' ? 0 : S.extra),
-        on: S[key] === i ? 'true' : 'false', bg: kind === 'color' ? clay(x) : '#F7FBFE',
-        ring: S[key] === i ? '#1E3A5F' : (kind === 'color' ? '#FFFFFF' : '#E1EEF7'), pick: () => set({ [key]: i }) };
-    });
-    const optMap = { skin: mk('skin', skins, 'color'), hair: mk('hair', hairs, 'hair'), hairColor: mk('hairColor', hairColors, 'color'), outfit: mk('outfit', outfits, 'color'), extra: mk('extra', extras, 'extra') };
-    const titles = [['cdeff84af00dafde15820d0e60b4efa5', "Who's playing?"], ['2cfd15fb4a7c221677020e102d0121f7', 'Pick your look'], ['9849c6090916b7944202f8e22a66a948', 'Pick a buddy'], ['47a0227fd0e9419716de9b1e1e27ef8f', 'Pick a name'], ['fc1d21bc77e2c03421ac47d5e53d966d', "You're ready!"]];
-    const name = (S.typed || '').trim() || S.name;
-    const stepLabels = ['Who', 'Look', 'Buddy', 'Name', 'Ready'];
-    const steps = stepLabels.map((label, i) => ({ label, bg: i <= S.step ? '#FF8A7A' : 'rgba(255,255,255,.5)' }));
-    const r = (n) => Math.floor(Math.random() * n);
+    const S = this.state, uk = this.L() === 'uk', t = this.TXT(uk), K = this.K();
+    const a = (k) => (K && k ? K.asset(k) : '');
+    const names = this.NAMES(uk), r = (n) => Math.floor(Math.random() * n);
+    const name = (S.typed || '').trim() || S.name || names[0];
+    const pet = this.PETS().find((p) => p[0] === S.pet) || this.PETS()[0];
+    const ring = (on) => (on ? '#FFB020' : '#E1EEF7');
+    const bgs = ['./assets/54ee95b4bd9ecf6168f94250a575268a', './assets/d036e375d31982f1df75ef554eac8f48', './assets/8ecaccb5e6329fe5abeb070335d978c3'];
     return {
-      v, cats, opts: optMap[S.cat], steps, titleImg: B(titles[S.step][0]), titleText: titles[S.step][1],
-      isWho: S.step === 0, notWho: S.step !== 0, isLook: S.step === 1, isBuddy: S.step === 2, isName: S.step === 3, isDone: S.step === 4,
-      showNav: S.step >= 1 && S.step < 4, canBack: S.step >= 1,
-      hasBuddy: S.step >= 2, buddyImg: buddyList[S.buddy].img, buddyName: buddyList[S.buddy].name,
-      bgImg: S.step === 0 ? B('54ee95b4bd9ecf6168f94250a575268a') : (S.gender === 'boy' ? B('8ecaccb5e6329fe5abeb070335d978c3') : B('d036e375d31982f1df75ef554eac8f48')),
-      bgAlt: S.step === 0 ? 'Floating islands in the sky' : 'A dress-up corner with a wardrobe and a light-up mirror on a floating island',
-      bgPos: S.step === 0 ? '50% 50%' : '50% 62%',
-      genders: genders.map((g) => ({ ...g, bg: S.gender === g.id ? '#FFF4D6' : '#F7FBFE', ring: S.gender === g.id ? '#F2B632' : '#E1EEF7',
-        skin: skins[g.d.skin], hairC: hairColors[g.d.hairColor], outfitC: outfits[g.d.outfit], hs: g.d.hair, ex: g.d.extra,
-        pick: () => set({ gender: g.id, ...g.d, step: 1, cat: 'skin' }) })),
-      buddies: buddyList.map((b, i) => ({ ...b, on: S.buddy === i ? 'true' : 'false', ring: S.buddy === i ? '#1E3A5F' : '#E1EEF7', pick: () => set({ buddy: i }) })),
-      names: namePresets.map((n) => ({ label: n, on: S.name === n && !S.typed ? 'true' : 'false',
-        bg: S.name === n && !S.typed ? '#1E3A5F' : '#EEF6FC', ink: S.name === n && !S.typed ? '#FFFFFF' : '#1E3A5F', pick: () => set({ name: n, typed: '' }) })),
-      typed: S.typed, name,
-      type: (e) => set({ typed: e && e.target ? String(e.target.value).slice(0, 14) : '' }),
-      next: () => set({ step: Math.min(4, S.step + 1) }),
-      back: () => set({ step: Math.max(0, S.step - 1) }),
-      restart: () => set({ step: 1 }),
+      t, title: t.titles[S.step], bgImg: S.step === 0 || S.step === 4 ? bgs[0] : (S.hero.indexOf('_g') > 0 ? bgs[1] : bgs[2]),
+      dots: t.stepNames.map((label, i) => ({ label, bg: i <= S.step ? '#FF8A7A' : 'rgba(255,255,255,.55)', go: () => this.goStep(i) })),
+      heroImg: a(S.hero), heroAlt: t.heroN, heroAR: K ? String(K.heroAR(S.hero)) : '.37',
+      hasHat: !!(S.hat && K), hatImg: a(S.hat), hatCss: K && S.hat ? K.hatStyle(S.hero, S.hat) : 'display:none',
+      hasPet: S.step >= 2 && !!K, petImg: a(S.pet), petName: uk ? pet[2] : pet[1],
+      isHero: S.step === 0, isHat: S.step === 1, isPet: S.step === 2, isName: S.step === 3, isDone: S.step === 4,
+      heroes: this.HEROES().map((h, i) => ({ img: a(h), label: t.heroN + (i + 1), on: S.hero === h ? 'true' : 'false', ring: ring(S.hero === h), glow: S.hero === h ? '0 0 0 4px #FFF1C9, 0 6px 14px rgba(240,170,30,.45)' : 'none', pick: () => this.set({ hero: h }) })),
+      hats: this.HATS().map((h) => ({ img: a(h[0]), hasImg: !!h[0], none: !h[0], label: uk ? h[2] : h[1], on: S.hat === h[0] ? 'true' : 'false', ring: ring(S.hat === h[0]), pick: () => this.set({ hat: h[0] }) })),
+      pets: this.PETS().map((p) => ({ img: a(p[0]), label: uk ? p[2] : p[1], on: S.pet === p[0] ? 'true' : 'false', ring: ring(S.pet === p[0]), pick: () => this.set({ pet: p[0] }) })),
+      names: names.map((n) => { const on = (S.name || names[0]) === n && !S.typed; return { label: n, on: on ? 'true' : 'false', bg: on ? '#1E3A5F' : '#EEF6FC', ink: on ? '#FFFFFF' : '#1E3A5F', pick: () => this.set({ name: n, typed: '' }) }; }),
+      typed: S.typed, type: (e) => this.set({ typed: e && e.target ? String(e.target.value).slice(0, 14) : '' }),
+      hello: t.hello + name + '!', doneText: (uk ? pet[2] : pet[1]) + t.doneWith,
+      showSurprise: S.step < 4, canBack: S.step > 0 && S.step < 4, showNext: S.step < 4, nextLabel: S.step === 3 ? t.done : t.next,
+      next: () => this.goStep(S.step + 1), back: () => this.goStep(S.step - 1),
+      sayIt: () => { try { K && K.say(this.VOKEY(S.step)); } catch (e) {} },
       surprise: () => {
-        if (S.step === 2) return set({ buddy: r(buddyList.length) });
-        if (S.step === 3) return set({ name: namePresets[r(namePresets.length)], typed: '' });
-        set({ skin: r(skins.length), hair: r(hairs.length), hairColor: r(hairColors.length), outfit: r(outfits.length), extra: r(extras.length) });
+        const H = this.HEROES(), HT = this.HATS(), P = this.PETS();
+        if (S.step === 0) return this.set({ hero: H[r(H.length)] });
+        if (S.step === 1) return this.set({ hat: HT[r(HT.length)][0] });
+        if (S.step === 2) return this.set({ pet: P[r(P.length)][0] });
+        if (S.step === 3) return this.set({ name: names[r(names.length)], typed: '' });
       }
     };
   }
