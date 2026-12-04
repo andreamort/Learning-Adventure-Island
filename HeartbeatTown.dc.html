@@ -192,7 +192,7 @@ class Component extends DCLogic {
     purple: { name: 'Germ Fort', color: '#9473D6', soft: '#ECE4FA' } }; }
   G() { return [
     ['drum', 'HeartbeatDrummer', 'Heartbeat Drummer', 'red', 'I made the heart go fast when I ran!', 'Your heart is a pump that speeds up and slows down', 'play', 'HeartbeatDrummer.dc.html'],
-    ['delivery', 'RedCellRush', 'Red Cell Rush', 'red', 'I delivered oxygen and dodged the viruses!', 'How blood carries oxygen in and carbon dioxide out', 'play', 'RedCellRush.dc.html'],
+    ['delivery', 'RedCellDelivery', 'Red Cell Rush', 'red', 'I delivered oxygen and dodged the viruses!', 'How blood carries oxygen in and carbon dioxide out', 'play', 'RedCellRush.dc.html'],
     ['scab', 'ScabSquad', 'Scab Squad', 'red', "I built a scab and didn't pick it!", 'How cuts heal', false],
     ['lungs', 'BalloonLungs', 'Balloon Lungs', 'blue', 'My breaths floated the boat!', 'How breathing works', 'play', 'BalloonLungs.dc.html'],
     ['sneeze', 'SneezeShield', 'Sneeze Shield', 'blue', 'I caught the sneeze in my elbow!', 'How your nose and airways keep germs out', 'play', 'SneezeShield.dc.html'],
@@ -200,12 +200,12 @@ class Component extends DCLogic {
     ['slide', 'GreatFoodSlide', 'The Great Food Slide', 'yellow', 'I rode a bite of food all the way down!', 'The journey of food through your body', false],
     ['kidney', 'KidneyCarWash', 'Kidney Car Wash', 'yellow', 'I washed the blood clean!', 'Kidneys filter your blood, and water helps', false],
     ['garden', 'RainbowPlateGarden', 'Rainbow Plate Garden', 'yellow', 'I grew a rainbow plate!', 'Different foods help different parts of you', 'play', 'RainbowPlateGarden.dc.html'],
-    ['bones', 'XRayLab', 'X-Ray Lab', 'green', 'I built a skeleton and found the broken bones!', 'Your bones: names, jobs and how a cast helps them heal', 'play', 'XRayLab.dc.html'],
+    ['bones', 'XRayBoneBuilder', 'X-Ray Lab', 'green', 'I built a skeleton and found the broken bones!', 'Your bones: names, jobs and how a cast helps them heal', 'play', 'XRayLab.dc.html'],
     ['muscle', 'MuscleTug', 'Muscle Tug-of-War', 'green', 'I lifted the cup with my muscles!', 'Muscles work in pairs', false],
     ['teeth', 'BrushBattle', 'Brush Battle', 'green', 'I swept away the sugar castles!', 'Why we brush our teeth', 'play', 'BrushBattle.dc.html'],
     ['guards', 'BodyGuards', 'Body Guards', 'purple', 'My guard cells beat the germs!', 'How your immune system fights germs, and what a fever does', 'play', 'BodyGuards.dc.html'],
-    ['bugs', 'GermDetectives', 'Germ Detectives', 'purple', 'I found the clues and caught the germ!', 'How germs spread: sneezes, dirty hands and shared cups', 'play', 'GermDetectives.dc.html'],
-    ['memory', 'DoctorDetective', 'Doctor Detective', 'purple', 'I found out why my friend felt bad and helped!', 'Why we feel sick: sweets, screens before bed and hot days', 'play', 'DoctorDetective.dc.html']
+    ['bugs', 'GoodBugGarden', 'Germ Detectives', 'purple', 'I found the clues and caught the germ!', 'How germs spread: sneezes, dirty hands and shared cups', 'play', 'GermDetectives.dc.html'],
+    ['memory', 'MemoryHall', 'Doctor Detective', 'purple', 'I found out why my friend felt bad and helped!', 'Why we feel sick: sweets, screens before bed and hot days', 'play', 'DoctorDetective.dc.html']
   ]; }
   componentDidMount() { this.i18nInit();
     let tries = 0;
