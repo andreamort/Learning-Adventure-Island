@@ -225,15 +225,27 @@ class Component extends DCLogic {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.outputEncoding = T.sRGBEncoding; renderer.setClearColor(0x000000, 0);
     const small = (cv.clientWidth || 800) < 700;
-    renderer.shadowMap.enabled = false;
+    renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap;
     const scene = new T.Scene(); this.scene = scene; scene.background = null;
     const cam = new T.PerspectiveCamera(40, 1, 0.1, 500); this.cam = cam;
     this.home0 = { pos: new T.Vector3(0, 21, 30), tgt: new T.Vector3(0, 0.4, 0.6) };
     cam.position.copy(this.home0.pos);
-    scene.add(new T.HemisphereLight(0xfff6f4, 0xeeb3aa, 0.8));
-    scene.add(new T.AmbientLight(0xffffff, 0.15));
-    const sun = new T.DirectionalLight(0xfff0dc, 0.8); sun.position.set(-14, 30, 18); scene.add(sun);
-    const sc = sun.shadow.camera; sc.left = -16; sc.right = 16; sc.top = 16; sc.bottom = -16; sc.near = 1; sc.far = 80; sun.shadow.bias = -0.0008;
+    // sunset lighting: warm low sun with soft shadows, cool sky fill from the other side, pink rim, and a sky reflection map
+    scene.add(new T.HemisphereLight(0xffe6dc, 0xb98a8a, 0.42));
+    scene.add(new T.AmbientLight(0xffffff, 0.06));
+    const sun = new T.DirectionalLight(0xffcf9e, 1.5); sun.position.set(-22, 22, 14); scene.add(sun); this.sun = sun;
+    sun.castShadow = true; sun.shadow.mapSize.set(small ? 1024 : 2048, small ? 1024 : 2048); sun.shadow.radius = 5; sun.shadow.normalBias = 0.03;
+    const sc = sun.shadow.camera; sc.left = -18; sc.right = 18; sc.top = 18; sc.bottom = -18; sc.near = 1; sc.far = 90; sun.shadow.bias = -0.0006;
+    const fill = new T.DirectionalLight(0xbfcdff, 0.28); fill.position.set(20, 12, -14); scene.add(fill);
+    const rim = new T.DirectionalLight(0xffb0c6, 0.45); rim.position.set(8, 9, -26); scene.add(rim);
+    try {
+      const pm = new T.PMREMGenerator(renderer), es = new T.Scene();
+      es.add(new T.Mesh(new T.SphereGeometry(10, 32, 16), new T.ShaderMaterial({ side: T.BackSide, depthWrite: false,
+        vertexShader: 'varying vec3 p; void main(){ p = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+        fragmentShader: 'varying vec3 p; void main(){ vec3 d = normalize(p); float h = d.y; vec3 top = vec3(0.95,0.78,0.80), hor = vec3(1.0,0.74,0.58), bot = vec3(0.42,0.30,0.34);' +
+          ' vec3 c = h > 0.0 ? mix(hor, top, pow(h, 0.6)) : mix(hor, bot, pow(-h, 0.5)); c += vec3(1.0,0.75,0.45) * 2.5 * pow(max(dot(d, normalize(vec3(-0.75,0.45,0.47))), 0.0), 40.0); gl_FragColor = vec4(c, 1.0); }' })));
+      scene.environment = pm.fromScene(es, 0.04).texture; pm.dispose();
+    } catch (e) {}
     try { this.post = this.makePost(renderer); } catch (e) { this.post = null; }
     const ctr = new T.OrbitControls(cam, cv); this.controls = ctr;
     ctr.target.copy(this.home0.tgt); ctr.enableDamping = true; ctr.dampingFactor = 0.08;
@@ -252,7 +264,7 @@ class Component extends DCLogic {
     loader.load('./assets/b4ef7b52a435b2796270b5bab1c2c880.bin', (gltf) => {
       if (this.dead) return;
       const root = gltf.scene; scene.add(root); this.root = root;
-      const aniso = renderer.capabilities.getMaxAnisotropy ? Math.min(8, renderer.capabilities.getMaxAnisotropy()) : 1;
+      const aniso = renderer.capabilities.getMaxAnisotropy ? Math.min(8, renderer.capabilities.getMaxAnisotropy()) : 1, catchers = [];
       root.traverse((o) => {
         if (o.userData && o.userData.place) this.nodes[o.userData.place] = o;
         if (o.name === 'ML_Island') this.island = o;
@@ -261,7 +273,7 @@ class Component extends DCLogic {
         if (id === 'melody' || id === 'arrival_arch' || id === 'xylophone_bridge') id = null;
         let mt = o.material;
         o.castShadow = false; o.receiveShadow = false;
-        if (mt && /^BAKED_/.test(mt.name || '')) {
+        if (mt && /^BAKED_/.test(mt.name || '')) { catchers.push(o);
           // baked ground: light, soft shadows and surface detail are already painted in, so draw it unlit
           const bm = mt; o.material = mt = new T.MeshBasicMaterial({ map: bm.map || bm.emissiveMap || null, color: 0xffffff });
           mt.color.setScalar(1.08); if (mt.map) mt.map.anisotropy = aniso;
@@ -272,10 +284,17 @@ class Component extends DCLogic {
           if (mt.transmission > 0) { mt.transmission = 0; mt.transparent = true; mt.opacity = 0.55; }
           if (mt.emissive && (mt.emissive.r + mt.emissive.g + mt.emissive.b) > 0.05) { o.castShadow = false; }
           if (mt.transparent || (mt.opacity !== undefined && mt.opacity < 1)) mt.depthWrite = false;
+          mt.envMapIntensity = 0.5;
+          if (!/Cloud|SKY|Smoke|Sky/i.test(o.name) && !mt.transparent) { o.castShadow = true; o.receiveShadow = true; }
           mt.needsUpdate = true;
         }
         if (id) { (this.groups[id] = this.groups[id] || { meshes: [] }).meshes.push(o); o.userData.gid = id; this.pickables.push(o); }
       });
+      // the baked ground is unlit, so lay a see-through shadow catcher on it for live shadows from buildings and props
+      { const bx = new T.Box3(); root.traverse((o) => { if (!o.isMesh || !o.castShadow) return; bx.setFromObject(o); if (bx.max.y - bx.min.y < 0.3 && bx.min.y < 0.25) o.castShadow = false; }); }
+      catchers.forEach((o) => { const sm = new T.ShadowMaterial({ color: 0x2a1428, opacity: 0.85, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1, depthWrite: false });
+        sm.blending = T.CustomBlending; sm.blendSrc = T.SrcAlphaFactor; sm.blendDst = T.OneMinusSrcAlphaFactor; sm.blendSrcAlpha = T.ZeroFactor; sm.blendDstAlpha = T.OneFactor;
+        const sh = new T.Mesh(o.geometry, sm); sh.receiveShadow = true; sh.renderOrder = 1; sh.raycast = () => {}; o.add(sh); });
       // play every loop (clouds, notes, chimney smoke); the record turn is done here so it can pause
       this.mixer = new T.AnimationMixer(root);
       (gltf.animations || []).forEach((clip) => {
