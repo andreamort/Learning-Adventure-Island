@@ -433,9 +433,9 @@ class Component extends DCLogic {
   drawStaff(m, col) { const svg = this.svg; if (!svg) return; const NS = 'http://www.w3.org/2000/svg'; svg.innerHTML = ''; const add = (tag, at, txt) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (txt) e.textContent = txt; svg.appendChild(e); return e; };
     for (let i = 0; i < 5; i++) add('line', { x1: 8, x2: 212, y1: 22 + i * 14, y2: 22 + i * 14, class: 'sl' });
     add('text', { x: 14, y: 86, class: 'clef' }, '𝄞'); if (m == null) return;
-    const st = this.stepOf(m), y = 78 - (st + 2) * 7, x = 132, acc = this.NAMES()[m % 12].slice(1);
-    for (let s = -2; s >= st; s -= 2) add('line', { x1: x - 17, x2: x + 17, y1: 78 - (s + 2) * 7, y2: 78 - (s + 2) * 7, class: 'sl' });
-    for (let s = 10; s <= st; s += 2) add('line', { x1: x - 17, x2: x + 17, y1: 78 - (s + 2) * 7, y2: 78 - (s + 2) * 7, class: 'sl' });
+    const st = this.stepOf(m), y = 78 - st * 7, x = 132, acc = this.NAMES()[m % 12].slice(1);
+    for (let s = -2; s >= st; s -= 2) add('line', { x1: x - 17, x2: x + 17, y1: 78 - s * 7, y2: 78 - s * 7, class: 'sl' });
+    for (let s = 10; s <= st; s += 2) add('line', { x1: x - 17, x2: x + 17, y1: 78 - s * 7, y2: 78 - s * 7, class: 'sl' });
     if (acc) add('text', { x: x - 32, y: y + 8, class: 'acc', fill: col }, acc);
     add('ellipse', { cx: x, cy: y, rx: 9.5, ry: 7, transform: 'rotate(-20 ' + x + ' ' + y + ')', fill: col }); const up = st < 4; add('line', { x1: up ? x + 8.6 : x - 8.6, x2: up ? x + 8.6 : x - 8.6, y1: y, y2: up ? y - 44 : y + 44, stroke: col, 'stroke-width': 2.6 }); }
   setBoard(html) { this.noteCard = false; this.nBig = null; this.svg = null; this.board.innerHTML = ''; this.board.classList.toggle('empty', html === ''); if (html) this.board.innerHTML = html; return this.board; }

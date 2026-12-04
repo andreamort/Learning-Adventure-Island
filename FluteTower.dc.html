@@ -475,9 +475,9 @@ class Component extends DCLogic {
     const svg = this.svg, NS = 'http://www.w3.org/2000/svg'; svg.innerHTML = ''; const add = (tag, at, txt) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (txt) e.textContent = txt; svg.appendChild(e); return e; };
     for (let i = 0; i < 5; i++) add('line', { x1: 8, x2: 212, y1: 22 + i * 14, y2: 22 + i * 14, class: 'sl' });
     add('path', { d: this.CLEF(), transform: 'translate(6 88) scale(0.092 -0.092)', class: 'clef' });
-    if (!n) return; const S = this.FN()[n], y = 78 - (S.st + 2) * 7, x = 130;
-    for (let s = -2; s >= S.st; s -= 2) add('line', { x1: x - 16, x2: x + 16, y1: 78 - (s + 2) * 7, y2: 78 - (s + 2) * 7, class: 'sl' });
-    for (let s = 10; s <= S.st; s += 2) add('line', { x1: x - 16, x2: x + 16, y1: 78 - (s + 2) * 7, y2: 78 - (s + 2) * 7, class: 'sl' });
+    if (!n) return; const S = this.FN()[n], y = 78 - S.st * 7, x = 130;
+    for (let s = -2; s >= S.st; s -= 2) add('line', { x1: x - 16, x2: x + 16, y1: 78 - s * 7, y2: 78 - s * 7, class: 'sl' });
+    for (let s = 10; s <= S.st; s += 2) add('line', { x1: x - 16, x2: x + 16, y1: 78 - s * 7, y2: 78 - s * 7, class: 'sl' });
     if (S.acc) add('text', { x: x - 30, y: y + 8, class: 'acc', fill: S.col }, S.acc);
     add('ellipse', { cx: x, cy: y, rx: 9.5, ry: 7, transform: 'rotate(-20 ' + x + ' ' + y + ')', fill: S.col });
     const upStem = S.st < 4; add('line', { x1: upStem ? x + 8.6 : x - 8.6, x2: upStem ? x + 8.6 : x - 8.6, y1: y, y2: upStem ? y - 44 : y + 44, class: 'stem', stroke: S.col });
