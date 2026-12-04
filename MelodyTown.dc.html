@@ -171,11 +171,11 @@ class Component extends DCLogic {
     ['violin_house', 1, 'Violin House', 'Скрипковий будиночок', 'Instrument', 'Інструмент', 'Violin Lessons', 'Уроки скрипки', 'Loud and soft, fast and slow.', 'Голосно й тихо, швидко й повільно.', '#B5582E'],
     ['xylophone_stairs', 1, 'Xylophone Stairs', 'Сходи-ксилофон', 'Instrument', 'Інструмент', 'Rainbow Steps', 'Веселкові сходинки', 'A bigger bar makes a lower note. Scales go up and down.', 'Більша пластинка звучить нижче. Гами йдуть угору й униз.', '#7CC36A'],
     ['trumpet_tower', 1, 'Trumpet Tower', 'Вежа-труба', 'Instrument', 'Інструмент', 'Fanfare Gate', 'Брама фанфар', 'Remember a tune and meet the brass family.', 'Запам’ятай мелодію й познайомся з мідними духовими.', '#E7B54C'],
-    ['recording_studio', 0, 'Recording Studio', 'Студія звукозапису', 'Place', 'Місце', 'Layer Cake', 'Музичний торт', 'Stack melody, bass and beat in layers.', 'Склади мелодію, бас і ритм шарами.', '#8E6FD8'],
-    ['sing_bar', 0, 'Sing Café', 'Співоча кав’ярня', 'Place', 'Місце', 'Echo Singer', 'Співоче відлуння', 'Sing or hum the same note back.', 'Заспівай або промугикай ту саму ноту.', '#F3A066'],
-    ['echo_cave', 0, 'Echo Cave', 'Печера відлуння', 'Place', 'Місце', 'Sound Detective', 'Звуковий детектив', 'How sound shakes, travels and echoes.', 'Як звук коливається, мандрує й відлунює.', '#93C463'],
-    ['dance_plaza', 0, 'Dance Plaza', 'Танцювальний майданчик', 'Place', 'Місце', 'March or Waltz', 'Марш чи вальс', 'Feel the beat counting in 2, 3 and 4.', 'Відчуй ритм, рахуючи на 2, 3 і 4.', '#6B3E6E'],
-    ['workshop', 0, 'Instrument Workshop', 'Майстерня інструментів', 'Place', 'Місце', 'Make-a-Sound', 'Зроби звук', 'Size and tightness change how high a sound is.', 'Розмір і натяг змінюють висоту звуку.', '#8E9BE0']
+    ['recording_studio', 1, 'Recording Studio', 'Студія звукозапису', 'Place', 'Місце', 'Layer Cake', 'Музичний торт', 'Stack melody, bass and beat in layers.', 'Склади мелодію, бас і ритм шарами.', '#8E6FD8'],
+    ['sing_bar', 1, 'Sing Café', 'Співоча кав’ярня', 'Place', 'Місце', 'Echo Singer', 'Співоче відлуння', 'Sing or hum the same note back.', 'Заспівай або промугикай ту саму ноту.', '#F3A066'],
+    ['echo_cave', 1, 'Echo Cave', 'Печера відлуння', 'Place', 'Місце', 'Sound Detective', 'Звуковий детектив', 'How sound shakes, travels and echoes.', 'Як звук коливається, мандрує й відлунює.', '#93C463'],
+    ['dance_plaza', 1, 'Dance Plaza', 'Танцювальний майданчик', 'Place', 'Місце', 'March or Waltz', 'Марш чи вальс', 'Feel the beat counting in 2, 3 and 4.', 'Відчуй ритм, рахуючи на 2, 3 і 4.', '#6B3E6E'],
+    ['workshop', 1, 'Instrument Workshop', 'Майстерня інструментів', 'Place', 'Місце', 'Make-a-Sound', 'Зроби звук', 'Size and tightness change how high a sound is.', 'Розмір і натяг змінюють висоту звуку.', '#8E9BE0']
   ]; }
   CHIPS() { return ['piano_hall', 'sopilka_lighthouse', 'flute_tower', 'composer_lab', 'concert_hall']; }
   componentDidMount() {
@@ -444,7 +444,7 @@ class Component extends DCLogic {
     const step = (d) => () => this.pick(list[(Math.max(0, i) + d + list.length) % list.length][0], true);
     const sel = s ? { name: uk ? s[3] : s[2], kind: uk ? s[5] : s[4], game: uk ? s[7] : s[6], learn: uk ? s[9] : s[8],
       color: s[10], soft: '#FDEEEF', status: s[1] ? t.open : t.soon, statusBg: s[1] ? '#E3F6EA' : '#EEF0F6', statusInk: s[1] ? '#1F6B43' : '#4A5A78',
-      href: ({ piano_hall: 'PianoHall.dc.html', sopilka_lighthouse: 'SopilkaLighthouse.dc.html', composer_lab: 'ComposerLab.dc.html', flute_tower: 'FluteTower.dc.html', drum_stage: 'DrumStage.dc.html', violin_house: 'ViolinHouse.dc.html', xylophone_stairs: 'XylophoneStairs.dc.html', guitar_house: 'GuitarHouse.dc.html', trumpet_tower: 'TrumpetTower.dc.html' })[s[0]] || 'MelodyGames.dc.html',
+      href: ({ piano_hall: 'PianoHall.dc.html', sopilka_lighthouse: 'SopilkaLighthouse.dc.html', composer_lab: 'ComposerLab.dc.html', flute_tower: 'FluteTower.dc.html', drum_stage: 'DrumStage.dc.html', violin_house: 'ViolinHouse.dc.html', xylophone_stairs: 'XylophoneStairs.dc.html', guitar_house: 'GuitarHouse.dc.html', trumpet_tower: 'TrumpetTower.dc.html', echo_cave: 'EchoCave.dc.html', dance_plaza: 'DancePlaza.dc.html', recording_studio: 'RecordingStudio.dc.html', sing_bar: 'SingCafe.dc.html', workshop: 'InstrumentWorkshop.dc.html' })[s[0]] || 'MelodyGames.dc.html',
       go: () => { try { window.localStorage.setItem('ml_game', s[0]); } catch (e) {} } }
       : { name: '', kind: '', game: '', learn: '', color: '#EE8A45', soft: '#FDEEEF', status: '', statusBg: '#FFFFFF', statusInk: '#1E3A5F', href: 'MelodyGames.dc.html', go: () => {} };
     return {

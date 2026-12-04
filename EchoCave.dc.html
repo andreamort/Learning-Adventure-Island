@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Echo Cave</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<script src="./_runtime/lai-knowledge.js"></script>
+<script>window.__G = {"id": "EchoCave", "spr": {"mila": "e28e64f6cffd82aa648d068e11c56ffc.webp", "bg_cave": "2bbf767e59b7f06410031a5aa8e09707.webp", "bat": "1066e2b04326c61534c98324bf73c2d8.webp", "babybat": "cb61be09aa18216a9f5a6de602e9711c.webp", "crystal": "e8e445d0833deeec4a1b836c82e7643e.webp", "stalac": "d8753627d99f63909e6b343e9d3db607.webp"}, "ar": {"mila": 1.0, "bg_cave": 1.75, "bat": 0.826, "babybat": 0.8105, "crystal": 0.5015, "stalac": 0.4426}, "text": {"back": ["Melody", "Мелодія"], "levels": ["Levels", "Рівні"], "again": ["Retry", "Ще раз"], "next": ["Next level", "Далі"], "won": ["Level complete", "Рівень пройдено"], "lost": ["Try again", "Спробуй ще"], "lostp": ["Three mistakes and the level restarts. You can do it!", "Три помилки — і рівень спочатку. У тебе вийде!"], "right": ["Right!", "Правильно!"], "wrong": ["Not quite", "Не зовсім"], "title": ["Echo Cave", "Печера відлуння"], "how": ["You are a bat in a pitch-dark cave. Send sound pings to see with your ears! Drag to fly, tap or press PING to send a sound.", "Ти — кажан у темній-темній печері. Посилай звукові сигнали й бач вухами! Тягни, щоб летіти, торкнись або натисни ПІНГ, щоб послати звук."], "lv0": ["Sound waves", "Звукові хвилі"], "lv1": ["Echo gates", "Брама відлуння"], "lv2": ["Lost babies", "Загублені малята"], "lvd0": ["Ping to light up the cave · 8 crystals", "Пінгуй, щоб освітити печеру · 8 кристалів"], "lvd1": ["Fast echo = wall · slow echo = tunnel", "Швидке відлуння — стіна · повільне — тунель"], "lvd2": ["Louder means closer · find 5 babies", "Гучніше — ближче · знайди 5 малят"], "ping": ["Ping", "Пінг"], "gem": ["Crystal!", "Кристал!"], "ouch": ["Bonk!", "Бум!"], "deep": ["Deep tunnel!", "Глибокий тунель!"], "dead": ["Dead end!", "Глухий кут!"], "deepS": ["slow echo", "повільне"], "closeS": ["fast echo", "швидке"], "found": ["Found a baby!", "Знайшов маля!"], "loud": ["LOUD", "ГУЧНО"], "quiet": ["quiet", "тихо"], "wonp0": ["Sound travels as a wave. When it bounces back, it is called an echo.", "Звук рухається хвилею. Коли він відбивається назад, це відлуння."], "wonp1": ["The farther the wall, the longer the echo takes to come back. Bats and dolphins use this!", "Що далі стіна, то довше повертається відлуння. Так роблять кажани й дельфіни!"], "wonp2": ["Sound gets quieter as it travels. Louder means you are getting closer.", "Звук стихає, коли подорожує. Гучніше — означає ближче."]}, "lines": {"intro": ["Hi, I'm Mila! Welcome to Echo Cave. It is so dark in here, you can't see a thing. But bats see with sound! Let's try.", "Привіт, я Міла! Ласкаво просимо до Печери відлуння. Тут так темно, що нічого не видно. Але кажани бачать звуком! Спробуймо."], "l1": ["Level one. Tap to send a ping. The sound wave flies out and lights up the cave. Grab the crystals and dodge the rocks!", "Рівень перший. Торкнись, щоб послати пінг. Звукова хвиля летить і освітлює печеру. Збирай кристали й оминай скелі!"], "l2": ["Level two. Echo gates! One hole is a dead end, one is a deep tunnel. Ping, and listen: a fast echo means a close wall. Fly into the slow echo!", "Рівень другий. Брама відлуння! Один отвір — глухий кут, другий — глибокий тунель. Пінгуй і слухай: швидке відлуння — стіна близько. Лети туди, де відлуння повільне!"], "l3": ["Level three. Baby bats are lost! Listen to their squeaks. When the squeak gets louder, you are getting closer. Find them!", "Рівень третій. Малята-кажанчики загубилися! Слухай їхній писк. Коли писк гучнішає, ти ближче. Знайди їх!"], "hit": ["Ouch! Ping more to see the rocks.", "Ой! Пінгуй частіше, щоб бачити скелі."], "gate": ["A gate is coming! Ping it!", "Попереду брама! Пінгуй її!"], "echoListen": ["Listen to the echoes!", "Слухай відлуння!"], "gateYes": ["Yes! The slow echo meant a deep tunnel.", "Так! Повільне відлуння означало глибокий тунель."], "gateNo": ["That was the dead end. Its echo came back fast!", "Це був глухий кут. Його відлуння повернулося швидко!"], "babyYes": ["You found one! Listen for the next squeak.", "Знайшов одного! Слухай наступний писк."], "win": ["Amazing! You used sound to see in the dark.", "Чудово! Ти бачив звуком у темряві."], "over": ["Ouch! Let's try again. Ping a lot!", "Ой! Спробуймо ще. Пінгуй частіше!"], "champ": ["All three levels! You are a real sound detective.", "Усі три рівні! Ти справжній звуковий детектив."]}, "vo": {"en": ["fce8501c7e19b41e09c2eaadeb948f15", {"Hi, I'm Mila! Welcome to Echo Cave. It is so dark in here, you can't see a thing. But bats see with sound! Let's try.": [0, 12.68], "Level one. Tap to send a ping. The sound wave flies out and lights up the cave. Grab the crystals and dodge the rocks!": [14.069, 25.889], "Level two. Echo gates! One hole is a dead end, one is a deep tunnel. Ping, and listen: a fast echo means a close wall. Fly into the slow echo!": [27.587, 43.811], "Level three. Baby bats are lost! Listen to their squeaks. When the squeak gets louder, you are getting closer. Find them!": [45.021, 56.771], "Ouch! Ping more to see the rocks.": [58.181, 61.411], "A gate is coming! Ping it!": [63.379, 65.659], "Listen to the echoes!": [67.25, 68.859], "Yes! The slow echo meant a deep tunnel.": [70.721, 74.061], "That was the dead end. Its echo came back fast!": [75.673, 79.181], "You found one! Listen for the next squeak.": [80.903, 84.383], "Amazing! You used sound to see in the dark.": [86.41, 90.263], "Ouch! Let's try again. Ping a lot!": [90.912, 94.705], "All three levels! You are a real sound detective.": [96.4, 101.185], "Welcome to Dance Plaza! Every song has a beat, and the beats come in groups. Let's dance and find out how they group!": [102.037, 111.105], "Level one: a march! It goes ONE-two, ONE-two, like marching feet. Tap every time a note hits the ring.": [113.035, 124.465], "Level two: a waltz! It goes ONE-two-three, ONE-two-three. Feel the spin!": [126.442, 135.425], "Level three: beat detective. Listen for the strong beat, the big boom. Count the beats until the next boom. Is it 2, 3, or 4?": [137.501, 151.828], "How many beats in each bar?": [153.538, 156.388], "Yes! You counted it.": [157.238, 159.598], "Listen again: ONE-two, ONE-two. That was 2.": [159.965, 165.928], "Listen again: ONE-two-three. That was a waltz, 3.": [167.359, 173.448], "Listen again: ONE-two-three-four. That was 4.": [174.879, 180.568], "What a groove! You kept the beat.": [182.1, 184.728], "Almost! Let's try again. Listen for the big ONE.": [186.491, 191.208], "All three levels! You can feel any beat.": [193.078, 197.288], "Welcome to my recording studio! Songs are made in layers, like a cake. Let's build one!": [198.363, 205.448], "Level one: the beat layer. Listen to the target beat. Then tap the squares to copy it: kick drum, clap, and hi-hat. The dots show how many hits each row needs.": [207.204, 223.211], "Level two: the bass layer. The bass plays low notes on top of the beat. Listen, then put each bass note on the right row.": [225.124, 237.051], "Level three: mix detective. I will mute one layer. Listen carefully: which one is missing?": [238.953, 248.26], "That beat is perfect! It goes on the cake.": [250.352, 254.7], "Great bass line! The groove is getting thick.": [255.436, 258.989], "Not yet. The red squares are wrong. Listen to the target again.": [260.524, 266.909], "Listen: which layer is missing?": [268.049, 270.749], "Yes! Great ears.": [272.719, 274.429], "Not that one. Listen to the full song, then try again.": [275.964, 281.829], "Your track sounds amazing!": [282.593, 284.597], "Almost! Let's listen again and try once more.": [286.05, 290.207], "All three levels! You are a real music producer.": [291.982, 296.287], "Welcome to Sing Café! This little bird flies with your voice. Sing high, and it flies up. Sing low, and it flies down.": [298.006, 310.176], "I can hear you! Sing \"ooo\" and watch the bird.": [310.826, 316.136], "Level one: high and low. Each ring sings its note. Match it and fly through!": [317.944, 326.064], "Level two: up the scale! Do, Re, Mi, Fa, Sol. Each step is a little higher.": [327.961, 338.144], "Level three: echo song. I sing three notes. Then the rings are hidden! Sing my song back and fly through the right ones.": [340.037, 351.826], "Listen to my song!": [353.417, 354.546], "Beautiful echo! You sang it back.": [356.24, 359.786], "Oops! Listen again.": [360.686, 362.386], "What a singer! Your bird soared.": [363.838, 367.426], "Let's try that song again.": [367.936, 369.506], "All three levels! You have a real musical ear.": [371.361, 376.466], "Welcome to the instrument workshop! Here we build our own instruments. The secret: size and tightness change how high a sound is.": [377.588, 389.108], "Level one: the glass harp. Tap the target glass, then add or pour out water until your glass sounds the same.": [391.021, 401.188], "Level two: the band box. Stretch the rubber band tighter or looser, and move the bridge to make it longer or shorter.": [403.135, 412.788], "Level three: the drum maker. Change the drum size and how tight the skin is, until it sounds like the target.": [414.718, 424.868], "Ding! Perfectly tuned.": [425.888, 428.148], "Too high! Add more water to make it lower.": [429.553, 433.348], "Too low! Pour out some water to make it higher.": [434.818, 438.948], "Twang! You tuned it.": [440.501, 443.428], "Too high! Make it looser or longer.": [444.243, 447.748], "Too low! Make it tighter or shorter.": [449.298, 452.948], "Boom! That drum is just right.": [454.803, 457.751], "Too high! Make the drum bigger or the skin looser.": [459.366, 463.911], "Too low! Make the drum smaller or the skin tighter.": [465.809, 470.639], "Master builder! Your instrument sounds perfect.": [472.436, 476.479], "Let's listen again and try once more.": [477.309, 481.039], "All three levels! You are a real instrument maker.": [481.981, 486.481]}], "uk": ["3c62ceb00e66c5a2979aaedd13432f03", {"Привіт, я Міла! Ласкаво просимо до Печери відлуння. Тут так темно, що нічого не видно. Але кажани бачать звуком! Спробуймо.": [0, 13.4], "Рівень перший. Торкнись, щоб послати пінг. Звукова хвиля летить і освітлює печеру. Збирай кристали й оминай скелі!": [14.89, 29.56], "Рівень другий. Брама відлуння! Один отвір — глухий кут, другий — глибокий тунель. Пінгуй і слухай: швидке відлуння — стіна близько. Лети туди, де відлуння повільне!": [31.13, 46.92], "Рівень третій. Малята-кажанчики загубилися! Слухай їхній писк. Коли писк гучнішає, ти ближче. Знайди їх!": [48.612, 59.64], "Ой! Пінгуй частіше, щоб бачити скелі.": [61.5, 64.92], "Попереду брама! Пінгуй її!": [68.24, 71.4], "Слухай відлуння!": [72.431, 74.131], "Так! Повільне відлуння означало глибокий тунель.": [77.586, 82.611], "Це був глухий кут. Його відлуння повернулося швидко!": [84.564, 90.771], "Знайшов одного! Слухай наступний писк.": [92.601, 97.411], "Чудово! Ти бачив звуком у темряві.": [98.841, 103.581], "Ой! Спробуймо ще. Пінгуй частіше!": [105.301, 108.541], "Усі три рівні! Ти справжній звуковий детектив.": [110.881, 114.701], "Ласкаво просимо на Танцювальний майданчик! У кожній пісні є доля, і долі збираються в групи. Танцюймо й дізнаймося, як саме!": [115.113, 126.701], "Рівень перший: марш! Він іде РАЗ-два, РАЗ-два, як кроки. Торкайся щоразу, коли нота влучає в кільце.": [128.431, 139.821], "Рівень другий: вальс! Він іде РАЗ-два-три, РАЗ-два-три. Відчуй, як він кружляє!": [141.551, 152.301], "Рівень третій: детектив ритму. Слухай сильну долю — великий «бум». Порахуй долі до наступного «буму». Це 2, 3 чи 4?": [153.631, 165.581], "Скільки долей у кожному такті?": [167.534, 171.581], "Так! Ти порахував.": [173.421, 174.941], "Послухай ще: РАЗ-два, РАЗ-два. Це було 2.": [176.171, 181.661], "Послухай ще: РАЗ-два-три. Це був вальс, 3.": [183.951, 189.261], "Послухай ще: РАЗ-два-три-чотири. Це було 4.": [190.999, 196.709], "Яке відчуття ритму! Ти тримав долю.": [198.429, 202.229], "Майже! Спробуймо ще. Слухай велике РАЗ.": [204.389, 208.869], "Усі три рівні! Ти відчуваєш будь-який ритм.": [211.219, 216.069], "Ласкаво просимо до моєї студії! Пісні складаються з шарів, як торт. Збудуймо одну!": [217.877, 225.677], "Рівень перший: шар ритму. Послухай зразок. Тоді торкайся квадратиків, щоб повторити: великий барабан, оплеск і тарілочка. Крапки показують, скільки ударів у кожному рядку.": [227.597, 243.757], "Рівень другий: шар басу. Бас грає низькі ноти поверх ритму. Послухай і постав кожну басову ноту в правильний рядок.": [245.325, 256.565], "Рівень третій: детектив міксу. Я вимкну один шар. Слухай уважно: якого бракує?": [258.135, 266.325], "Ритм ідеальний! Кладемо на торт.": [268.255, 271.605], "Чудова басова лінія! Грув стає густішим.": [273.405, 278.605], "Ще ні. Червоні квадратики неправильні. Послухай зразок ще раз.": [279.755, 285.205], "Слухай: якого шару бракує?": [286.775, 289.445], "Так! Чудовий слух.": [291.54, 293.205], "Не той. Послухай усю пісню й спробуй ще.": [294.74, 298.653], "Твій трек звучить чудово!": [300.353, 302.813], "Майже! Послухаймо ще раз і спробуймо знову.": [305.053, 310.253], "Усі три рівні! Ти справжній музичний продюсер.": [312.053, 316.173], "Ласкаво просимо до Співочої кав’ярні! Ця пташка літає твоїм голосом. Співай високо — і вона летить угору. Співай низько — і вона летить униз.": [317.343, 329.693], "Я тебе чую! Співай «у-у-у» й дивись на пташку.": [330.921, 336.181], "Рівень перший: високо й низько. Кожне кільце співає свою ноту. Повтори її й пролети крізь кільце!": [338.311, 348.581], "Рівень другий: сходинками гами! До, Ре, Мі, Фа, Соль. Кожна сходинка трішки вища.": [350.551, 360.981], "Рівень третій: пісня-відлуння. Я заспіваю три ноти. А потім кільця сховаються! Заспівай мою пісню й пролети крізь правильні.": [362.671, 375.701], "Послухай мою пісню!": [377.156, 378.741], "Гарне відлуння! Ти повторив.": [380.761, 384.181], "Ой! Послухай ще раз.": [384.871, 386.981], "Який співак! Твоя пташка злетіла високо.": [388.541, 392.421], "Спробуймо цю пісню ще раз.": [394.271, 397.824], "Усі три рівні! У тебе справжній музичний слух.": [398.904, 403.344], "Ласкаво просимо до майстерні інструментів! Тут ми майструємо власні інструменти. Секрет: розмір і натяг змінюють висоту звуку.": [403.964, 416.264], "Рівень перший: скляна арфа. Постукай по зразку, а тоді доливай чи виливай воду, доки твоя склянка не зазвучить так само.": [417.754, 429.864], "Рівень другий: коробка з гумкою. Натягуй гумку тугіше чи слабше й посувай підставку, щоб зробити її довшою чи коротшою.": [431.194, 443.304], "Рівень третій: майстер барабанів. Змінюй розмір барабана й натяг шкіри, доки він не зазвучить як зразок.": [444.634, 455.144], "Дзень! Ідеально настроєно.": [455.984, 459.384], "Зависоко! Додай води, щоб звучало нижче.": [460.444, 465.344], "Занизько! Вилий трохи води, щоб звучало вище.": [466.072, 471.832], "Дзинь! Ти настроїв.": [472.562, 475.312], "Зависоко! Зроби слабше або довше.": [476.127, 480.272], "Занизько! Зроби тугіше або коротше.": [481.032, 485.552], "Бум! Барабан саме такий.": [486.221, 489.601], "Зависоко! Зроби барабан більшим або шкіру слабшою.": [490.376, 496.201], "Занизько! Зроби барабан меншим або шкіру тугішою.": [496.891, 502.601], "Майстер! Твій інструмент звучить ідеально.": [503.324, 507.524], "Послухаймо ще раз і спробуймо знову.": [507.994, 511.964], "Усі три рівні! Ти справжній майстер інструментів.": [512.874, 517.564]}]}};</script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&amp;family=Nunito:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#07080F}
+.g-root{position:fixed;inset:0;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#1A1430,#05050B);font-family:Nunito,system-ui,sans-serif;color:#EAF6FF}
+.g-wrap{position:absolute;left:50%;top:50%;width:min(100vw,177.78vh);aspect-ratio:16/9;transform:translate(-50%,-50%)}
+.g-sun{position:fixed;right:14px;top:12px;width:84px;height:110px;z-index:40;pointer-events:none}
+.g-rot{display:none}
+@media (orientation:portrait) and (max-width:700px){.g-rot{display:flex;position:fixed;left:0;right:0;bottom:4vh;justify-content:center;z-index:50;pointer-events:none}.g-rot span{padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.92);font:700 15px Nunito,sans-serif;color:#111}}
+.HUDF{font-family:'Chakra Petch',Nunito,sans-serif}
+
+.ar-stage{position:absolute;inset:0;container-type:inline-size;overflow:hidden;border-radius:min(1.4vw,14px);box-shadow:0 20px 60px rgba(0,0,0,.6);user-select:none;-webkit-user-select:none}
+.ar-cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:ns-resize}
+.ar-hud{position:absolute;left:0;right:0;top:0;padding:1.1cqw 1.3cqw;pointer-events:none;z-index:5}
+.ar-row{display:flex;align-items:center;gap:1.2cqw;margin-right:7cqw}
+.ar-row>*{pointer-events:auto}
+.ar-btn{font:700 1.3cqw 'Chakra Petch',sans-serif;color:#EAF6FF;background:rgba(10,12,24,.7);border:.15cqw solid rgba(120,220,255,.5);border-radius:.6cqw;padding:.6cqw 1.1cqw;cursor:pointer;text-decoration:none;letter-spacing:.05cqw}
+.ar-lvl{font:700 1.5cqw 'Chakra Petch',sans-serif;letter-spacing:.1cqw;color:#7FE3FF;text-transform:uppercase}
+.ar-lives{font-size:2cqw;color:#FF5FD2;letter-spacing:.2cqw;text-shadow:0 0 .8cqw rgba(255,60,90,.8)}.ar-lives i{color:rgba(255,255,255,.18);font-style:normal;text-shadow:none}
+.ar-cargo{display:flex;gap:.4cqw}.ar-cargo .b{font:700 .9cqw 'Chakra Petch';width:2.4cqw;height:2.4cqw;border-radius:50%;display:flex;align-items:center;justify-content:center;border:.15cqw solid rgba(95,224,255,.45);color:rgba(95,224,255,.45)}.ar-cargo .b.on{background:#5FE0FF;color:#02303D;box-shadow:0 0 1cqw #5FE0FF}
+.ar-cargo .co2{font:700 1.1cqw 'Chakra Petch';padding:.5cqw 1cqw;border-radius:2cqw;background:#9AA6B2;color:#1A1F25}
+.ar-prog{display:flex;gap:.4cqw;margin-left:auto}.ar-prog span{width:1.6cqw;height:1.6cqw;transform:rotate(45deg);border:.15cqw solid #FFD54A;opacity:.5}.ar-prog span.on{background:#FFD54A;opacity:1;box-shadow:0 0 .8cqw #FFD54A}
+.ar-heart{font-size:2.4cqw;color:#B45CFF;text-shadow:0 0 1cqw #B45CFF}.ar-heart.beat{animation:arb .3s ease-out}@keyframes arb{0%{transform:scale(1.5)}100%{transform:scale(1)}}
+.ar-mission{display:none;position:absolute;right:1.3cqw;top:5.2cqw;align-items:center;gap:1cqw;padding:.8cqw 1.4cqw .8cqw .8cqw;background:rgba(10,12,24,.78);border:.15cqw solid #FFD54A;border-radius:.8cqw;box-shadow:0 0 2cqw rgba(255,213,74,.3);animation:arm .5s}
+@keyframes arm{0%{transform:translateX(30%);opacity:0}100%{transform:none;opacity:1}}
+.ar-mission img{width:5cqw;height:5cqw;object-fit:contain}.ar-mission small{display:block;font:700 .9cqw 'Chakra Petch';color:#FFD54A;letter-spacing:.15cqw;text-transform:uppercase}.ar-mission b{font:700 1.5cqw 'Chakra Petch';color:#fff}
+.ar-mila{position:absolute;left:1cqw;bottom:1cqw;display:flex;align-items:flex-end;gap:.6cqw;pointer-events:none;z-index:6}
+.ar-mila img{width:9cqw;height:9cqw;object-fit:cover;object-position:50% 20%;border-radius:50%;border:.25cqw solid #5FE0FF;background:#0B1530;box-shadow:0 0 1.4cqw rgba(95,224,255,.6)}
+.ar-sub{max-width:40cqw;padding:.8cqw 1.2cqw;background:rgba(10,12,24,.85);border-left:.3cqw solid #5FE0FF;border-radius:.4cqw;font:700 1.35cqw/1.3 Nunito,sans-serif;transition:opacity .4s;margin-bottom:1cqw}
+.ar-pop{position:absolute;left:50%;top:18%;transform:translate(-50%,-50%) scale(.6);opacity:0;font:700 3.4cqw 'Chakra Petch';letter-spacing:.2cqw;text-transform:uppercase;pointer-events:none;transition:all .25s;z-index:6}
+.ar-pop.show{opacity:1;transform:translate(-50%,-50%) scale(1)}.ar-pop.good{color:#FFD54A;text-shadow:0 0 2cqw rgba(255,213,74,.8)}.ar-pop.bad{color:#FF5A6E;text-shadow:0 0 2cqw rgba(255,60,90,.8)}
+.ar-over{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(5,5,15,.62);backdrop-filter:blur(.4cqw);z-index:8}
+.ar-card{min-width:36cqw;max-width:64cqw;padding:2.4cqw 3cqw;background:linear-gradient(160deg,rgba(25,20,50,.95),rgba(10,10,25,.95));border:.2cqw solid rgba(127,227,255,.6);border-radius:1.2cqw;text-align:center;box-shadow:0 0 4cqw rgba(127,227,255,.25)}
+.ar-card.wide{max-width:80cqw}
+.ar-card h1{margin:0 0 .8cqw;font:700 3.6cqw 'Chakra Petch';letter-spacing:.3cqw;text-transform:uppercase;background:linear-gradient(90deg,#FF5FD2,#FFD54A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ar-card p{font:700 1.4cqw/1.4 Nunito;color:#C9D9EA;margin:0 0 1.6cqw}
+.ar-lvls{display:flex;gap:1.4cqw;justify-content:center}
+.ar-lvls button{position:relative;width:19cqw;padding:1.4cqw 1.2cqw;background:rgba(127,227,255,.06);border:.15cqw solid rgba(127,227,255,.5);border-radius:.8cqw;color:#EAF6FF;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:.4cqw;transition:transform .15s,background .15s}
+.ar-lvls button:hover{transform:translateY(-.4cqw);background:rgba(127,227,255,.14)}
+.ar-lvls .n{font:700 3cqw 'Chakra Petch';color:#FF5FD2}.ar-lvls b{font:700 1.6cqw 'Chakra Petch';text-transform:uppercase}.ar-lvls small{font:700 1.05cqw/1.35 Nunito;color:#A9BCD0}
+.ar-lvls .st,.ar-stars{color:#FFD54A;font-size:1.6cqw;letter-spacing:.2cqw}.ar-lvls .st i,.ar-stars i{color:rgba(255,255,255,.18);font-style:normal}.ar-stars{font-size:4cqw;margin:.4cqw 0 1cqw}
+.ar-acts{display:flex;gap:1cqw;justify-content:center}.ar-acts button{font:700 1.5cqw 'Chakra Petch';text-transform:uppercase;letter-spacing:.1cqw;padding:1cqw 2cqw;border-radius:.6cqw;border:.15cqw solid rgba(127,227,255,.6);background:transparent;color:#EAF6FF;cursor:pointer}.ar-acts .go{background:#B45CFF;border-color:#B45CFF;box-shadow:0 0 2cqw rgba(180,92,255,.5)}
+
+.ar-stage{position:absolute;inset:0;container-type:inline-size;overflow:hidden;border-radius:min(1.4vw,14px);box-shadow:0 20px 60px rgba(0,0,0,.6);user-select:none;-webkit-user-select:none;background:#0A0718}
+.ar-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ar-cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.ar-play{position:absolute;inset:0;z-index:3;pointer-events:none}.ar-play>*{pointer-events:auto}
+.ar-hud{z-index:7}
+.ar-stage.shake{animation:arsh .35s}@keyframes arsh{25%{transform:translateX(-.6cqw)}75%{transform:translateX(.6cqw)}}
+.ar-extra{display:flex;gap:1cqw;font:700 1.6cqw 'Chakra Petch';color:#FFD54A}
+.ar-mila img{object-position:50% 30%;border-color:#FF5FD2;box-shadow:0 0 1.4cqw rgba(255,95,210,.6)}
+.ar-sub{border-left-color:#FF5FD2}
+.ar-card h1{background:linear-gradient(90deg,#FF5FD2,#5FE0FF);-webkit-background-clip:text;background-clip:text}
+.ar-lvls .n{color:#FF5FD2}
+.ar-btn{border-color:rgba(255,95,210,.5)}
+
+.ec-ping{position:absolute;right:2cqw;bottom:2cqw;z-index:6;width:10cqw;height:10cqw;border-radius:50%;border:.3cqw solid #5FE0FF;background:radial-gradient(circle,rgba(95,224,255,.35),rgba(10,12,30,.8));color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2cqw;cursor:pointer;box-shadow:0 0 2cqw rgba(95,224,255,.6);touch-action:none}
+.ec-ping b{font-size:3.2cqw}.ec-ping span{font:700 1.3cqw 'Chakra Petch';text-transform:uppercase}
+.ec-time{color:#FFD54A}
+</style>
+</helmet>
+<div class="g-root"><div class="g-wrap" ref="{{rootRef}}"></div><div class="g-sun"><dc-import name="PlaytimeSun"></dc-import></div><div class="g-rot"><span>↻ Turn your tablet sideways · Поверни планшет</span></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+// Shared arcade shell for the Melody arcade games: HUD, level menu, mentor Mila with voice, lives, progress, win/lose cards, audio helpers.
+class ArcBase {
+  constructor(root, host, cfg) {
+    this.root = root; this.host = host; this.D = window.__G; this.L = () => host.L(); this.cfg = cfg;
+    this.img = {}; (cfg.imgs || []).forEach((k) => { const i = new Image(); i.src = this.src(k); this.img[k] = i; });
+    try { this.best = JSON.parse(localStorage.getItem(cfg.key) || '{}') || {}; } catch (e) { this.best = {}; }
+    this.buildBase(); if (this.init) this.init(); this.menu(); window.__arc = this;
+    this.raf = (t) => { if (this.dead) return; const now = t / 1000, dt = Math.min(0.05, now - (this.lastT || now)); this.lastT = now; if (this.S && !this.S.over && this.step) this.step(dt, now); if (this.draw) this.draw(now); requestAnimationFrame(this.raf); };
+    requestAnimationFrame(this.raf);
+  }
+  src(k) { const f = this.D.spr[k]; return f ? './assets/' + f : ''; }
+  T(k) { const p = this.D.text[k]; return p ? p[this.L() === 'uk' ? 1 : 0] : k; }
+  line(k) { const p = this.D.lines[k]; return p ? p[this.L() === 'uk' ? 1 : 0] : ''; }
+  say(k, then) { const s = this.line(k); this.lastLine = k; this.host.say(s, then); this.sub.textContent = s; this.subWrap.style.opacity = '1'; clearTimeout(this.subT); this.subT = setTimeout(() => { this.subWrap.style.opacity = '0'; }, 7000); }
+  buildBase() {
+    const c = this.cfg;
+    this.root.innerHTML = `
+<div class="ar-stage ${c.cls || ''}">
+  ${c.bg ? `<img class="ar-bg" alt="" src="${this.src(c.bg)}">` : ''}
+  ${c.canvas ? '<canvas class="ar-cv" width="1600" height="900"></canvas>' : ''}
+  <div class="ar-play"></div>
+  <div class="ar-hud">
+    <div class="ar-row">
+      <a class="ar-btn" href="MelodyTown.dc.html">‹ <span data-t="back"></span></a>
+      <button class="ar-btn" data-a="menu" data-t="levels"></button>
+      <span class="ar-lvl"></span>
+      <span class="ar-lives"></span>
+      <span class="ar-extra"></span>
+      <span class="ar-prog"></span>
+    </div>
+  </div>
+  <div class="ar-mila"><img alt="Mila" src="${this.src('mila')}"><div class="ar-sub"><span></span></div></div>
+  <div class="ar-pop"></div>
+  <div class="ar-over"></div>
+</div>`;
+    const q = (s) => this.root.querySelector(s);
+    this.stage = q('.ar-stage'); this.cv = q('.ar-cv'); this.ctx = this.cv ? this.cv.getContext('2d') : null; this.play = q('.ar-play');
+    this.hud = q('.ar-hud'); this.lv = q('.ar-lvl'); this.livesEl = q('.ar-lives'); this.extraEl = q('.ar-extra'); this.progEl = q('.ar-prog');
+    this.sub = q('.ar-sub span'); this.subWrap = q('.ar-sub'); this.pop = q('.ar-pop'); this.over = q('.ar-over');
+    q('[data-a="menu"]').onclick = () => this.menu();
+    this.keys = {}; this.kd = (e) => { this.keys[e.key] = true; if (this.onKey) this.onKey(e, true); }; this.ku = (e) => { this.keys[e.key] = false; if (this.onKey) this.onKey(e, false); };
+    window.addEventListener('keydown', this.kd); window.addEventListener('keyup', this.ku);
+    this.retext();
+  }
+  retext() { this.root.querySelectorAll('[data-t]').forEach((el) => { el.textContent = this.T(el.getAttribute('data-t')); }); if (this.S) this.hudUpdate(); if (this.overKind) this.showOver(this.overKind, this.overStars); }
+  destroy() { this.dead = true; this.stopLevel(); window.removeEventListener('keydown', this.kd); window.removeEventListener('keyup', this.ku); }
+  stopLevel() { (this.timers || []).forEach((x) => clearTimeout(x)); this.timers = []; if (this.cleanup) this.cleanup(); }
+  later(fn, ms) { const S = this.S; const id = setTimeout(() => { if (this.S === S && !this.dead) fn(); }, ms); (this.timers = this.timers || []).push(id); return id; }
+  // ---------- screens ----------
+  menu() { this.stopLevel(); this.S = null; this.play.innerHTML = ''; this.hud.style.visibility = 'hidden'; this.showOver('menu'); if (!this.introDone) { this.introDone = true; setTimeout(() => this.say('intro'), 600); } }
+  showOver(kind, stars) {
+    this.overKind = kind; this.overStars = stars; const o = this.over; o.style.display = 'flex'; const S = this.S;
+    const st = (n) => '★'.repeat(n) + '<i>' + '★'.repeat(3 - n) + '</i>';
+    if (kind === 'menu') {
+      o.innerHTML = `<div class="ar-card wide"><h1>${this.T('title')}</h1><p>${this.T('how')}</p><div class="ar-lvls">${[0, 1, 2].map((i) => `<button data-l="${i}"><span class="n">${i + 1}</span><b>${this.T('lv' + i)}</b><small>${this.T('lvd' + i)}</small><span class="st">${st(this.best[i] | 0)}</span></button>`).join('')}</div>${this.menuExtra ? this.menuExtra() : ''}</div>`;
+      o.querySelectorAll('[data-l]').forEach((b) => { b.onclick = () => { this.host.sfx('pick'); this.start(+b.dataset.l); }; });
+      if (this.menuWire) this.menuWire(o);
+    } else {
+      const won = kind === 'win', li = S ? S.li : 0;
+      o.innerHTML = `<div class="ar-card"><h1>${this.T(won ? 'won' : 'lost')}</h1>${won ? `<div class="ar-stars">${st(stars | 0)}</div>` : ''}<p>${this.T(won ? 'wonp' + li : 'lostp')}</p><div class="ar-acts"><button data-a="again">${this.T('again')}</button>${won && li < 2 ? `<button class="go" data-a="next">${this.T('next')}</button>` : ''}<button data-a="levels">${this.T('levels')}</button></div></div>`;
+      o.querySelector('[data-a="again"]').onclick = () => this.start(li); const nx = o.querySelector('[data-a="next"]'); if (nx) nx.onclick = () => this.start(li + 1); o.querySelector('[data-a="levels"]').onclick = () => this.menu();
+    }
+  }
+  start(li) {
+    this.stopLevel(); this.overKind = null; this.over.style.display = 'none'; this.hud.style.visibility = 'visible'; this.play.innerHTML = '';
+    const lv = this.cfg.levels[li]; this.S = { li, lv, lives: lv.lives == null ? 3 : lv.lives, done: 0, goal: lv.goal, over: false, t: 0, score: 0, shots: 0 };
+    this.lv.textContent = this.T('lv' + li); this.hudUpdate(); this.say('l' + (li + 1)); this.begin(li);
+  }
+  hudUpdate() { const S = this.S; if (!S) return; this.livesEl.innerHTML = S.lv.lives === 0 ? '' : '❤'.repeat(Math.max(0, S.lives)) + '<i>' + '❤'.repeat(Math.max(0, 3 - S.lives)) + '</i>';
+    this.progEl.innerHTML = S.goal ? Array.from({ length: S.goal }, (_, i) => `<span class="${i < S.done ? 'on' : ''}"></span>`).join('') : ''; if (this.hudExtra) this.extraEl.innerHTML = this.hudExtra(); }
+  toast(txt, good) { this.pop.textContent = txt; this.pop.className = 'ar-pop show ' + (good ? 'good' : 'bad'); clearTimeout(this.popT); this.popT = setTimeout(() => { this.pop.className = 'ar-pop'; }, 1300); }
+  good(txt, line) { const S = this.S; if (!S || S.over) return; S.done++; this.host.sfx('good'); if (txt) this.toast(txt, true); if (line) this.say(line); this.hudUpdate(); if (S.goal && S.done >= S.goal) this.finish(true); }
+  bad(txt, line) { const S = this.S; if (!S || S.over) return; S.lives--; this.host.sfx('bad'); this.stage.classList.remove('shake'); void this.stage.offsetWidth; this.stage.classList.add('shake'); if (txt) this.toast(txt, false); if (line) this.say(line); this.hudUpdate(); if (S.lives <= 0) this.finish(false); }
+  finish(won, stars) {
+    const S = this.S; if (!S || S.over) return; S.over = true; if (stars == null) stars = won ? Math.max(1, S.lives) : 0; if (this.cleanup) this.cleanup();
+    if (won) { this.best[S.li] = Math.max(this.best[S.li] | 0, stars); try { localStorage.setItem(this.cfg.key, JSON.stringify(this.best)); } catch (e) {} this.host.setState({ screen: 'win' }); }
+    setTimeout(() => { if (this.S !== S) return; this.showOver(won ? 'win' : 'lose', stars); this.say(won ? (S.li === 2 ? 'champ' : 'win') : 'over'); }, 900);
+  }
+  // ---------- audio ----------
+  audio() { if (!this.ac) { try { const C = window.AudioContext || window.webkitAudioContext; this.ac = new C(); this.master = this.ac.createGain(); this.master.gain.value = 0.8; this.master.connect(this.ac.destination); } catch (e) { return null; } } if (this.ac.state === 'suspended') { try { this.ac.resume(); } catch (e) {} } return this.ac; }
+  hz(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+  tone(m, dur, type, vol, at, glideTo) { const a = this.audio(); if (!a) return; const t = a.currentTime + (at || 0), o = a.createOscillator(), g = a.createGain(); o.type = type || 'triangle'; o.frequency.setValueAtTime(this.hz(m), t); if (glideTo) o.frequency.exponentialRampToValueAtTime(this.hz(glideTo), t + dur);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol || 0.2, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); o.connect(g); g.connect(this.master); o.start(t); o.stop(t + dur + 0.05); }
+  noise(dur, vol, at, fType, freq, q) { const a = this.audio(); if (!a) return; const t = a.currentTime + (at || 0), n = a.createBufferSource(), b = a.createBuffer(1, Math.ceil(a.sampleRate * dur), a.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    const f = a.createBiquadFilter(); f.type = fType || 'highpass'; f.frequency.value = freq || 6000; if (q) f.Q.value = q; const g = a.createGain(); g.gain.setValueAtTime(vol || 0.2, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); n.buffer = b; n.connect(f); f.connect(g); g.connect(this.master); n.start(t); n.stop(t + dur + 0.02); }
+  kick(at, v) { const a = this.audio(); if (!a) return; const t = a.currentTime + (at || 0), o = a.createOscillator(), g = a.createGain(); o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(45, t + 0.18); g.gain.setValueAtTime(v || 0.8, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.3); o.connect(g); g.connect(this.master); o.start(t); o.stop(t + 0.32); }
+  snare(at, v) { this.noise(0.18, (v || 0.5) * 0.6, at, 'bandpass', 1800, 0.8); this.tone(52, 0.1, 'triangle', (v || 0.5) * 0.4, at); }
+  hat(at, v) { this.noise(0.05, (v || 0.3) * 0.5, at, 'highpass', 8000); }
+}
+
+// Echo Cave — Sound Detective. Fly a bat through a dark cave using sound: pings reveal the walls (L1), echo timing finds the open tunnel (L2), loudness finds lost baby bats (L3).
+class Game extends ArcBase {
+  constructor(root, host) {
+    super(root, host, { key: 'ml_echo', bg: null, canvas: true, cls: 'ec', imgs: ['bg_cave', 'bat', 'babybat', 'crystal', 'stalac'],
+      levels: [{ goal: 8, speed: 260 }, { goal: 5, speed: 280 }, { goal: 5, lives: 0, time: 120 }] });
+  }
+  init() {
+    const setY = (e) => { const r = this.cv.getBoundingClientRect(); this.tx = (e.clientX - r.left) / r.width * 1600; this.ty = (e.clientY - r.top) / r.height * 900; };
+    this.cv.addEventListener('pointerdown', (e) => { this.down = true; setY(e); this.downAt = performance.now(); this.downX = this.tx; this.downY = this.ty; try { this.cv.setPointerCapture(e.pointerId); } catch (x) {} });
+    this.cv.addEventListener('pointermove', (e) => { if (this.down || e.pointerType === 'mouse') setY(e); });
+    this.cv.addEventListener('pointerup', () => { this.down = false; if (performance.now() - this.downAt < 220 && Math.hypot(this.tx - this.downX, this.ty - this.downY) < 30) this.ping(); });
+    this.pingBtn = document.createElement('button'); this.pingBtn.className = 'ec-ping'; this.pingBtn.innerHTML = '<b>📡</b><span data-t="ping"></span>'; this.stage.appendChild(this.pingBtn);
+    this.pingBtn.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); this.ping(); }); this.retext();
+  }
+  menu() { super.menu(); if (this.pingBtn) this.pingBtn.style.display = 'none'; }
+  onKey(e, down) { if (down && (e.key === ' ' || e.key === 'Enter') && this.S && !this.S.over) { e.preventDefault(); this.ping(); } }
+  hudExtra() { const S = this.S; if (!S) return ''; if (S.li === 2) return `<span class="ec-time">⏱ ${Math.max(0, Math.ceil(S.left))}</span>`; return ''; }
+  begin(li) {
+    const S = this.S; S.y = 450; S.x = 320; S.objs = []; S.rings = []; S.fx = []; S.spawn = 1.2; S.gateT = 4; S.gate = null; S.wing = 0; S.inv = 0; this.tx = null; this.ty = 450; this.pingBtn.style.display = li === 2 ? 'none' : '';
+    if (li === 2) { S.left = S.lv.time; S.bx = 800; S.by = 450; this.newBaby(); S.squeakT = 0.5; S.meter = 0; }
+  }
+  cleanup() {}
+  /* a sonar ping: a ring travels out at the speed of sound; echoes come back from what it hits */
+  ping() { const S = this.S; if (!S || S.over || S.li === 2) return; if (S.pingCD > 0) return; S.pingCD = 0.35; this.tone(96, 0.12, 'sine', 0.18); this.tone(100, 0.08, 'sine', 0.08, 0.04);
+    S.rings.push({ x: S.x + 40, y: S.y, r: 0 }); S.lastPing = S.t;
+    if (S.gate && !S.gate.pinged && S.gate.x - S.x < 1250) { const g = S.gate; g.pinged = true; g.pt = S.t; this.say('echoListen'); }
+    // echo from the nearest thing ahead
+    let near = 1300; S.objs.forEach((o) => { if (o.x > S.x) near = Math.min(near, Math.hypot(o.x - S.x, o.y - S.y)); }); const delay = Math.min(1.4, near / 900 * 2); this.tone(96, 0.1, 'sine', 0.06 * (1 - near / 1600) + 0.01, delay); }
+  step(dt) {
+    const S = this.S, lv = S.lv; S.t += dt; S.wing += dt * 9; S.pingCD = Math.max(0, (S.pingCD || 0) - dt); S.inv = Math.max(0, S.inv - dt);
+    if (this.keys.ArrowUp || this.keys.w) this.ty = (this.ty == null ? S.y : this.ty) - 700 * dt; if (this.keys.ArrowDown || this.keys.s) this.ty = (this.ty == null ? S.y : this.ty) + 700 * dt;
+    if (S.li === 2) { this.stepFind(dt); return; }
+    this.ty = Math.max(130, Math.min(800, this.ty == null ? S.y : this.ty)); S.y += (this.ty - S.y) * Math.min(1, dt * 8); const v = lv.speed;
+    S.rings.forEach((r) => { r.r += 900 * dt; }); S.rings = S.rings.filter((r) => r.r < 1700);
+    // reveal: anything the ring touches glows for a while
+    S.objs.forEach((o) => { S.rings.forEach((r) => { const d = Math.hypot(o.x - r.x, o.y - r.y); if (Math.abs(d - r.r) < 40) o.lit = 1.6; }); o.lit = Math.max(0, (o.lit || 0) - dt); o.x -= v * dt; });
+    S.spawn -= dt; if (S.spawn <= 0 && !(S.gate && S.gate.x < 1900)) { S.spawn = 0.9 + Math.random() * 0.6; const k = Math.random();
+      if (k < 0.35) S.objs.push({ k: 'crystal', x: 1700, y: 220 + Math.random() * 460, r: 40 });
+      else S.objs.push({ k: 'stalac', x: 1700, top: Math.random() < 0.5, len: 230 + Math.random() * 140, r: 50, y: 0 }); }
+    S.objs.forEach((o) => { if (o.k === 'stalac') o.y = o.top ? o.len / 2 + 40 : 900 - o.len / 2 - 40; });
+    // collisions
+    S.objs = S.objs.filter((o) => { if (o.x < -150) return false;
+      if (o.k === 'crystal' && Math.hypot(o.x - S.x, o.y - S.y) < 70) { if (S.li === 0) this.good(this.T('gem')); else { this.host.sfx('pop'); } this.burst(o.x, o.y, '#5FE0FF'); return false; }
+      if (o.k === 'stalac' && S.inv <= 0 && Math.abs(o.x - S.x) < 46 && (o.top ? S.y < o.len + 50 : S.y > 900 - o.len - 50)) { S.inv = 1.4; this.bad(this.T('ouch'), 'hit'); }
+      return true; });
+    if (S.li === 1) this.stepGate(dt, v);
+    S.fx = S.fx.filter((f) => { f.x += f.vx * dt; f.y += f.vy * dt; return (f.t -= dt) > 0; }); this.hudUpdate();
+  }
+  /* L2: a rock wall with two holes. One leads to a dead end (echo comes back fast), the other to a deep tunnel (echo comes back slowly). */
+  stepGate(dt, v) { const S = this.S;
+    if (!S.gate) { S.gateT -= dt; if (S.gateT <= 0) { const openTop = Math.random() < 0.5; S.gate = { x: 1750, openTop, pinged: false, judged: false }; this.say('gate'); } return; }
+    const g = S.gate; g.x -= v * dt;
+    if (g.pinged) { const age = S.t - g.pt; g.echoShort = Math.min(1, age / 0.35); g.echoLong = Math.min(1, age / 1.2); if (!g.beeped1 && age > 0.35) { g.beeped1 = true; this.tone(100, 0.12, 'sine', 0.16); } if (!g.beeped2 && age > 1.2) { g.beeped2 = true; this.tone(100, 0.2, 'sine', 0.08); } }
+    if (!g.judged && g.x < S.x) { g.judged = true; const inTop = S.y < 450, ok = inTop === g.openTop; if (ok) this.good(this.T('deep'), 'gateYes'); else { S.inv = 1.4; this.bad(this.T('dead'), 'gateNo'); } }
+    if (g.x < -260) { S.gate = null; S.gateT = 2.5; } }
+  /* L3: hunt baby bats by loudness. Their squeak gets louder as you get closer. */
+  newBaby() { const S = this.S; let x, y; do { x = 200 + Math.random() * 1200; y = 180 + Math.random() * 580; } while (Math.hypot(x - S.bx, y - S.by) < 500); S.baby = { x, y, found: false }; }
+  stepFind(dt) { const S = this.S; S.left -= dt; S.lives = S.left > 60 ? 3 : S.left > 30 ? 2 : 1; if (S.left <= 0) { this.finish(S.done >= 3, 1); return; }
+    if (this.tx != null) { S.bx += (this.tx - S.bx) * Math.min(1, dt * 4); S.by += (this.ty - S.by) * Math.min(1, dt * 4); }
+    if (this.keys.ArrowLeft) S.bx -= 500 * dt; if (this.keys.ArrowRight) S.bx += 500 * dt; if (this.keys.ArrowUp) S.by -= 500 * dt; if (this.keys.ArrowDown) S.by += 500 * dt;
+    S.bx = Math.max(80, Math.min(1520, S.bx)); S.by = Math.max(120, Math.min(820, S.by));
+    const d = Math.hypot(S.baby.x - S.bx, S.baby.y - S.by), loud = Math.max(0.03, Math.min(1, 1 - d / 1100)); S.meter += (loud - S.meter) * Math.min(1, dt * 6);
+    S.squeakT -= dt; if (S.squeakT <= 0) { S.squeakT = 0.9; this.tone(100 + Math.random() * 2, 0.07, 'sine', 0.02 + loud * loud * 0.35); this.tone(103, 0.06, 'sine', 0.01 + loud * loud * 0.2, 0.09); S.wave = 1; }
+    S.wave = Math.max(0, (S.wave || 0) - dt);
+    if (d < 90) { this.burst(S.baby.x, S.baby.y, '#FFD54A'); this.good(this.T('found'), S.done < 4 ? 'babyYes' : null); if (!S.over) this.newBaby(); }
+    S.fx = S.fx.filter((f) => { f.x += f.vx * dt; f.y += f.vy * dt; return (f.t -= dt) > 0; }); this.hudUpdate(); }
+  burst(x, y, col) { for (let i = 0; i < 14; i++) { const a = Math.random() * 6.28, s = 80 + Math.random() * 240; this.S.fx.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, t: 0.6, col }); } }
+  // ---------- drawing ----------
+  draw(now) { const ctx = this.ctx, S = this.S, I = this.img; ctx.clearRect(0, 0, 1600, 900);
+    const bg = I.bg_cave; if (bg.complete && bg.naturalWidth) { const off = S && S.li !== 2 ? (S.t * 60) % 1600 : 0; ctx.globalAlpha = 1; ctx.drawImage(bg, -off, 0, 1600, 900); ctx.drawImage(bg, 1600 - off, 0, 1600, 900); }
+    // darkness: the cave is pitch black except what sound reveals
+    const dark = S ? (S.li === 2 ? 0.55 : 0.86) : 0.4; ctx.fillStyle = `rgba(3,2,12,${dark})`; ctx.fillRect(0, 0, 1600, 900); if (!S) return;
+    if (S.li === 2) { this.drawFind(ctx, now); return; }
+    S.rings.forEach((r) => { ctx.strokeStyle = `rgba(127,227,255,${Math.max(0, 0.8 - r.r / 1800)})`; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(r.x, r.y, r.r, -1.2, 1.2); ctx.stroke(); });
+    S.objs.forEach((o) => { const a = Math.min(1, (o.lit || 0)) * 0.95 + (o.k === 'crystal' ? 0.18 : 0.04); ctx.globalAlpha = a;
+      if (o.k === 'crystal') { const im = I.crystal, h = 90, w = h * im.naturalWidth / im.naturalHeight || 45; ctx.drawImage(im, o.x - w / 2, o.y - h / 2, w, h); }
+      else { const im = I.stalac, h = o.len, w = 110; ctx.save(); ctx.translate(o.x, o.y); if (!o.top) ctx.scale(1, -1); ctx.drawImage(im, -w / 2, -h / 2, w, h); ctx.restore(); } ctx.globalAlpha = 1; });
+    if (S.gate) this.drawGate(ctx);
+    // the bat
+    const b = I.bat, bw = 170, bh = bw * (b.naturalHeight / b.naturalWidth || 1.2); ctx.save(); ctx.translate(S.x, S.y); ctx.rotate(0.15 + Math.sin(S.wing) * 0.06); ctx.scale(1, 0.85 + Math.sin(S.wing) * 0.15);
+    if (S.inv > 0 && Math.floor(S.inv * 10) % 2) ctx.globalAlpha = 0.4; ctx.drawImage(b, -bw / 2, -bh / 2, bw, bh); ctx.restore(); ctx.globalAlpha = 1;
+    S.fx.forEach((f) => { ctx.fillStyle = f.col; ctx.globalAlpha = f.t / 0.6; ctx.beginPath(); ctx.arc(f.x, f.y, 6, 0, 6.28); ctx.fill(); }); ctx.globalAlpha = 1; }
+  drawGate(ctx) { const g = this.S.gate, x = g.x, holes = [[230, 380], [520, 670]];
+    ctx.fillStyle = '#1b1430'; ctx.strokeStyle = 'rgba(127,227,255,.5)'; ctx.lineWidth = 4;
+    [[0, 230], [380, 520], [670, 900]].forEach(([a, b2]) => { ctx.fillRect(x, a, 70, b2 - a); ctx.strokeRect(x, a, 70, b2 - a); });
+    holes.forEach(([a, b2], i) => { const isOpen = (i === 0) === g.openTop; const depth = isOpen ? 900 : 160;
+      if (g.pinged) { const lit = Math.max(0, 1.3 - (this.S.t - g.pt)) ; ctx.fillStyle = `rgba(127,227,255,${0.12 + 0.3 * Math.min(1, lit)})`; ctx.fillRect(x + 70, a, depth, b2 - a); if (!isOpen) { ctx.fillStyle = '#3a2a55'; ctx.fillRect(x + 70 + depth, a - 20, 50, b2 - a + 40); } }
+      // echo timer bars
+      if (g.pinged) { const v = isOpen ? g.echoLong : g.echoShort, bx = x - 30, by = a + 20; ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.fillRect(bx - 150, by, 140, 26); ctx.fillStyle = isOpen ? '#7FFFC2' : '#FF6A80'; ctx.fillRect(bx - 150, by, 140 * v, 26);
+        ctx.fillStyle = '#fff'; ctx.font = '700 22px Chakra Petch'; ctx.fillText(v >= 1 ? (isOpen ? this.T('deepS') : this.T('closeS')) : '…', bx - 146, by + 54); } }); }
+  drawFind(ctx, now) { const S = this.S, I = this.img;
+    // sound waves from the baby: rings grow with the squeak, brighter when you are close
+    if (S.wave > 0) { const a = S.meter; ctx.strokeStyle = `rgba(255,213,74,${0.15 + a * 0.6})`; ctx.lineWidth = 5; for (let k = 0; k < 3; k++) { ctx.beginPath(); ctx.arc(S.baby.x, S.baby.y, (1 - S.wave) * 300 + k * 60, 0, 6.28); ctx.globalAlpha = a; ctx.stroke(); } ctx.globalAlpha = 1; }
+    if (S.meter > 0.88) { const im = I.babybat, h = 110, w = h * im.naturalWidth / im.naturalHeight; ctx.globalAlpha = (S.meter - 0.88) * 8; ctx.drawImage(im, S.baby.x - w / 2, S.baby.y - h / 2, w, h); ctx.globalAlpha = 1; }
+    const b = I.bat, bw = 150, bh = bw * (b.naturalHeight / b.naturalWidth || 1.2); ctx.save(); ctx.translate(S.bx, S.by); ctx.scale(1, 0.85 + Math.sin(now * 9) * 0.15); ctx.drawImage(b, -bw / 2, -bh / 2, bw, bh); ctx.restore();
+    // loudness meter
+    ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.fillRect(1460, 200, 60, 500); const h = 500 * S.meter; const grd = ctx.createLinearGradient(0, 700, 0, 200); grd.addColorStop(0, '#2BB673'); grd.addColorStop(0.6, '#FFD54A'); grd.addColorStop(1, '#FF5A6E'); ctx.fillStyle = grd; ctx.fillRect(1460, 700 - h, 60, h);
+    ctx.fillStyle = '#fff'; ctx.font = '700 22px Chakra Petch'; ctx.textAlign = 'center'; ctx.fillText(this.T('loud'), 1490, 185); ctx.fillText(this.T('quiet'), 1490, 735); ctx.textAlign = 'left';
+    S.fx.forEach((f) => { ctx.fillStyle = f.col; ctx.globalAlpha = f.t / 0.6; ctx.beginPath(); ctx.arc(f.x, f.y, 6, 0, 6.28); ctx.fill(); }); ctx.globalAlpha = 1; }
+}
+
+
+class Component extends DCLogic {
+  L() { try { return window.localStorage.getItem('lai_lang') === 'uk' ? 'uk' : 'en'; } catch (e) { return 'en'; } }
+  constructor(props) { super(props); this.state = { tick: 0 }; this.rootRef = (el) => { if (el && !this.game) this.game = new Game(el, this); }; }
+  componentDidMount() { this.onSt = (e) => { if (!e || e.key === 'lai_lang') { this.stopVO(); if (this.game) this.game.retext(); } }; try { window.addEventListener('storage', this.onSt); } catch (e) {} }
+  componentWillUnmount() { this.dead = true; this.stopVO(); try { window.removeEventListener('storage', this.onSt); } catch (e) {} if (this.game && this.game.destroy) this.game.destroy(); }
+  say(txt, then) {
+    const L = this.L(); this.stopVO(); const V = (window.__G.vo || {})[L]; const seg = V && V[1][txt];
+    const done = () => { if (!this.dead && then) then(); };
+    if (window.__detFast || !seg) { this.voT = setTimeout(done, window.__detFast ? 50 : 1500); return; }
+    try {
+      if (!this.au || this.auL !== L) { this.au = new Audio('./assets/' + V[0]); this.auL = L; }
+      const a = this.au; a.currentTime = seg[0]; const p = a.play(); if (p && p.catch) p.catch(() => {});
+      const my = (this.voTok = (this.voTok || 0) + 1);
+      this.voT = setTimeout(() => { if (this.voTok === my) { try { a.pause(); } catch (e) {} done(); } }, (seg[1] - seg[0]) * 1000);
+    } catch (e) { this.voT = setTimeout(done, 1500); }
+  }
+  stopVO() { clearTimeout(this.voT); this.voTok = (this.voTok || 0) + 1; try { this.au && this.au.pause(); } catch (e) {} }
+  sfx(kind) {
+    try {
+      const C = window.AudioContext || window.webkitAudioContext; if (!C) return; this.ac = this.ac || new C(); const ac = this.ac, t = ac.currentTime;
+      const tone = (f, d, w, v, at, f2) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = w || 'sine'; o.frequency.setValueAtTime(f, t + (at || 0)); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + (at || 0) + d); g.gain.setValueAtTime(0.0001, t + (at || 0)); g.gain.exponentialRampToValueAtTime(v || 0.15, t + (at || 0) + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, t + (at || 0) + d); o.connect(g); g.connect(ac.destination); o.start(t + (at || 0)); o.stop(t + (at || 0) + d + 0.05); };
+      if (kind === 'beat') { tone(70, .12, 'sine', .22, 0, 45); tone(62, .14, 'sine', .16, .16, 40); }
+      if (kind === 'pop') tone(700, .1, 'triangle', .12, 0, 1200);
+      if (kind === 'good') [523, 659, 784, 1047].forEach((f, i) => tone(f, .22, 'square', .05, i * .07));
+      if (kind === 'bad') tone(160, .3, 'sawtooth', .07, 0, 90);
+      if (kind === 'hit') { tone(120, .35, 'sawtooth', .12, 0, 50); }
+      if (kind === 'pick') tone(420, .06, 'triangle', .08);
+      if (kind === 'snap') { tone(880, .08, 'square', .06); tone(1320, .12, 'square', .05, .05); }
+    } catch (e) {}
+  }
+  renderVals() { return { rootRef: this.rootRef }; }
+}
+
+</script>
+</body>
+</html>
