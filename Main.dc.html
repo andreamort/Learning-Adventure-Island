@@ -16,8 +16,16 @@
 body{margin:0;background:#76C0F0}
 a{color:#1E3A5F}a:hover{color:#E8665A}
 .hero{position:relative;height:100vh;min-height:560px;overflow:hidden;background:#76C0F0}
-.scroller{position:absolute;inset:0;overflow:hidden}
-.stage{position:absolute;left:50%;top:50%;width:max(100vw,calc(100vh * 2.357));aspect-ratio:3168/1344;transform:translate(-50%,-50%)}
+.scroller{position:absolute;inset:0;overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.scroller.drag{cursor:grabbing}
+.scroller.drag .stage{transition:none}
+.stage{position:absolute;left:50%;top:50%;width:max(100vw,calc(100vh * 2.357));aspect-ratio:3168/1344;transform:translate(-50%,-50%);transform-origin:0 0;will-change:transform;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.stage>img{-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(180deg,transparent,#000 4%,#000 96%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(180deg,transparent,#000 4%,#000 96%,transparent);mask-composite:intersect;-webkit-user-drag:none;pointer-events:none}
+.clouds{position:absolute;inset:0;pointer-events:none;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.zoomctl{position:absolute;right:18px;bottom:22px;z-index:6;display:flex;flex-direction:column;gap:8px}
+.zoomctl button{width:48px;height:48px;border-radius:50%;border:3px solid #fff;background:rgba(255,255,255,.94);color:#1E3A5F;font:700 24px/1 Fredoka,sans-serif;box-shadow:0 5px 0 rgba(30,58,95,.18),0 8px 18px rgba(30,58,95,.2);cursor:pointer;display:grid;place-items:center;padding:0}
+.zoomctl button:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(30,58,95,.18)}
+.zoomctl button svg{width:22px;height:22px}
 .cloud{position:absolute;left:0;pointer-events:none;animation:drift linear infinite;will-change:transform}
 @keyframes drift{from{transform:translateX(-30vw)}to{transform:translateX(110vw)}}
 .spot{position:absolute;transform:translate(-50%,-50%);border:0;padding:0;cursor:pointer;border-radius:50%;background:transparent;transition:background .2s ease}
@@ -27,7 +35,6 @@ a{color:#1E3A5F}a:hover{color:#E8665A}
 .spot:hover .tag,.spot:focus-visible .tag,.spot.on .tag{opacity:1;transform:translate(-50%,-60%) scale(1)}
 @media (hover:none){.tag{opacity:1;transform:translate(-50%,-60%) scale(1)}}
 @media (prefers-reduced-motion:reduce){.cloud{animation:none}.tag,.spot{transition:none}}
-@media (max-aspect-ratio:1/1){.scroller{overflow-x:auto;overflow-y:hidden}.stage{position:relative;left:0;top:0;transform:none;height:100%;width:auto}}
 @media (max-width:900px){.hint{display:none !important}}
 @media (max-width:640px){.navlinks{display:none !important}.sheet{left:12px !important;right:12px !important;bottom:12px !important;max-width:none !important}}
 </style>
@@ -46,11 +53,14 @@ a{color:#1E3A5F}a:hover{color:#E8665A}
 </div>
 </div>
 
-<img class="cloud" src="./assets/405e8e553e14e9057bbc1f68fc5842cf.webp" alt="" aria-hidden="true" style="top: 4%; width: clamp(160px, 18vw, 320px); opacity: .95; animation-duration: 95s; animation-delay: -20s">
-<img class="cloud" src="./assets/493ab37343043f7e326e1e85101f2734.webp" alt="" aria-hidden="true" style="top: 12%; width: clamp(90px, 9vw, 170px); opacity: .9; animation-duration: 70s; animation-delay: -45s">
-<img class="cloud" src="./assets/405e8e553e14e9057bbc1f68fc5842cf.webp" alt="" aria-hidden="true" style="top: 84%; width: clamp(200px, 24vw, 420px); opacity: .97; animation-duration: 120s; animation-delay: -70s">
-<img class="cloud" src="./assets/493ab37343043f7e326e1e85101f2734.webp" alt="" aria-hidden="true" style="top: 90%; width: clamp(110px, 12vw, 220px); opacity: .9; animation-duration: 85s; animation-delay: -10s">
-<img class="cloud" src="./assets/405e8e553e14e9057bbc1f68fc5842cf.webp" alt="" aria-hidden="true" style="top: 22%; width: clamp(120px, 12vw, 230px); opacity: .85; animation-duration: 140s; animation-delay: -100s">
+<div class="clouds" aria-hidden="true">
+<img class="cloud" src="./assets/405e8e553e14e9057bbc1f68fc5842cf.webp" alt="" aria-hidden="true" style="top: 1%; width: clamp(140px, 14vw, 260px); opacity: .95; animation-duration: 95s; animation-delay: -20s">
+<img class="cloud" src="./assets/493ab37343043f7e326e1e85101f2734.webp" alt="" aria-hidden="true" style="top: 6%; width: clamp(80px, 8vw, 150px); opacity: .9; animation-duration: 70s; animation-delay: -45s">
+<img class="cloud" src="./assets/405e8e553e14e9057bbc1f68fc5842cf.webp" alt="" aria-hidden="true" style="top: 86%; width: clamp(200px, 24vw, 420px); opacity: .97; animation-duration: 120s; animation-delay: -70s">
+<img class="cloud" src="./assets/493ab37343043f7e326e1e85101f2734.webp" alt="" aria-hidden="true" style="top: 91%; width: clamp(110px, 12vw, 220px); opacity: .9; animation-duration: 85s; animation-delay: -10s">
+<img class="cloud" src="./assets/405e8e553e14e9057bbc1f68fc5842cf.webp" alt="" aria-hidden="true" style="top: 3%; width: clamp(100px, 10vw, 190px); opacity: .85; animation-duration: 140s; animation-delay: -100s">
+</div>
+<div class="zoomctl"><button onClick="{{zoomIn}}" aria-label="{{zInAria}}">+</button><button onClick="{{zoomOut}}" aria-label="{{zOutAria}}">−</button><button onClick="{{zoomHome}}" aria-label="{{zHomeAria}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7" stroke="#1E3A5F" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 10v9h12v-9" stroke="#1E3A5F" stroke-width="2.6" fill="none" stroke-linejoin="round"/></svg></button></div>
 
 <header style="position: absolute; top: 0; left: 0; right: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 124px 16px max(3vw, 14px)">
 <div style="display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,.92); padding: 8px 16px 8px 10px; border-radius: 999px; box-shadow: 0 4px 14px rgba(30,58,95,.15)">
@@ -209,30 +219,76 @@ class Component extends DCLogic {
     return { langAria: uk ? 'Мова: українська. Натисни, щоб перейти на англійську' : 'Language: English. Tap for Ukrainian', toggleLang: () => setL(uk ? 'en' : 'uk'), setEn: () => setL('en'), setUk: () => setL('uk'),
       enBg: uk ? 'transparent' : '#1E3A5F', enInk: uk ? '#1E3A5F' : '#FFFFFF', ukBg: uk ? '#1E3A5F' : 'transparent', ukInk: uk ? '#FFFFFF' : '#1E3A5F', enOn: uk ? 'false' : 'true', ukOn: uk ? 'true' : 'false' };
   }
-  renderVals() { return Object.assign({}, this.renderVals0(), this.langVals()); }
+  renderVals() { const uk = this.L() === 'uk'; return Object.assign({}, this.renderVals0(), this.langVals(), {
+    zoomIn: () => this.camZoomAt(1.3), zoomOut: () => this.camZoomAt(1 / 1.3), zoomHome: () => { this.cam.z = 1; this.cam.cx = 0.5; this.cam.cy = 0.5; this.camApply(); },
+    zInAria: uk ? 'Наблизити мапу' : 'Zoom in', zOutAria: uk ? 'Віддалити мапу' : 'Zoom out', zHomeAria: uk ? 'Показати всю мапу' : 'Show the whole map' }); }
 
   constructor(props) { super(props); this.state = { picked: null, joined: false }; }
   componentDidMount() { this.i18nInit();
-    try { const s = document.querySelector('.scroller'); if (s && s.scrollWidth > s.clientWidth) s.scrollLeft = (s.scrollWidth - s.clientWidth) / 2; } catch (e) {}
-    this.fitMap = () => this.centerHometown();
+    this.cam = { z: 1, cx: 0.5, cy: 0.5, px: 0, py: 0 };
+    this.fitMap = () => this.camApply();
     try { window.addEventListener('resize', this.fitMap); document.addEventListener('fullscreenchange', this.fitMap); document.addEventListener('webkitfullscreenchange', this.fitMap); } catch (e) {}
-    this.centerHometown(); setTimeout(this.fitMap, 300);
+    this.camBind(); this.camApply(); setTimeout(this.fitMap, 300);
   }
-  componentWillUnmount() { try { window.removeEventListener('resize', this.fitMap); document.removeEventListener('fullscreenchange', this.fitMap); document.removeEventListener('webkitfullscreenchange', this.fitMap); } catch (e) {} }
-  /* Keep Hometown (map point 50%, 58.1%) in the middle of the open sky area under the header, zooming in only as much as needed so the map still fills the screen. */
-  centerHometown() {
+  componentWillUnmount() { try { window.removeEventListener('resize', this.fitMap); document.removeEventListener('fullscreenchange', this.fitMap); document.removeEventListener('webkitfullscreenchange', this.fitMap); if (this.camOff) this.camOff(); } catch (e) {} }
+  /* Map camera: the whole island map fits under the header at zoom 1 (with room for the island name tags),
+     then children can drag to shift it, pinch / ctrl+wheel / +− buttons to zoom, and the map drifts a little with the pointer (parallax). */
+  camGeo() {
+    const hero = document.querySelector('.hero'); if (!hero) return null; const vw = hero.clientWidth, vh = hero.clientHeight, R = 3168 / 1344;
+    const hd = document.querySelector('.hero header'); const hdr = hd ? Math.min(vh * 0.25, hd.getBoundingClientRect().height) : 0;
+    const top = hdr + Math.min(46, vh * 0.06), bot = 8, avH = vh - top - bot;
+    const W0 = Math.max((avH / 0.9) * R, Math.min(vw * 1.02, (vh / 0.9) * R)), H0 = W0 / R;
+    return { vw, vh, top, avH, W0, H0, ty: top + avH / 2 };
+  }
+  camClamp(g) {
+    const c = this.cam; c.z = Math.max(0.85, Math.min(2.6, c.z)); const W = g.W0 * c.z, H = g.H0 * c.z;
+    const hx = g.vw / 2 / W, hy = g.avH / 2 / H, sl = 0.04;
+    c.cx = hx >= 0.5 - sl ? 0.5 : Math.max(hx - sl, Math.min(1 - hx + sl, c.cx));
+    c.cy = hy >= 0.47 ? 0.5 : Math.max(hy - sl, Math.min(1 - hy + sl, c.cy));
+  }
+  camApply(noAnim) {
     try {
-      const hero = document.querySelector('.hero'), st = document.querySelector('.stage'); if (!hero || !st) return;
-      const vw = hero.clientWidth, vh = hero.clientHeight, R = 3168 / 1344, HX = 0.5, HY = 0.581;
-      if (vw <= vh) { ['width', 'height', 'left', 'top', 'transform'].forEach((p) => st.style.removeProperty(p)); return; }
-      const hd = document.querySelector('.hero header'); const hdr = hd ? Math.min(vh * 0.25, hd.getBoundingClientRect().height) : 0;
-      const tx = vw / 2, ty = (vh + hdr) / 2;
-      let W = Math.max(vw, vh * R, tx / HX, (vw - tx) / (1 - HX), (ty / HY) * R, ((vh - ty) / (1 - HY)) * R), H = W / R;
-      const left = Math.min(0, Math.max(vw - W, tx - W * HX)), top = Math.min(0, Math.max(vh - H, ty - H * HY));
-      Object.assign(st.style, { width: W + 'px', height: H + 'px', left: left + 'px', top: top + 'px', transform: 'none' });
-      const sc = document.querySelector('.scroller'); if (sc) { sc.scrollLeft = 0; sc.scrollTop = 0; }
+      const g = this.camGeo(), st = document.querySelector('.stage'); if (!g || !st) return; this.camClamp(g);
+      const c = this.cam, W = g.W0 * c.z, H = g.H0 * c.z, L = g.vw / 2 - c.cx * W + c.px, T = g.ty - c.cy * H + c.py;
+      if (noAnim) st.style.transition = 'none'; else st.style.removeProperty('transition');
+      Object.assign(st.style, { width: g.W0 + 'px', height: g.H0 + 'px', left: '0px', top: '0px', transform: 'translate3d(' + L.toFixed(1) + 'px,' + T.toFixed(1) + 'px,0) scale(' + c.z.toFixed(4) + ')' });
+      const cl = document.querySelector('.clouds'); if (cl) cl.style.transform = 'translate3d(' + (-c.px * 2.2).toFixed(1) + 'px,' + (-c.py * 1.6).toFixed(1) + 'px,0)';
     } catch (e) {}
   }
+  camZoomAt(f, sx, sy, noAnim) {
+    const g = this.camGeo(); if (!g) return; const c = this.cam, W = g.W0 * c.z, H = g.H0 * c.z;
+    if (sx == null) { sx = g.vw / 2; sy = g.ty; }
+    const L = g.vw / 2 - c.cx * W, T = g.ty - c.cy * H, mx = (sx - L) / W, my = (sy - T) / H;
+    c.z = Math.max(0.85, Math.min(2.6, c.z * f)); const W2 = g.W0 * c.z, H2 = g.H0 * c.z;
+    c.cx = mx - (sx - g.vw / 2) / W2; c.cy = my - (sy - g.ty) / H2; this.camApply(noAnim);
+  }
+  camBind() {
+    const sc = document.querySelector('.scroller'); if (!sc) return; const pts = new Map(); let start = null, moved = false, pinch = null;
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const down = (e) => { if (e.button > 0) return; pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pts.size === 1) { start = { x: e.clientX, y: e.clientY, cx: this.cam.cx, cy: this.cam.cy, t: e.pointerType }; moved = false; }
+      else if (pts.size === 2) { const a = [...pts.values()]; pinch = { d: Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y), z: this.cam.z }; } };
+    const move = (e) => {
+      if (!pts.has(e.pointerId)) { if (e.pointerType === 'mouse' && !reduce) { const g = this.camGeo(); if (g) { this.cam.px = (0.5 - e.clientX / g.vw) * 18; this.cam.py = (0.5 - e.clientY / g.vh) * 10; this.camApply(); } } return; }
+      pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); const g = this.camGeo(); if (!g) return;
+      if (pts.size >= 2 && pinch) { const a = [...pts.values()], d = Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y); if (d > 0) { const f = (pinch.z * d / pinch.d) / this.cam.z; this.camZoomAt(f, (a[0].x + a[1].x) / 2, (a[0].y + a[1].y) / 2, true); } moved = true; sc.classList.add('drag'); return; }
+      if (!start) return; const dx = e.clientX - start.x, dy = e.clientY - start.y;
+      if (!moved && Math.hypot(dx, dy) < 7) return;
+      if (!moved && start.t !== 'mouse' && Math.abs(dy) > Math.abs(dx) * 1.3 && this.cam.z <= 1.01) { start = null; pts.delete(e.pointerId); return; }
+      moved = true; sc.classList.add('drag'); const W = g.W0 * this.cam.z, H = g.H0 * this.cam.z;
+      this.cam.cx = start.cx - dx / W; this.cam.cy = start.cy - (start.t === 'mouse' || this.cam.z > 1.01 ? dy / H : 0); this.camApply(true);
+    };
+    const up = (e) => { pts.delete(e.pointerId); if (pts.size < 2) pinch = null; if (!pts.size) { start = null; sc.classList.remove('drag'); if (moved) { this.camJustMoved = Date.now(); } } };
+    const click = (e) => { if (this.camJustMoved && Date.now() - this.camJustMoved < 350) { e.stopPropagation(); e.preventDefault(); } };
+    const wheel = (e) => { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); this.camZoomAt(Math.exp(-e.deltaY * 0.01), e.clientX, e.clientY, true); };
+    const leave = () => { this.cam.px = 0; this.cam.py = 0; this.camApply(); };
+    const key = (e) => { const tg = e.target && e.target.tagName; if (tg === 'INPUT' || tg === 'TEXTAREA') return; if (e.key === '+' || e.key === '=') this.camZoomAt(1.25); else if (e.key === '-' || e.key === '_') this.camZoomAt(0.8); };
+    sc.addEventListener('pointerdown', down); window.addEventListener('pointermove', move); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
+    sc.addEventListener('click', click, true); sc.addEventListener('wheel', wheel, { passive: false }); sc.addEventListener('mouseleave', leave); sc.addEventListener('dragstart', (e) => e.preventDefault()); window.addEventListener('keydown', key);
+    this.camOff = () => { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up); window.removeEventListener('keydown', key); };
+  }
+  /* kept for older callers */
+  centerHometown() { this.camApply(); }
   renderVals0() {
     const B = (id) => 'assets/' + id;
     const data = [
