@@ -26,6 +26,7 @@ a{color:#1E3A5F}a:hover{color:#E8665A}
 @media (prefers-reduced-motion:reduce){.spin{animation:none}}
 
 .ml-sky{background:#F6B7B5 url(./assets/959051cae1dc1ed1fce8dd22cac0dd1c.jpg) center/cover no-repeat}
+@media (max-width:1050px){.ml-title{top:66px !important;font-size:30px !important}.ml-hint{top:118px !important}}
 @media (max-width:640px){.ml-sheet{left:10px !important;right:10px !important;bottom:10px !important;width:auto !important}.ml-chips{display:none !important}}
 </style>
 </helmet>
@@ -47,15 +48,15 @@ a{color:#1E3A5F}a:hover{color:#E8665A}
 </div>
 </sc-if>
 
+<div class="ml-title" style="position: absolute; left: 50%; top: 14px; transform: translateX(-50%); min-height: 46px; display: flex; align-items: center; pointer-events: none; z-index: 1; white-space: nowrap; font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(30px, 3.6vw, 48px); color: #FFFFFF; text-shadow: 0 3px 0 #D9675A, 0 8px 18px rgba(120,40,70,.35)">{{t.title}}</div>
 <div style="position: absolute; top: 0; left: 0; right: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 124px 14px max(2vw, 12px); pointer-events: none">
 <a href="Main.dc.html" style="pointer-events: auto; display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 999px; background: rgba(255,255,255,.95); text-decoration: none; font-weight: 700; box-shadow: 0 4px 12px rgba(120,40,70,.2)">
 <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="#1E3A5F" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>{{t.back}}</a>
-<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(30px, 3.6vw, 48px); color: #FFFFFF; text-shadow: 0 3px 0 #D9675A, 0 8px 18px rgba(120,40,70,.35)">{{t.title}}</div>
+
 <div style="display: flex; gap: 8px; flex-wrap: wrap; pointer-events: auto">
-<button onClick="{{home}}" style="display: inline-flex; align-items: center; gap: 6px; padding: 11px 16px; min-height: 44px; border-radius: 999px; border: 0; background: rgba(255,255,255,.95); cursor: pointer; font: inherit; font-weight: 700; color: #1E3A5F; box-shadow: 0 4px 12px rgba(120,40,70,.2)">
-<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="#1E3A5F" stroke-width="2"></circle><circle cx="12" cy="12" r="5.5" fill="none" stroke="#1E3A5F" stroke-width="1.4"></circle><circle cx="12" cy="12" r="1.8" fill="#1E3A5F"></circle></svg>{{t.whole}}</button>
-<button onClick="{{toggleSound}}" aria-pressed="{{soundOn}}" style="display: inline-flex; align-items: center; gap: 6px; padding: 11px 16px; min-height: 44px; border-radius: 999px; border: 0; background: rgba(255,255,255,.95); cursor: pointer; font: inherit; font-weight: 700; color: #1E3A5F; box-shadow: 0 4px 12px rgba(60,40,20,.2)"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#1E3A5F"></path><path d="M16 8c1.5 1.2 1.5 6.8 0 8M19 5c3 2.6 3 11.4 0 14" stroke="#1E3A5F" stroke-width="2" fill="none" stroke-linecap="round" opacity="{{soundWaves}}"></path></svg>{{soundLabel}}</button>
-<button onClick="{{toggleMotion}}" aria-pressed="{{playing}}" style="display: inline-flex; align-items: center; padding: 11px 16px; min-height: 44px; border-radius: 999px; border: 0; background: rgba(255,255,255,.95); cursor: pointer; font: inherit; font-weight: 700; color: #1E3A5F; box-shadow: 0 4px 12px rgba(120,40,70,.2)">{{motionLabel}}</button>
+<button onClick="{{home}}" aria-label="{{t.whole}}" title="{{t.whole}}" style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border-radius: 50%; border: 0; background: rgba(255,255,255,.95); cursor: pointer; box-shadow: 0 4px 12px rgba(120,40,70,.2)"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="#1E3A5F" stroke-width="2"></circle><circle cx="12" cy="12" r="5.5" fill="none" stroke="#1E3A5F" stroke-width="1.4"></circle><circle cx="12" cy="12" r="1.8" fill="#1E3A5F"></circle></svg></button>
+<button onClick="{{toggleSound}}" aria-pressed="{{soundOn}}" aria-label="{{soundLabel}}" title="{{soundLabel}}" style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border-radius: 50%; border: 0; background: rgba(255,255,255,.95); cursor: pointer; box-shadow: 0 4px 12px rgba(60,40,20,.2)"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#1E3A5F"></path><path d="M16 8c1.5 1.2 1.5 6.8 0 8M19 5c3 2.6 3 11.4 0 14" stroke="#1E3A5F" stroke-width="2" fill="none" stroke-linecap="round" opacity="{{soundWaves}}"></path><path d="M16 9l6 6M22 9l-6 6" stroke="#E2558F" stroke-width="2.4" stroke-linecap="round" opacity="{{soundSlash}}"></path></svg></button>
+<button onClick="{{toggleMotion}}" aria-pressed="{{playing}}" aria-label="{{motionLabel}}" title="{{motionLabel}}" style="display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border-radius: 50%; border: 0; background: rgba(255,255,255,.95); cursor: pointer; box-shadow: 0 4px 12px rgba(120,40,70,.2)"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><g opacity="{{pauseOp}}"><rect x="6" y="5" width="4" height="14" rx="1.2" fill="#1E3A5F"></rect><rect x="14" y="5" width="4" height="14" rx="1.2" fill="#1E3A5F"></rect></g><path d="M8 5l11 7-11 7z" fill="#1E3A5F" opacity="{{playOp}}"></path></svg></button>
 <a href="Create.dc.html" style="display: inline-flex; align-items: center; padding: 11px 18px; border-radius: 999px; background: #FFD66B; color: #5A4300; text-decoration: none; font-weight: 700; box-shadow: 0 4px 12px rgba(200,150,30,.3)">{{t.hero}}</a>
 </div>
 </div>
@@ -66,14 +67,10 @@ a{color:#1E3A5F}a:hover{color:#E8665A}
 </sc-for>
 </div>
 
-<div class="ml-chips" style="position: absolute; left: max(2vw, 12px); bottom: 18px; display: flex; flex-wrap: wrap; gap: 8px; max-width: min(56%, 760px)">
-<sc-for list="{{chips}}" as="c" hint-placeholder-count="5">
-<button onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="display: inline-flex; align-items: center; gap: 7px; padding: 8px 12px; min-height: 40px; border-radius: 999px; border: 3px solid {{c.ring}}; background: rgba(255,255,255,.94); cursor: pointer; font: inherit; font-weight: 700; font-size: 14px; color: #1E3A5F; box-shadow: 0 4px 12px rgba(120,40,70,.2)"><svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><ellipse cx="4.5" cy="12.5" rx="4" ry="3" fill="{{c.dot}}"></ellipse><rect x="7.2" y="1" width="2" height="12" rx="1" fill="{{c.dot}}"></rect></svg>{{c.name}}</button>
-</sc-for>
-</div>
+
 
 <sc-if value="{{showHint}}" hint-placeholder-val="{{ false }}">
-<div style="position: absolute; left: 50%; top: 84px; transform: translateX(-50%); padding: 9px 16px; border-radius: 999px; background: rgba(255,255,255,.92); font-weight: 700; font-size: 14px; pointer-events: none; white-space: nowrap; box-shadow: 0 4px 12px rgba(120,40,70,.2)">{{t.hint}}</div>
+<div class="ml-hint" style="position: absolute; left: 50%; top: 84px; transform: translateX(-50%); padding: 9px 16px; border-radius: 999px; background: rgba(255,255,255,.92); font-weight: 700; font-size: 14px; pointer-events: none; white-space: nowrap; box-shadow: 0 4px 12px rgba(120,40,70,.2)">{{t.hint}}</div>
 </sc-if>
 
 <sc-if value="{{hasSel}}" hint-placeholder-val="{{ false }}">
@@ -455,9 +452,9 @@ class Component extends DCLogic {
       selPlay: !!s && !!s[1],
       loading: S.loading, failed: S.failed, pct: S.pct ? S.pct + '%' : '',
       showHint: !S.loading && !S.failed && !S.touched && !s,
-      playing: S.playing ? 'true' : 'false', motionLabel: S.playing ? t.pause : t.play,
+      playing: S.playing ? 'true' : 'false', motionLabel: S.playing ? t.pause : t.play, pauseOp: S.playing ? '1' : '0', playOp: S.playing ? '0' : '1',
       toggleMotion: () => this.setState({ playing: !S.playing }),
-      soundOn: S.sound ? 'true' : 'false', soundLabel: S.sound ? ((this.L() === 'uk') ? 'Репетиція' : 'Music practice') : ((this.L() === 'uk') ? 'Без звуку' : 'Sound off'), soundWaves: S.sound ? '1' : '0.25',
+      soundOn: S.sound ? 'true' : 'false', soundLabel: S.sound ? ((this.L() === 'uk') ? 'Вимкнути звук' : 'Turn sound off') : ((this.L() === 'uk') ? 'Увімкнути звук' : 'Turn sound on'), soundWaves: S.sound ? '1' : '0', soundSlash: S.sound ? '0' : '1',
       toggleSound: () => { const on = !S.sound; this.userMuted = !on; this.triedSound = true; this.setSound(on); },
       prev: step(-1), next: step(1),
       close: () => this.setState({ picked: null }),
