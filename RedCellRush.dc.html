@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Red Cell Rush</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<script src="./_runtime/lai-knowledge.js"></script>
+<script>window.__G = {"id": "RedCellRush", "spr": {"cell": "a12def925e6c41941e377bf95a24bb94.webp", "o2": "184823cad6b464a8979dfca0677de143.webp", "virus": "a622f4b79cdcd221e6cf10817441fdf8.webp", "clot": "9e5a655566e1f307252e0bf0c069d7cb.webp", "brain": "e2d37e4d160b6b79e9d4a2d6e707868c.webp", "muscle": "ce3f9d5d8bb4662fe115bfa01b4a5a01.webp", "lungs": "a2c41267ec2d2d7c0f8bdc093fd905dc.webp", "bg_artery": "a7d75151513f475b31ec4fe616e8de1e.webp", "nova": "83f36eb7cfee3dc33df131781ca38971.webp"}, "ar": {"cell": 1.1152, "o2": 1.5625, "virus": 0.9767, "clot": 1.1719, "brain": 1.0909, "muscle": 1.1407, "lungs": 0.9733, "bg_artery": 1.75, "nova": 0.9615}, "text": {"back": ["Heartbeat", "Серцебиття"], "levels": ["Levels", "Рівні"], "mission": ["Mission", "Місія"], "title": ["Red Cell Rush", "Гонка червоної клітини"], "how": ["Steer with your finger or the arrow keys. Grab O₂, dodge viruses and clots, and take the branch to the organ on the mission card.", "Кермуй пальцем або стрілками. Хапай O₂, уникай вірусів і тромбів і звертай до органа з картки місії."], "lv0": ["First shift", "Перша зміна"], "lv1": ["Rush hour", "Година пік"], "lv2": ["Round trip", "Туди й назад"], "lvd0": ["4 deliveries · slow heartbeat", "4 доставки · повільне серце"], "lvd1": ["6 deliveries · faster · clots", "6 доставок · швидше · тромби"], "lvd2": ["8 trips · O₂ out, CO₂ back to the lungs", "8 рейсів · O₂ туди, CO₂ до легень"], "need_brain": ["Brain needs O₂", "Мозку потрібен O₂"], "need_muscle": ["Muscles need O₂", "М'язам потрібен O₂"], "need_lungs": ["CO₂ → lungs", "CO₂ → легені"], "o_brain": ["BRAIN", "МОЗОК"], "o_muscle": ["MUSCLE", "М'ЯЗИ"], "o_lungs": ["LUNGS", "ЛЕГЕНІ"], "delivered": ["Delivered!", "Доставлено!"], "exhaled": ["CO₂ out!", "CO₂ видихнуто!"], "wrongT": ["Wrong branch", "Не той поворот"], "emptyT": ["No oxygen!", "Немає кисню!"], "won": ["Mission complete", "Місію виконано"], "lost": ["Mission failed", "Місію провалено"], "wonp": ["Your heart beats about 100,000 times a day to keep cells like you moving.", "Твоє серце б'ється близько 100 000 разів на день, щоб такі клітини, як ти, рухалися."], "lostp": ["Three hits and you are out. Watch for the spiky viruses and dark clots.", "Три удари — і кінець. Стеж за колючими вірусами й темними тромбами."], "again": ["Retry", "Ще раз"], "next": ["Next level", "Далі"]}, "lines": {"intro": ["Nova here, mission control. You are a red blood cell. Your job: carry oxygen to every part of the body. Drag up and down to steer!", "Це Нова, центр керування. Ти — червона кров'яна клітина. Твоє завдання: доставляти кисень у кожну частину тіла. Тягни вгору і вниз, щоб кермувати!"], "l1": ["Level one. Grab the blue O2 bubbles, then take the branch to the organ that needs it. Dodge the viruses!", "Рівень перший. Хапай блакитні бульбашки кисню, а потім звертай до органа, якому він потрібен. Уникай вірусів!"], "l2": ["Level two. Rush hour! The heart is beating faster, so the blood moves faster. Watch out for clots.", "Рівень другий. Година пік! Серце б'ється швидше, тож і кров мчить швидше. Обережно з тромбами."], "l3": ["Level three. Round trip! After you drop oxygen, you pick up carbon dioxide. Bring it back to the lungs so we can breathe it out.", "Рівень третій. Подорож туди й назад! Віддаси кисень — забереш вуглекислий газ. Принеси його назад до легень, щоб ми його видихнули."], "brain": ["The brain needs oxygen!", "Мозку потрібен кисень!"], "muscle": ["The muscles need oxygen!", "М'язам потрібен кисень!"], "lungs": ["Back to the lungs with that carbon dioxide!", "Неси вуглекислий газ назад до легень!"], "good": ["Delivered! Nice driving.", "Доставлено! Чудово кермуєш."], "wrong": ["Wrong branch! Check the mission card.", "Не той поворот! Глянь на картку місії."], "empty": ["You are empty! Grab some O2 first.", "Ти порожній! Спершу набери кисню."], "hit": ["Ouch! Watch out!", "Ой! Обережно!"], "over": ["Mission failed. The body is counting on you. Try again!", "Місію провалено. Тіло розраховує на тебе. Спробуй ще!"], "win": ["Mission complete! Every heartbeat sends red cells like you all around the body.", "Місію виконано! Кожен удар серця посилає такі клітини, як ти, по всьому тілу."], "champ": ["All three levels done. You are an elite red cell pilot!", "Усі три рівні пройдено. Ти — елітний пілот червоної клітини!"]}, "vo": {"en": ["acde6290c216fb37e079365cae055a32.mp3", {"Nova here, mission control. You are a red blood cell. Your job: carry oxygen to every part of the body. Drag up and down to steer!": [0, 10.84], "Level one. Grab the blue O2 bubbles, then take the branch to the organ that needs it. Dodge the viruses!": [12.469, 20.849], "Level two. Rush hour! The heart is beating faster, so the blood moves faster. Watch out for clots.": [22.844, 30.851], "Level three. Round trip! After you drop oxygen, you pick up carbon dioxide. Bring it back to the lungs so we can breathe it out.": [32.861, 42.531], "The brain needs oxygen!": [43.929, 45.659], "The muscles need oxygen!": [47.057, 48.867], "Back to the lungs with that carbon dioxide!": [50.231, 52.875], "Delivered! Nice driving.": [54.505, 56.555], "Wrong branch! Check the mission card.": [58.175, 61.355], "You are empty! Grab some O2 first.": [62.844, 66.484], "Ouch! Watch out!": [67.964, 69.684], "Mission failed. The body is counting on you. Try again!": [71.194, 75.044], "Mission complete! Every heartbeat sends red cells like you all around the body.": [76.874, 82.484], "All three levels done. You are an elite red cell pilot!": [84.049, 88.354]}], "uk": ["e8d82e5636942a6c611f22061f2dec79.mp3", {"Це Нова, центр керування. Ти — червона кров'яна клітина. Твоє завдання: доставляти кисень у кожну частину тіла. Тягни вгору і вниз, щоб кермувати!": [0, 12.52], "Рівень перший. Хапай блакитні бульбашки кисню, а потім звертай до органа, якому він потрібен. Уникай вірусів!": [14.17, 22.36], "Рівень другий. Година пік! Серце б'ється швидше, тож і кров мчить швидше. Обережно з тромбами.": [24.389, 31.969], "Рівень третій. Подорож туди й назад! Віддаси кисень — забереш вуглекислий газ. Принеси його назад до легень, щоб ми його видихнули.": [33.617, 43.817], "Мозку потрібен кисень!": [45.467, 47.337], "М'язам потрібен кисень!": [48.747, 50.697], "Неси вуглекислий газ назад до легень!": [52.827, 55.737], "Доставлено! Чудово кермуєш.": [57.733, 59.977], "Не той поворот! Глянь на картку місії.": [61.384, 64.857], "Ти порожній! Спершу набери кисню.": [65.064, 67.897], "Ой! Обережно!": [68.907, 70.3], "Місію провалено. Тіло розраховує на тебе. Спробуй ще!": [70.931, 75.431], "Місію виконано! Кожен удар серця посилає такі клітини, як ти, по всьому тілу.": [76.841, 83.591], "Усі три рівні пройдено. Ти — елітний пілот червоної клітини!": [84.34, 89.55]}]}};</script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&amp;family=Nunito:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#07080F}
+.g-root{position:fixed;inset:0;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#1A1430,#05050B);font-family:Nunito,system-ui,sans-serif;color:#EAF6FF}
+.g-wrap{position:absolute;left:50%;top:50%;width:min(100vw,177.78vh);aspect-ratio:16/9;transform:translate(-50%,-50%)}
+.g-sun{position:fixed;right:14px;top:12px;width:84px;height:110px;z-index:40;pointer-events:none}
+.g-rot{display:none}
+@media (orientation:portrait) and (max-width:700px){.g-rot{display:flex;position:fixed;left:0;right:0;bottom:4vh;justify-content:center;z-index:50;pointer-events:none}.g-rot span{padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.92);font:700 15px Nunito,sans-serif;color:#111}}
+.HUDF{font-family:'Chakra Petch',Nunito,sans-serif}
+
+.rc-stage{position:absolute;inset:0;container-type:inline-size;overflow:hidden;border-radius:min(1.4vw,14px);box-shadow:0 20px 60px rgba(0,0,0,.6);user-select:none;-webkit-user-select:none}
+.rc-cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:ns-resize}
+.rc-hud{position:absolute;left:0;right:0;top:0;padding:1.1cqw 1.3cqw;pointer-events:none;z-index:5}
+.rc-row{display:flex;align-items:center;gap:1.2cqw;margin-right:7cqw}
+.rc-row>*{pointer-events:auto}
+.rc-btn{font:700 1.3cqw 'Chakra Petch',sans-serif;color:#EAF6FF;background:rgba(10,12,24,.7);border:.15cqw solid rgba(120,220,255,.5);border-radius:.6cqw;padding:.6cqw 1.1cqw;cursor:pointer;text-decoration:none;letter-spacing:.05cqw}
+.rc-lvl{font:700 1.5cqw 'Chakra Petch',sans-serif;letter-spacing:.1cqw;color:#7FE3FF;text-transform:uppercase}
+.rc-lives{font-size:2cqw;color:#FF4A6A;letter-spacing:.2cqw;text-shadow:0 0 .8cqw rgba(255,60,90,.8)}.rc-lives i{color:rgba(255,255,255,.18);font-style:normal;text-shadow:none}
+.rc-cargo{display:flex;gap:.4cqw}.rc-cargo .b{font:700 .9cqw 'Chakra Petch';width:2.4cqw;height:2.4cqw;border-radius:50%;display:flex;align-items:center;justify-content:center;border:.15cqw solid rgba(95,224,255,.45);color:rgba(95,224,255,.45)}.rc-cargo .b.on{background:#5FE0FF;color:#02303D;box-shadow:0 0 1cqw #5FE0FF}
+.rc-cargo .co2{font:700 1.1cqw 'Chakra Petch';padding:.5cqw 1cqw;border-radius:2cqw;background:#9AA6B2;color:#1A1F25}
+.rc-prog{display:flex;gap:.4cqw;margin-left:auto}.rc-prog span{width:1.6cqw;height:1.6cqw;transform:rotate(45deg);border:.15cqw solid #FFD54A;opacity:.5}.rc-prog span.on{background:#FFD54A;opacity:1;box-shadow:0 0 .8cqw #FFD54A}
+.rc-heart{font-size:2.4cqw;color:#FF2E4D;text-shadow:0 0 1cqw #FF2E4D}.rc-heart.beat{animation:rcb .3s ease-out}@keyframes rcb{0%{transform:scale(1.5)}100%{transform:scale(1)}}
+.rc-mission{display:none;position:absolute;right:1.3cqw;top:5.2cqw;align-items:center;gap:1cqw;padding:.8cqw 1.4cqw .8cqw .8cqw;background:rgba(10,12,24,.78);border:.15cqw solid #FFD54A;border-radius:.8cqw;box-shadow:0 0 2cqw rgba(255,213,74,.3);animation:rcm .5s}
+@keyframes rcm{0%{transform:translateX(30%);opacity:0}100%{transform:none;opacity:1}}
+.rc-mission img{width:5cqw;height:5cqw;object-fit:contain}.rc-mission small{display:block;font:700 .9cqw 'Chakra Petch';color:#FFD54A;letter-spacing:.15cqw;text-transform:uppercase}.rc-mission b{font:700 1.5cqw 'Chakra Petch';color:#fff}
+.rc-nova{position:absolute;left:1cqw;bottom:1cqw;display:flex;align-items:flex-end;gap:.6cqw;pointer-events:none;z-index:6}
+.rc-nova img{width:9cqw;height:9cqw;object-fit:cover;object-position:50% 20%;border-radius:50%;border:.25cqw solid #5FE0FF;background:#0B1530;box-shadow:0 0 1.4cqw rgba(95,224,255,.6)}
+.rc-sub{max-width:40cqw;padding:.8cqw 1.2cqw;background:rgba(10,12,24,.85);border-left:.3cqw solid #5FE0FF;border-radius:.4cqw;font:700 1.35cqw/1.3 Nunito,sans-serif;transition:opacity .4s;margin-bottom:1cqw}
+.rc-pop{position:absolute;left:50%;top:18%;transform:translate(-50%,-50%) scale(.6);opacity:0;font:700 3.4cqw 'Chakra Petch';letter-spacing:.2cqw;text-transform:uppercase;pointer-events:none;transition:all .25s;z-index:6}
+.rc-pop.show{opacity:1;transform:translate(-50%,-50%) scale(1)}.rc-pop.good{color:#FFD54A;text-shadow:0 0 2cqw rgba(255,213,74,.8)}.rc-pop.bad{color:#FF5A6E;text-shadow:0 0 2cqw rgba(255,60,90,.8)}
+.rc-over{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(5,5,15,.62);backdrop-filter:blur(.4cqw);z-index:8}
+.rc-card{min-width:36cqw;max-width:64cqw;padding:2.4cqw 3cqw;background:linear-gradient(160deg,rgba(25,20,50,.95),rgba(10,10,25,.95));border:.2cqw solid rgba(127,227,255,.6);border-radius:1.2cqw;text-align:center;box-shadow:0 0 4cqw rgba(127,227,255,.25)}
+.rc-card.wide{max-width:80cqw}
+.rc-card h1{margin:0 0 .8cqw;font:700 3.6cqw 'Chakra Petch';letter-spacing:.3cqw;text-transform:uppercase;background:linear-gradient(90deg,#FF4A6A,#FFD54A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rc-card p{font:700 1.4cqw/1.4 Nunito;color:#C9D9EA;margin:0 0 1.6cqw}
+.rc-lvls{display:flex;gap:1.4cqw;justify-content:center}
+.rc-lvls button{position:relative;width:19cqw;padding:1.4cqw 1.2cqw;background:rgba(127,227,255,.06);border:.15cqw solid rgba(127,227,255,.5);border-radius:.8cqw;color:#EAF6FF;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:.4cqw;transition:transform .15s,background .15s}
+.rc-lvls button:hover{transform:translateY(-.4cqw);background:rgba(127,227,255,.14)}
+.rc-lvls .n{font:700 3cqw 'Chakra Petch';color:#FF4A6A}.rc-lvls b{font:700 1.6cqw 'Chakra Petch';text-transform:uppercase}.rc-lvls small{font:700 1.05cqw/1.35 Nunito;color:#A9BCD0}
+.rc-lvls .st,.rc-stars{color:#FFD54A;font-size:1.6cqw;letter-spacing:.2cqw}.rc-lvls .st i,.rc-stars i{color:rgba(255,255,255,.18);font-style:normal}.rc-stars{font-size:4cqw;margin:.4cqw 0 1cqw}
+.rc-acts{display:flex;gap:1cqw;justify-content:center}.rc-acts button{font:700 1.5cqw 'Chakra Petch';text-transform:uppercase;letter-spacing:.1cqw;padding:1cqw 2cqw;border-radius:.6cqw;border:.15cqw solid rgba(127,227,255,.6);background:transparent;color:#EAF6FF;cursor:pointer}.rc-acts .go{background:#FF2E4D;border-color:#FF2E4D;box-shadow:0 0 2cqw rgba(255,46,77,.5)}
+</style>
+</helmet>
+<div class="g-root"><div class="g-wrap" ref="{{rootRef}}"></div><div class="g-sun"><dc-import name="PlaytimeSun"></dc-import></div><div class="g-rot"><span>↻ Turn your tablet sideways · Поверни планшет</span></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+// Red Cell Rush — steer a red blood cell, carry O2 to the organ that needs it, bring CO2 back to the lungs.
+class Game {
+  constructor(root, host) {
+    this.root = root; this.host = host; this.D = window.__G; this.L = () => host.L();
+    this.levels = [
+      { speed: 270, beat: 1.0, haz: 2.3, clots: false, wobble: false, goal: 4, trip: false },
+      { speed: 350, beat: 0.8, haz: 1.45, clots: true, wobble: true, goal: 6, trip: false },
+      { speed: 400, beat: 0.7, haz: 1.15, clots: true, wobble: true, goal: 8, trip: true }
+    ];
+    this.img = {}; ['cell', 'o2', 'virus', 'clot', 'brain', 'muscle', 'lungs', 'bg_artery', 'nova'].forEach((k) => { const i = new Image(); i.src = this.src(k); this.img[k] = i; });
+    try { this.best = JSON.parse(localStorage.getItem('hb_rcr') || '{}') || {}; } catch (e) { this.best = {}; }
+    this.build(); this.menu(); window.__rcr = this;
+    this.raf = (t) => { if (this.dead) return; this.frame(t); requestAnimationFrame(this.raf); }; requestAnimationFrame(this.raf);
+  }
+  src(k) { const f = this.D.spr[k]; return f ? './assets/' + f : ''; }
+  T(k) { const p = this.D.text[k]; return p ? p[this.L() === 'uk' ? 1 : 0] : k; }
+  line(k) { const p = this.D.lines[k]; return p ? p[this.L() === 'uk' ? 1 : 0] : ''; }
+  say(k, then) { this.host.say(this.line(k), then); this.sub.textContent = this.line(k); this.subWrap.style.opacity = '1'; clearTimeout(this.subT); this.subT = setTimeout(() => { this.subWrap.style.opacity = '0'; }, 6500); }
+  build() {
+    this.root.innerHTML = `
+<div class="rc-stage">
+  <canvas class="rc-cv"></canvas>
+  <div class="rc-hud">
+    <div class="rc-row">
+      <a class="rc-btn" href="HeartbeatTown.dc.html">‹ <span data-t="back"></span></a>
+      <button class="rc-btn rc-lv" data-a="menu" data-t="levels"></button>
+      <span class="rc-lvl"></span>
+      <span class="rc-lives"></span>
+      <span class="rc-cargo"></span>
+      <span class="rc-prog"></span>
+      <span class="rc-heart">❤</span>
+    </div>
+    <div class="rc-mission"><img alt=""><div><small data-t="mission"></small><b></b></div></div>
+  </div>
+  <div class="rc-nova"><img alt="Nova" src="${this.src('nova')}"><div class="rc-sub"><span></span></div></div>
+  <div class="rc-pop"></div>
+  <div class="rc-over"></div>
+</div>`;
+    const q = (s) => this.root.querySelector(s);
+    this.cv = q('.rc-cv'); this.ctx = this.cv.getContext('2d'); this.stage = q('.rc-stage');
+    this.hud = q('.rc-hud'); this.lv = q('.rc-lvl'); this.livesEl = q('.rc-lives'); this.cargoEl = q('.rc-cargo'); this.progEl = q('.rc-prog'); this.heartEl = q('.rc-heart');
+    this.mis = q('.rc-mission'); this.misImg = this.mis.querySelector('img'); this.misTxt = this.mis.querySelector('b');
+    this.sub = q('.rc-sub span'); this.subWrap = q('.rc-sub'); this.pop = q('.rc-pop'); this.over = q('.rc-over');
+    this.root.querySelector('[data-a="menu"]').onclick = () => this.menu();
+    const setY = (e) => { const r = this.cv.getBoundingClientRect(); this.ty = ((e.clientY - r.top) / r.height) * 900; };
+    this.cv.addEventListener('pointerdown', (e) => { this.down = true; setY(e); try { this.cv.setPointerCapture(e.pointerId); } catch (x) {} });
+    this.cv.addEventListener('pointermove', (e) => { if (this.down || e.pointerType === 'mouse') setY(e); });
+    this.cv.addEventListener('pointerup', () => { this.down = false; });
+    this.keys = {}; this.kd = (e) => { this.keys[e.key] = true; }; this.ku = (e) => { this.keys[e.key] = false; };
+    window.addEventListener('keydown', this.kd); window.addEventListener('keyup', this.ku);
+    this.retext();
+  }
+  retext() { this.root.querySelectorAll('[data-t]').forEach((el) => { el.textContent = this.T(el.getAttribute('data-t')); }); if (this.S) this.hudUpdate(); if (this.overKind) this.showOver(this.overKind); }
+  destroy() { this.dead = true; window.removeEventListener('keydown', this.kd); window.removeEventListener('keyup', this.ku); }
+  // ---------- screens ----------
+  menu() {
+    this.S = null; this.hud.style.visibility = 'hidden'; this.showOver('menu');
+    if (!this.introDone) { this.introDone = true; setTimeout(() => this.say('intro'), 600); }
+  }
+  showOver(kind, extra) {
+    this.overKind = kind; const o = this.over; o.style.display = 'flex';
+    const stars = (n) => '★★★'.slice(0, n) + '<i>' + '★★★'.slice(n) + '</i>';
+    if (kind === 'menu') {
+      o.innerHTML = `<div class="rc-card wide"><h1>${this.T('title')}</h1><p>${this.T('how')}</p><div class="rc-lvls">${this.levels.map((l, i) => `<button data-l="${i}"><span class="n">${i + 1}</span><b>${this.T('lv' + i)}</b><small>${this.T('lvd' + i)}</small><span class="st">${stars(this.best[i] | 0)}</span></button>`).join('')}</div></div>`;
+      o.querySelectorAll('[data-l]').forEach((b) => { b.onclick = () => this.start(+b.getAttribute('data-l')); });
+    } else if (kind === 'win' || kind === 'lose') {
+      const L = this.S ? this.S.li : 0, last = L >= 2;
+      o.innerHTML = `<div class="rc-card"><h1>${this.T(kind === 'win' ? 'won' : 'lost')}</h1>${kind === 'win' ? `<div class="rc-stars">${stars(extra | 0)}</div>` : ''}<p>${this.T(kind === 'win' ? 'wonp' : 'lostp')}</p><div class="rc-acts"><button data-a="again">${this.T('again')}</button>${kind === 'win' && !last ? `<button class="go" data-a="next">${this.T('next')} →</button>` : `<button class="go" data-a="menu2">${this.T('levels')}</button>`}</div></div>`;
+      const b = (a, f) => { const el = o.querySelector(`[data-a="${a}"]`); if (el) el.onclick = f; };
+      b('again', () => this.start(L)); b('next', () => this.start(L + 1)); b('menu2', () => this.menu());
+    }
+  }
+  start(li) {
+    const lv = this.levels[li];
+    this.S = { li, lv, lives: 3, o2: 0, co2: false, done: 0, objs: [], gate: null, t: 0, beatT: 0, surge: 1, haz: 1.2, o2t: 0.4, gateT: 3.5, inv: 0, y: 450, shake: 0, target: null, over: false, fx: [] };
+    this.ty = 450; this.over.style.display = 'none'; this.overKind = null; this.hud.style.visibility = 'visible';
+    this.say('l' + (li + 1)); this.host.setState({ screen: 'play' }); this.hudUpdate();
+  }
+  hudUpdate() {
+    const S = this.S; if (!S) return;
+    this.lv.textContent = this.T('lv' + S.li);
+    this.livesEl.innerHTML = '♥♥♥'.slice(0, S.lives) + '<i>' + '♥♥♥'.slice(S.lives) + '</i>';
+    this.cargoEl.innerHTML = S.co2 ? '<span class="co2">CO₂</span>' : Array.from({ length: 4 }, (_, i) => `<span class="b ${i < S.o2 ? 'on' : ''}">O₂</span>`).join('');
+    this.progEl.innerHTML = Array.from({ length: S.lv.goal }, (_, i) => `<span class="${i < S.done ? 'on' : ''}"></span>`).join('');
+    if (S.target) { this.mis.style.display = 'flex'; this.misImg.src = this.src(S.target); this.misTxt.textContent = this.T('need_' + S.target); } else this.mis.style.display = 'none';
+  }
+  toast(txt, good) { this.pop.textContent = txt; this.pop.className = 'rc-pop show ' + (good ? 'good' : 'bad'); clearTimeout(this.popT); this.popT = setTimeout(() => { this.pop.className = 'rc-pop'; }, 1300); }
+  // ---------- simulation ----------
+  frame(t) {
+    const now = t / 1000, dt = Math.min(0.05, now - (this.last || now)); this.last = now;
+    const cv = this.cv, r = cv.getBoundingClientRect(), pr = Math.min(2, window.devicePixelRatio || 1);
+    if (cv.width !== Math.round(r.width * pr)) { cv.width = Math.round(r.width * pr); cv.height = Math.round(r.height * pr); }
+    const ctx = this.ctx; ctx.setTransform(cv.width / 1600, 0, 0, cv.height / 900, 0, 0);
+    const S = this.S;
+    if (S && !S.over) this.step(dt);
+    this.draw(ctx, now);
+  }
+  step(dt) {
+    const S = this.S, lv = S.lv; S.t += dt;
+    // heartbeat: a surge of speed on every beat
+    S.beatT += dt; if (S.beatT >= lv.beat) { S.beatT = 0; S.surge = 1.9; this.heartEl.classList.remove('beat'); void this.heartEl.offsetWidth; this.heartEl.classList.add('beat'); this.host.sfx('beat'); }
+    S.surge += (1 - S.surge) * Math.min(1, dt * 3.2);
+    const v = lv.speed * S.surge;
+    // steering
+    if (this.keys.ArrowUp || this.keys.w || this.keys.W) this.ty = (this.ty || S.y) - 900 * dt;
+    if (this.keys.ArrowDown || this.keys.s || this.keys.S) this.ty = (this.ty || S.y) + 900 * dt;
+    this.ty = Math.max(190, Math.min(710, this.ty == null ? S.y : this.ty));
+    S.y += (this.ty - S.y) * Math.min(1, dt * 9);
+    S.inv = Math.max(0, S.inv - dt); S.shake = Math.max(0, S.shake - dt);
+    // spawns
+    S.o2t -= dt; if (S.o2t <= 0 && !S.co2) { S.o2t = 1.0 + Math.random() * 0.6; S.objs.push({ k: 'o2', x: 1680, y: 200 + Math.random() * 500, r: 30 }); }
+    S.haz -= dt; if (S.haz <= 0) { S.haz = lv.haz * (0.75 + Math.random() * 0.5); const clot = lv.clots && Math.random() < 0.4; S.objs.push({ k: clot ? 'clot' : 'virus', x: 1700, y: 210 + Math.random() * 480, r: clot ? 52 : 34, ph: Math.random() * 6, wob: lv.wobble && !clot ? 70 : 0, rot: 0 }); }
+    if (!S.gate) { S.gateT -= dt; if (S.gateT <= 0) this.newGate(); }
+    // move objects
+    S.objs.forEach((o) => { o.x -= v * dt * (o.k === 'virus' ? 1.12 : 1); if (o.wob) o.dy = Math.sin(S.t * 2.6 + o.ph) * o.wob; o.rot = (o.rot || 0) + dt * (o.k === 'virus' ? 1.6 : 0.5); });
+    const px = 300, py = S.y;
+    S.objs = S.objs.filter((o) => {
+      if (o.x < -120) return false;
+      const oy = o.y + (o.dy || 0); if (Math.hypot(o.x - px, oy - py) < o.r + 38) {
+        if (o.k === 'o2') { if (S.o2 < 4) { S.o2++; this.host.sfx('pop'); this.burst(o.x, oy, '#5FE0FF'); this.hudUpdate(); return false; } return true; }
+        if (S.inv <= 0) this.hit(o); return o.k === 'clot';
+      }
+      return true;
+    });
+    // gate: a membrane splits the vessel into two branches, each ending at an organ
+    const g = S.gate;
+    if (g) {
+      g.x -= v * dt;
+      if (g.x < px + 40 && g.x + g.len > px - 40 && Math.abs(py - 450) < 46) { S.y = py < 450 ? 404 : 496; if (this.ty != null) this.ty = S.y; }
+      if (!g.judged && g.x + g.len < px) { g.judged = true; this.judge(py < 450 ? g.top : g.bot); }
+      if (g.x + g.len < -200) { S.gate = null; S.gateT = 1.6; }
+    }
+    S.fx = S.fx.filter((f) => (f.t -= dt) > 0);
+  }
+  newGate() {
+    const S = this.S; let target;
+    if (S.lv.trip && S.co2) target = 'lungs';
+    else target = Math.random() < 0.5 ? 'brain' : 'muscle';
+    const pool = ['brain', 'muscle', 'lungs'].filter((k) => k !== target); const other = pool[Math.random() * pool.length | 0];
+    const topIsTarget = Math.random() < 0.5;
+    S.gate = { x: 1650, len: 760, top: topIsTarget ? target : other, bot: topIsTarget ? other : target, judged: false };
+    S.target = target; this.hudUpdate(); this.say(target === 'lungs' ? 'lungs' : target);
+  }
+  judge(lane) {
+    const S = this.S, target = S.target;
+    if (lane !== target) { this.toast(this.T('wrongT'), false); this.say('wrong'); this.host.sfx('bad'); S.target = null; this.hudUpdate(); return; }
+    if (target === 'lungs') { S.co2 = false; S.done++; this.say('good'); this.toast(this.T('exhaled'), true); }
+    else if (S.co2) { this.toast(this.T('wrongT'), false); return; }
+    else if (S.o2 <= 0) { this.say('empty'); this.toast(this.T('emptyT'), false); this.host.sfx('bad'); S.target = null; this.hudUpdate(); return; }
+    else { S.o2 = 0; S.done++; if (S.lv.trip) S.co2 = true; this.say('good'); this.toast(this.T('delivered'), true); }
+    this.host.sfx('good'); this.burst(300, S.y, '#FFD54A', 26); S.target = null; this.hudUpdate();
+    if (S.done >= S.lv.goal) this.finish(true);
+  }
+  hit(o) {
+    const S = this.S; S.lives--; S.inv = 1.6; S.shake = 0.4; this.host.sfx('hit'); this.burst(300, S.y, '#FF5A6E', 18); this.hudUpdate();
+    if (S.lives <= 0) this.finish(false); else if (!this.hitSaid || S.t - this.hitSaid > 6) { this.hitSaid = S.t; this.say('hit'); }
+  }
+  finish(won) {
+    const S = this.S; S.over = true; const stars = won ? S.lives : 0;
+    if (won) { this.best[S.li] = Math.max(this.best[S.li] | 0, stars); try { localStorage.setItem('hb_rcr', JSON.stringify(this.best)); } catch (e) {} this.host.setState({ screen: 'win' }); }
+    setTimeout(() => { this.showOver(won ? 'win' : 'lose', stars); this.say(won ? (S.li === 2 ? 'champ' : 'win') : 'over'); }, 700);
+  }
+  burst(x, y, col, n) { for (let i = 0; i < (n || 12); i++) { const a = Math.random() * 6.28, s = 80 + Math.random() * 260; this.S.fx.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, t: 0.6, col }); } }
+  // ---------- drawing ----------
+  draw(ctx, now) {
+    const S = this.S, bg = this.img.bg_artery;
+    ctx.clearRect(0, 0, 1600, 900);
+    const sh = S && S.shake > 0 ? (Math.random() - 0.5) * 18 : 0;
+    ctx.save(); ctx.translate(sh, sh * 0.6);
+    if (bg.complete && bg.naturalWidth) { const k = S ? 1 + (S.surge - 1) * 0.02 : 1; ctx.drawImage(bg, 800 - 800 * k - 20, 450 - 450 * k - 12, 1640 * k, 924 * k); }
+    // flowing streaks
+    const tt = now * (S ? S.lv.speed * S.surge / 270 : 0.6);
+    ctx.globalAlpha = 0.35; ctx.strokeStyle = '#FF8FA0'; ctx.lineWidth = 2;
+    for (let i = 0; i < 26; i++) { const y = 200 + ((i * 97) % 500), x = 1700 - ((tt * 260 + i * 211) % 1900); ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + 60 + (i % 4) * 25, y); ctx.stroke(); }
+    ctx.globalAlpha = 1;
+    if (S) {
+      const g = S.gate;
+      if (g) {
+        // branch walls + organ doors
+        const grd = ctx.createLinearGradient(0, 420, 0, 480); grd.addColorStop(0, '#5A0A16'); grd.addColorStop(0.5, '#C2283E'); grd.addColorStop(1, '#5A0A16');
+        ctx.fillStyle = grd; this.rr(ctx, g.x, 424, g.len, 52, 26); ctx.fill();
+        ctx.strokeStyle = 'rgba(255,190,200,.6)'; ctx.lineWidth = 3; ctx.stroke();
+        [[g.top, 300], [g.bot, 610]].forEach(([k, y]) => {
+          const im = this.img[k], ox = g.x + g.len - 70, hot = k === S.target;
+          ctx.save(); ctx.shadowColor = hot ? '#FFE27A' : 'rgba(0,0,0,0)'; ctx.shadowBlur = hot ? 40 : 0;
+          ctx.fillStyle = hot ? 'rgba(255,226,122,.18)' : 'rgba(0,0,0,.25)'; ctx.beginPath(); ctx.arc(ox, y, 110, 0, 6.28); ctx.fill(); ctx.restore();
+          if (im.complete) ctx.drawImage(im, ox - 85, y - 85 * im.naturalHeight / im.naturalWidth, 170, 170 * im.naturalHeight / im.naturalWidth);
+          ctx.fillStyle = '#fff'; ctx.font = '700 30px Fredoka, Nunito, sans-serif'; ctx.textAlign = 'center'; ctx.fillText(this.T('o_' + k), ox, y + 120);
+          // arrows pointing into the branch
+          ctx.fillStyle = hot ? '#FFE27A' : 'rgba(255,255,255,.35)'; for (let a = 0; a < 3; a++) { const ax = g.x + 120 + a * 70; ctx.beginPath(); ctx.moveTo(ax, y - 14); ctx.lineTo(ax + 26, y); ctx.lineTo(ax, y + 14); ctx.fill(); }
+        });
+      }
+      S.objs.forEach((o) => {
+        const im = this.img[o.k], y = o.y + (o.dy || 0), d = o.r * 2.3;
+        ctx.save(); ctx.translate(o.x, y); ctx.rotate(o.k === 'o2' ? Math.sin(now * 3 + o.y) * 0.15 : o.rot || 0);
+        if (o.k === 'o2') { ctx.shadowColor = '#5FE0FF'; ctx.shadowBlur = 24; }
+        if (im.complete && im.naturalWidth) ctx.drawImage(im, -d / 2, -d / 2 * im.naturalHeight / im.naturalWidth, d, d * im.naturalHeight / im.naturalWidth);
+        ctx.restore();
+      });
+      // player cell
+      const cell = this.img.cell, w = 120, h = w * (cell.naturalHeight || 269) / (cell.naturalWidth || 300);
+      if (!(S.inv > 0 && Math.floor(now * 12) % 2)) {
+        ctx.save(); ctx.translate(300, S.y); ctx.rotate(-0.15 + (this.ty - S.y) * 0.0015); ctx.shadowColor = S.co2 ? '#9AA6B2' : '#FF4A5E'; ctx.shadowBlur = 30;
+        if (cell.complete) ctx.drawImage(cell, -w / 2, -h / 2, w, h);
+        ctx.restore();
+        // cargo bubbles orbiting the cell
+        const n = S.co2 ? 1 : S.o2; for (let i = 0; i < n; i++) { const a = now * 3 + i * 1.57; ctx.fillStyle = S.co2 ? '#9AA6B2' : '#5FE0FF'; ctx.beginPath(); ctx.arc(300 + Math.cos(a) * 78, S.y + Math.sin(a) * 52, 11, 0, 6.28); ctx.fill(); }
+        if (S.co2) { ctx.fillStyle = '#fff'; ctx.font = '700 22px Nunito, sans-serif'; ctx.textAlign = 'center'; ctx.fillText('CO₂', 300, S.y - 64); }
+      }
+      S.fx.forEach((f) => { f.x += f.vx * 0.016; f.y += f.vy * 0.016; ctx.globalAlpha = Math.max(0, f.t / 0.6); ctx.fillStyle = f.col; ctx.beginPath(); ctx.arc(f.x, f.y, 6, 0, 6.28); ctx.fill(); });
+      ctx.globalAlpha = 1;
+      // heartbeat vignette
+      const vg = ctx.createRadialGradient(800, 450, 380, 800, 450, 950); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, `rgba(120,0,20,${0.25 + (S.surge - 1) * 0.35})`); ctx.fillStyle = vg; ctx.fillRect(0, 0, 1600, 900);
+    }
+    ctx.restore();
+  }
+  rr(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+}
+
+
+class Component extends DCLogic {
+  L() { try { return window.localStorage.getItem('lai_lang') === 'uk' ? 'uk' : 'en'; } catch (e) { return 'en'; } }
+  constructor(props) { super(props); this.state = { tick: 0 }; this.rootRef = (el) => { if (el && !this.game) this.game = new Game(el, this); }; }
+  componentDidMount() { this.onSt = (e) => { if (!e || e.key === 'lai_lang') { this.stopVO(); if (this.game) this.game.retext(); } }; try { window.addEventListener('storage', this.onSt); } catch (e) {} }
+  componentWillUnmount() { this.dead = true; this.stopVO(); try { window.removeEventListener('storage', this.onSt); } catch (e) {} if (this.game && this.game.destroy) this.game.destroy(); }
+  say(txt, then) {
+    const L = this.L(); this.stopVO(); const V = (window.__G.vo || {})[L]; const seg = V && V[1][txt];
+    const done = () => { if (!this.dead && then) then(); };
+    if (window.__detFast || !seg) { this.voT = setTimeout(done, window.__detFast ? 50 : 1500); return; }
+    try {
+      if (!this.au || this.auL !== L) { this.au = new Audio('./assets/' + V[0]); this.auL = L; }
+      const a = this.au; a.currentTime = seg[0]; const p = a.play(); if (p && p.catch) p.catch(() => {});
+      const my = (this.voTok = (this.voTok || 0) + 1);
+      this.voT = setTimeout(() => { if (this.voTok === my) { try { a.pause(); } catch (e) {} done(); } }, (seg[1] - seg[0]) * 1000);
+    } catch (e) { this.voT = setTimeout(done, 1500); }
+  }
+  stopVO() { clearTimeout(this.voT); this.voTok = (this.voTok || 0) + 1; try { this.au && this.au.pause(); } catch (e) {} }
+  sfx(kind) {
+    try {
+      const C = window.AudioContext || window.webkitAudioContext; if (!C) return; this.ac = this.ac || new C(); const ac = this.ac, t = ac.currentTime;
+      const tone = (f, d, w, v, at, f2) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = w || 'sine'; o.frequency.setValueAtTime(f, t + (at || 0)); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + (at || 0) + d); g.gain.setValueAtTime(0.0001, t + (at || 0)); g.gain.exponentialRampToValueAtTime(v || 0.15, t + (at || 0) + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, t + (at || 0) + d); o.connect(g); g.connect(ac.destination); o.start(t + (at || 0)); o.stop(t + (at || 0) + d + 0.05); };
+      if (kind === 'beat') { tone(70, .12, 'sine', .22, 0, 45); tone(62, .14, 'sine', .16, .16, 40); }
+      if (kind === 'pop') tone(700, .1, 'triangle', .12, 0, 1200);
+      if (kind === 'good') [523, 659, 784, 1047].forEach((f, i) => tone(f, .22, 'square', .05, i * .07));
+      if (kind === 'bad') tone(160, .3, 'sawtooth', .07, 0, 90);
+      if (kind === 'hit') { tone(120, .35, 'sawtooth', .12, 0, 50); }
+      if (kind === 'pick') tone(420, .06, 'triangle', .08);
+      if (kind === 'snap') { tone(880, .08, 'square', .06); tone(1320, .12, 'square', .05, .05); }
+    } catch (e) {}
+  }
+  renderVals() { return { rootRef: this.rootRef }; }
+}
+
+</script>
+</body>
+</html>

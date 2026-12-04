@@ -123,7 +123,7 @@ class Component extends DCLogic {
       try { if (this.i18nMO) this.i18nMO.disconnect(); this.i18nMO = new MutationObserver((ms) => { if (!this.i18nOn) return; ms.forEach((m) => { if (m.type === 'characterData') this.i18nNode(m.target); else if (m.type === 'attributes') this.i18nAttr(m.target); else m.addedNodes.forEach((n) => this.i18nWalk(n)); }); }); this.i18nMO.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['aria-label', 'placeholder', 'alt', 'title', 'src'] }); } catch (e) {}
     };
     if (this.i18nD) { go(this.i18nD); return; }
-    fetch('./assets/c9d2d39b90cc2256313b1bc3e0f829cd.json').then((r) => r.json()).then((D) => { D.rx = D.r.map((p) => [new RegExp(p[0]), p[1]]); go(D); }).catch(() => {});
+    fetch('./assets/686aa92bac619bfde1b054ce6ee56e14.json').then((r) => r.json()).then((D) => { D.rx = D.r.map((p) => [new RegExp(p[0]), p[1]]); go(D); }).catch(() => {});
   }
   i18nStop() {
     if (!this.i18nOn) return; this.i18nOn = false;
@@ -166,7 +166,7 @@ class Component extends DCLogic {
   P() { return [
     ['piano_hall', 1, 'Piano Hall', 'Фортепіанна зала', 'Instrument', 'Інструмент', 'Piano Lessons', 'Уроки фортепіано', 'Find the keys, read notes on the staff and play real songs on a grand piano.', 'Знайди клавіші, читай ноти на нотному стані та грай справжні пісні на роялі.', '#EE8A45'],
     ['sopilka_lighthouse', 1, 'Sopilka Lighthouse', 'Маяк-сопілка', 'Instrument', 'Інструмент', 'Sopilka Lessons', 'Уроки сопілки', 'Real fingerings: thumbs on the back, cover holes from the top. More holes covered means a lower note.', 'Справжня аплікатура: великі пальці ззаду, отвори закриваємо згори. Що більше отворів закрито, то нижча нота.', '#C0392B'],
-    ['flute_tower', 1, 'Flute Tower', 'Вежа-флейта', 'Instrument', 'Інструмент', 'Kite Breath', 'Повітряний змій', 'Long notes and short notes.', 'Довгі й короткі ноти.', '#8E9BE0'],
+    ['flute_tower', 1, 'Flute Tower', 'Вежа-флейта', 'Instrument', 'Інструмент', 'Flute Lessons', 'Уроки флейти', 'Blow across, real fingers, first song.', 'Звук, справжні пальці й перша пісня.', '#8E9BE0'],
     ['composer_lab', 1, 'Composer Lab', 'Лабораторія композитора', 'Place', 'Місце', 'Song Builder', 'Майстер пісень', 'Write your own tune, repeat a pattern and end on the home note.', 'Склади власну мелодію, повтори візерунок і закінчи на «домашній» ноті.', '#8E6FD8'],
     ['concert_hall', 1, 'Concert Hall', 'Концертна зала', 'Place', 'Місце', 'Little Conductor', 'Маленький диригент', 'Tempo, loud and soft, and the instrument families.', 'Темп, голосно й тихо та родини інструментів.', '#E9805A'],
     ['guitar_house', 0, 'Guitar House', 'Гітарний будиночок', 'Instrument', 'Інструмент', 'Strum Porch', 'Ганок для бренькання', 'Thick and thin strings, happy and sad chords.', 'Товсті й тонкі струни, веселі й сумні акорди.', '#EE8A45'],
@@ -429,7 +429,7 @@ class Component extends DCLogic {
     const step = (d) => () => this.pick(list[(Math.max(0, i) + d + list.length) % list.length][0], true);
     const sel = s ? { name: uk ? s[3] : s[2], kind: uk ? s[5] : s[4], game: uk ? s[7] : s[6], learn: uk ? s[9] : s[8],
       color: s[10], soft: '#FDEEEF', status: s[1] ? t.open : t.soon, statusBg: s[1] ? '#E3F6EA' : '#EEF0F6', statusInk: s[1] ? '#1F6B43' : '#4A5A78',
-      href: ({ piano_hall: 'PianoHall.dc.html', sopilka_lighthouse: 'SopilkaLighthouse.dc.html', composer_lab: 'ComposerLab.dc.html' })[s[0]] || 'MelodyGames.dc.html',
+      href: ({ piano_hall: 'PianoHall.dc.html', sopilka_lighthouse: 'SopilkaLighthouse.dc.html', composer_lab: 'ComposerLab.dc.html', flute_tower: 'FluteTower.dc.html' })[s[0]] || 'MelodyGames.dc.html',
       go: () => { try { window.localStorage.setItem('ml_game', s[0]); } catch (e) {} } }
       : { name: '', kind: '', game: '', learn: '', color: '#EE8A45', soft: '#FDEEEF', status: '', statusBg: '#FFFFFF', statusInk: '#1E3A5F', href: 'MelodyGames.dc.html', go: () => {} };
     return {

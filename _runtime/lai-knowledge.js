@@ -8,11 +8,11 @@
   var asset = function (k) { return './assets/' + A[k]; };
   var ISL = [
     { id: 'hometown', en: 'Hometown', uk: 'Рідне містечко', town: 'HometownTown', games: [], house: 1, w: ['w_piggy', 'w_can', 'w_bike'] },
-    { id: 'heartbeat', en: 'Heartbeat', uk: 'Серцебиття', town: 'HeartbeatTown', games: ['BalloonLungs', 'BodyGuards', 'BrushBattle', 'HeartbeatDrummer', 'RainbowPlateGarden', 'SneezeShield', 'GermDetectives', 'DoctorDetective'], house: 1, w: ['w_heart', 'w_bone', 'w_cell'] },
+    { id: 'heartbeat', en: 'Heartbeat', uk: 'Серцебиття', town: 'HeartbeatTown', games: ['BalloonLungs', 'BodyGuards', 'BrushBattle', 'HeartbeatDrummer', 'RainbowPlateGarden', 'SneezeShield', 'GermDetectives', 'DoctorDetective', 'RedCellRush', 'XRayLab'], house: 1, w: ['w_heart', 'w_bone', 'w_cell'] },
     { id: 'brainworks', en: 'Brainworks', uk: 'Думківці', town: 'BrainworksTown', alt: ['Brainworks'], games: ['AngerGym', 'BoredHouse', 'BrainBuilder', 'Coaster', 'DragonTell', 'FaceMaker', 'FearHouse', 'HabitTrain', 'JoyHouse', 'PressureCooker', 'SadHouse', 'WhosDriving', 'WordWorkshop', 'WorryHouse'], house: 1, w: ['w_brain', 'w_neuron', 'w_moonpillow'] },
     { id: 'stargazer', en: 'Stargazer', uk: 'Зорегляд', town: 'StargazerCity', games: ['RaceSunbeam', 'MarsRover'], house: 1, w: ['w_footprint', 'w_saturnbath', 'w_sunearths'] },
     { id: 'compass', en: 'Compass', uk: 'Компас', town: 'CompassTown', games: ['CompassSail'], house: 1, w: ['w_globe', 'w_everest', 'w_compass'] },
-    { id: 'melody', en: 'Melody', uk: 'Мелодія', town: 'MelodyTown', games: ['ComposerLab', 'MelodyGames', 'PianoHall', 'SopilkaLighthouse'], house: 1, w: ['w_drum', 'w_piano', 'w_whale'] },
+    { id: 'melody', en: 'Melody', uk: 'Мелодія', town: 'MelodyTown', games: ['ComposerLab', 'MelodyGames', 'PianoHall', 'SopilkaLighthouse', 'FluteTower'], house: 1, w: ['w_drum', 'w_piano', 'w_whale'] },
     { id: 'longago', en: 'Long Ago', uk: 'Давнина', town: 'LongAgoTown', games: ['FossilDig'], house: 1, w: ['w_trex', 'w_pyramid', 'w_amber'] },
     { id: 'sprout', en: 'Sprout', uk: 'Паросток', town: 'SproutTown', games: ['SeedToFlower'], house: 1, w: ['w_bee', 'w_sunflower', 'w_rings'] },
     { id: 'numbers', en: 'Numbers', uk: 'Числа', games: ['CountBot'] },

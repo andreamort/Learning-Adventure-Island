@@ -138,7 +138,7 @@ class Component extends DCLogic {
       try { if (this.i18nMO) this.i18nMO.disconnect(); this.i18nMO = new MutationObserver((ms) => { if (!this.i18nOn) return; ms.forEach((m) => { if (m.type === 'characterData') this.i18nNode(m.target); else if (m.type === 'attributes') this.i18nAttr(m.target); else m.addedNodes.forEach((n) => this.i18nWalk(n)); }); }); this.i18nMO.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['aria-label', 'placeholder', 'alt', 'title', 'src'] }); } catch (e) {}
     };
     if (this.i18nD) { go(this.i18nD); return; }
-    fetch('./assets/c9d2d39b90cc2256313b1bc3e0f829cd.json').then((r) => r.json()).then((D) => { D.rx = D.r.map((p) => [new RegExp(p[0]), p[1]]); go(D); }).catch(() => {});
+    fetch('./assets/686aa92bac619bfde1b054ce6ee56e14.json').then((r) => r.json()).then((D) => { D.rx = D.r.map((p) => [new RegExp(p[0]), p[1]]); go(D); }).catch(() => {});
   }
   i18nStop() {
     if (!this.i18nOn) return; this.i18nOn = false;
@@ -192,7 +192,7 @@ class Component extends DCLogic {
     purple: { name: 'Germ Fort', color: '#9473D6', soft: '#ECE4FA' } }; }
   G() { return [
     ['drum', 'HeartbeatDrummer', 'Heartbeat Drummer', 'red', 'I made the heart go fast when I ran!', 'Your heart is a pump that speeds up and slows down', 'play', 'HeartbeatDrummer.dc.html'],
-    ['delivery', 'RedCellDelivery', 'Red Cell Delivery', 'red', 'I delivered oxygen to the muscles!', 'Blood carries oxygen all around the body', false],
+    ['delivery', 'RedCellRush', 'Red Cell Rush', 'red', 'I delivered oxygen and dodged the viruses!', 'How blood carries oxygen in and carbon dioxide out', 'play', 'RedCellRush.dc.html'],
     ['scab', 'ScabSquad', 'Scab Squad', 'red', "I built a scab and didn't pick it!", 'How cuts heal', false],
     ['lungs', 'BalloonLungs', 'Balloon Lungs', 'blue', 'My breaths floated the boat!', 'How breathing works', 'play', 'BalloonLungs.dc.html'],
     ['sneeze', 'SneezeShield', 'Sneeze Shield', 'blue', 'I caught the sneeze in my elbow!', 'How your nose and airways keep germs out', 'play', 'SneezeShield.dc.html'],
@@ -200,7 +200,7 @@ class Component extends DCLogic {
     ['slide', 'GreatFoodSlide', 'The Great Food Slide', 'yellow', 'I rode a bite of food all the way down!', 'The journey of food through your body', false],
     ['kidney', 'KidneyCarWash', 'Kidney Car Wash', 'yellow', 'I washed the blood clean!', 'Kidneys filter your blood, and water helps', false],
     ['garden', 'RainbowPlateGarden', 'Rainbow Plate Garden', 'yellow', 'I grew a rainbow plate!', 'Different foods help different parts of you', 'play', 'RainbowPlateGarden.dc.html'],
-    ['bones', 'XRayBoneBuilder', 'X-Ray Bone Builder', 'green', 'I built a skeleton and made it dance!', 'Bones and joints hold you up and help you move', false],
+    ['bones', 'XRayLab', 'X-Ray Lab', 'green', 'I built a skeleton and found the broken bones!', 'Your bones: names, jobs and how a cast helps them heal', 'play', 'XRayLab.dc.html'],
     ['muscle', 'MuscleTug', 'Muscle Tug-of-War', 'green', 'I lifted the cup with my muscles!', 'Muscles work in pairs', false],
     ['teeth', 'BrushBattle', 'Brush Battle', 'green', 'I swept away the sugar castles!', 'Why we brush our teeth', 'play', 'BrushBattle.dc.html'],
     ['guards', 'BodyGuards', 'Body Guards', 'purple', 'My guard cells beat the germs!', 'How your immune system fights germs, and what a fever does', 'play', 'BodyGuards.dc.html'],
