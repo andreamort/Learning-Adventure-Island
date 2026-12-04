@@ -428,7 +428,7 @@ class Component extends DCLogic {
     const step = (d) => () => this.pick(list[(Math.max(0, i) + d + list.length) % list.length][0], true);
     const sel = s ? { name: uk ? s[3] : s[2], kind: uk ? s[5] : s[4], game: uk ? s[7] : s[6], learn: uk ? s[9] : s[8],
       color: s[10], soft: '#FDEEEF', status: s[1] ? t.open : t.soon, statusBg: s[1] ? '#E3F6EA' : '#EEF0F6', statusInk: s[1] ? '#1F6B43' : '#4A5A78',
-      href: ({ piano_hall: 'PianoHall.dc.html' })[s[0]] || 'MelodyGames.dc.html',
+      href: ({ piano_hall: 'PianoHall.dc.html', sopilka_lighthouse: 'SopilkaLighthouse.dc.html', composer_lab: 'ComposerLab.dc.html' })[s[0]] || 'MelodyGames.dc.html',
       go: () => { try { window.localStorage.setItem('ml_game', s[0]); } catch (e) {} } }
       : { name: '', kind: '', game: '', learn: '', color: '#EE8A45', soft: '#FDEEEF', status: '', statusBg: '#FFFFFF', statusInk: '#1E3A5F', href: 'MelodyGames.dc.html', go: () => {} };
     return {

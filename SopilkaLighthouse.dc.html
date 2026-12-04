@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sopilka Lighthouse</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;family=Nunito:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#2a1450;overflow:hidden}
+.mg{position:fixed;inset:0;overflow:hidden;font-family:Nunito,system-ui,sans-serif;color:#1E3A5F;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.mg *{box-sizing:border-box}
+.mg button{font-family:inherit;cursor:pointer}
+.mg-bg{position:absolute;inset:0;background-size:cover;background-position:center;transform:scale(1.02)}
+.mg-tint{position:absolute;inset:0;pointer-events:none}
+.mg-fx{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.mg-fx i{position:absolute;bottom:-60px;font-style:normal;opacity:.5;text-shadow:0 0 12px currentColor;animation:mgfloat linear infinite}
+@keyframes mgfloat{0%{transform:translateY(0) rotate(-10deg);opacity:0}10%{opacity:.6}90%{opacity:.45}100%{transform:translateY(-110vh) rotate(14deg);opacity:0}}
+.mg-top{position:absolute;left:0;right:0;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:14px 124px 10px max(2vw,12px);pointer-events:none}
+.mg-back{pointer-events:auto;display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;background:rgba(255,255,255,.95);text-decoration:none;font-weight:800;color:#1E3A5F;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.mg-title{flex:1;text-align:center;font-family:Fredoka,Nunito,sans-serif;font-weight:600;font-size:clamp(22px,3.2vw,40px);color:#fff;text-shadow:0 3px 0 var(--ac2,#7a2a8a),0 0 24px var(--ac,#ff7ad1),0 8px 18px rgba(0,0,0,.35);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mg-stars{pointer-events:auto;display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 16px;border-radius:999px;background:rgba(255,255,255,.95);font-weight:800;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.mg-stars img{width:26px;height:26px;object-fit:contain}
+.mg-stars.pop{animation:mgpop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes mgpop{40%{transform:scale(1.35)}}
+.mg-main{position:absolute;left:0;right:0;top:72px;bottom:0;z-index:5}
+.mg-buddy{position:absolute;z-index:30;display:flex;align-items:flex-end;gap:6px;pointer-events:none;left:max(1.2vw,8px);bottom:10px;max-width:min(620px,92vw)}
+.mg-buddy.tl{bottom:auto;top:78px;align-items:flex-start}
+.mg-buddy .bimg{flex:none;height:clamp(120px,24vh,230px);width:auto;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35));transform-origin:50% 100%;animation:mgidle 3.2s ease-in-out infinite}
+.mg-buddy.tl .bimg{height:clamp(110px,22vh,200px)}
+.mg-buddy .bimg.bounce{animation:mgbounce .55s cubic-bezier(.3,1.6,.5,1),mgidle 3.2s .55s ease-in-out infinite}
+@keyframes mgidle{50%{transform:translateY(-6px) rotate(-1.5deg)}}
+@keyframes mgbounce{0%{transform:scale(.9,1.08)}45%{transform:scale(1.08,.94) translateY(-10px)}100%{transform:none}}
+.mg-bub{position:relative;pointer-events:auto;background:#fff;border-radius:24px;padding:10px 46px 11px 16px;margin-bottom:calc(clamp(120px,24vh,230px) * .45);box-shadow:0 5px 0 rgba(0,0,0,.08),0 12px 26px rgba(0,0,0,.28);opacity:0;transform:translateY(10px) scale(.96);transition:opacity .2s,transform .3s cubic-bezier(.3,1.5,.5,1);max-width:min(440px,60vw)}
+.mg-buddy.tl .mg-bub{margin:calc(clamp(110px,22vh,200px) * .25) 0 0}
+.mg-bub.show{opacity:1;transform:none}
+.mg-bub::before{content:"";position:absolute;left:-12px;bottom:22px;border:11px solid transparent;border-right-color:#fff;border-left:0}
+.mg-buddy.tl .mg-bub::before{bottom:auto;top:22px}
+.mg-bub b{display:block;font-family:Fredoka,Nunito,sans-serif;font-weight:600;font-size:clamp(16px,2.1vw,22px);line-height:1.2;color:#2b2340}
+.mg-bub small{display:block;font-weight:800;font-size:12px;color:var(--ac2,#7a2a8a);letter-spacing:.04em;text-transform:uppercase;margin-bottom:2px}
+.mg-say{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;border:0;background:#f2ecff;display:grid;place-items:center;padding:0}
+.mg-say svg{width:18px;height:18px}
+.mg-hub{position:absolute;inset:0;z-index:12;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px 20px 30px;animation:mgin .3s}
+.mg-hub.side{padding-left:min(30vw,330px)}
+@keyframes mgin{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
+.mg-htitle{font-family:Fredoka,Nunito,sans-serif;font-weight:600;font-size:clamp(24px,3.4vw,38px);color:#fff;text-shadow:0 3px 0 var(--ac2,#7a2a8a),0 0 20px var(--ac,#ff7ad1)}
+.mg-cards{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;max-width:980px}
+.mg-card{position:relative;width:clamp(150px,17vw,200px);padding:14px 10px 16px;border-radius:26px;border:4px solid rgba(255,255,255,.95);background:linear-gradient(160deg,rgba(255,255,255,.97),rgba(255,240,250,.92));box-shadow:0 8px 0 var(--cs,#d9b8f5),0 16px 30px rgba(0,0,0,.28);display:flex;flex-direction:column;align-items:center;gap:4px;color:#2b2340;transition:transform .15s}
+.mg-card:hover{transform:translateY(-4px) rotate(-1deg)}
+.mg-card:active{transform:translateY(5px);box-shadow:0 3px 0 var(--cs,#d9b8f5),0 8px 16px rgba(0,0,0,.25)}
+.mg-card .ic{height:clamp(64px,9vw,96px);width:100%;display:grid;place-items:center;font-size:clamp(40px,5vw,58px)}
+.mg-card .ic img{max-height:100%;max-width:90%;object-fit:contain;filter:drop-shadow(0 6px 8px rgba(0,0,0,.25))}
+.mg-card b{font-family:Fredoka,Nunito,sans-serif;font-weight:600;font-size:clamp(16px,1.9vw,21px);line-height:1.1;text-align:center}
+.mg-card small{font-size:13px;font-weight:700;opacity:.65;line-height:1.2;text-align:center}
+.mg-card em{position:absolute;right:-10px;top:-12px;width:40px;height:40px;display:grid;place-items:center}
+.mg-card em img{width:40px;height:40px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.3))}
+.mg-card.done{background:linear-gradient(160deg,#fff,#fff6d6)}
+.mg-pill{border:4px solid #fff;border-radius:999px;padding:8px 22px;font-family:Fredoka,Nunito,sans-serif;font-weight:600;font-size:clamp(16px,2vw,21px);color:#fff;background:var(--ac,#e44c8a);box-shadow:0 5px 0 var(--ac2,#7a2a8a),0 10px 20px rgba(0,0,0,.25)}
+.mg-pill:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ac2,#7a2a8a)}
+.mg-pill.light{background:#fff;color:#2b2340;border-color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.15),0 10px 20px rgba(0,0,0,.2)}
+.mg-tool{position:absolute;z-index:25;top:78px;right:max(1.2vw,10px);display:flex;gap:8px}
+.mg-confetti{position:absolute;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+.mg-confetti i{position:absolute;top:-60px;font-style:normal;font-size:30px;animation:mgfall linear forwards}
+.mg-confetti img{position:absolute;top:-60px;width:40px;height:40px;object-fit:contain;animation:mgfall linear forwards}
+@keyframes mgfall{to{transform:translateY(115vh) rotate(540deg)}}
+.mg-win{position:absolute;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:rgba(30,10,60,.45);animation:mgin .35s;padding:16px}
+.mg-wcard{position:relative;width:min(560px,100%);max-height:calc(100% - 20px);overflow:auto;background:#fff;border-radius:34px;padding:22px 24px 22px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.45);border-top:12px solid var(--ac,#e44c8a)}
+.mg-wcard .wb{height:150px;margin:-90px auto 0;display:block;filter:drop-shadow(0 10px 12px rgba(0,0,0,.3));animation:mgidle 2.4s ease-in-out infinite}
+.mg-wcard h2{margin:6px 0 4px;font-family:Fredoka,Nunito,sans-serif;font-weight:600;font-size:clamp(28px,4vw,38px);color:#2b2340}
+.mg-wstars{display:flex;justify-content:center;gap:6px;margin:4px 0 10px}
+.mg-wstars img{width:46px;height:46px;animation:mgpop .6s cubic-bezier(.3,1.6,.5,1) both}
+.mg-wstars img.off{filter:grayscale(1) opacity(.3)}
+.mg-recap{text-align:left;background:#f6f1ff;border-radius:20px;padding:12px 16px;margin:6px 0 14px;font-size:15px;line-height:1.45}
+.mg-recap b{display:block;font-size:12px;font-weight:800;color:#6a5aa0;text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px}
+.mg-recap p{margin:0 0 8px}
+.mg-recap .ask{background:#fff1c9;border-radius:14px;padding:8px 12px;margin:0}
+.mg-wbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.mg-wbtns a{text-decoration:none;display:inline-block}
+.mg-rot{position:absolute;inset:0;z-index:70;display:none;align-items:center;justify-content:center;background:rgba(30,10,60,.92);color:#fff;font-family:Fredoka,Nunito,sans-serif;font-size:22px;text-align:center;padding:30px}
+@media (max-width:700px) and (orientation:portrait){.mg-rot.need{display:flex}}
+@media (prefers-reduced-motion:reduce){.mg-fx,.mg-buddy .bimg{animation:none!important}.mg-fx{display:none}}
+
+.sp-lamp{position:absolute;left:50%;top:min(9vh,9vw);width:0;height:0;z-index:2;pointer-events:none;--lit:.15}
+.sp-lamp .glow{position:absolute;left:-34vmin;top:-30vmin;width:68vmin;height:68vmin;border-radius:50%;background:radial-gradient(circle,rgba(255,250,200,1),rgba(255,210,90,.6) 30%,rgba(255,170,60,0) 70%);opacity:var(--lit);transition:opacity .6s;mix-blend-mode:screen}
+.sp-lamp.flash .glow{animation:spflash .9s ease-out}
+@keyframes spflash{0%{opacity:1;transform:scale(1.25)}100%{opacity:var(--lit);transform:scale(1)}}
+.sp-lamp .beam{position:absolute;left:-120vmax;top:-120vmax;width:240vmax;height:240vmax;border-radius:50%;background:conic-gradient(from 0deg,rgba(255,240,170,0) 0deg,rgba(255,240,170,.55) 8deg,rgba(255,240,170,0) 20deg,rgba(255,240,170,0) 180deg,rgba(255,240,170,.45) 188deg,rgba(255,240,170,0) 200deg);opacity:0;mix-blend-mode:screen}
+.sp-lamp.sweep .beam{animation:spsweep 4s linear}
+@keyframes spsweep{0%{opacity:0;transform:rotate(0)}15%{opacity:1}85%{opacity:1}100%{opacity:0;transform:rotate(360deg)}}
+.sp2{position:absolute;inset:0;display:flex;flex-direction:column;gap:10px;padding:0 14px 12px}
+.sp-top{position:relative;flex:1 1 auto;min-height:0;margin-left:min(31vw,350px);display:flex;align-items:center;gap:14px;flex-wrap:wrap;align-content:center}
+.sp-card{--nc:#9a6234;position:relative;background:rgba(255,255,255,.95);border-radius:26px;padding:12px 16px 12px;box-shadow:0 6px 0 var(--nc),0 14px 30px rgba(80,30,0,.25);display:grid;grid-template-columns:auto auto;grid-template-areas:'big staff' 'sub staff' 'dots staff';align-items:center;column-gap:14px;border:4px solid #fff;transition:box-shadow .3s}
+.sp-nbig{grid-area:big;font:600 clamp(34px,5vw,58px)/1 Fredoka,sans-serif;color:var(--nc);min-width:2.2em;transition:color .3s}
+.sp-nsub{grid-area:sub;font-weight:800;font-size:13px;color:#7a5a3e;max-width:170px}
+.sp-dots{grid-area:dots;display:flex;gap:4px;margin-top:6px}
+.sp-dots i{width:13px;height:13px;border-radius:50%;border:2px solid #9a6234;background:#f6e2c8}
+.sp-dots i.on{background:#3a2414}
+.sp-staff{grid-area:staff;width:clamp(150px,18vw,220px);height:auto}
+.sp-staff .sl{stroke:#4a3f5c;stroke-width:1.6}
+.sp-staff .clef{fill:#4a3f5c}
+.sp-staff .stem{stroke-width:2.6}
+.sp-staff .acc{font:700 24px Fredoka,sans-serif;fill:#4a3f5c}
+.sp-song{display:none;background:rgba(255,255,255,.93);border-radius:22px;padding:10px 12px;box-shadow:0 10px 24px rgba(80,30,0,.2);max-width:100%}
+.sp-song.show{display:block}
+.sp-song small{display:block;font-weight:800;font-size:13px;color:#7a5a3e;margin-bottom:6px}
+.sp-song .row{display:flex;gap:6px;flex-wrap:wrap}
+.sp-song i{--nc:#999;font:600 16px Fredoka,sans-serif;font-style:normal;min-width:40px;padding:7px 6px;border-radius:12px;text-align:center;border:3px solid #eedfd0;background:#fff;color:#3a2a1a;transition:all .15s}
+.sp-song i.done{background:#e3f6ea;border-color:#7cc36a}
+.sp-song i.now{border-color:var(--nc);box-shadow:0 0 0 4px color-mix(in srgb,var(--nc) 30%,transparent);transform:translateY(-3px)}
+.sp-song i.hi{background:var(--nc);color:#fff;border-color:var(--nc);transform:scale(1.12)}
+.sp-meter{position:absolute;right:0;bottom:4px;display:flex;gap:5px;background:rgba(60,30,10,.35);padding:6px 9px;border-radius:999px}
+.sp-meter i{width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,.25)}
+.sp-meter i.on{background:radial-gradient(circle,#fff6c0,#ffc24a);box-shadow:0 0 10px #ffd66b}
+.sp-tools{position:absolute;right:64px;top:6px}
+.sp-tools .pn2-tool{background:rgba(255,255,255,.9);color:#7d2016;border:3px solid #fff;box-shadow:0 3px 0 #e3b48c}
+.sp-stage{position:relative;flex:0 0 auto;display:flex;align-items:center;gap:clamp(8px,2vw,22px);background:linear-gradient(180deg,rgba(255,248,236,.96),rgba(250,232,208,.96));border-radius:28px;padding:14px clamp(10px,2vw,22px) 10px;box-shadow:0 8px 0 #d9a678,0 18px 34px rgba(80,30,0,.3);border:4px solid #fff}
+.sp-blow{flex:none;width:clamp(86px,11vw,128px);aspect-ratio:1;border-radius:50%;border:5px solid #fff;background:radial-gradient(circle at 35% 30%,#ff8a7a,#d6453d 60%,#a52a22);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 7px 0 #7d2016,0 14px 24px rgba(0,0,0,.3);cursor:pointer;transition:transform .1s}
+.sp-blow .ic{font-size:clamp(28px,3.6vw,40px);line-height:1}
+.sp-blow b{font:600 clamp(16px,2vw,22px) Fredoka,sans-serif}
+.sp-blow:active{transform:translateY(5px);box-shadow:0 2px 0 #7d2016}
+.sp-blow.puff{animation:sppuff .45s}
+.sp-blow.no{animation:spno .4s}
+@keyframes sppuff{40%{transform:scale(1.12)}}
+@keyframes spno{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.sp-tubewrap{flex:1;min-width:0}
+.sp-hands{display:flex;justify-content:space-between;font-weight:800;font-size:13px;color:#7a5a3e;padding:0 15% 2px 46%}
+.sp-pipe{position:relative;width:100%;aspect-ratio:1304/115}
+.sp-pipe img{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 8px 8px rgba(80,30,0,.3))}
+.sp-hole{position:absolute;top:50%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:3px solid #7a4a26;background:#f6e2c8;color:#5a3a22;font:800 clamp(9px,1.1vw,13px) Nunito,sans-serif;padding:0;cursor:pointer;display:grid;place-items:center;touch-action:manipulation;transition:background .12s,transform .12s}
+.sp-hole::after{content:'';position:absolute;inset:-60%;border-radius:50%}
+.sp-hole.on{background:#3a2414;border-color:#3a2414;color:#ffe9c9;transform:translate(-50%,-50%) scale(1.12)}
+.sp-hole.want{background:#ffe38a;animation:spglow 1.1s ease-in-out infinite}
+.sp-hole.extra{border-color:#ff3b3b;box-shadow:0 0 0 3px #ff3b3b}
+@keyframes spglow{50%{box-shadow:0 0 0 6px rgba(255,210,60,.65),0 0 18px #ffd23f}}
+.sp-wave{position:absolute;left:2%;top:-10%;font-size:28px;font-style:normal;pointer-events:none;animation:spwave 1.3s ease-out forwards}
+@keyframes spwave{to{transform:translate(-40px,-70px) rotate(-20deg);opacity:0}}
+.sp-thumbs{position:relative;height:60px;margin-top:6px}
+.sp-thumbs small{position:absolute;left:62%;top:0;transform:translateX(-50%);font-weight:800;font-size:12px;color:#7a5a3e;white-space:nowrap}
+.sp-th{position:absolute;top:18px;transform:translateX(-50%);min-height:40px;padding:4px 14px;border-radius:999px;border:3px solid #c98b4e;background:#fff;color:#5a3a22;font-weight:800;font-size:14px;cursor:pointer;white-space:nowrap;touch-action:manipulation}
+.sp-th.on{background:#3a2414;color:#ffe9c9;border-color:#3a2414}
+.sp-th.want{animation:spglow 1.1s ease-in-out infinite;background:#ffe38a}
+.sp-hubwrap{position:absolute;inset:0;z-index:12;background:linear-gradient(180deg,rgba(60,25,5,.2),rgba(60,25,5,.45))}
+.sp-hubwrap .mg-hub{padding-left:min(31vw,350px)}
+.sp-quiz{position:absolute;left:50%;top:40%;transform:translate(-30%,-50%);z-index:14;background:#fff;border-radius:26px;padding:18px 20px;box-shadow:0 8px 0 #e3b48c,0 20px 40px rgba(0,0,0,.35);animation:mgin .3s;text-align:center}
+.sp-quiz b{display:block;font:600 22px Fredoka,sans-serif;color:#3a2a1a;margin-bottom:12px}
+.sp-quiz .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.sp-quiz button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 16px;border-radius:18px;border:3px solid #eedfd0;background:#fff;cursor:pointer}
+.sp-quiz button.ok{border-color:#4cd964;background:#e9fbe9}
+.sp-quiz button.no{border-color:#ff4d5e;animation:spno .4s}
+.sp-quiz .dots{display:flex;gap:4px}
+.sp-quiz .dots i{width:14px;height:14px;border-radius:50%;border:2px solid #9a6234;background:#f6e2c8}
+.sp-quiz .dots i.on{background:#3a2414}
+.sp-quiz em{font-style:normal;font-weight:800;color:#5a3a22}
+@media (orientation:portrait){.sp-top{margin-left:0;margin-top:min(26vh,230px)}.sp-hubwrap .mg-hub{padding-left:20px}}
+@media (max-height:520px) and (orientation:landscape){
+ .sp2{gap:6px;padding-bottom:6px}.sp-meter{display:none}
+ .sp-card{padding:6px 10px;border-radius:18px}.sp-nbig{font-size:28px}.sp-nsub{font-size:11px}.sp-staff{width:120px}.sp-dots i{width:10px;height:10px}
+ .sp-song{padding:5px 8px}.sp-song small{display:none}.sp-song i{min-width:28px;padding:3px 4px;font-size:12px;border-width:2px}
+ .sp-stage{padding:6px 10px 4px;border-radius:18px}.sp-blow{width:72px}.sp-thumbs{height:44px}.sp-th{top:14px;min-height:30px;font-size:12px;padding:2px 10px}.sp-hands{font-size:11px}
+ .sp-hubwrap .mg-hub{gap:6px;padding-top:30px;padding-right:12px}.sp-hubwrap .mg-htitle{font-size:20px}.sp-hubwrap .mg-cards{flex-wrap:nowrap;gap:8px}
+ .sp-hubwrap .mg-card{width:auto;flex:1 1 0;min-width:0;max-width:140px;padding:6px 6px 8px;border-radius:18px;border-width:3px}.sp-hubwrap .mg-card .ic{height:34px;font-size:28px}.sp-hubwrap .mg-card b{font-size:14px}.sp-hubwrap .mg-card small{display:none}
+ .mg-buddy.tl{flex-direction:column;align-items:flex-start;gap:2px;top:60px;max-width:calc(min(31vw,350px) - 16px)}.mg-buddy.tl .bimg{height:74px}.mg-buddy.tl .mg-bub{margin:0;padding:6px 36px 7px 10px;max-width:none;border-radius:16px}.mg-buddy.tl .mg-bub::before{display:none}.mg-bub b{font-size:13px}.mg-bub small{font-size:10px}.mg-say{width:26px;height:26px;right:5px}
+}
+.pn2-tool{border:3px solid #fff;font:800 14px Fredoka,sans-serif;border-radius:999px;padding:2px 12px;cursor:pointer}
+
+</style>
+</helmet>
+<div class="mg" ref="{{rootRef}}" aria-label="Sopilka Lighthouse"></div>
+<div style="position: fixed; right: 14px; top: 12px; width: 84px; height: 110px; z-index: 40; pointer-events: none"><dc-import name="PlaytimeSun"></dc-import></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  /* ===== Melody shell: stage, buddy with voice, hub, stars, celebrations (built imperatively inside one root) ===== */
+  constructor(props) {
+    super(props);
+    this.timers = []; this.run = 0; this.starsN = 0;
+    this.rootRef = (el) => { if (el && el !== this.rootEl) { this.rootEl = el; setTimeout(() => { if (!this.dead) this.boot(); }, 0); } };
+  }
+  renderVals() { return { rootRef: this.rootRef }; }
+  L() { try { return window.localStorage.getItem('lai_lang') === 'uk' ? 'uk' : 'en'; } catch (e) { return 'en'; } }
+  uk() { return this.L() === 'uk'; }
+  T() { return this.TXT(this.uk()); }
+  A(k) { const a = this.ASSETS()[k]; return a ? './assets/' + a : ''; }
+  componentDidMount() {
+    try { window.__laiGame = this; } catch (e) {}
+    this.onLang = (e) => { if (e && e.key === 'lai_lang') { try { location.reload(); } catch (e2) {} } };
+    try { window.addEventListener('storage', this.onLang); } catch (e) {}
+    this.unlock = () => { this.audio(); };
+    try { window.addEventListener('pointerdown', this.unlock, true); window.addEventListener('keydown', this.unlock, true); } catch (e) {}
+  }
+  componentWillUnmount() {
+    this.dead = true; this.stopAll();
+    try { window.removeEventListener('storage', this.onLang); window.removeEventListener('pointerdown', this.unlock, true); window.removeEventListener('keydown', this.unlock, true); } catch (e) {}
+    try { if (this.onKeyH) window.removeEventListener('keydown', this.onKeyH); if (this.onKeyU) window.removeEventListener('keyup', this.onKeyU); } catch (e) {}
+    try { if (this.ac) this.ac.close(); } catch (e) {}
+    if (this.raf) cancelAnimationFrame(this.raf);
+  }
+  mk(tag, cls, parent, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; if (parent) parent.appendChild(e); return e; }
+  later(fn, ms) { const id = setTimeout(() => { this.timers = this.timers.filter((x) => x !== id); if (!this.dead) fn(); }, ms); this.timers.push(id); return id; }
+  wait(ms) { const r = this.run; return new Promise((res) => this.later(() => res(this.run === r), ms)); }
+  stopAll() { (this.timers || []).forEach((x) => clearTimeout(x)); this.timers = []; this.voStop(); if (this.stopGame) { try { this.stopGame(); } catch (e) {} } }
+  pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  rnd(a, b) { return a + Math.random() * (b - a); }
+  boot() {
+    const G = this.GAME(), t = this.T(), root = this.rootEl; root.innerHTML = '';
+    root.style.setProperty('--ac', G.ac); root.style.setProperty('--ac2', G.ac2); root.style.setProperty('--cs', G.cs || '#e9d5ff');
+    const bg = this.mk('div', 'mg-bg', root); bg.style.backgroundImage = 'url(' + this.A(G.bg) + ')';
+    this.tint = this.mk('div', 'mg-tint', root); if (G.tint) this.tint.style.background = G.tint;
+    const fx = this.mk('div', 'mg-fx', root); this.fxLayer = fx;
+    if (G.fx !== false) for (let i = 0; i < 12; i++) { const n = this.mk('i', '', fx, this.pick(['♪', '♫', '♩', '♬'])); n.style.left = this.rnd(2, 98) + '%'; n.style.animationDelay = -this.rnd(0, 16) + 's'; n.style.animationDuration = this.rnd(11, 19) + 's'; n.style.fontSize = this.rnd(18, 40) + 'px'; n.style.color = this.pick(G.fxCols || ['#fff', '#ffd6f2', '#ffe58a']); }
+    const top = this.mk('div', 'mg-top', root);
+    const back = this.mk('a', 'mg-back', top); back.href = 'MelodyTown.dc.html'; back.innerHTML = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="#1E3A5F" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'; this.mk('span', '', back, t.back);
+    this.mk('div', 'mg-title', top, t.title);
+    const st = this.mk('div', 'mg-stars', top); const si = this.mk('img', '', st); si.src = this.A('star'); si.alt = ''; this.starEl = this.mk('span', '', st, '0'); st.setAttribute('aria-label', t.starsAria || 'Stars');
+    this.main = this.mk('div', 'mg-main', root);
+    const bd = this.mk('div', 'mg-buddy' + (G.buddyPos ? ' ' + G.buddyPos : ''), root); this.buddyEl = bd;
+    this.bimg = this.mk('img', 'bimg', bd); this.bimg.alt = t.buddy; this.bimg.src = this.A(G.buddy + '_talk');
+    ['talk', 'cheer', 'think'].forEach((x) => { const im = new Image(); im.src = this.A(G.buddy + '_' + x); });
+    this.bub = this.mk('div', 'mg-bub', bd); this.bubName = this.mk('small', '', this.bub, t.buddy); this.bubText = this.mk('b', '', this.bub, '');
+    const sayB = this.mk('button', 'mg-say', this.bub); sayB.setAttribute('aria-label', t.sayAgain || 'Say it again'); sayB.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#5b34c4"/><path d="M16 8.5a4.5 4.5 0 010 7M18.5 6a8 8 0 010 12" stroke="#5b34c4" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+    sayB.onclick = () => { if (this.lastLine) this.speak(this.lastLine); };
+    this.tools = this.mk('div', 'mg-tool', root);
+    this.confLayer = this.mk('div', 'mg-confetti', root);
+    const rot = this.mk('div', 'mg-rot need', root, t.rotate || 'Turn your device sideways to play!'); if (!G.needLandscape) rot.classList.remove('need');
+    this.start();
+  }
+  /* ---- buddy ---- */
+  face(expr) { const G = this.GAME(); if (!this.bimg) return; const src = this.A(G.buddy + '_' + (expr || 'talk')); if (this.bimg.getAttribute('src') !== src) this.bimg.src = src; this.bimg.classList.remove('bounce'); void this.bimg.offsetWidth; this.bimg.classList.add('bounce'); }
+  talk(text, expr) {
+    if (!this.bub) return Promise.resolve(); this.lastLine = text; this.bubText.textContent = text; this.bub.classList.remove('show'); void this.bub.offsetWidth; this.bub.classList.add('show'); this.face(expr || 'talk');
+    return this.speak(text);
+  }
+  /* ---- voice: one recorded take per language, cut into clips; browser voice as a fallback ---- */
+  audio() {
+    if (!this.ac) { try { const AC = window.AudioContext || window.webkitAudioContext; this.ac = new AC(); this.out = this.ac.createGain(); this.out.gain.value = 0.9; this.out.connect(this.ac.destination); this.voOut = this.ac.createGain(); this.voOut.gain.value = 1; this.voOut.connect(this.ac.destination); } catch (e) { return null; } }
+    if (this.ac.state === 'suspended') { try { this.ac.resume(); } catch (e) {} }
+    return this.ac;
+  }
+  voLoad(lang) {
+    const V = (this.VO() || {})[lang]; if (!V || !this.audio()) return null; this.voBuf = this.voBuf || {};
+    if (!this.voBuf[lang]) this.voBuf[lang] = fetch('assets/' + V[0]).then((r) => r.arrayBuffer()).then((b) => new Promise((res, rej) => this.ac.decodeAudioData(b, res, rej))).catch(() => null);
+    return this.voBuf[lang];
+  }
+  voStop() { try { if (this.voSrc) { this.voSrc.onended = null; this.voSrc.stop(); } } catch (e) {} this.voSrc = null; try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {} if (this.voDone) { const d = this.voDone; this.voDone = null; d(); } }
+  speak(text) {
+    if (!text) return Promise.resolve(); text = String(text); this.voStop();
+    const lang = this.L(), V = (this.VO() || {})[lang], seg = V && V[1][text], tok = this.voTok = (this.voTok || 0) + 1;
+    return new Promise((res) => {
+      let done = false; const fin = () => { if (done) return; done = true; if (this.voDone === fin) this.voDone = null; res(); }; this.voDone = fin;
+      const est = Math.max(1100, text.length * 62);
+      const tts = () => { try { const ss = window.speechSynthesis; if (!ss) { setTimeout(fin, est); return; } const u = new SpeechSynthesisUtterance(text); u.lang = lang === 'uk' ? 'uk-UA' : 'en-US'; u.rate = 0.95; u.pitch = 1.1; u.onend = fin; u.onerror = fin; ss.speak(u); setTimeout(fin, est + 2500); } catch (e) { setTimeout(fin, est); } };
+      const p = seg ? this.voLoad(lang) : null; if (!p) { tts(); return; }
+      p.then((buf) => { if (tok !== this.voTok) { fin(); return; } if (!buf) { tts(); return; }
+        try { const s = this.ac.createBufferSource(); s.buffer = buf; s.connect(this.voOut); s.onended = fin; s.start(0, seg[0], Math.max(0.05, seg[1] - seg[0])); this.voSrc = s; setTimeout(fin, (seg[1] - seg[0]) * 1000 + 600); } catch (e) { tts(); } });
+    });
+  }
+  /* ---- little sounds ---- */
+  hz(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+  tone(m, dur, type, vol, at, filt) {
+    const ac = this.audio(); if (!ac) return; const t0 = ac.currentTime + (at || 0);
+    const o = ac.createOscillator(), g = ac.createGain(); o.type = type || 'triangle'; o.frequency.value = this.hz(m);
+    let last = o; if (filt) { const f = ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = filt; o.connect(f); last = f; }
+    last.connect(g); g.connect(this.out); const v = vol || 0.2;
+    g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(v, t0 + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.start(t0); o.stop(t0 + dur + 0.05);
+  }
+  chime() { [84, 88, 91, 96].forEach((m, i) => this.tone(m, 0.5, 'sine', 0.12, i * 0.07)); }
+  pop() { this.tone(79, 0.12, 'sine', 0.15); this.tone(86, 0.14, 'sine', 0.1, 0.05); }
+  boop() { this.tone(52, 0.22, 'triangle', 0.18, 0, 900); }
+  /* ---- stars, confetti, hub, win ---- */
+  star() { this.starsN++; this.starEl.textContent = String(this.starsN); const p = this.starEl.parentNode; p.classList.remove('pop'); void p.offsetWidth; p.classList.add('pop'); this.chime(); }
+  confetti(n, imgs) {
+    const L = this.confLayer; if (!L) return;
+    for (let i = 0; i < (n || 18); i++) { const useImg = imgs && imgs.length && Math.random() < 0.6; const e = useImg ? this.mk('img', '', L) : this.mk('i', '', L, this.pick(['♪', '♫', '★', '♬']));
+      if (useImg) e.src = this.A(this.pick(imgs)); else e.style.color = this.pick(['#ff4d5e', '#ffb02e', '#ffd23f', '#4cd964', '#2ec4d6', '#8b5cf6', '#ff6ec7']);
+      e.style.left = this.rnd(0, 100) + '%'; e.style.animationDuration = this.rnd(1.8, 3.4) + 's'; e.style.animationDelay = this.rnd(0, 0.6) + 's'; setTimeout(() => e.remove(), 4200); }
+  }
+  hub(title, cards, onPick, side) {
+    this.clearMain(); const h = this.mk('div', 'mg-hub' + (side ? ' side' : ''), this.main); this.mk('div', 'mg-htitle', h, title);
+    const row = this.mk('div', 'mg-cards', h);
+    cards.forEach((c) => { const b = this.mk('button', 'mg-card' + (c.done ? ' done' : ''), row); const ic = this.mk('div', 'ic', b);
+      if (c.img) { const im = this.mk('img', '', ic); im.src = this.A(c.img); im.alt = ''; } else ic.textContent = c.icon || '♪';
+      this.mk('b', '', b, c.title); if (c.sub) this.mk('small', '', b, c.sub);
+      if (c.done) { const em = this.mk('em', '', b); const s = this.mk('img', '', em); s.src = this.A('star'); s.alt = ''; }
+      b.onclick = () => { this.pop(); onPick(c.id); }; });
+    return h;
+  }
+  clearMain() { this.run++; this.stopAll(); if (this.main) this.main.innerHTML = ''; }
+  win(o) {
+    const t = this.T(), G = this.GAME(), w = this.mk('div', 'mg-win', this.rootEl), c = this.mk('div', 'mg-wcard', w);
+    const im = this.mk('img', 'wb', c); im.src = this.A(G.buddy + '_cheer'); im.alt = '';
+    this.mk('h2', '', c, o.title);
+    const ws = this.mk('div', 'mg-wstars', c); for (let i = 0; i < 3; i++) { const s = this.mk('img', i < (o.stars == null ? 3 : o.stars) ? '' : 'off', ws); s.src = this.A('star'); s.alt = ''; s.style.animationDelay = (0.15 + i * 0.18) + 's'; }
+    if (o.recap) { const r = this.mk('div', 'mg-recap', c); this.mk('b', '', r, t.grownups); this.mk('p', '', r, o.recap); if (t.question) { const q = this.mk('p', 'ask', r); const qb = this.mk('strong', '', q, t.ask + ' '); q.appendChild(document.createTextNode(t.question)); } }
+    const bb = this.mk('div', 'mg-wbtns', c);
+    const again = this.mk('button', 'mg-pill', bb, o.again || t.again); again.onclick = () => { w.remove(); (o.onAgain || (() => this.start()))(); };
+    const home = this.mk('a', 'mg-pill light', bb, t.back); home.href = 'MelodyTown.dc.html';
+    this.confetti(28, ['star', 'note']); this.chime(); this.talk(o.title, 'cheer');
+  }
+  keys(down, up) { this.onKeyH = down; this.onKeyU = up; if (down) window.addEventListener('keydown', down); if (up) window.addEventListener('keyup', up); }
+  unkeys() { try { if (this.onKeyH) window.removeEventListener('keydown', this.onKeyH); if (this.onKeyU) window.removeEventListener('keyup', this.onKeyU); } catch (e) {} this.onKeyH = this.onKeyU = null; }
+
+  /* ===== Sopilka Lighthouse: Sopi teaches a real 10-hole Ukrainian sopilka in C; every right note lights the lighthouse lamp ===== */
+  GAME() { return { bg: 'bg_sopilka', buddy: 'sopi', buddyPos: 'tl', ac: '#d6453d', ac2: '#7d2016', cs: '#f3c9a8', tint: 'linear-gradient(180deg,rgba(60,20,0,0) 40%,rgba(60,20,0,.28))', fxCols: ['#ffffff', '#ffd9a8', '#ffb36b', '#ff7a6b'] }; }
+  SOPN() { return {
+    C: { f: 523.25, k: 8, i: 0, col: '#ff4d5e', st: -2 }, D: { f: 587.33, k: 6, i: 1, col: '#ff9a2e', st: -1 }, E: { f: 659.25, k: 5, i: 2, col: '#e8b400', st: 0 },
+    F: { f: 698.46, k: 4, i: 3, col: '#3cc45a', st: 1 }, Fs: { f: 739.99, k: 3, i: 3, col: '#13a08a', st: 1, sharp: 1 }, G: { f: 783.99, k: 2, i: 4, col: '#2ec4d6', st: 2 },
+    A: { f: 880.0, k: 1, i: 5, col: '#4a7dff', st: 3 }, B: { f: 987.77, k: 0, i: 6, col: '#b45cff', st: 4 }, Cs: { f: 554.37, k: 7, i: 0, col: '#ff6b5e', st: -2, sharp: 1 } }; }
+  BYK() { return ['B', 'A', 'G', 'Fs', 'F', 'E', 'D', 'Cs', 'C']; }
+  HL() { return [0.488, 0.557, 0.613, 0.653, 0.695, 0.755, 0.829, 0.883]; }
+  HS() { return [1, 1.05, 0.74, 0.7, 0.62, 1.05, 0.62, 0.58]; }
+  SONG() { return ['C', 'C', 'G', 'G', 'A', 'A', 'G', 'F', 'F', 'E', 'E', 'D', 'D', 'C']; }
+  nName(n) { const N = this.SOPN()[n], t = this.T(); return t.notes[N.i] + (N.sharp ? '♯' : ''); }
+  sopTone(freq, dur) {
+    const a = this.audio(); if (!a) return; dur = dur || 0.9; const t = a.currentTime, out = a.createGain(); out.gain.value = 0; out.connect(this.out);
+    out.gain.linearRampToValueAtTime(0.32, t + 0.06); out.gain.setValueAtTime(0.32, t + dur - 0.12); out.gain.linearRampToValueAtTime(0, t + dur);
+    const o1 = a.createOscillator(); o1.type = 'sine'; o1.frequency.value = freq;
+    const o2 = a.createOscillator(); o2.type = 'triangle'; o2.frequency.value = freq * 2; const g2 = a.createGain(); g2.gain.value = 0.08;
+    const lfo = a.createOscillator(); lfo.frequency.value = 5.2; const lg = a.createGain(); lg.gain.value = freq * 0.006; lfo.connect(lg); lg.connect(o1.frequency); lg.connect(o2.frequency);
+    const nb = a.createBuffer(1, Math.floor(a.sampleRate * dur), a.sampleRate), d = nb.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    const ns = a.createBufferSource(); ns.buffer = nb; const bp = a.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = freq * 2; bp.Q.value = 1.2; const ng = a.createGain(); ng.gain.value = 0.05;
+    ns.connect(bp); bp.connect(ng); ng.connect(out); o1.connect(out); o2.connect(g2); g2.connect(out);
+    [o1, o2, lfo, ns].forEach((n) => { n.start(t); n.stop(t + dur + 0.05); });
+  }
+  start() {
+    this.done = this.done || {}; this.clearMain(); const t = this.T(), m = this.main;
+    this.cover = [0, 0, 0, 0, 0, 0, 0, 0]; this.th = [0, 0]; this.lit = 0;
+    const lamp = this.mk('div', 'sp-lamp', this.rootEl); this.lampEl = lamp; this.mk('i', 'glow', lamp); this.beam = this.mk('i', 'beam', lamp);
+    const root = this.mk('div', 'sp2', m); this.spRoot = root;
+    const top = this.mk('div', 'sp-top', root);
+    const card = this.mk('div', 'sp-card', top); this.cardEl = card;
+    this.nbig = this.mk('div', 'sp-nbig', card); this.nsub = this.mk('div', 'sp-nsub', card);
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('viewBox', '0 0 220 110'); svg.classList.add('sp-staff'); card.appendChild(svg); this.svg = svg;
+    this.dots = this.mk('div', 'sp-dots', card);
+    this.songEl = this.mk('div', 'sp-song', top);
+    this.lampMeter = this.mk('div', 'sp-meter', top);
+    const tools = this.mk('div', 'sp-tools', top); const lb = this.mk('button', 'pn2-tool', tools, t.lessons); lb.onclick = () => this.showHub();
+    const stage = this.mk('div', 'sp-stage', root);
+    const blow = this.mk('button', 'sp-blow', stage); this.blowBtn = blow; this.mk('span', 'ic', blow, '💨'); this.mk('b', '', blow, t.blow);
+    blow.onclick = () => this.blowNow();
+    const tube = this.mk('div', 'sp-tubewrap', stage);
+    const hands = this.mk('div', 'sp-hands', tube); this.mk('span', '', hands, t.leftHand); this.mk('span', '', hands, t.rightHand);
+    const pipe = this.mk('div', 'sp-pipe', tube); const im = this.mk('img', '', pipe); im.src = this.A('sopilka_img'); im.alt = t.spAlt;
+    this.holesEl = this.HL().map((x, i) => { const b = this.mk('button', 'sp-hole', pipe, String(i + 1)); b.style.left = (x * 100) + '%'; b.style.width = (3.6 * this.HS()[i]) + '%';
+      b.setAttribute('aria-label', t.hole + ' ' + (i + 1)); b.addEventListener('pointerdown', (e) => { e.preventDefault(); this.hole(i); }); return b; });
+    const thr = this.mk('div', 'sp-thumbs', tube); this.mk('small', '', thr, t.backHoles);
+    this.thEl = [0.522, 0.725].map((x, i) => { const b = this.mk('button', 'sp-th', thr, i ? t.rThumb : t.lThumb); b.style.left = (x * 100) + '%'; b.addEventListener('pointerdown', (e) => { e.preventDefault(); this.thumb(i); }); return b; });
+    this.unkeys(); this.keys((e) => { if (e.repeat) return; const k = e.key || ''; if (k === ' ' || k === 'Enter') { e.preventDefault(); this.blowNow(); } else if (/^[1-8]$/.test(k)) this.hole(+k - 1); else if (k === 'q') this.thumb(0); else if (k === 'w') this.thumb(1); });
+    this.target = null; this.paint(); this.showHub(true);
+  }
+  /* ---- state + drawing ---- */
+  shape(n) { const k = this.SOPN()[n].k; return [0, 1, 2, 3, 4, 5, 6, 7].map((i) => (i < k ? 1 : 0)); }
+  sounding() { if (!this.th[0] || !this.th[1]) return null; let k = 0; while (k < 8 && this.cover[k]) k++; for (let i = k; i < 8; i++) if (this.cover[i]) return null; return this.BYK()[k]; }
+  paint() {
+    const t = this.T(), N = this.SOPN(), tg = this.target, want = tg ? this.shape(tg) : null;
+    this.holesEl.forEach((b, i) => { const on = !!this.cover[i]; b.classList.toggle('on', on); b.classList.toggle('want', !!(want && want[i] && !on)); b.classList.toggle('extra', !!(want && !want[i] && on)); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    this.thEl.forEach((b, i) => { const on = !!this.th[i]; b.classList.toggle('on', on); b.classList.toggle('want', !on && (this.wantThumbs || !!tg)); });
+    const show = tg || (this.free ? this.sounding() : null);
+    if (show) { const S = N[show]; this.cardEl.style.setProperty('--nc', S.col); this.nbig.textContent = this.nName(show); this.nsub.textContent = S.k === 0 ? t.cnt0 : S.k === 1 ? t.cnt1 : t.cntN.replace('{k}', S.k); }
+    else { this.cardEl.style.setProperty('--nc', '#9a6234'); this.nbig.textContent = t.sopilka; this.nsub.textContent = t.cntIntro; }
+    this.drawStaff(show); this.dots.innerHTML = ''; const k = show ? N[show].k : -1; for (let i = 0; i < 8; i++) this.mk('i', i < k ? 'on' : '', this.dots);
+    this.lampMeter.innerHTML = ''; for (let i = 0; i < 7; i++) this.mk('i', i < this.lit ? 'on' : '', this.lampMeter);
+  }
+  drawStaff(n) {
+    const svg = this.svg, NS = 'http://www.w3.org/2000/svg'; svg.innerHTML = ''; const add = (tag, at, txt) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (txt) e.textContent = txt; svg.appendChild(e); return e; };
+    for (let i = 0; i < 5; i++) add('line', { x1: 8, x2: 212, y1: 22 + i * 14, y2: 22 + i * 14, class: 'sl' });
+    add('path', { d: this.CLEF(), transform: 'translate(6 88) scale(0.092 -0.092)', class: 'clef' });
+    if (!n) return; const S = this.SOPN()[n], y = 78 - S.st * 7, x = 130;
+    if (S.st <= -2) add('line', { x1: x - 15, x2: x + 15, y1: 92, y2: 92, class: 'sl' });
+    if (S.sharp) add('text', { x: x - 30, y: y + 6, class: 'acc' }, '♯');
+    add('ellipse', { cx: x, cy: y, rx: 9.5, ry: 7, transform: 'rotate(-20 ' + x + ' ' + y + ')', fill: S.col });
+    add('line', { x1: x + 8.6, x2: x + 8.6, y1: y, y2: y - 44, class: 'stem', stroke: S.col });
+  }
+  drawSong(hi, si) {
+    const S = this.songArr; this.songEl.innerHTML = ''; this.songEl.classList.toggle('show', !!S);
+    if (!S) return; this.mk('small', '', this.songEl, this.T().spSongName); const row = this.mk('div', 'row', this.songEl);
+    S.forEach((n, k) => { const c = this.mk('i', '', row, this.nName(n)); c.style.setProperty('--nc', this.SOPN()[n].col); if (k === hi) c.classList.add('hi'); if (si != null && k < si) c.classList.add('done'); if (si != null && k === si) c.classList.add('now'); });
+  }
+  light(big) { this.lit = Math.min(7, this.lit + 1); const L = this.lampEl; L.style.setProperty('--lit', String(0.25 + this.lit / 9)); L.classList.remove('flash'); void L.offsetWidth; L.classList.add('flash'); if (big) { L.classList.add('sweep'); this.later(() => L.classList.remove('sweep'), 4200); } this.paint(); }
+  /* ---- input ---- */
+  hole(i) { if (this.lock) return; this.cover[i] ^= 1; this.tone(this.cover[i] ? 81 : 77, 0.04, 'sine', 0.05); this.paint(); if (this.onCover) this.onCover(); }
+  thumb(i) { if (this.lock && !this.wantThumbs) return; this.th[i] ^= 1; this.tone(this.th[i] ? 79 : 74, 0.05, 'sine', 0.05); this.paint(); if (this.onThumbs && this.th[0] && this.th[1]) { const f = this.onThumbs; this.onThumbs = null; f(); } }
+  play(n, dur) { this.sopTone(this.SOPN()[n].f, dur || 1); const b = this.blowBtn; b.classList.remove('puff'); void b.offsetWidth; b.classList.add('puff');
+    const pipe = this.holesEl[0].parentNode, w = this.mk('i', 'sp-wave', pipe, this.pick(['♪', '♫'])); w.style.color = this.SOPN()[n].col; setTimeout(() => w.remove(), 1300); }
+  blowNow() {
+    const t = this.T(), got = this.sounding();
+    if (this.free) { if (got) { this.play(got, 0.8); this.paint(); this.nbig.textContent = this.nName(got); } else this.sopTone(1580, 0.25); return; }
+    if (this.lock || !this.target || !this.onBlow) return;
+    if (got === this.target) { const f = this.onBlow; this.onBlow = null; f(); return; }
+    this.blowBtn.classList.remove('no'); void this.blowBtn.offsetWidth; this.blowBtn.classList.add('no');
+    if (!this.th[0] || !this.th[1]) { this.sopTone(1660, 0.25); this.talk(t.sp_thumbsBack, 'think'); }
+    else if (got) { this.play(got, 0.6); this.talk(this.SOPN()[this.target].k > this.SOPN()[got].k ? t.sp_more : t.sp_less, 'think'); }
+    else { this.sopTone(1580, 0.3); this.talk(t.sp_squeak, 'think'); }
+  }
+  waitBlow() { const r = this.run; return new Promise((res) => { this.onBlow = () => { if (this.run === r) res(); }; }); }
+  waitThumbs() { const r = this.run; if (this.th[0] && this.th[1]) return Promise.resolve(); this.wantThumbs = true; this.paint(); return new Promise((res) => { this.onThumbs = () => { this.wantThumbs = false; this.paint(); if (this.run === r) res(); }; }); }
+  async teach(n, r) {
+    const t = this.T(); this.lock = true; this.target = n; this.cover = this.shape(n); this.th = [1, 1]; this.paint();
+    await this.talk(t.sp_listen[n]); if (this.run !== r) return false; this.play(n); if (!(await this.wait(1300))) return false;
+    this.cover = [0, 0, 0, 0, 0, 0, 0, 0]; this.lock = false; this.paint(); this.talk(t.sp_turn);
+    await this.waitBlow(); if (this.run !== r) return false; this.lock = true; this.play(n, 0.9); this.light(); this.talk(this.pick(t.sp_yes), 'cheer');
+    if (!(await this.wait(1500))) return false; this.cover = [0, 0, 0, 0, 0, 0, 0, 0]; this.paint(); return true;
+  }
+  /* ---- hub + lessons ---- */
+  showHub(first) {
+    this.run++; this.voStop(); this.free = false; this.target = null; this.onBlow = null; this.onThumbs = null; this.wantThumbs = false; this.lock = true; this.songArr = null; this.drawSong();
+    this.cover = [0, 0, 0, 0, 0, 0, 0, 0]; this.paint();
+    if (this.hubWrap) this.hubWrap.remove(); const wrap = this.mk('div', 'sp-hubwrap', this.main); this.hubWrap = wrap; const t = this.T(), save = this.main; this.main = wrap;
+    const h = this.hub(t.spHub, t.spCards.map((c) => ({ id: c[0], icon: c[3], title: c[1], sub: c[2], done: !!this.done[c[0]] })), (id) => this.startLesson(id)); this.main = save;
+    if (Object.keys(this.done).length) { const fin = this.mk('button', 'mg-pill', h, t.doneToday); fin.onclick = () => this.finishAll(); }
+    this.talk(first ? t.sp_hi : t.sp_pick, first ? 'talk' : 'think');
+  }
+  hideHub() { if (this.hubWrap) { this.hubWrap.remove(); this.hubWrap = null; } }
+  startLesson(id) { this.hideHub(); const r = ++this.run; ({ meet: () => this.lMeet(r), notes: () => this.lNotes(r), song: () => this.lSong(r), free: () => this.lFree(r) })[id](); }
+  lessonDone(id, text) {
+    const isNew = id !== 'free' && !this.done[id]; if (isNew) { this.done[id] = 1; this.star(); }
+    this.light(true); this.chime(); this.confetti(18, ['note', 'star']); this.talk(text, 'cheer'); const r = this.run;
+    if (isNew && Object.keys(this.done).length === 3) { this.later(() => { if (this.run === r) this.finishAll(); }, 3000); return; }
+    this.later(() => { if (this.run === r) this.showHub(); }, 3200);
+  }
+  finishAll() { const t = this.T(), n = Object.keys(this.done).length; this.run++; this.onBlow = null; this.win({ title: t.sp_bravo, stars: Math.max(1, n), recap: t.recap.replace('{n}', n), onAgain: () => this.showHub() }); }
+  async lMeet(r) {
+    const t = this.T(); this.th = [0, 0]; this.lock = true; this.paint();
+    await this.talk(t.sp_real); if (this.run !== r) return; this.talk(t.sp_thumbs);
+    await this.waitThumbs(); if (this.run !== r) return; await this.talk(t.sp_thumbsOk, 'cheer'); if (this.run !== r) return;
+    await this.talk(t.sp_top); if (this.run !== r) return;
+    for (const n of ['B', 'A', 'G']) if (!(await this.teach(n, r))) return;
+    this.lessonDone('meet', t.sp_meetDone);
+  }
+  async lNotes(r) {
+    const t = this.T(); this.th = [1, 1];
+    for (const n of ['G', 'F']) if (!(await this.teach(n, r))) return;
+    // F or F sharp: count the holes
+    this.lock = true; this.target = 'F'; this.cover = this.shape('F'); this.paint(); await this.talk(t.sp_fa4); if (this.run !== r) return; this.play('F'); if (!(await this.wait(1200))) return;
+    this.target = 'Fs'; this.cover = this.shape('Fs'); this.paint(); await this.talk(t.sp_fas); if (this.run !== r) return; this.play('Fs'); if (!(await this.wait(1200))) return;
+    this.target = null; this.cover = [0, 0, 0, 0, 0, 0, 0, 0]; this.paint();
+    await new Promise((res) => {
+      const q = this.mk('div', 'sp-quiz', this.spRoot); this.mk('b', '', q, t.spQuiz); const row = this.mk('div', 'row', q); this.talk(t.spQuiz, 'think');
+      const opts = Math.random() < 0.5 ? [['F', 4], ['Fs', 3]] : [['Fs', 3], ['F', 4]];
+      opts.forEach(([n, k]) => { const b = this.mk('button', '', row); const d = this.mk('span', 'dots', b); for (let i = 0; i < 8; i++) this.mk('i', i < k ? 'on' : '', d); this.mk('em', '', b, k + ' ' + t.holes);
+        b.onclick = () => { if (this.run !== r) return; this.play(n, 0.7); if (n === 'F') { b.classList.add('ok'); this.star(); this.talk(t.sp_quizOk, 'cheer'); this.later(() => { q.remove(); res(); }, 2200); } else { b.classList.add('no'); setTimeout(() => b.classList.remove('no'), 600); this.talk(t.sp_quizNo, 'think'); } }; });
+    }); if (this.run !== r) return;
+    for (const n of ['E', 'D', 'C']) if (!(await this.teach(n, r))) return;
+    this.lessonDone('notes', t.sp_notesDone);
+  }
+  async lSong(r) {
+    const t = this.T(), S = this.SONG(); this.th = [1, 1]; this.lock = true; this.songArr = S; this.drawSong(); this.paint();
+    await this.talk(t.sp_song); if (this.run !== r) return;
+    for (let k = 0; k < S.length; k++) { this.drawSong(k); this.target = S[k]; this.cover = this.shape(S[k]); this.paint(); this.sopTone(this.SOPN()[S[k]].f, 0.42); if (!(await this.wait(k === 6 || k === 13 ? 900 : 520))) return; }
+    this.drawSong(); this.target = null; this.cover = [0, 0, 0, 0, 0, 0, 0, 0]; this.paint(); this.talk(t.sp_yourTurn); this.lock = false;
+    for (let k = 0; k < S.length; k++) {
+      this.target = S[k]; this.drawSong(-1, k); this.paint();
+      await this.waitBlow(); if (this.run !== r) return; this.play(S[k], 0.5); if (k === 6) { this.light(); this.talk(t.sp_half, 'cheer'); }
+    }
+    this.target = null; this.lock = true; this.drawSong(-1, S.length); this.paint(); if (!(await this.wait(500))) return;
+    for (let k = 0; k < S.length; k++) { this.drawSong(k, S.length); this.sopTone(this.SOPN()[S[k]].f, 0.42); if (!(await this.wait(k === 6 ? 800 : 470))) return; }
+    this.drawSong(-1, S.length); this.lessonDone('song', t.sp_songDone);
+  }
+  lFree(r) { const t = this.T(); this.th = [1, 1]; this.free = true; this.lock = false; this.target = null; this.paint(); this.talk(t.sp_free, 'cheer'); }
+  stopGame() { this.onBlow = null; this.onThumbs = null; }
+  CLEF() { return 'M434 2Q464 -103 464 -170Q464 -223 427.0 -257.0Q390 -291 337 -291Q287 -291 250.0 -261.5Q213 -232 213 -190Q213 -160 233.5 -133.5Q254 -107 283.5 -107.0Q313 -107 331.5 -128.5Q350 -150 350 -178Q350 -240 280 -240Q298 -268 338 -268Q353 -268 368.5 -263.5Q384 -259 401.0 -248.0Q418 -237 428.5 -213.5Q439 -190 439 -157Q439 -136 411 -6Q389 -12 356 -12Q259 -12 189.5 60.0Q120 132 120 232Q120 267 131.5 303.0Q143 339 157.5 366.5Q172 394 200.5 428.5Q229 463 248.5 483.5Q268 504 303 539Q280 621 280 689Q280 779 313.0 839.5Q346 900 379 900Q389 900 401.5 887.0Q414 874 426.0 851.0Q438 828 446.5 790.5Q455 753 455 710Q455 551 342 447L368 329Q384 332 397 332Q458 332 500.0 282.5Q542 233 542 162Q542 44 434 2ZM426 746Q426 801 394 801Q358 801 333.0 748.0Q308 695 308 630Q308 588 321 557Q359 580 392.5 639.5Q426 699 426 746ZM498 128Q498 183 466.0 216.0Q434 249 383 249L428 23Q498 52 498 128ZM407 17 361 247Q334 241 311.5 214.0Q289 187 289 158Q289 143 295.0 128.5Q301 114 309.5 104.0Q318 94 327.0 86.0Q336 78 342.0 74.5Q348 71 348 71L340 66Q307 75 277.5 106.0Q248 137 248 184Q248 231 277.5 270.5Q307 310 343 323L325 430Q168 299 168 177Q168 104 223.0 55.0Q278 6 348 6Q365 6 407 17Z'; }
+
+  VO() { return {"en": ["5a5add8a3bf506fab3d602d7ed41effa", {"Hi, I'm Sopi! Every right note lights up the lighthouse lamp. Pick a lesson!": [0.204, 5.64], "Pick a lesson!": [7.552, 8.68], "This is a real Ukrainian sopilka! It has 8 holes on the front and 2 on the back for your thumbs.": [10.544, 16.36], "Put both thumbs on the back holes!": [17.97, 20.28], "Great! Your thumbs always stay on the back.": [22.043, 24.76], "Now cover the holes from the top, near your mouth. More holes covered makes a lower note!": [25.57, 31.62], "Listen: B! Just your thumbs.": [33.4, 36.32], "Listen: A! One hole covered.": [38.12, 40.6], "Listen: G! Two holes covered.": [42.282, 45.02], "Listen: F! Four holes covered.": [46.351, 49.34], "Listen: E! Five holes covered.": [50.848, 53.58], "Listen: D! Six holes covered.": [55.025, 57.6], "Listen: low C! All eight holes covered.": [58.945, 62.24], "Your turn! Cover the shiny holes, then blow!": [63.096, 66.448], "Yes!": [67.918, 68.1], "Beautiful!": [69.704, 70.208], "Well done!": [71.426, 72.5], "Lovely sound!": [73.629, 74.6], "Squeak! Cover the holes from the top, with no gaps.": [75.438, 78.88], "Thumbs on the back holes!": [79.525, 81.06], "A bit too high! Cover more holes.": [81.608, 84.1], "A bit too low! Lift a finger.": [84.728, 87.098], "A clean F has four holes covered.": [87.827, 90.42], "Three holes is F sharp. It sounds a little higher!": [91.082, 94.309], "Which one is a clean F?": [94.939, 96.5], "Yes! Four holes is a clean F.": [97.954, 100.309], "That one is F sharp. Listen, it is a bit higher!": [101.087, 104.92], "Let's play «Twinkle, Twinkle»! Listen first.": [105.861, 108.48], "Your turn! Follow the bright note.": [109.369, 111.7], "Halfway there! The lamp is glowing!": [112.258, 114.76], "Cover any holes and blow. I will tell you the note!": [115.263, 118.5], "You played your first three notes!": [119.35, 121.4], "You know all the sopilka notes!": [121.948, 123.88], "The lighthouse is shining for your song!": [124.443, 126.72], "Bravo! You can play the sopilka!": [127.398, 129.38]}], "uk": ["c8e7ad2ff8b370ca883ab415f1a940b2", {"Привіт, я Соломійка! Кожна правильна нота запалює вогник на маяку. Обери урок!": [0, 6.969], "Обери урок!": [6.939, 8.26], "Це справжня українська сопілка! Спереду вісім отворів, а ззаду два, для великих пальців.": [9.186, 15.36], "Постав обидва великі пальці на задні отвори!": [15.594, 18.66], "Чудово! Великі пальці завжди тримай ззаду.": [18.836, 22.32], "Тепер закривай отвори згори, біля рота. Що більше отворів закрито, то нижча нота!": [22.526, 28.26], "Слухай: Сі! Лише великі пальці.": [28.518, 32.286], "Слухай: Ля! Один отвір закритий.": [32.716, 36.4], "Слухай: Соль! Два отвори закриті.": [36.874, 40.82], "Слухай: Фа! Чотири отвори закриті.": [41.284, 45.16], "Слухай: Мі! П'ять отворів закрито.": [45.684, 49.6], "Слухай: Ре! Шість отворів закрито.": [50.084, 53.84], "Слухай: низьке До! Усі вісім отворів закрито.": [54.324, 58.82], "Твоя черга! Закрий блискучі отвори й дмухни!": [59.11, 62.62], "Так!": [63.342, 63.74], "Гарно!": [64.297, 65.022], "Молодець!": [64.993, 65.84], "Чудовий звук!": [66.023, 67.04], "Пищить! Закривай отвори згори, без пропусків.": [67.382, 71.195], "Великі пальці на задні отвори!": [71.267, 73.28], "Трохи зависоко! Закрий ще отвори.": [73.625, 76.26], "Трохи занизько! Підніми пальчик.": [76.585, 78.86], "Чисте Фа — це чотири закриті отвори.": [79.383, 82.12], "Три отвори — це Фа-дієз. Звучить трішки вище!": [82.395, 85.9], "Яке з них чисте Фа?": [86.193, 87.76], "Так! Чотири отвори — чисте Фа.": [88.638, 90.96], "Це Фа-дієз. Послухай, він трішки вищий!": [91.216, 94.4], "Заграймо «Зірочко, засяй»! Спершу послухай.": [94.892, 97.98], "Твоя черга! Грай ноту, що світиться.": [98.268, 101.22], "Половина є! Вогник на маяку сяє!": [101.642, 104.52], "Закривай будь-які отвори й дмухай. Я скажу, яка це нота!": [104.902, 109.12], "Ти зіграв свої перші три ноти!": [109.547, 111.98], "Ти знаєш усі ноти на сопілці!": [112.038, 114.24], "Маяк сяє для твоєї пісеньки!": [114.445, 116.76], "Браво! Ти вмієш грати на сопілці!": [117.008, 119.68]}]}; }
+  ASSETS() { return {"bg_sopilka": "07369892c52e1cef1432f960d1e43ba8", "sopi_talk": "ff605e76fc8ab692643d6d6ed650b166", "sopi_cheer": "7d49d107cefa25b24b21be42c469619d", "sopi_think": "1acd6bcdfd9beb4762136ff9c52483b3", "star": "86e544714cbd8dc3554c7d02647c9fff", "note": "7cc5d0fa8abd2ed9cafcd5e03e789dd9", "sopilka_img": "8fea463a6f3824412632008b60361dd8.webp"}; }
+  TXT(uk) { return uk ? {"back": "До Мелодії", "sayAgain": "Скажи ще раз", "starsAria": "Зірочки", "grownups": "Для дорослих", "ask": "Спитайте вдома:", "again": "Грати знову", "rotate": "Поверни пристрій боком, щоб грати!", "title": "Маяк-сопілка", "buddy": "Соломійка", "notes": ["До", "Ре", "Мі", "Фа", "Соль", "Ля", "Сі"], "lessons": "☰ Уроки", "blow": "Дмухни!", "spHub": "Обери урок", "doneToday": "На сьогодні досить ✓", "spCards": [["meet", "Знайомство з сопілкою", "Великі пальці ззаду, перші ноти Сі Ля Соль", "🪈"], ["notes", "Ще ноти", "Фа, Фа♯, Мі, Ре і низьке До", "🎶"], ["song", "Пісенька", "Зіграй «Зірочко, засяй»", "⭐"], ["free", "Вільна гра", "Закривай отвори, дмухай, чуй ноту", "✨"]], "leftHand": "ліва рука", "rightHand": "права рука", "backHoles": "задні отвори", "lThumb": "Лівий великий", "rThumb": "Правий великий", "spAlt": "Сопілка з вісьмома отворами спереду", "hole": "Отвір", "holes": "отв.", "sopilka": "Сопілка", "spSongName": "«Зірочко, засяй»", "spQuiz": "Яке з них чисте Фа?", "cnt0": "0 отворів · лише великі пальці", "cnt1": "1 отв. + обидва великі", "cntN": "{k} отв. + обидва великі", "cntIntro": "8 отворів + 2 для великих пальців", "sp_hi": "Привіт, я Соломійка! Кожна правильна нота запалює вогник на маяку. Обери урок!", "sp_pick": "Обери урок!", "sp_real": "Це справжня українська сопілка! Спереду вісім отворів, а ззаду два, для великих пальців.", "sp_thumbs": "Постав обидва великі пальці на задні отвори!", "sp_thumbsOk": "Чудово! Великі пальці завжди тримай ззаду.", "sp_top": "Тепер закривай отвори згори, біля рота. Що більше отворів закрито, то нижча нота!", "sp_listen": {"B": "Слухай: Сі! Лише великі пальці.", "A": "Слухай: Ля! Один отвір закритий.", "G": "Слухай: Соль! Два отвори закриті.", "F": "Слухай: Фа! Чотири отвори закриті.", "E": "Слухай: Мі! П'ять отворів закрито.", "D": "Слухай: Ре! Шість отворів закрито.", "C": "Слухай: низьке До! Усі вісім отворів закрито."}, "sp_turn": "Твоя черга! Закрий блискучі отвори й дмухни!", "sp_yes": ["Так!", "Гарно!", "Молодець!", "Чудовий звук!"], "sp_squeak": "Пищить! Закривай отвори згори, без пропусків.", "sp_thumbsBack": "Великі пальці на задні отвори!", "sp_more": "Трохи зависоко! Закрий ще отвори.", "sp_less": "Трохи занизько! Підніми пальчик.", "sp_fa4": "Чисте Фа — це чотири закриті отвори.", "sp_fas": "Три отвори — це Фа-дієз. Звучить трішки вище!", "sp_quizOk": "Так! Чотири отвори — чисте Фа.", "sp_quizNo": "Це Фа-дієз. Послухай, він трішки вищий!", "sp_song": "Заграймо «Зірочко, засяй»! Спершу послухай.", "sp_yourTurn": "Твоя черга! Грай ноту, що світиться.", "sp_half": "Половина є! Вогник на маяку сяє!", "sp_free": "Закривай будь-які отвори й дмухай. Я скажу, яка це нота!", "sp_meetDone": "Ти зіграв свої перші три ноти!", "sp_notesDone": "Ти знаєш усі ноти на сопілці!", "sp_songDone": "Маяк сяє для твоєї пісеньки!", "sp_bravo": "Браво! Ти вмієш грати на сопілці!", "recap": "Дитина пройшла уроків сопілки: {n}. Тримала справжню українську сопілку, закривала отвори згори для нижчих нот, відрізняла Фа від Фа-дієза й грала «Зірочко, засяй».", "question": "Наспівайте разом «Зірочко, засяй». Які ноти йдуть угору, а які повертаються вниз?"} : {"back": "Back to Melody", "sayAgain": "Say it again", "starsAria": "Stars", "grownups": "For grown-ups", "ask": "Ask at home:", "again": "Play again", "rotate": "Turn your device sideways to play!", "title": "Sopilka Lighthouse", "buddy": "Sopi", "notes": ["C", "D", "E", "F", "G", "A", "B"], "lessons": "☰ Lessons", "blow": "Blow!", "spHub": "Pick a lesson", "doneToday": "Done for today ✓", "spCards": [["meet", "Meet the sopilka", "Thumbs on the back, first notes B A G", "🪈"], ["notes", "More notes", "F, F♯, E, D and low C", "🎶"], ["song", "Little song", "Play «Twinkle, Twinkle»", "⭐"], ["free", "Free play", "Cover holes, blow, hear the note", "✨"]], "leftHand": "left hand", "rightHand": "right hand", "backHoles": "back holes", "lThumb": "Left thumb", "rThumb": "Right thumb", "spAlt": "A sopilka with eight holes on the front", "hole": "Hole", "holes": "holes", "sopilka": "Sopilka", "spSongName": "«Twinkle, Twinkle»", "spQuiz": "Which one is a clean F?", "cnt0": "0 holes · just thumbs", "cnt1": "1 hole + both thumbs", "cntN": "{k} holes + both thumbs", "cntIntro": "8 holes + 2 for thumbs", "sp_hi": "Hi, I'm Sopi! Every right note lights up the lighthouse lamp. Pick a lesson!", "sp_pick": "Pick a lesson!", "sp_real": "This is a real Ukrainian sopilka! It has 8 holes on the front and 2 on the back for your thumbs.", "sp_thumbs": "Put both thumbs on the back holes!", "sp_thumbsOk": "Great! Your thumbs always stay on the back.", "sp_top": "Now cover the holes from the top, near your mouth. More holes covered makes a lower note!", "sp_listen": {"B": "Listen: B! Just your thumbs.", "A": "Listen: A! One hole covered.", "G": "Listen: G! Two holes covered.", "F": "Listen: F! Four holes covered.", "E": "Listen: E! Five holes covered.", "D": "Listen: D! Six holes covered.", "C": "Listen: low C! All eight holes covered."}, "sp_turn": "Your turn! Cover the shiny holes, then blow!", "sp_yes": ["Yes!", "Beautiful!", "Well done!", "Lovely sound!"], "sp_squeak": "Squeak! Cover the holes from the top, with no gaps.", "sp_thumbsBack": "Thumbs on the back holes!", "sp_more": "A bit too high! Cover more holes.", "sp_less": "A bit too low! Lift a finger.", "sp_fa4": "A clean F has four holes covered.", "sp_fas": "Three holes is F sharp. It sounds a little higher!", "sp_quizOk": "Yes! Four holes is a clean F.", "sp_quizNo": "That one is F sharp. Listen, it is a bit higher!", "sp_song": "Let's play «Twinkle, Twinkle»! Listen first.", "sp_yourTurn": "Your turn! Follow the bright note.", "sp_half": "Halfway there! The lamp is glowing!", "sp_free": "Cover any holes and blow. I will tell you the note!", "sp_meetDone": "You played your first three notes!", "sp_notesDone": "You know all the sopilka notes!", "sp_songDone": "The lighthouse is shining for your song!", "sp_bravo": "Bravo! You can play the sopilka!", "recap": "Your child finished {n} sopilka lessons: holding a real Ukrainian sopilka, covering holes from the top for lower notes, telling F from F sharp, and playing «Twinkle, Twinkle».", "question": "Hum «Twinkle, Twinkle» together. Which notes go up, and which come back down?"}; }
+}
+</script>
+</body>
+</html>

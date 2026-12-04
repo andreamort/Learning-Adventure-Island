@@ -1,0 +1,777 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Composer Lab</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;family=Nunito:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#2a1450;overflow:hidden}
+.mg{position:fixed;inset:0;overflow:hidden;font-family:Nunito,system-ui,sans-serif;color:#1E3A5F;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.mg *{box-sizing:border-box}
+.mg button{font-family:inherit;cursor:pointer}
+.mg-bg{position:absolute;inset:0;background-size:cover;background-position:center;transform:scale(1.02)}
+.mg-tint{position:absolute;inset:0;pointer-events:none}
+.mg-fx{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.mg-fx i{position:absolute;bottom:-60px;font-style:normal;opacity:.5;text-shadow:0 0 12px currentColor;animation:mgfloat linear infinite}
+@keyframes mgfloat{0%{transform:translateY(0) rotate(-10deg);opacity:0}10%{opacity:.6}90%{opacity:.45}100%{transform:translateY(-110vh) rotate(14deg);opacity:0}}
+.mg-top{position:absolute;left:0;right:0;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:14px 124px 10px max(2vw,12px);pointer-events:none}
+.mg-back{pointer-events:auto;display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;background:rgba(255,255,255,.95);text-decoration:none;font-weight:800;color:#1E3A5F;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.mg-title{flex:1;text-align:center;font-family:Fredoka,Nunito,sans-serif;font-weight:600;font-size:clamp(22px,3.2vw,40px);color:#fff;text-shadow:0 3px 0 var(--ac2,#7a2a8a),0 0 24px var(--ac,#ff7ad1),0 8px 18px rgba(0,0,0,.35);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mg-stars{pointer-events:auto;display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 16px;border-radius:999px;background:rgba(255,255,255,.95);font-weight:800;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.mg-stars img{width:26px;height:26px;object-fit:contain}
+.mg-stars.pop{animation:mgpop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes mgpop{40%{transform:scale(1.35)}}
+.mg-main{position:absolute;left:0;right:0;top:72px;bottom:0;z-index:5}
+.mg-buddy{position:absolute;z-index:30;display:flex;align-items:flex-end;gap:6px;pointer-events:none;left:max(1.2vw,8px);bottom:10px;max-width:min(620px,92vw)}
+.mg-buddy.tl{bottom:auto;top:78px;align-items:flex-start}
+.mg-buddy .bimg{flex:none;height:clamp(120px,24vh,230px);width:auto;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35));transform-origin:50% 100%;animation:mgidle 3.2s ease-in-out infinite}
+.mg-buddy.tl .bimg{height:clamp(110px,22vh,200px)}
+.mg-buddy .bimg.bounce{animation:mgbounce .55s cubic-bezier(.3,1.6,.5,1),mgidle 3.2s .55s ease-in-out infinite}
+@keyframes mgidle{50%{transform:translateY(-6px) rotate(-1.5deg)}}
+@keyframes mgbounce{0%{transform:scale(.9,1.08)}45%{transform:scale(1.08,.94) translateY(-10px)}100%{transform:none}}
+.mg-bub{position:relative;pointer-events:auto;background:#fff;border-radius:24px;padding:10px 46px 11px 16px;margin-bottom:calc(clamp(120px,24vh,230px) * .45);box-shadow:0 5px 0 rgba(0,0,0,.08),0 12px 26px rgba(0,0,0,.28);opacity:0;transform:translateY(10px) scale(.96);transition:opacity .2s,transform .3s cubic-bezier(.3,1.5,.5,1);max-width:min(440px,60vw)}
+.mg-buddy.tl .mg-bub{margin:calc(clamp(110px,22vh,200px) * .25) 0 0}
+.mg-bub.show{opacity:1;transform:none}
+.mg-bub::before{content:"";position:absolute;left:-12px;bottom:22px;border:11px solid transparent;border-right-color:#fff;border-left:0}
+.mg-buddy.tl .mg-bub::before{bottom:auto;top:22px}
+.mg-bub b{display:block;font-family:Fredoka,Nunito,sans-serif;font-weight:600;font-size:clamp(16px,2.1vw,22px);line-height:1.2;color:#2b2340}
+.mg-bub small{display:block;font-weight:800;font-size:12px;color:var(--ac2,#7a2a8a);letter-spacing:.04em;text-transform:uppercase;margin-bottom:2px}
+.mg-say{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;border:0;background:#f2ecff;display:grid;place-items:center;padding:0}
+.mg-say svg{width:18px;height:18px}
+.mg-hub{position:absolute;inset:0;z-index:12;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px 20px 30px;animation:mgin .3s}
+.mg-hub.side{padding-left:min(30vw,330px)}
+@keyframes mgin{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
+.mg-htitle{font-family:Fredoka,Nunito,sans-serif;font-weight:600;font-size:clamp(24px,3.4vw,38px);color:#fff;text-shadow:0 3px 0 var(--ac2,#7a2a8a),0 0 20px var(--ac,#ff7ad1)}
+.mg-cards{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;max-width:980px}
+.mg-card{position:relative;width:clamp(150px,17vw,200px);padding:14px 10px 16px;border-radius:26px;border:4px solid rgba(255,255,255,.95);background:linear-gradient(160deg,rgba(255,255,255,.97),rgba(255,240,250,.92));box-shadow:0 8px 0 var(--cs,#d9b8f5),0 16px 30px rgba(0,0,0,.28);display:flex;flex-direction:column;align-items:center;gap:4px;color:#2b2340;transition:transform .15s}
+.mg-card:hover{transform:translateY(-4px) rotate(-1deg)}
+.mg-card:active{transform:translateY(5px);box-shadow:0 3px 0 var(--cs,#d9b8f5),0 8px 16px rgba(0,0,0,.25)}
+.mg-card .ic{height:clamp(64px,9vw,96px);width:100%;display:grid;place-items:center;font-size:clamp(40px,5vw,58px)}
+.mg-card .ic img{max-height:100%;max-width:90%;object-fit:contain;filter:drop-shadow(0 6px 8px rgba(0,0,0,.25))}
+.mg-card b{font-family:Fredoka,Nunito,sans-serif;font-weight:600;font-size:clamp(16px,1.9vw,21px);line-height:1.1;text-align:center}
+.mg-card small{font-size:13px;font-weight:700;opacity:.65;line-height:1.2;text-align:center}
+.mg-card em{position:absolute;right:-10px;top:-12px;width:40px;height:40px;display:grid;place-items:center}
+.mg-card em img{width:40px;height:40px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.3))}
+.mg-card.done{background:linear-gradient(160deg,#fff,#fff6d6)}
+.mg-pill{border:4px solid #fff;border-radius:999px;padding:8px 22px;font-family:Fredoka,Nunito,sans-serif;font-weight:600;font-size:clamp(16px,2vw,21px);color:#fff;background:var(--ac,#e44c8a);box-shadow:0 5px 0 var(--ac2,#7a2a8a),0 10px 20px rgba(0,0,0,.25)}
+.mg-pill:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ac2,#7a2a8a)}
+.mg-pill.light{background:#fff;color:#2b2340;border-color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.15),0 10px 20px rgba(0,0,0,.2)}
+.mg-tool{position:absolute;z-index:25;top:78px;right:max(1.2vw,10px);display:flex;gap:8px}
+.mg-confetti{position:absolute;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+.mg-confetti i{position:absolute;top:-60px;font-style:normal;font-size:30px;animation:mgfall linear forwards}
+.mg-confetti img{position:absolute;top:-60px;width:40px;height:40px;object-fit:contain;animation:mgfall linear forwards}
+@keyframes mgfall{to{transform:translateY(115vh) rotate(540deg)}}
+.mg-win{position:absolute;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:rgba(30,10,60,.45);animation:mgin .35s;padding:16px}
+.mg-wcard{position:relative;width:min(560px,100%);max-height:calc(100% - 20px);overflow:auto;background:#fff;border-radius:34px;padding:22px 24px 22px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.45);border-top:12px solid var(--ac,#e44c8a)}
+.mg-wcard .wb{height:150px;margin:-90px auto 0;display:block;filter:drop-shadow(0 10px 12px rgba(0,0,0,.3));animation:mgidle 2.4s ease-in-out infinite}
+.mg-wcard h2{margin:6px 0 4px;font-family:Fredoka,Nunito,sans-serif;font-weight:600;font-size:clamp(28px,4vw,38px);color:#2b2340}
+.mg-wstars{display:flex;justify-content:center;gap:6px;margin:4px 0 10px}
+.mg-wstars img{width:46px;height:46px;animation:mgpop .6s cubic-bezier(.3,1.6,.5,1) both}
+.mg-wstars img.off{filter:grayscale(1) opacity(.3)}
+.mg-recap{text-align:left;background:#f6f1ff;border-radius:20px;padding:12px 16px;margin:6px 0 14px;font-size:15px;line-height:1.45}
+.mg-recap b{display:block;font-size:12px;font-weight:800;color:#6a5aa0;text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px}
+.mg-recap p{margin:0 0 8px}
+.mg-recap .ask{background:#fff1c9;border-radius:14px;padding:8px 12px;margin:0}
+.mg-wbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.mg-wbtns a{text-decoration:none;display:inline-block}
+.mg-rot{position:absolute;inset:0;z-index:70;display:none;align-items:center;justify-content:center;background:rgba(30,10,60,.92);color:#fff;font-family:Fredoka,Nunito,sans-serif;font-size:22px;text-align:center;padding:30px}
+@media (max-width:700px) and (orientation:portrait){.mg-rot.need{display:flex}}
+@media (prefers-reduced-motion:reduce){.mg-fx,.mg-buddy .bimg{animation:none!important}.mg-fx{display:none}}
+
+.cl2{position:absolute;inset:0;--gut:min(30vw,330px)}
+.mg-buddy.tl{flex-direction:column;align-items:flex-start;gap:4px;max-width:calc(var(--gutx,min(30vw,330px)) - 20px)}
+.mg-buddy.tl .bimg{height:clamp(90px,17vh,170px)}
+.mg-buddy.tl .mg-bub{margin:0;max-width:none}
+.mg-buddy.tl .mg-bub::before{left:30px;top:-9px;bottom:auto;transform:rotate(45deg)}
+.mg-bub b{font-size:clamp(14px,1.6vw,18px)}
+/* side mission card */
+.cl-side{position:absolute;left:14px;bottom:12px;width:calc(var(--gut) - 26px);z-index:8;display:flex;flex-direction:column;gap:8px}
+.cl-mission{background:rgba(255,255,255,.96);border-radius:22px;padding:12px 14px;box-shadow:0 6px 0 #c9b0f2,0 14px 28px rgba(40,10,80,.3);border:3px solid #fff;animation:mgin .3s}
+.cl-mission>small{display:block;font-weight:800;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#8b5cf6}
+.cl-mission .mt{display:block;font:600 19px/1.15 Fredoka,sans-serif;color:#2b2340;margin:2px 0 8px}
+.cl-mission ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.cl-mission li{display:flex;gap:8px;align-items:flex-start;font-weight:700;font-size:14px;line-height:1.25;color:#4a3f5c}
+.cl-mission li .box{flex:none;width:20px;height:20px;border-radius:7px;border:3px solid #c9b8f5;background:#fff;display:grid;place-items:center;font-style:normal;font-size:13px;color:#fff;transition:all .2s}
+.cl-mission li.ok{color:#1f7a3f}
+.cl-mission li.ok .box{background:#3cc45a;border-color:#3cc45a;transform:scale(1.15)}
+.cl-mission li.ok .box::after{content:'✓';font-weight:900}
+.cl-copy{margin-top:10px;font-size:15px!important;padding:8px 14px!important}
+.cl-nextbar{display:flex;justify-content:center}
+.cl-stabs{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-bottom:10px}
+.cl-stabs button{border:3px solid #ece4ff;background:#f7f3ff;border-radius:14px;padding:5px 2px;display:flex;flex-direction:column;align-items:center;gap:1px;cursor:pointer;color:#4a3f5c}
+.cl-stabs button i{font-style:normal;font-size:20px}
+.cl-stabs button b{font-size:11px;font-weight:800}
+.cl-stabs button.sel{border-color:#8b5cf6;background:#8b5cf6;color:#fff}
+.cl-perf{width:100%;font-size:20px!important}
+.cl-new{width:100%;margin-top:6px;font-size:14px!important;padding:6px 12px!important}
+/* machine */
+.cl-mach{position:absolute;left:var(--gut);right:14px;top:0;bottom:12px;display:flex;flex-direction:column;gap:8px;padding:10px 12px 10px;border-radius:28px;background:linear-gradient(180deg,rgba(52,22,92,.86),rgba(36,14,70,.9));border:4px solid #e7c27a;box-shadow:0 0 0 3px rgba(255,255,255,.25),0 18px 40px rgba(30,0,60,.45),inset 0 0 40px rgba(160,110,255,.25);overflow:hidden}
+.cl-head{flex:none;display:flex;align-items:center;gap:10px;padding-right:64px}
+.cl-etitle{font:600 clamp(18px,2.2vw,24px) Fredoka,sans-serif;color:#fff;text-shadow:0 2px 0 #5b1ea8;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cl-trans{display:flex;align-items:center;gap:10px}
+.cl-play{width:46px;height:46px;border-radius:50%;border:4px solid #fff;background:#3cc45a;color:#fff;font-size:18px;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 0 #1f7a3f}
+.cl-play i{font-style:normal}
+.cl-play.on{background:#ff4d5e;box-shadow:0 4px 0 #a52a3a}
+.cl-tempo{display:flex;align-items:center;gap:4px;background:rgba(255,255,255,.12);border-radius:999px;padding:4px 10px;font-size:18px}
+.cl-tempo input{width:clamp(70px,9vw,120px);accent-color:#ffd23f}
+.cl-lessons{border:3px solid #fff;background:rgba(255,255,255,.92);color:#5b1ea8;font:800 14px Fredoka,sans-serif;border-radius:999px;padding:4px 12px;cursor:pointer}
+.cl-body{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:8px;position:relative}
+/* roll */
+.cl-br{display:grid;grid-template-columns:58px 1fr 1fr;gap:6px;flex:none}
+.cl-br::before{content:''}
+.cl-br span{font:600 15px Fredoka,sans-serif;text-align:center;border-radius:12px;padding:3px 6px;color:#fff}
+.cl-br .q{background:linear-gradient(90deg,#ff9a2e,#ffc81e)}
+.cl-br .a{background:linear-gradient(90deg,#3cc45a,#22b8cc)}
+.cl-roll{position:relative;flex:1 1 auto;min-height:0}
+.cl-roll.compact{flex:1 1 0}
+.cl-grid{display:grid;grid-template-columns:58px repeat(16,1fr);grid-auto-rows:1fr;height:100%;gap:3px}
+.cl-grid .lab{display:flex;align-items:center;justify-content:flex-end;padding-right:6px;font:600 clamp(12px,1.4vw,16px) Fredoka,sans-serif;background:rgba(255,255,255,.92);border-radius:10px 4px 4px 10px;white-space:nowrap}
+.cl-grid .cell{position:relative;border:0;border-radius:7px;background:rgba(255,255,255,.07);padding:0;cursor:pointer;min-height:14px;touch-action:manipulation;transition:background .1s}
+.cl-grid .cell.beat{background:rgba(255,255,255,.13)}
+.cl-grid .cell.home{box-shadow:inset 0 0 0 1px rgba(255,77,94,.35)}
+.cl-grid .cell.bar{margin-left:6px}
+.cl-grid .cell[style*="--tint"]{background:color-mix(in srgb,var(--tint) 22%,rgba(255,255,255,.08))}
+.cl-grid .cell:hover{background:rgba(255,255,255,.25)}
+.cl-grid .cell.ph{background:rgba(255,255,255,.3)}
+.cl-grid .cell.ghost{box-shadow:inset 0 0 0 3px #ffd23f;animation:clghost 1s ease-in-out infinite}
+@keyframes clghost{50%{box-shadow:inset 0 0 0 3px #ffd23f,0 0 14px #ffd23f}}
+.cl-grid .blob{position:absolute;inset:2px;border-radius:10px;background:var(--nc);display:grid;place-items:center;font:600 clamp(10px,1.1vw,14px) Fredoka,sans-serif;font-style:normal;color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.35);box-shadow:inset 0 -4px 0 rgba(0,0,0,.18),inset 0 3px 0 rgba(255,255,255,.4),0 3px 6px rgba(0,0,0,.3);animation:clpop .25s cubic-bezier(.3,1.6,.5,1);overflow:hidden}
+.cl-grid .cell.ph .blob{transform:scale(1.12);filter:brightness(1.2)}
+.cl-grid .cell.fit .blob{box-shadow:inset 0 -4px 0 rgba(0,0,0,.18),inset 0 3px 0 rgba(255,255,255,.4),0 0 0 3px #fff6a8,0 0 14px #ffe14d}
+.cl-grid .cell.fit::after{content:'✦';position:absolute;right:-2px;top:-8px;color:#fff6a8;font-size:14px;text-shadow:0 0 6px #ffd23f;z-index:2}
+@keyframes clpop{from{transform:scale(.3)}to{transform:scale(1)}}
+.cl-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.cl-lines path{fill:none;stroke-width:4;stroke-linecap:round}
+.cl-lines .step{stroke:#7dffa0}
+.cl-lines .leap{stroke:#ffb020;stroke-dasharray:7 6}
+.cl-lines .same{stroke:rgba(255,255,255,.45)}
+.cl-lines .leapt{fill:#ffd166;font:700 12px Fredoka,sans-serif;text-anchor:middle;paint-order:stroke;stroke:#3a1670;stroke-width:3px}
+/* drums */
+.cl-drums{flex:1;display:grid;grid-template-columns:96px repeat(16,1fr);grid-template-rows:22px repeat(3,1fr);gap:4px}
+.cl-drums .cnt{text-align:center;font:600 13px Fredoka,sans-serif;color:#fff}
+.cl-drums .cnt.and{color:rgba(255,255,255,.4)}
+.cl-drums .cnt:nth-of-type(10){margin-left:6px}
+.cl-drums .lab{border:0;border-radius:14px;background:rgba(255,255,255,.92);display:flex;align-items:center;gap:4px;padding:2px 6px;cursor:pointer}
+.cl-drums .lab img{height:min(44px,80%);width:auto;max-width:44px;object-fit:contain}
+.cl-drums .lab b{font:600 13px Fredoka,sans-serif;color:#3a1670}
+.cl-drums .cell{border:0;border-radius:10px;background:rgba(255,255,255,.08);cursor:pointer;padding:0;position:relative;touch-action:manipulation}
+.cl-drums .cell.beat{background:rgba(255,255,255,.15)}
+.cl-drums .cell.bar{margin-left:6px}
+.cl-drums .cell.ph{background:rgba(255,255,255,.32)}
+.cl-drums .cell.on i{position:absolute;left:50%;top:50%;width:min(86%,62px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;display:grid;place-items:center;font:600 clamp(8px,.85vw,11px) Fredoka,sans-serif;font-style:normal;color:#fff;animation:clpop .2s;box-shadow:inset 0 -3px 0 rgba(0,0,0,.2),0 2px 5px rgba(0,0,0,.3)}
+.cl-drums .kick.on i{background:#ff7a2e}
+.cl-drums .snare.on i{background:#4a7dff}
+.cl-drums .hat.on i{background:#e8b400;width:min(62%,44px)}
+.cl-drums .cell.ph.on i{transform:translate(-50%,-50%) scale(1.25)}
+.cl-drums .cell.ghost{box-shadow:inset 0 0 0 3px #ffd23f;animation:clghost 1s ease-in-out infinite}
+/* slots + palette */
+.cl-slots{flex:none;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-left:61px}
+.cl-slots .slot{--nc:#fff;height:clamp(44px,8vh,66px);border-radius:16px;border:3px dashed rgba(255,255,255,.45);background:rgba(255,255,255,.06);color:#fff;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;position:relative;transition:transform .12s}
+.cl-slots .slot.on{border:3px solid #fff;background:var(--nc);box-shadow:inset 0 -5px 0 rgba(0,0,0,.18),0 4px 10px rgba(0,0,0,.3)}
+.cl-slots .slot .ic{font-size:clamp(18px,2.2vw,26px)}
+.cl-slots .slot b{font:600 clamp(13px,1.5vw,18px) Fredoka,sans-serif;text-shadow:0 1px 2px rgba(0,0,0,.3)}
+.cl-slots .slot .plus{font-size:26px;opacity:.6}
+.cl-slots .slot.ph{transform:translateY(-4px);box-shadow:0 0 0 4px #fff6a8,0 0 18px #ffe14d}
+.cl-slots .slot.ghost{animation:clghost 1s ease-in-out infinite;border-color:#ffd23f}
+.cl-slots.mini .slot{height:40px;cursor:default}
+.cl-slots.bas .slot{height:clamp(52px,10vh,80px);border-radius:12px}
+.cl-slots.bas .slot.on{background:linear-gradient(180deg,var(--nc),color-mix(in srgb,var(--nc) 70%,#000))}
+.cl-slots.bas .slot small{position:absolute;right:6px;top:4px;font-weight:900;font-size:16px;color:#fff}
+.cl-slots.bas .slot.match{box-shadow:0 0 0 3px #7dffa0,0 4px 10px rgba(0,0,0,.3)}
+.cl-bassed{flex:none;display:flex;flex-direction:column;gap:6px}
+.cl-pal{flex:none;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-left:61px}
+.cl-pal>small{color:#fff;font-weight:800;font-size:13px;opacity:.85;margin-right:4px}
+.cl-pal .chip{display:flex;align-items:center;gap:6px;border:3px solid rgba(255,255,255,.6);background:var(--nc);color:#fff;border-radius:999px;padding:5px 14px 5px 8px;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.cl-pal .chip .ic{font-size:20px}
+.cl-pal .chip b{font:600 16px Fredoka,sans-serif;text-shadow:0 1px 2px rgba(0,0,0,.3)}
+.cl-pal .chip small{font-weight:800;font-size:12px;opacity:.9}
+.cl-pal .chip.sel{border-color:#fff;box-shadow:0 0 0 4px #fff6a8,0 4px 0 rgba(0,0,0,.25);transform:translateY(-2px)}
+/* band */
+.cl-tabs{flex:none;display:flex;gap:8px}
+.cl-tabs .tab{flex:1;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:8px;align-items:center;text-align:left;border:3px solid rgba(255,255,255,.4);background:rgba(255,255,255,.1);color:#fff;border-radius:16px;padding:5px 10px;cursor:pointer}
+.cl-tabs .tab img{grid-row:span 2;height:40px;width:44px;object-fit:contain}
+.cl-tabs .tab b{font:600 16px Fredoka,sans-serif}
+.cl-tabs .tab small{font-weight:700;font-size:12px;opacity:.85}
+.cl-tabs .tab.sel{background:#fff;color:#3a1670;border-color:#ffd23f;box-shadow:0 0 0 3px #ffd23f}
+.cl-shelves{flex:1;min-height:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;align-content:start;overflow:auto}
+.cl-shelves .shelf{background:rgba(255,255,255,.93);border-radius:18px;padding:6px 8px 8px;border-bottom:7px solid var(--fc)}
+.cl-shelves .fname{display:block;font:600 15px Fredoka,sans-serif;color:var(--fc);filter:brightness(.8);margin-bottom:4px}
+.cl-shelves .row{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px}
+.cl-shelves .ins{width:auto;min-width:0;max-width:100%;border:3px solid transparent;background:#f7f3ff;border-radius:14px;padding:4px 2px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;transition:transform .12s}
+.cl-shelves .ins img{height:clamp(36px,9vh,84px);width:min(100%,84px);object-fit:contain}
+.cl-shelves .ins small{font-weight:800;font-size:11px;color:#4a3f5c}
+.cl-shelves .ins:hover{transform:translateY(-3px)}
+.cl-shelves .ins.off{opacity:.4}
+.cl-shelves .ins.sel{border-color:#8b5cf6;background:#efe7ff;box-shadow:0 0 0 3px #ffd23f}
+/* chord builder */
+.cl-build{flex:1;display:flex;gap:16px;min-height:0;align-items:stretch}
+.cl-build .ladder{flex:none;width:clamp(120px,15vw,170px);display:flex;flex-direction:column;gap:4px}
+.cl-build .rung{flex:1;min-height:0;border:3px solid rgba(255,255,255,.35);border-left:10px solid var(--nc);background:rgba(255,255,255,.1);color:#fff;border-radius:10px;font:600 clamp(12px,1.5vw,16px) Fredoka,sans-serif;cursor:pointer;transition:all .12s}
+.cl-build .rung.oct{margin-top:2px}
+.cl-build .rung.on{background:var(--nc);border-color:#fff;transform:translateX(8px);box-shadow:0 3px 8px rgba(0,0,0,.3)}
+.cl-build .rung.hint{border-style:dashed;border-color:#ffd23f;border-left:10px solid var(--nc)}
+.cl-build .res{flex:1;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;min-width:0}
+.cl-build .want{font:600 clamp(16px,2vw,22px) Fredoka,sans-serif;color:#fff;text-align:center}
+.cl-build .stack{min-height:110px;display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:flex-end}
+.cl-build .stack i{font:600 18px Fredoka,sans-serif;font-style:normal;color:#fff;background:var(--nc);border:3px solid #fff;border-radius:12px;width:110px;text-align:center;padding:4px;animation:clpop .25s;box-shadow:0 3px 6px rgba(0,0,0,.3)}
+.cl-build .stack small{color:#fff;opacity:.8;font-weight:700;text-align:center;max-width:260px}
+.cl-build .btns{display:flex;gap:8px}
+.cl-build .shelf{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.cl-build .got{display:flex;flex-direction:column;align-items:center;gap:2px;opacity:.45}
+.cl-build .got i{width:48px;height:48px;border-radius:14px;border:3px dashed #fff;display:grid;place-items:center;font-style:normal;font-size:24px;color:#fff}
+.cl-build .got b{font-size:12px;color:#fff;font-weight:800}
+.cl-build .got.on{opacity:1}
+.cl-build .got.on i{background:var(--nc);border-style:solid;animation:clpop .3s}
+/* overview */
+.cl-ov{flex:none;display:flex;flex-direction:column;gap:3px;background:rgba(0,0,0,.2);border-radius:14px;padding:5px 6px}
+.cl-lane{display:grid;grid-template-columns:110px 1fr;align-items:center;gap:6px;border:0;background:none;padding:0;cursor:pointer;color:#fff;height:22px}
+.cl-lane.muted{opacity:.35}
+.cl-lane .tag{display:flex;align-items:center;gap:4px;font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden}
+.cl-lane .tag img{height:20px;width:22px;object-fit:contain}
+.cl-lane .cells{display:flex;gap:2px;height:100%}
+.cl-lane .cells i{flex:1;position:relative;border-radius:4px;background:rgba(255,255,255,.08);font-style:normal;font-size:11px;display:grid;place-items:center}
+.cl-lane .cells i.bar{margin-left:4px}
+.cl-lane .cells i.n::after{content:'';position:absolute;left:15%;right:15%;height:6px;bottom:calc(var(--y) * 70% + 2px);border-radius:3px;background:var(--nc)}
+.cl-lane .cells i.k{background:rgba(255,122,46,.75)}
+.cl-lane .cells i.s{box-shadow:inset 0 -6px 0 #4a7dff}
+.cl-lane .cells i.h::before{content:'';position:absolute;top:3px;width:5px;height:5px;border-radius:50%;background:#ffd23f}
+.cl-lane .cells i.slot{flex:4;background:var(--nc,rgba(255,255,255,.08))}
+.cl-lane .cells i.ph{outline:2px solid #fff;background-color:rgba(255,255,255,.35)}
+/* hub */
+.cl-hubwrap{position:absolute;inset:0;z-index:12;background:linear-gradient(180deg,rgba(40,10,70,.25),rgba(40,10,70,.55))}
+.cl-hubwrap .mg-hub{padding-left:var(--gut,min(30vw,330px));padding-top:8px}
+.cl-hubwrap .mg-cards{max-width:900px;gap:12px}
+.cl-hubwrap .mg-card{width:clamp(140px,14.5vw,190px);padding:10px 8px 12px}
+.cl-hubwrap .mg-card .ic{height:clamp(44px,7vh,70px)}
+.cl-hubwrap .mg-card.next{animation:clnext 1.4s ease-in-out infinite}
+@keyframes clnext{50%{box-shadow:0 8px 0 var(--cs,#d9b8f5),0 0 0 6px #ffd23f,0 0 30px #ffd23f}}
+.cl-hubrow{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+/* concert stage */
+.cl-stage{position:absolute;inset:0;z-index:20;border-radius:24px;background:radial-gradient(ellipse at 50% 0%,rgba(255,240,180,.55),rgba(60,20,100,.95) 60%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;animation:mgin .4s;overflow:hidden}
+.cl-stage .ttl{font:600 clamp(28px,4vw,46px) Fredoka,sans-serif;color:#fff;text-shadow:0 3px 0 #5b1ea8,0 0 24px #ffd23f}
+.cl-stage .band{display:flex;gap:clamp(8px,2vw,24px);align-items:flex-end;flex-wrap:wrap;justify-content:center}
+.cl-stage .mem{background:rgba(255,255,255,.14);border-radius:20px;padding:10px;transform-origin:50% 100%}
+.cl-stage .mem img{height:clamp(70px,14vh,130px);width:auto;max-width:130px;object-fit:contain;filter:drop-shadow(0 8px 10px rgba(0,0,0,.4))}
+.cl-stage .mem.hop{animation:clhop .3s cubic-bezier(.3,1.6,.5,1)}
+@keyframes clhop{40%{transform:translateY(-14px) scale(1.06) rotate(-3deg)}}
+.cl-stage .fly{position:absolute;bottom:10%;font-style:normal;font-size:34px;color:#fff6a8;animation:clfly 2s ease-out forwards}
+@keyframes clfly{to{transform:translateY(-300px) rotate(30deg);opacity:0}}
+@media (max-height:620px){.cl-ov{display:none}}
+@media (max-height:520px) and (orientation:landscape){
+ .cl2{--gut:min(28vw,250px)}
+ .mg-buddy.tl{top:58px;--gutx:min(28vw,250px)}.mg-buddy.tl .bimg{height:64px}.mg-buddy.tl .mg-bub{padding:5px 32px 6px 10px;border-radius:14px}.mg-bub b{font-size:12px}.mg-bub small{font-size:10px}.mg-say{width:24px;height:24px;right:4px}
+ .cl-side{bottom:6px;left:8px}.cl-mission{padding:6px 9px;border-radius:14px}.cl-mission .mt{font-size:14px;margin:0 0 4px}.cl-mission li{font-size:11px;gap:5px}.cl-mission li .box{width:15px;height:15px;border-width:2px}.cl-mission>small{display:none}
+ .cl-stabs button i{font-size:15px}.cl-stabs button b{font-size:9px}.cl-perf{font-size:15px!important;padding:5px!important}
+ .cl-mach{bottom:6px;right:8px;padding:6px 8px;border-radius:18px;gap:5px;border-width:3px}.cl-head{padding-right:56px}.cl-play{width:34px;height:34px;font-size:13px;border-width:3px}.cl-etitle{font-size:15px}.cl-tempo{font-size:13px;padding:2px 6px}.cl-tempo input{width:60px}.cl-lessons{font-size:11px;padding:2px 8px}
+ .cl-grid{grid-template-columns:38px repeat(16,1fr);gap:2px}.cl-grid .lab{font-size:10px;padding-right:3px}.cl-br,.cl-slots,.cl-pal{margin-left:40px}.cl-br{grid-template-columns:0 1fr 1fr}.cl-br span{font-size:11px;padding:1px}
+ .cl-drums{grid-template-columns:64px repeat(16,1fr);grid-template-rows:16px repeat(3,1fr);gap:2px}.cl-drums .lab img{height:24px}.cl-drums .lab b{font-size:10px}.cl-drums .cnt{font-size:10px}
+ .cl-slots .slot{height:34px;border-radius:10px}.cl-slots .slot .ic{font-size:15px}.cl-slots .slot b{font-size:11px}.cl-slots.bas .slot{height:40px}.cl-pal .chip{padding:2px 8px 2px 5px}.cl-pal .chip .ic{font-size:14px}.cl-pal .chip b{font-size:12px}.cl-pal .chip small,.cl-pal>small{display:none}
+ .cl-tabs .tab img{height:26px;width:28px}.cl-tabs .tab b{font-size:12px}.cl-tabs .tab small{font-size:10px}.cl-shelves{grid-template-columns:repeat(5,1fr);gap:4px}.cl-shelves .ins{width:54px}.cl-shelves .ins img{height:28px;width:44px}.cl-shelves .ins small{font-size:9px}.cl-shelves .fname{font-size:11px}
+ .cl-build .stack{min-height:60px}.cl-build .stack i{width:70px;font-size:12px;padding:1px}.cl-build .want{font-size:13px}.cl-build .got i{width:30px;height:30px;font-size:15px}.cl-build .got b{font-size:9px}.cl-build .btns .mg-pill{font-size:12px!important;padding:4px 10px!important}
+ .cl-hubwrap .mg-htitle{font-size:18px}.cl-hubwrap .mg-hub{gap:6px;padding-right:10px}.cl-hubwrap .mg-cards{gap:5px}.cl-hubwrap .mg-card{width:calc(25% - 6px);max-width:120px;padding:4px 4px 6px;border-radius:14px;border-width:3px}.cl-hubwrap .mg-card .ic{height:22px;font-size:18px}.cl-hubwrap .mg-card b{font-size:11px}.cl-hubwrap .mg-card small{display:none}.cl-hubwrap .mg-pill{font-size:12px!important;padding:4px 10px!important}
+}
+
+</style>
+</helmet>
+<div class="mg" ref="{{rootRef}}" aria-label="Composer Lab"></div>
+<div style="position: fixed; right: 14px; top: 12px; width: 84px; height: 110px; z-index: 40; pointer-events: none"><dc-import name="PlaytimeSun"></dc-import></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  /* ===== Melody shell: stage, buddy with voice, hub, stars, celebrations (built imperatively inside one root) ===== */
+  constructor(props) {
+    super(props);
+    this.timers = []; this.run = 0; this.starsN = 0;
+    this.rootRef = (el) => { if (el && el !== this.rootEl) { this.rootEl = el; setTimeout(() => { if (!this.dead) this.boot(); }, 0); } };
+  }
+  renderVals() { return { rootRef: this.rootRef }; }
+  L() { try { return window.localStorage.getItem('lai_lang') === 'uk' ? 'uk' : 'en'; } catch (e) { return 'en'; } }
+  uk() { return this.L() === 'uk'; }
+  T() { return this.TXT(this.uk()); }
+  A(k) { const a = this.ASSETS()[k]; return a ? './assets/' + a : ''; }
+  componentDidMount() {
+    try { window.__laiGame = this; } catch (e) {}
+    this.onLang = (e) => { if (e && e.key === 'lai_lang') { try { location.reload(); } catch (e2) {} } };
+    try { window.addEventListener('storage', this.onLang); } catch (e) {}
+    this.unlock = () => { this.audio(); };
+    try { window.addEventListener('pointerdown', this.unlock, true); window.addEventListener('keydown', this.unlock, true); } catch (e) {}
+  }
+  componentWillUnmount() {
+    this.dead = true; this.stopAll();
+    try { window.removeEventListener('storage', this.onLang); window.removeEventListener('pointerdown', this.unlock, true); window.removeEventListener('keydown', this.unlock, true); } catch (e) {}
+    try { if (this.onKeyH) window.removeEventListener('keydown', this.onKeyH); if (this.onKeyU) window.removeEventListener('keyup', this.onKeyU); } catch (e) {}
+    try { if (this.ac) this.ac.close(); } catch (e) {}
+    if (this.raf) cancelAnimationFrame(this.raf);
+  }
+  mk(tag, cls, parent, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; if (parent) parent.appendChild(e); return e; }
+  later(fn, ms) { const id = setTimeout(() => { this.timers = this.timers.filter((x) => x !== id); if (!this.dead) fn(); }, ms); this.timers.push(id); return id; }
+  wait(ms) { const r = this.run; return new Promise((res) => this.later(() => res(this.run === r), ms)); }
+  stopAll() { (this.timers || []).forEach((x) => clearTimeout(x)); this.timers = []; this.voStop(); if (this.stopGame) { try { this.stopGame(); } catch (e) {} } }
+  pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  rnd(a, b) { return a + Math.random() * (b - a); }
+  boot() {
+    const G = this.GAME(), t = this.T(), root = this.rootEl; root.innerHTML = '';
+    root.style.setProperty('--ac', G.ac); root.style.setProperty('--ac2', G.ac2); root.style.setProperty('--cs', G.cs || '#e9d5ff');
+    const bg = this.mk('div', 'mg-bg', root); bg.style.backgroundImage = 'url(' + this.A(G.bg) + ')';
+    this.tint = this.mk('div', 'mg-tint', root); if (G.tint) this.tint.style.background = G.tint;
+    const fx = this.mk('div', 'mg-fx', root); this.fxLayer = fx;
+    if (G.fx !== false) for (let i = 0; i < 12; i++) { const n = this.mk('i', '', fx, this.pick(['♪', '♫', '♩', '♬'])); n.style.left = this.rnd(2, 98) + '%'; n.style.animationDelay = -this.rnd(0, 16) + 's'; n.style.animationDuration = this.rnd(11, 19) + 's'; n.style.fontSize = this.rnd(18, 40) + 'px'; n.style.color = this.pick(G.fxCols || ['#fff', '#ffd6f2', '#ffe58a']); }
+    const top = this.mk('div', 'mg-top', root);
+    const back = this.mk('a', 'mg-back', top); back.href = 'MelodyTown.dc.html'; back.innerHTML = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="#1E3A5F" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'; this.mk('span', '', back, t.back);
+    this.mk('div', 'mg-title', top, t.title);
+    const st = this.mk('div', 'mg-stars', top); const si = this.mk('img', '', st); si.src = this.A('star'); si.alt = ''; this.starEl = this.mk('span', '', st, '0'); st.setAttribute('aria-label', t.starsAria || 'Stars');
+    this.main = this.mk('div', 'mg-main', root);
+    const bd = this.mk('div', 'mg-buddy' + (G.buddyPos ? ' ' + G.buddyPos : ''), root); this.buddyEl = bd;
+    this.bimg = this.mk('img', 'bimg', bd); this.bimg.alt = t.buddy; this.bimg.src = this.A(G.buddy + '_talk');
+    ['talk', 'cheer', 'think'].forEach((x) => { const im = new Image(); im.src = this.A(G.buddy + '_' + x); });
+    this.bub = this.mk('div', 'mg-bub', bd); this.bubName = this.mk('small', '', this.bub, t.buddy); this.bubText = this.mk('b', '', this.bub, '');
+    const sayB = this.mk('button', 'mg-say', this.bub); sayB.setAttribute('aria-label', t.sayAgain || 'Say it again'); sayB.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#5b34c4"/><path d="M16 8.5a4.5 4.5 0 010 7M18.5 6a8 8 0 010 12" stroke="#5b34c4" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+    sayB.onclick = () => { if (this.lastLine) this.speak(this.lastLine); };
+    this.tools = this.mk('div', 'mg-tool', root);
+    this.confLayer = this.mk('div', 'mg-confetti', root);
+    const rot = this.mk('div', 'mg-rot need', root, t.rotate || 'Turn your device sideways to play!'); if (!G.needLandscape) rot.classList.remove('need');
+    this.start();
+  }
+  /* ---- buddy ---- */
+  face(expr) { const G = this.GAME(); if (!this.bimg) return; const src = this.A(G.buddy + '_' + (expr || 'talk')); if (this.bimg.getAttribute('src') !== src) this.bimg.src = src; this.bimg.classList.remove('bounce'); void this.bimg.offsetWidth; this.bimg.classList.add('bounce'); }
+  talk(text, expr) {
+    if (!this.bub) return Promise.resolve(); this.lastLine = text; this.bubText.textContent = text; this.bub.classList.remove('show'); void this.bub.offsetWidth; this.bub.classList.add('show'); this.face(expr || 'talk');
+    return this.speak(text);
+  }
+  /* ---- voice: one recorded take per language, cut into clips; browser voice as a fallback ---- */
+  audio() {
+    if (!this.ac) { try { const AC = window.AudioContext || window.webkitAudioContext; this.ac = new AC(); this.out = this.ac.createGain(); this.out.gain.value = 0.9; this.out.connect(this.ac.destination); this.voOut = this.ac.createGain(); this.voOut.gain.value = 1; this.voOut.connect(this.ac.destination); } catch (e) { return null; } }
+    if (this.ac.state === 'suspended') { try { this.ac.resume(); } catch (e) {} }
+    return this.ac;
+  }
+  voLoad(lang) {
+    const V = (this.VO() || {})[lang]; if (!V || !this.audio()) return null; this.voBuf = this.voBuf || {};
+    if (!this.voBuf[lang]) this.voBuf[lang] = fetch('assets/' + V[0]).then((r) => r.arrayBuffer()).then((b) => new Promise((res, rej) => this.ac.decodeAudioData(b, res, rej))).catch(() => null);
+    return this.voBuf[lang];
+  }
+  voStop() { try { if (this.voSrc) { this.voSrc.onended = null; this.voSrc.stop(); } } catch (e) {} this.voSrc = null; try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {} if (this.voDone) { const d = this.voDone; this.voDone = null; d(); } }
+  speak(text) {
+    if (!text) return Promise.resolve(); text = String(text); this.voStop();
+    const lang = this.L(), V = (this.VO() || {})[lang], seg = V && V[1][text], tok = this.voTok = (this.voTok || 0) + 1;
+    return new Promise((res) => {
+      let done = false; const fin = () => { if (done) return; done = true; if (this.voDone === fin) this.voDone = null; res(); }; this.voDone = fin;
+      const est = Math.max(1100, text.length * 62);
+      const tts = () => { try { const ss = window.speechSynthesis; if (!ss) { setTimeout(fin, est); return; } const u = new SpeechSynthesisUtterance(text); u.lang = lang === 'uk' ? 'uk-UA' : 'en-US'; u.rate = 0.95; u.pitch = 1.1; u.onend = fin; u.onerror = fin; ss.speak(u); setTimeout(fin, est + 2500); } catch (e) { setTimeout(fin, est); } };
+      const p = seg ? this.voLoad(lang) : null; if (!p) { tts(); return; }
+      p.then((buf) => { if (tok !== this.voTok) { fin(); return; } if (!buf) { tts(); return; }
+        try { const s = this.ac.createBufferSource(); s.buffer = buf; s.connect(this.voOut); s.onended = fin; s.start(0, seg[0], Math.max(0.05, seg[1] - seg[0])); this.voSrc = s; setTimeout(fin, (seg[1] - seg[0]) * 1000 + 600); } catch (e) { tts(); } });
+    });
+  }
+  /* ---- little sounds ---- */
+  hz(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+  tone(m, dur, type, vol, at, filt) {
+    const ac = this.audio(); if (!ac) return; const t0 = ac.currentTime + (at || 0);
+    const o = ac.createOscillator(), g = ac.createGain(); o.type = type || 'triangle'; o.frequency.value = this.hz(m);
+    let last = o; if (filt) { const f = ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = filt; o.connect(f); last = f; }
+    last.connect(g); g.connect(this.out); const v = vol || 0.2;
+    g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(v, t0 + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.start(t0); o.stop(t0 + dur + 0.05);
+  }
+  chime() { [84, 88, 91, 96].forEach((m, i) => this.tone(m, 0.5, 'sine', 0.12, i * 0.07)); }
+  pop() { this.tone(79, 0.12, 'sine', 0.15); this.tone(86, 0.14, 'sine', 0.1, 0.05); }
+  boop() { this.tone(52, 0.22, 'triangle', 0.18, 0, 900); }
+  /* ---- stars, confetti, hub, win ---- */
+  star() { this.starsN++; this.starEl.textContent = String(this.starsN); const p = this.starEl.parentNode; p.classList.remove('pop'); void p.offsetWidth; p.classList.add('pop'); this.chime(); }
+  confetti(n, imgs) {
+    const L = this.confLayer; if (!L) return;
+    for (let i = 0; i < (n || 18); i++) { const useImg = imgs && imgs.length && Math.random() < 0.6; const e = useImg ? this.mk('img', '', L) : this.mk('i', '', L, this.pick(['♪', '♫', '★', '♬']));
+      if (useImg) e.src = this.A(this.pick(imgs)); else e.style.color = this.pick(['#ff4d5e', '#ffb02e', '#ffd23f', '#4cd964', '#2ec4d6', '#8b5cf6', '#ff6ec7']);
+      e.style.left = this.rnd(0, 100) + '%'; e.style.animationDuration = this.rnd(1.8, 3.4) + 's'; e.style.animationDelay = this.rnd(0, 0.6) + 's'; setTimeout(() => e.remove(), 4200); }
+  }
+  hub(title, cards, onPick, side) {
+    this.clearMain(); const h = this.mk('div', 'mg-hub' + (side ? ' side' : ''), this.main); this.mk('div', 'mg-htitle', h, title);
+    const row = this.mk('div', 'mg-cards', h);
+    cards.forEach((c) => { const b = this.mk('button', 'mg-card' + (c.done ? ' done' : ''), row); const ic = this.mk('div', 'ic', b);
+      if (c.img) { const im = this.mk('img', '', ic); im.src = this.A(c.img); im.alt = ''; } else ic.textContent = c.icon || '♪';
+      this.mk('b', '', b, c.title); if (c.sub) this.mk('small', '', b, c.sub);
+      if (c.done) { const em = this.mk('em', '', b); const s = this.mk('img', '', em); s.src = this.A('star'); s.alt = ''; }
+      b.onclick = () => { this.pop(); onPick(c.id); }; });
+    return h;
+  }
+  clearMain() { this.run++; this.stopAll(); if (this.main) this.main.innerHTML = ''; }
+  win(o) {
+    const t = this.T(), G = this.GAME(), w = this.mk('div', 'mg-win', this.rootEl), c = this.mk('div', 'mg-wcard', w);
+    const im = this.mk('img', 'wb', c); im.src = this.A(G.buddy + '_cheer'); im.alt = '';
+    this.mk('h2', '', c, o.title);
+    const ws = this.mk('div', 'mg-wstars', c); for (let i = 0; i < 3; i++) { const s = this.mk('img', i < (o.stars == null ? 3 : o.stars) ? '' : 'off', ws); s.src = this.A('star'); s.alt = ''; s.style.animationDelay = (0.15 + i * 0.18) + 's'; }
+    if (o.recap) { const r = this.mk('div', 'mg-recap', c); this.mk('b', '', r, t.grownups); this.mk('p', '', r, o.recap); if (t.question) { const q = this.mk('p', 'ask', r); const qb = this.mk('strong', '', q, t.ask + ' '); q.appendChild(document.createTextNode(t.question)); } }
+    const bb = this.mk('div', 'mg-wbtns', c);
+    const again = this.mk('button', 'mg-pill', bb, o.again || t.again); again.onclick = () => { w.remove(); (o.onAgain || (() => this.start()))(); };
+    const home = this.mk('a', 'mg-pill light', bb, t.back); home.href = 'MelodyTown.dc.html';
+    this.confetti(28, ['star', 'note']); this.chime(); this.talk(o.title, 'cheer');
+  }
+  keys(down, up) { this.onKeyH = down; this.onKeyU = up; if (down) window.addEventListener('keydown', down); if (up) window.addEventListener('keyup', up); }
+  unkeys() { try { if (this.onKeyH) window.removeEventListener('keydown', this.onKeyH); if (this.onKeyU) window.removeEventListener('keyup', this.onKeyU); } catch (e) {} this.onKeyH = this.onKeyU = null; }
+
+  /* ===== Composer Lab: Clef teaches composing. One song grows across 7 lessons: beat, melody, question & answer, harmony, bass, band, studio. ===== */
+  GAME() { return { needLandscape: true, bg: 'bg_lab', buddy: 'clef', buddyPos: 'tl', ac: '#8b5cf6', ac2: '#5b1ea8', cs: '#e0c8ff', tint: 'linear-gradient(180deg,rgba(60,20,90,.05),rgba(60,20,90,.3))', fxCols: ['#ffffff', '#ffd6f2', '#c9b8ff', '#9ff0ff'] }; }
+  COL() { return { C: '#ff4d5e', D: '#ff9a2e', E: '#ffc81e', F: '#3cc45a', G: '#22b8cc', A: '#4a7dff', B: '#b45cff' }; }
+  SCALE() { return [60, 62, 64, 65, 67, 69, 71, 72]; }
+  LADDER() { return [60, 62, 64, 65, 67, 69, 71, 72, 74, 76]; }
+  LET(m) { return ['C', 'C', 'D', 'D', 'E', 'F', 'F', 'G', 'G', 'A', 'A', 'B'][((m % 12) + 12) % 12]; }
+  nm(m) { return this.T().notes['CDEFGAB'.indexOf(this.LET(m))]; }
+  dia(m) { const o = Math.floor(m / 12); return o * 7 + 'CDEFGAB'.indexOf(this.LET(m)); }
+  CHORDS() { return { C: { notes: [48, 52, 55], pcs: [0, 4, 7], root: 'C', col: '#ff4d5e', icon: '🏠' }, F: { notes: [48, 53, 57], pcs: [5, 9, 0], root: 'F', col: '#3cc45a', icon: '🎈' },
+    G: { notes: [47, 50, 55], pcs: [7, 11, 2], root: 'G', col: '#22b8cc', icon: '✨' }, Am: { notes: [45, 52, 57], pcs: [9, 0, 4], root: 'A', col: '#4a7dff', icon: '🌧️' } }; }
+  BASSN() { return { C: 36, F: 41, G: 43, A: 45 }; }
+  FAM() { return { piano: 'keys', violin: 'strings', cello: 'strings', harp: 'strings', flute: 'wood', clarinet: 'wood', trumpet: 'brass', horn: 'brass', tuba: 'brass', kit: 'perc' }; }
+  FAMS() { return [['strings', ['violin', 'cello', 'harp'], '#ff9a6b'], ['wood', ['flute', 'clarinet'], '#3cc45a'], ['brass', ['trumpet', 'horn', 'tuba'], '#ffb020'], ['keys', ['piano'], '#8b5cf6'], ['perc', ['timpani', 'snare', 'cymbals'], '#ff5d8f']]; }
+  ALLOW() { return { mel: ['flute', 'clarinet', 'violin', 'trumpet', 'horn', 'piano'], chd: ['harp', 'violin', 'clarinet', 'horn', 'piano'], bas: ['cello', 'tuba', 'horn', 'piano'] }; }
+  IMG(i) { return { piano: 'grand_talk', kit: 'snare' }[i] || i; }
+  LESSONS() { return ['beat', 'tune', 'answer', 'chords', 'bass', 'band', 'studio']; }
+  blank() { return { tempo: 100, mel: Array(16).fill(null), chd: [null, null, null, null], bas: [null, null, null, null], drm: { kick: Array(16).fill(0), snare: Array(16).fill(0), hat: Array(16).fill(0) }, inst: { mel: 'piano', chd: 'piano', bas: 'piano' } }; }
+  load() {
+    let s = null; try { s = JSON.parse(localStorage.getItem('ml_cl_song') || 'null'); } catch (e) {} const b = this.blank();
+    if (!s || !Array.isArray(s.mel) || s.mel.length !== 16) s = b; s.drm = s.drm || b.drm; s.inst = Object.assign(b.inst, s.inst || {}); ['chd', 'bas'].forEach((k) => { if (!Array.isArray(s[k]) || s[k].length !== 4) s[k] = b[k].slice(); });
+    this.song = s; try { this.done = JSON.parse(localStorage.getItem('ml_cl_done') || '{}') || {}; this.unl = JSON.parse(localStorage.getItem('ml_cl_unl') || '{}') || {}; } catch (e) { this.done = {}; this.unl = {}; }
+  }
+  save() { try { localStorage.setItem('ml_cl_song', JSON.stringify(this.song)); localStorage.setItem('ml_cl_done', JSON.stringify(this.done)); localStorage.setItem('ml_cl_unl', JSON.stringify(this.unl)); } catch (e) {} }
+  /* ---------------- sound ---------------- */
+  pnLoad() {
+    if (this.pnP) return this.pnP; const ac = this.audio(); if (!ac) return Promise.resolve(); const M = { C: 0, 'D#': 3, 'F#': 6, A: 9 };
+    this.pnP = fetch('./assets/' + this.ASSETS().piano_pack).then((r) => r.json()).then((j) => Promise.all(Object.keys(j).map((k) => {
+      const mm = k.match(/^([A-G]#?)(\d)$/), midi = (+mm[2] + 1) * 12 + M[mm[1]]; const bin = atob(j[k]), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+      return new Promise((res) => { try { ac.decodeAudioData(u.buffer, (b) => res([midi, b]), () => res(null)); } catch (e) { res(null); } });
+    }))).then((l) => { this.pnBuf = l.filter(Boolean); }).catch(() => { this.pnBuf = []; });
+    return this.pnP;
+  }
+  noise() { const ac = this.ac; if (!this.nzb) { const b = ac.createBuffer(1, ac.sampleRate, ac.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; this.nzb = b; } const s = ac.createBufferSource(); s.buffer = this.nzb; return s; }
+  voice(inst, m, t, dur, vel) {
+    const ac = this.audio(); if (!ac) return; vel = vel || 1; t = t || ac.currentTime; const f = this.hz(m), out = this.out;
+    if (inst === 'piano') { this.pnLoad(); if (this.pnBuf && this.pnBuf.length) { let best = this.pnBuf[0]; this.pnBuf.forEach((x) => { if (Math.abs(x[0] - m) < Math.abs(best[0] - m)) best = x; });
+      const s = ac.createBufferSource(); s.buffer = best[1]; s.playbackRate.value = Math.pow(2, (m - best[0]) / 12); const g = ac.createGain(); g.gain.setValueAtTime(0.75 * vel, t); g.gain.setTargetAtTime(0, t + dur, 0.2); s.connect(g); g.connect(out); s.start(t); s.stop(t + dur + 1.2); return; } inst = 'harp'; }
+    const g = ac.createGain(); g.connect(out); const end = t + dur;
+    const env = (a, pk, rel) => { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(pk * vel, t + a); g.gain.setValueAtTime(pk * vel, Math.max(t + a, end - 0.03)); g.gain.exponentialRampToValueAtTime(0.0001, end + rel); };
+    const sub = (v) => { const k = ac.createGain(); k.gain.value = v; k.connect(g); return k; };
+    const osc = (type, fr, dest, det) => { const o = ac.createOscillator(); o.type = type; o.frequency.value = fr; if (det) o.detune.value = det; o.connect(dest); o.start(t); o.stop(end + 1.6); return o; };
+    const lp = (fq, q) => { const b = ac.createBiquadFilter(); b.type = 'lowpass'; b.frequency.value = fq; b.Q.value = q || 0.7; b.connect(g); return b; };
+    const vib = (o, rate, depth) => { const l = ac.createOscillator(), lg = ac.createGain(); l.frequency.value = rate; lg.gain.value = depth; l.connect(lg); lg.connect(o.frequency); l.start(t + 0.12); l.stop(end + 1.6); };
+    if (inst === 'flute') { env(0.05, 0.24, 0.12); vib(osc('sine', f, g), 5, f * 0.006); osc('sine', f * 2, sub(0.1)); const n = this.noise(), bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = f * 2; bp.Q.value = 2; n.connect(bp); bp.connect(sub(0.03)); n.start(t); n.stop(end + 0.2); }
+    else if (inst === 'clarinet') { env(0.03, 0.13, 0.1); osc('square', f, lp(f * 3.2, 1)); }
+    else if (inst === 'violin') { env(0.1, 0.1, 0.22); const L = lp(3400, 1); vib(osc('sawtooth', f, L), 5.6, f * 0.007); osc('sawtooth', f, L, 8); }
+    else if (inst === 'cello') { env(0.07, 0.2, 0.25); const L = lp(1300, 1); vib(osc('sawtooth', f, L), 5, f * 0.005); osc('sawtooth', f, L, -6); }
+    else if (inst === 'trumpet') { env(0.03, 0.11, 0.1); const L = lp(f * 5, 2); L.frequency.setValueAtTime(f * 1.4, t); L.frequency.linearRampToValueAtTime(f * 5, t + 0.07); osc('sawtooth', f, L); }
+    else if (inst === 'horn') { env(0.08, 0.15, 0.22); osc('sawtooth', f, lp(Math.min(1100, f * 3), 0.8)); osc('triangle', f, sub(0.6)); }
+    else if (inst === 'tuba') { env(0.05, 0.3, 0.12); osc('square', f, lp(520, 1)); osc('sine', f, sub(0.8)); }
+    else { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.24 * vel, t + 0.006); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.5); osc('triangle', f, g); osc('sine', f * 2, sub(0.25)); }
+  }
+  drum(k, t) {
+    const ac = this.audio(); if (!ac) return; t = t || ac.currentTime; const g = ac.createGain(); g.connect(this.out);
+    if (k === 'kick') { const o = ac.createOscillator(); o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(42, t + 0.28); g.gain.setValueAtTime(0.95, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.38); o.connect(g); o.start(t); o.stop(t + 0.4); }
+    else if (k === 'snare') { const n = this.noise(), hp = ac.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 1400; n.connect(hp); hp.connect(g); g.gain.setValueAtTime(0.42, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.18); n.start(t); n.stop(t + 0.2);
+      const o = ac.createOscillator(), og = ac.createGain(); o.type = 'triangle'; o.frequency.value = 190; og.gain.setValueAtTime(0.25, t); og.gain.exponentialRampToValueAtTime(0.001, t + 0.1); o.connect(og); og.connect(this.out); o.start(t); o.stop(t + 0.12); }
+    else if (k === 'hat') { const n = this.noise(), hp = ac.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 7000; n.connect(hp); hp.connect(g); g.gain.setValueAtTime(0.2, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.06); n.start(t); n.stop(t + 0.08); }
+    else { const n = this.noise(), hp = ac.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 4000; n.connect(hp); hp.connect(g); g.gain.setValueAtTime(0.3, t); g.gain.exponentialRampToValueAtTime(0.001, t + 1.6); n.start(t); n.stop(t + 1.7); }
+  }
+  chordNow(id, inst, at) { const ac = this.audio(); if (!ac) return; const t = ac.currentTime + (at || 0); this.CHORDS()[id].notes.forEach((m, i) => this.voice(inst || this.song.inst.chd, m, t + i * 0.035, 1.1, 0.6)); }
+  /* ---------------- player ---------------- */
+  stepDur() { return 60 / this.song.tempo / 2; }
+  playStart(o) {
+    o = o || {}; this.playStop(); const ac = this.audio(); if (!ac) return; this.pnLoad(); this.playing = true; this.pStep = o.from || 0; this.pFrom = o.from || 0; this.pTo = o.to || 16; this.pLoop = 0; this.pLoops = o.loops || 0; this.pEnd = o.onEnd; this.pNext = ac.currentTime + 0.1;
+    this.pTimer = setInterval(() => this.tick(), 25); this.tick(); this.paintTransport();
+  }
+  playStop() { if (this.pTimer) clearInterval(this.pTimer); this.pTimer = null; this.playing = false; this.showStep(-1); this.paintTransport(); }
+  tick() {
+    const ac = this.ac; if (!ac || !this.playing) return;
+    while (this.pNext < ac.currentTime + 0.12) {
+      this.sched(this.pStep, this.pNext); this.pNext += this.stepDur(); this.pStep++;
+      if (this.pStep >= this.pTo) { this.pStep = this.pFrom; this.pLoop++; if (this.pLoops && this.pLoop >= this.pLoops) { const e = this.pEnd, wait = (this.pNext - ac.currentTime) * 1000 + 300; clearInterval(this.pTimer); this.pTimer = null; setTimeout(() => { if (this.playing && !this.pTimer) { this.playing = false; this.showStep(-1); this.paintTransport(); if (e) e(); } }, wait); return; } }
+    }
+  }
+  sched(s, t) {
+    const S = this.song, d = this.stepDur(), mu = this.mute || {}, hit = [];
+    if (!mu.drm) ['kick', 'snare', 'hat'].forEach((k) => { if (S.drm[k][s]) { this.drum(k, t); hit.push(k); } });
+    if (!mu.mel && S.mel[s] != null) { let n = 1; while (n < 4 && s + n < 16 && S.mel[s + n] == null) n++; this.voice(S.inst.mel, S.mel[s], t, d * n * 0.92, 1); hit.push('mel'); }
+    if (s % 4 === 0 && !mu.chd) { const c = S.chd[s / 4]; if (c) { this.CHORDS()[c].notes.forEach((m, i) => this.voice(S.inst.chd, m, t + (S.inst.chd === 'harp' ? i * 0.04 : 0), d * 3.9, 0.5)); hit.push('chd'); } }
+    if (s % 2 === 0 && !mu.bas) { const b = S.bas[Math.floor(s / 4)]; if (b) { this.voice(S.inst.bas, this.BASSN()[b], t, d * 1.8, 0.9); hit.push('bas'); } }
+    setTimeout(() => { if (this.playing && !this.dead) { this.showStep(s); if (this.onBeat) this.onBeat(s, hit); } }, Math.max(0, (t - this.ac.currentTime) * 1000));
+  }
+  showStep(s) {
+    this.curStep = s; if (!this.rootEl) return;
+    this.rootEl.querySelectorAll('.ph').forEach((e) => e.classList.remove('ph'));
+    if (s < 0) return; this.rootEl.querySelectorAll('[data-c="' + s + '"],[data-slot="' + Math.floor(s / 4) + '"]').forEach((e) => e.classList.add('ph'));
+  }
+  paintTransport() { if (!this.playBtn) return; this.playBtn.classList.toggle('on', !!this.playing); this.playBtn.innerHTML = this.playing ? '<i>■</i>' : '<i>▶</i>'; this.playBtn.setAttribute('aria-label', this.playing ? this.T().stop : this.T().play); }
+  /* ---------------- layout ---------------- */
+  start() {
+    this.load(); this.clearMain(); const t = this.T(), m = this.main; this.pnLoad();
+    const root = this.mk('div', 'cl2', m); this.clRoot = root;
+    const side = this.mk('div', 'cl-side', root); this.sideEl = side;
+    const mach = this.mk('div', 'cl-mach', root); this.machEl = mach;
+    const head = this.mk('div', 'cl-head', mach);
+    this.edTitle = this.mk('div', 'cl-etitle', head);
+    const tr = this.mk('div', 'cl-trans', head);
+    this.playBtn = this.mk('button', 'cl-play', tr); this.playBtn.onclick = () => { if (this.playing) this.playStop(); else this.playStart(); };
+    const tempo = this.mk('label', 'cl-tempo', tr); this.mk('span', '', tempo, '🐢'); const rg = this.mk('input', '', tempo); rg.type = 'range'; rg.min = 70; rg.max = 150; rg.step = 5; rg.value = this.song.tempo; rg.setAttribute('aria-label', t.tempo); this.mk('span', '', tempo, '🐇');
+    rg.oninput = () => { this.song.tempo = +rg.value; this.save(); }; this.tempoEl = rg;
+    const lb = this.mk('button', 'cl-lessons', tr, t.lessons); lb.onclick = () => this.showHub();
+    this.edBody = this.mk('div', 'cl-body', mach);
+    this.ovEl = this.mk('div', 'cl-ov', mach);
+    this.unkeys(); this.keys((e) => { if (e.key === ' ' && !e.repeat && e.target === document.body) { e.preventDefault(); this.playBtn.click(); } });
+    this.ed = 'roll'; this.edOpt = {}; this.renderAll(); this.showHub(true);
+  }
+  renderAll() { this.renderEditor(); this.renderOv(); if (this.curStep >= 0 && this.playing) this.showStep(this.curStep); }
+  changed() { this.save(); this.renderAll(); this.evalGoals(); }
+  renderOv() {
+    const S = this.song, t = this.T(), ov = this.ovEl, C = this.COL(); ov.innerHTML = '';
+    [['mel', '🎵'], ['chd', '🎹'], ['bas', '🎻'], ['drm', '🥁']].forEach(([k, ic]) => {
+      const lane = this.mk('button', 'cl-lane' + (this.mute && this.mute[k] ? ' muted' : ''), ov); lane.title = t.tracks[k];
+      const tag = this.mk('span', 'tag', lane); const im = this.mk('img', '', tag); im.src = this.A(this.IMG(k === 'drm' ? 'kit' : S.inst[k])); im.alt = ''; this.mk('b', '', tag, t.tracks[k]);
+      const cells = this.mk('span', 'cells', lane);
+      if (k === 'mel' || k === 'drm') for (let c = 0; c < 16; c++) { const x = this.mk('i', c % 8 === 0 ? 'bar' : '', cells); x.dataset.c = c;
+        if (k === 'mel' && S.mel[c] != null) { x.classList.add('n'); x.style.setProperty('--nc', C[this.LET(S.mel[c])]); x.style.setProperty('--y', (this.SCALE().indexOf(S.mel[c]) / 7)); }
+        if (k === 'drm') { if (S.drm.kick[c]) x.classList.add('k'); if (S.drm.snare[c]) x.classList.add('s'); if (S.drm.hat[c]) x.classList.add('h'); } }
+      else for (let q = 0; q < 4; q++) { const v = S[k][q], x = this.mk('i', 'slot', cells, v ? (k === 'chd' ? this.CHORDS()[v].icon : this.T().notes['CDEFGAB'.indexOf(v)]) : ''); x.dataset.slot = q; if (v) x.style.setProperty('--nc', k === 'chd' ? this.CHORDS()[v].col : C[v]); }
+      lane.onclick = () => { if (this.lessonId === 'studio') this.setEd({ mel: 'roll', chd: 'chords', bas: 'bass', drm: 'drums' }[k]); };
+    });
+  }
+  setEd(ed, opt) { this.ed = ed; this.edOpt = opt || {}; this.renderAll(); if (this.studioTabs) this.studioTabs(); }
+  renderEditor() {
+    const t = this.T(), b = this.edBody; b.innerHTML = ''; b.className = 'cl-body ed-' + this.ed; this.edTitle.textContent = t.edTitles[this.ed] || '';
+    ({ roll: () => this.edRoll(b), drums: () => this.edDrums(b), chords: () => { this.edRoll(b, true); this.edChords(b); }, bass: () => this.edBass(b), band: () => this.edBand(b), builder: () => this.edBuilder(b) })[this.ed]();
+  }
+  /* ---- melody roll ---- */
+  edRoll(b, compact) {
+    const S = this.song, o = this.edOpt || {}, C = this.COL(), t = this.T(), CH = this.CHORDS();
+    if (o.brackets) { const br = this.mk('div', 'cl-br', b); this.mk('span', 'q', br, '? ' + t.question1); this.mk('span', 'a', br, '! ' + t.answer1); }
+    const wrap = this.mk('div', 'cl-roll' + (compact ? ' compact' : ''), b); const grid = this.mk('div', 'cl-grid', wrap);
+    this.SCALE().slice().reverse().forEach((m) => {
+      const lab = this.mk('span', 'lab', grid, this.nm(m) + (m % 12 === 0 ? ' 🏠' : '')); lab.style.color = C[this.LET(m)];
+      for (let c = 0; c < 16; c++) {
+        const cell = this.mk('button', 'cell' + (c % 2 === 0 ? ' beat' : '') + (c === 8 ? ' bar' : '') + (m % 12 === 0 ? ' home' : ''), grid); cell.dataset.c = c;
+        const slotCh = S.chd[Math.floor(c / 4)]; if (compact && slotCh) cell.style.setProperty('--tint', CH[slotCh].col);
+        if (S.mel[c] === m) { const bl = this.mk('i', 'blob', cell, this.nm(m)); bl.style.setProperty('--nc', C[this.LET(m)]);
+          if (o.fit && slotCh) { if (CH[slotCh].pcs.indexOf(m % 12) >= 0) cell.classList.add('fit'); } }
+        else if (o.targets && o.targets[c] === m) cell.classList.add('ghost');
+        cell.addEventListener('pointerdown', (e) => { e.preventDefault(); if (o.locked) return; this.setMel(c, m); });
+      }
+    });
+    if (o.lines) this.later(() => this.drawLines(wrap, grid), 30);
+  }
+  setMel(c, m) { const S = this.song; S.mel[c] = S.mel[c] === m ? null : m; if (S.mel[c] != null && !this.playing) this.voice(S.inst.mel, m, 0, 0.45, 1); this.changed(); if (this.onMel) this.onMel(c, m); }
+  drawLines(wrap, grid) {
+    if (!wrap.isConnected) return; const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'); svg.classList.add('cl-lines'); wrap.appendChild(svg);
+    const wr = wrap.getBoundingClientRect(); svg.setAttribute('viewBox', '0 0 ' + wr.width + ' ' + wr.height); const pts = [];
+    grid.querySelectorAll('.blob').forEach((bl) => { const r = bl.getBoundingClientRect(); pts.push([+bl.parentNode.dataset.c, r.left - wr.left + r.width / 2, r.top - wr.top + r.height / 2]); });
+    pts.sort((a, b) => a[0] - b[0]); const S = this.song, t = this.T();
+    for (let i = 1; i < pts.length; i++) { const a = pts[i - 1], z = pts[i], d = Math.abs(this.dia(S.mel[z[0]]) - this.dia(S.mel[a[0]]));
+      const p = document.createElementNS(NS, 'path'); const mx = (a[1] + z[1]) / 2, my = Math.min(a[2], z[2]) - (d >= 2 ? 26 : 0);
+      p.setAttribute('d', 'M' + a[1] + ' ' + a[2] + ' Q' + mx + ' ' + my + ' ' + z[1] + ' ' + z[2]); p.setAttribute('class', d === 0 ? 'same' : d === 1 ? 'step' : 'leap'); svg.appendChild(p);
+      if (d >= 2) { const tx = document.createElementNS(NS, 'text'); tx.setAttribute('x', mx); tx.setAttribute('y', my + 4); tx.setAttribute('class', 'leapt'); tx.textContent = t.leapTag; svg.appendChild(tx); } }
+  }
+  /* ---- drums ---- */
+  edDrums(b) {
+    const S = this.song, o = this.edOpt || {}, t = this.T(), g = this.mk('div', 'cl-drums', b);
+    this.mk('span', 'lab', g, ''); for (let c = 0; c < 16; c++) this.mk('span', 'cnt' + (c % 2 ? ' and' : ''), g, c % 2 ? '&' : String((c / 2) % 4 + 1));
+    [['kick', 'timpani'], ['snare', 'snare'], ['hat', 'cymbals']].forEach(([k, img]) => {
+      const lab = this.mk('button', 'lab', g); const im = this.mk('img', '', lab); im.src = this.A(img); im.alt = ''; this.mk('b', '', lab, t.drums[k]); lab.onclick = () => this.drum(k);
+      for (let c = 0; c < 16; c++) { const cell = this.mk('button', 'cell ' + k + (c % 2 === 0 ? ' beat' : '') + (c === 8 ? ' bar' : '') + (S.drm[k][c] ? ' on' : '') + (o.targets && o.targets[k] && o.targets[k].indexOf(c) >= 0 && !S.drm[k][c] ? ' ghost' : ''), g); cell.dataset.c = c;
+        if (S.drm[k][c]) this.mk('i', '', cell, t.drums[k]);
+        cell.addEventListener('pointerdown', (e) => { e.preventDefault(); S.drm[k][c] = S.drm[k][c] ? 0 : 1; if (S.drm[k][c] && !this.playing) this.drum(k); this.changed(); }); }
+    });
+  }
+  /* ---- chords lane + palette ---- */
+  palette(b, ids, sel, onPick, label) {
+    const p = this.mk('div', 'cl-pal', b); if (label) this.mk('small', '', p, label);
+    ids.forEach((id) => { const x = this.mk('button', 'chip' + (sel === id ? ' sel' : ''), p); x.style.setProperty('--nc', id.col); x.innerHTML = ''; this.mk('span', 'ic', x, id.icon); this.mk('b', '', x, id.name); if (id.sub) this.mk('small', '', x, id.sub); x.onclick = () => onPick(id.id); });
+    return p;
+  }
+  chordList() { const t = this.T(), CH = this.CHORDS(); return ['C', 'F', 'G', 'Am'].filter((c) => this.unl[c] || this.lessonId === 'studio' && this.done.chords).map((c) => ({ id: c, icon: CH[c].icon, col: CH[c].col, name: t.chordNames[c][0], sub: t.chordNames[c][1] })); }
+  edChords(b) {
+    const S = this.song, t = this.T(), CH = this.CHORDS(), row = this.mk('div', 'cl-slots chd', b);
+    for (let q = 0; q < 4; q++) { const v = S.chd[q], s = this.mk('button', 'slot' + (v ? ' on' : ''), row); s.dataset.slot = q; if (v) { s.style.setProperty('--nc', CH[v].col); this.mk('span', 'ic', s, CH[v].icon); this.mk('b', '', s, t.chordNames[v][0]); } else this.mk('b', 'plus', s, '+');
+      s.onclick = () => { const pick = this.chSel || null; S.chd[q] = pick && S.chd[q] !== pick ? pick : (pick ? null : null); if (S.chd[q]) this.chordNow(S.chd[q]); this.changed(); }; }
+    const list = this.chordList(); if (!this.chSel || !list.find((x) => x.id === this.chSel)) this.chSel = list.length ? list[0].id : null;
+    this.palette(b, list, this.chSel, (id) => { this.chSel = id; this.chordNow(id); this.renderAll(); }, t.pickChord);
+  }
+  /* ---- bass ---- */
+  edBass(b) {
+    const S = this.song, t = this.T(), CH = this.CHORDS(), C = this.COL(); const keep = this.edOpt; this.edOpt = Object.assign({}, keep, { locked: true }); this.edRoll(b, true); this.edOpt = keep; const wrap = this.mk('div', 'cl-bassed', b);
+    const top = this.mk('div', 'cl-slots chd mini', wrap);
+    for (let q = 0; q < 4; q++) { const v = S.chd[q], s = this.mk('div', 'slot' + (v ? ' on' : ''), top); s.dataset.slot = q; if (v) { s.style.setProperty('--nc', CH[v].col); this.mk('span', 'ic', s, CH[v].icon); this.mk('b', '', s, t.chordNames[v][1]); } }
+    const row = this.mk('div', 'cl-slots bas', wrap);
+    for (let q = 0; q < 4; q++) { const v = S.bas[q], ch = S.chd[q], ok = v && ch && CH[ch].root === v, s = this.mk('button', 'slot' + (v ? ' on' : '') + (ok ? ' match' : '') + (this.edOpt.hint && ch && !ok ? ' ghost' : ''), row); s.dataset.slot = q;
+      if (v) { s.style.setProperty('--nc', C[v]); this.mk('b', '', s, t.notes['CDEFGAB'.indexOf(v)]); this.mk('small', '', s, ok ? '✓' : ''); } else this.mk('b', 'plus', s, '+');
+      s.onclick = () => { const p = this.bSel || 'C'; S.bas[q] = S.bas[q] === p ? null : p; if (S.bas[q]) this.voice(S.inst.bas, this.BASSN()[p], 0, 0.8, 1); this.changed(); }; }
+    this.bSel = this.bSel || 'C';
+    this.palette(b, ['C', 'F', 'G', 'A'].map((n) => ({ id: n, icon: '🔈', col: C[n], name: t.notes['CDEFGAB'.indexOf(n)] })), this.bSel, (id) => { this.bSel = id; this.voice(S.inst.bas, this.BASSN()[id], 0, 0.8, 1); this.renderAll(); }, t.pickBass);
+  }
+  /* ---- band ---- */
+  edBand(b) {
+    const S = this.song, t = this.T(), AL = this.ALLOW(); this.bandTrack = this.bandTrack || 'mel';
+    const tabs = this.mk('div', 'cl-tabs', b);
+    ['mel', 'chd', 'bas'].forEach((k) => { const x = this.mk('button', 'tab' + (this.bandTrack === k ? ' sel' : ''), tabs); const im = this.mk('img', '', x); im.src = this.A(this.IMG(S.inst[k])); im.alt = ''; this.mk('b', '', x, t.tracks[k]); this.mk('small', '', x, t.inst[S.inst[k]]); x.onclick = () => { this.bandTrack = k; this.renderAll(); }; });
+    const shelves = this.mk('div', 'cl-shelves', b);
+    this.FAMS().forEach(([fam, list, col]) => { const sh = this.mk('div', 'shelf', shelves); sh.style.setProperty('--fc', col); this.mk('b', 'fname', sh, t.fams[fam]); const row = this.mk('div', 'row', sh);
+      list.forEach((ins) => { const ok = fam !== 'perc' && AL[this.bandTrack].indexOf(ins) >= 0, x = this.mk('button', 'ins' + (ok ? '' : ' off') + (S.inst[this.bandTrack] === ins ? ' sel' : ''), row); const im = this.mk('img', '', x); im.src = this.A(this.IMG(ins)); im.alt = ''; this.mk('small', '', x, t.inst[ins] || '');
+        x.onclick = () => { if (fam === 'perc') { this.drum({ timpani: 'kick', snare: 'snare', cymbals: 'crash' }[ins]); this.talk(t.cl_fam.perc); return; } if (!ok) { this.voice(ins, 60, 0, 0.5, 0.8); this.talk(t.cl_notHere, 'think'); return; }
+          S.inst[this.bandTrack] = ins; this.picked = this.picked || {}; this.picked[this.bandTrack] = 1; const base = this.bandTrack === 'bas' ? 36 : this.bandTrack === 'chd' ? 48 : 60, ac = this.audio();
+          if (this.bandTrack === 'chd') this.chordNow('C', ins); else [0, 4, 7, 12].forEach((d, i) => this.voice(ins, base + d, ac.currentTime + i * 0.18, 0.2, 1));
+          this.talk(t.cl_fam[fam]); this.changed(); }; }); });
+  }
+  /* ---- chord builder ---- */
+  edBuilder(b) {
+    const t = this.T(), C = this.COL(), sel = this.bSelN = this.bSelN || [], L = this.LADDER(), wrap = this.mk('div', 'cl-build', b);
+    const lad = this.mk('div', 'ladder', wrap); const first = sel.length ? Math.min.apply(null, sel.map((m) => L.indexOf(m))) : -1;
+    L.slice().reverse().forEach((m) => { const i = L.indexOf(m), on = sel.indexOf(m) >= 0, x = this.mk('button', 'rung' + (on ? ' on' : '') + (first >= 0 && !on && sel.length < 3 && (i - first) % 2 === 0 && i > first && i <= first + 4 ? ' hint' : '') + (i === 7 ? ' oct' : ''), lad);
+      x.style.setProperty('--nc', C[this.LET(m)]); this.mk('b', '', x, this.nm(m)); x.onclick = () => this.buildTap(m); });
+    const res = this.mk('div', 'res', wrap); this.buildRes = res;
+    this.mk('div', 'want', res, this.edOpt.want ? t.buildWant.replace('{c}', t.chordNames[this.edOpt.want][0]).replace('{r}', t.notes['CDEFGAB'.indexOf(this.CHORDS()[this.edOpt.want].root)]) : '');
+    const stack = this.mk('div', 'stack', res); sel.slice().sort((a, b) => b - a).forEach((m) => { const s = this.mk('i', '', stack, this.nm(m)); s.style.setProperty('--nc', C[this.LET(m)]); });
+    if (!sel.length) this.mk('small', '', stack, t.buildHint);
+    const btns = this.mk('div', 'btns', res); const pl = this.mk('button', 'mg-pill', btns, t.together); pl.onclick = () => this.buildPlay(true); const cl = this.mk('button', 'mg-pill light', btns, t.clear); cl.onclick = () => { this.bSelN = []; this.renderAll(); };
+    const sh = this.mk('div', 'shelf', res); ['C', 'F', 'G', 'Am'].forEach((c) => { const ch = this.CHORDS()[c], x = this.mk('span', 'got' + (this.unl[c] ? ' on' : ''), sh); x.style.setProperty('--nc', ch.col); this.mk('i', '', x, this.unl[c] ? ch.icon : '?'); this.mk('b', '', x, t.chordNames[c][0]); });
+  }
+  buildTap(m) { const sel = this.bSelN = this.bSelN || []; const i = sel.indexOf(m); if (i >= 0) sel.splice(i, 1); else { if (sel.length >= 3) sel.length = 0; sel.push(m); } this.voice('piano', m, 0, 0.6, 0.9); this.renderAll(); if (sel.length === 3) this.later(() => this.buildPlay(), 350); }
+  buildPlay(btn) {
+    const sel = this.bSelN || [], t = this.T(); if (!sel.length) return; const ac = this.audio(); sel.slice().sort((a, b) => a - b).forEach((m, i) => this.voice('piano', m, ac.currentTime + i * 0.03, 1.3, 0.75));
+    if (sel.length < 3) return; const pcs = sel.map((m) => m % 12).sort((a, b) => a - b).join(','), CH = this.CHORDS();
+    const hit = Object.keys(CH).find((c) => CH[c].pcs.slice().sort((a, b) => a - b).join(',') === pcs); const L = this.LADDER(), idx = sel.map((m) => L.indexOf(m)).sort((a, b) => a - b), crunchy = idx[1] - idx[0] === 1 || idx[2] - idx[1] === 1;
+    if (hit) { const isNew = !this.unl[hit]; this.unl[hit] = 1; this.save(); this.renderAll(); this.talk(t.cl_got[hit], 'cheer'); if (isNew) { this.pop(); this.confetti(10, ['note']); } this.evalGoals(); }
+    else if (crunchy) this.talk(t.cl_crunchy, 'think'); else if (!btn) this.talk(t.cl_skip, 'think');
+  }
+  /* ---------------- missions ---------------- */
+  mission(title, goals, extra) {
+    const s = this.sideEl; s.innerHTML = ''; this.goals = goals; const card = this.mk('div', 'cl-mission', s); this.mk('small', '', card, this.T().mission); this.mk('b', 'mt', card, title);
+    const ul = this.mk('ul', '', card); this.goalEls = goals.map((g) => { const li = this.mk('li', '', ul); this.mk('i', 'box', li); this.mk('span', '', li, g.text); return li; });
+    if (extra) extra(card); this.evalGoals(true);
+  }
+  evalGoals(quiet) {
+    if (!this.goals) return; let all = true;
+    this.goals.forEach((g, i) => { let ok = false; try { ok = !!g.test(); } catch (e) {} const li = this.goalEls[i]; if (ok && !li.classList.contains('ok') && !quiet) { this.pop(); } li.classList.toggle('ok', ok); if (!ok) all = false; if (ok && !g.was && g.say && !quiet) this.talk(g.say, 'cheer'); g.was = ok; });
+    if (all && this.goalRes) { const r = this.goalRes; this.goalRes = null; this.later(r, 500); }
+  }
+  waitGoals() { const r = this.run; return new Promise((res) => { this.goalRes = () => { if (this.run === r) res(); }; this.evalGoals(true); }); }
+  async listen(loops, r) { await new Promise((res) => this.playStart({ loops: loops || 1, onEnd: res })); return this.run === r; }
+  /* ---------------- hub ---------------- */
+  showHub(first) {
+    this.run++; this.voStop(); this.playStop(); this.goals = null; this.goalRes = null; this.onMel = null; this.onBeat = null; this.mute = {}; this.lessonId = null; this.studioTabs = null; this.edOpt = {}; this.ed = 'roll'; this.renderAll();
+    if (this.stageEl) { this.stageEl.remove(); this.stageEl = null; } this.sideEl.innerHTML = '';
+    if (this.hubWrap) this.hubWrap.remove(); const wrap = this.mk('div', 'cl-hubwrap', this.main); this.hubWrap = wrap; const t = this.T(), save = this.main; this.main = wrap;
+    const L = this.LESSONS(), next = L.find((x) => !this.done[x]);
+    const h = this.hub(t.clHub, t.clCards.map((c, i) => ({ id: c[0], icon: c[3], title: (i + 1) + '. ' + c[1], sub: c[2], done: !!this.done[c[0]] })), (id) => this.startLesson(id)); this.main = save;
+    if (next) { const nx = h.querySelectorAll('.mg-card')[L.indexOf(next)]; if (nx) nx.classList.add('next'); }
+    const row = this.mk('div', 'cl-hubrow', h);
+    if (Object.keys(this.done).length) { const fin = this.mk('button', 'mg-pill', row, t.doneToday); fin.onclick = () => this.finishAll(); }
+    if (this.song.mel.some((x) => x != null)) { const hear = this.mk('button', 'mg-pill light', row, '▶ ' + t.hearSong); hear.onclick = () => { if (this.playing) this.playStop(); else this.playStart({ loops: 2 }); }; }
+    this.talk(first ? t.cl_hi : t.cl_pick, first ? 'talk' : 'think');
+  }
+  hideHub() { if (this.hubWrap) { this.hubWrap.remove(); this.hubWrap = null; } }
+  startLesson(id) { this.hideHub(); this.playStop(); const r = ++this.run; this.lessonId = id; this.mute = {}; this.picked = {}; this['l_' + id](r); }
+  lessonDone(id, text) {
+    const isNew = !this.done[id]; if (isNew) { this.done[id] = 1; this.save(); this.star(); }
+    this.chime(); this.confetti(20, ['note', 'star', 'clef_gold']); this.talk(text, 'cheer'); const r = this.run;
+    if (isNew && this.LESSONS().every((x) => this.done[x])) { this.later(() => { if (this.run === r) this.finishAll(); }, 3400); return; }
+    const nb = this.mk('div', 'cl-nextbar', this.sideEl); const b1 = this.mk('button', 'mg-pill', nb, this.T().nextLesson); b1.onclick = () => this.showHub();
+  }
+  finishAll() { const t = this.T(), n = Object.keys(this.done).length; this.run++; this.playStop(); this.win({ title: t.cl_bravo, stars: Math.min(3, Math.max(1, Math.ceil(n / 2.4))), recap: t.recap.replace('{n}', n), onAgain: () => this.showHub() }); }
+  demo() { const S = this.song; if (S.mel.filter((x) => x != null).length < 4) S.mel = [60, null, 64, null, 67, null, 64, null, 65, null, 64, null, 62, null, 60, null]; }
+  stopGame() { this.playStop(); this.goalRes = null; }
+  /* ---------------- lessons ---------------- */
+  async l_beat(r) {
+    const t = this.T(), D = this.song.drm, K = [0, 4, 8, 12], SN = [2, 6, 10, 14];
+    this.mute = { mel: 1, chd: 1, bas: 1 }; this.setEd('drums', { targets: { kick: K } });
+    this.mission(t.clCards[0][1], [{ text: t.g_kick, test: () => K.every((c) => D.kick[c]) }]);
+    await this.talk(t.cl_beat1); if (this.run !== r) return; this.talk(t.cl_beat2); this.playStart();
+    await this.waitGoals(); if (this.run !== r) return; await this.talk(t.cl_beatGood, 'cheer'); if (this.run !== r) return;
+    this.setEd('drums', { targets: { snare: SN } }); this.mission(t.clCards[0][1], [{ text: t.g_kick, test: () => K.every((c) => D.kick[c]) }, { text: t.g_snare, test: () => SN.every((c) => D.snare[c]) }]); this.talk(t.cl_beat3);
+    await this.waitGoals(); if (this.run !== r) return; this.setEd('drums', {});
+    this.mission(t.clCards[0][1], [{ text: t.g_kick, test: () => K.every((c) => D.kick[c]) }, { text: t.g_snare, test: () => SN.every((c) => D.snare[c]) }, { text: t.g_hat, test: () => D.hat.filter(Boolean).length >= 4 }]); this.talk(t.cl_beat4);
+    await this.waitGoals(); if (this.run !== r) return; this.mute = {}; this.lessonDone('beat', t.cl_beatDone);
+  }
+  async l_tune(r) {
+    const t = this.T(), S = this.song, T5 = { 0: 60, 2: 62, 4: 64, 6: 65, 8: 67 };
+    this.mute = { chd: 1, bas: 1 }; this.setEd('roll', { targets: T5, lines: true });
+    this.mission(t.clCards[1][1], [{ text: t.g_stairs, test: () => Object.keys(T5).every((c) => S.mel[c] === T5[c]) }]);
+    await this.talk(t.cl_tune1); if (this.run !== r) return; this.talk(t.cl_tune2);
+    await this.waitGoals(); if (this.run !== r) return; this.mute = { chd: 1, bas: 1, drm: 1 };
+    if (!(await this.listen(1, r))) return; await this.talk(t.cl_step, 'cheer'); if (this.run !== r) return; this.mute = { chd: 1, bas: 1 };
+    const notes = () => S.mel.map((m, c) => [c, m]).filter((x) => x[1] != null), last = () => { const n = notes(); return n.length ? n[n.length - 1] : null; };
+    const leap = () => { const n = notes(); for (let i = 1; i < n.length; i++) if (Math.abs(this.dia(n[i][1]) - this.dia(n[i - 1][1])) >= 2) return true; return false; };
+    this.setEd('roll', { lines: true });
+    this.mission(t.clCards[1][1], [{ text: t.g_stairs, test: () => true }, { text: t.g_fill2, test: () => S.mel.slice(9).filter((x) => x != null).length >= 3 }, { text: t.g_leap, test: leap, say: t.cl_leap }, { text: t.g_home, test: () => { const l = last(); return l && l[0] >= 10 && l[1] % 12 === 0; } }]);
+    this.talk(t.cl_tune3); await this.waitGoals(); if (this.run !== r) return;
+    this.mute = {}; this.talk(t.cl_listenIt); if (!(await this.listen(2, r))) return; this.lessonDone('tune', t.cl_tuneDone);
+  }
+  async l_answer(r) {
+    const t = this.T(), S = this.song; if (S.mel.slice(0, 8).filter((x) => x != null).length < 3) { S.mel = [60, null, 62, null, 64, null, 67, null].concat(S.mel.slice(8)); this.save(); }
+    const lastIn = (a, b) => { for (let c = b - 1; c >= a; c--) if (S.mel[c] != null) return S.mel[c]; return null; };
+    this.mute = { chd: 1, bas: 1 }; this.setEd('roll', { brackets: true, lines: true });
+    const extra = (card) => { const cp = this.mk('button', 'mg-pill light cl-copy', card, t.copyQ); cp.onclick = () => { for (let c = 0; c < 8; c++) S.mel[c + 8] = S.mel[c]; this.pop(); this.changed(); }; };
+    this.mission(t.clCards[2][1], [{ text: t.g_qEnd, test: () => { const l = lastIn(0, 8); return l != null && l % 12 !== 0; } }, { text: t.g_aStart, test: () => { let n = 0; for (let c = 0; c < 4; c++) { if (S.mel[c] !== S.mel[c + 8]) return false; if (S.mel[c] != null) n++; } return n >= 1; }, say: t.cl_repeat }, { text: t.g_aEnd, test: () => { const l = lastIn(8, 16); return l != null && l % 12 === 0; } }], extra);
+    await this.talk(t.cl_ans1); if (this.run !== r) return;
+    await new Promise((res) => this.playStart({ from: 0, to: 8, loops: 1, onEnd: res })); if (this.run !== r) return;
+    await this.talk(t.cl_ans2); if (this.run !== r) return; this.talk(t.cl_ans3);
+    await this.waitGoals(); if (this.run !== r) return; this.mute = {}; this.talk(t.cl_listenIt); if (!(await this.listen(2, r))) return; this.lessonDone('answer', t.cl_ansDone);
+  }
+  async l_chords(r) {
+    const t = this.T(), S = this.song; this.bSelN = []; this.unl.Am = this.unl.Am || 0;
+    this.setEd('builder', { want: 'C' });
+    const g1 = () => [{ text: t.g_buildC, test: () => !!this.unl.C }, { text: t.g_buildF, test: () => !!this.unl.F }, { text: t.g_buildG, test: () => !!this.unl.G }];
+    this.mission(t.clCards[3][1], g1()); await this.talk(t.cl_ch1); if (this.run !== r) return; this.talk(t.cl_ch1b);
+    const step = (c) => { if (this.unl[c]) return Promise.resolve(); this.setEd('builder', { want: c }); return new Promise((res) => { const iv = setInterval(() => { if (this.run !== r) { clearInterval(iv); res(); } else if (this.unl[c]) { clearInterval(iv); this.later(res, 1600); } }, 200); }); };
+    for (const c of ['C', 'F', 'G']) { await step(c); if (this.run !== r) return; this.bSelN = []; }
+    this.unl.Am = 1; this.save(); await this.talk(t.cl_bonusAm, 'cheer'); if (this.run !== r) return;
+    this.demo(); this.save(); this.chSel = 'C'; this.setEd('chords', { fit: true });
+    this.mission(t.clCards[3][1], [{ text: t.g_startHome, test: () => S.chd[0] === 'C' }, { text: t.g_endHome, test: () => S.chd[3] === 'C' }, { text: t.g_twoCh, test: () => S.chd.every(Boolean) && new Set(S.chd).size >= 2 }]);
+    this.talk(t.cl_ch2); await this.waitGoals(); if (this.run !== r) return;
+    this.talk(t.cl_sparkle, 'cheer'); if (!(await this.listen(2, r))) return; this.lessonDone('chords', t.cl_chDone);
+  }
+  async l_bass(r) {
+    const t = this.T(), S = this.song, CH = this.CHORDS(); this.demo(); if (!S.chd.some(Boolean)) S.chd = ['C', 'F', 'G', 'C']; ['C', 'F', 'G'].forEach((c) => { this.unl[c] = 1; }); this.save();
+    let miss = 0; this.setEd('bass', {}); const test = () => S.chd.every((c, q) => !c || S.bas[q] === CH[c].root);
+    this.mission(t.clCards[4][1], [{ text: t.g_bass, test }]);
+    this.onMel = null; const iv = setInterval(() => { if (this.run !== r) return clearInterval(iv); const wrong = S.bas.some((b, q) => b && S.chd[q] && CH[S.chd[q]].root !== b); if (wrong && ++miss === 8) { this.setEd('bass', { hint: true }); this.talk(t.cl_bassHint, 'think'); } }, 1000);
+    await this.talk(t.cl_bass1); if (this.run !== r) return; this.talk(t.cl_bass2);
+    await this.waitGoals(); clearInterval(iv); if (this.run !== r) return; this.mute = { mel: 1, drm: 1 }; this.talk(t.cl_bassHear);
+    if (!(await this.listen(1, r))) return; this.mute = {}; if (!(await this.listen(1, r))) return; this.lessonDone('bass', t.cl_bassDone);
+  }
+  async l_band(r) {
+    const t = this.T(), S = this.song, F = this.FAM(); this.demo(); if (!S.chd.some(Boolean)) S.chd = ['C', 'F', 'G', 'C']; if (!S.bas.some(Boolean)) S.bas = ['C', 'F', 'G', 'C']; this.save();
+    this.bandTrack = 'mel'; this.setEd('band', {});
+    const fams = () => { const f = new Set(['mel', 'chd', 'bas'].map((k) => F[S.inst[k]])); if (['kick', 'snare', 'hat'].some((k) => S.drm[k].some(Boolean))) f.add('perc'); return f.size; };
+    this.mission(t.clCards[5][1], [{ text: t.g_insMel, test: () => this.picked.mel }, { text: t.g_insChd, test: () => this.picked.chd }, { text: t.g_insBas, test: () => this.picked.bas }, { text: t.g_fams, test: () => fams() >= 3 }]);
+    await this.talk(t.cl_band1); if (this.run !== r) return; this.talk(t.cl_band2);
+    await this.waitGoals(); if (this.run !== r) return; await this.talk(t.cl_bandHear, 'cheer'); if (this.run !== r) return; await this.perform(r, 1); if (this.run !== r) return; this.lessonDone('band', t.cl_bandDone);
+  }
+  async l_studio(r) {
+    const t = this.T(), S = this.song; this.demo(); this.save(); this.setEd('roll', { fit: true, lines: true });
+    const s = this.sideEl; s.innerHTML = ''; const card = this.mk('div', 'cl-mission studio', s); this.mk('small', '', card, t.mission); this.mk('b', 'mt', card, t.clCards[6][1]);
+    const tabs = this.mk('div', 'cl-stabs', card);
+    this.studioTabs = () => { tabs.innerHTML = ''; [['roll', t.tracks.mel, '🎵'], ['chords', t.tracks.chd, '🎹'], ['bass', t.tracks.bas, '🎻'], ['drums', t.tracks.drm, '🥁'], ['band', t.bandTab, '🎺']].forEach(([ed, name, ic]) => { const b = this.mk('button', ed === this.ed ? 'sel' : '', tabs); this.mk('i', '', b, ic); this.mk('b', '', b, name); b.onclick = () => this.setEd(ed, ed === 'roll' ? { fit: true, lines: true } : ed === 'chords' ? { fit: true } : {}); }); };
+    this.studioTabs();
+    const perf = this.mk('button', 'mg-pill cl-perf', card, '🎤 ' + t.perform); const clr = this.mk('button', 'mg-pill light cl-new', card, t.newSong);
+    clr.onclick = () => { if (clr.dataset.sure) { const keep = S.inst; this.song = this.blank(); this.song.inst = keep; this.save(); this.renderAll(); clr.textContent = t.newSong; delete clr.dataset.sure; this.talk(t.cl_fresh); } else { clr.dataset.sure = 1; clr.textContent = t.sure; } };
+    perf.onclick = async () => { if (this.performing) return; await this.perform(r, 2); if (this.run === r) this.lessonDone('studio', t.cl_bravoSong); };
+    this.talk(t.cl_studio);
+  }
+  async perform(r, loops) {
+    const t = this.T(), S = this.song; this.performing = true; this.playStop();
+    const st = this.mk('div', 'cl-stage', this.machEl); this.stageEl = st; this.mk('div', 'ttl', st, t.concert); const band = this.mk('div', 'band', st); const mem = {};
+    [['mel', S.inst.mel], ['chd', S.inst.chd], ['bas', S.inst.bas], ['kick', 'timpani'], ['snare', 'snare'], ['hat', 'cymbals']].forEach(([k, ins]) => { const d = this.mk('div', 'mem ' + k, band); const im = this.mk('img', '', d); im.src = this.A(this.IMG(ins)); im.alt = t.inst[ins] || ''; mem[k] = d; });
+    this.onBeat = (s, hit) => { hit.forEach((k) => { const d = mem[k]; if (!d) return; d.classList.remove('hop'); void d.offsetWidth; d.classList.add('hop'); }); if (s === 0) { const n = this.mk('i', 'fly', st, this.pick(['♪', '♫', '♬'])); n.style.left = this.rnd(10, 90) + '%'; setTimeout(() => n.remove(), 2000); } };
+    await new Promise((res) => this.playStart({ loops, onEnd: res })); this.onBeat = null; this.performing = false;
+    if (this.run === r) { this.drum('crash'); this.confetti(30, ['note', 'star', 'clef_gold']); await this.wait(1400); }
+    st.remove(); if (this.stageEl === st) this.stageEl = null;
+  }
+
+  VO() { return {"en": ["3c17e9875fa7de20e22d956f49fdd60d", {"Hi, I'm Clef! In my lab, you'll write a real song, one step at a time. Start with lesson one!": [0.197, 6.52], "Pick the next lesson! The glowing one is next.": [8.576, 11.66], "Every song has a beat. It is the heartbeat of music: boom, boom, boom, boom!": [13.975, 20.282], "Tap BOOM on the four glowing beats.": [21.122, 24.1], "You made a steady heartbeat!": [25.571, 27.411], "Now add TAP on beats two and four. Boom, tap, boom, tap!": [28.98, 34.76], "Sprinkle some TSS anywhere you like!": [36.418, 39.66], "That's a groove! Your song has a heartbeat.": [41.036, 44.08], "A melody is the part you can sing. Its notes go up and down.": [45.597, 50.08], "Climb the stairs! Tap the glowing notes.": [50.979, 53.9], "Next-door notes are called steps. Hear how smooth they are?": [55.662, 59.6], "Now finish the tune in the second half. Add a leap, a big jump, and end on home C, the note with the house.": [60.874, 68.74], "Whee! That's a leap!": [69.784, 71.72], "Listen to your music!": [73.488, 74.78], "You wrote a melody! It goes on a trip and comes home.": [76.424, 80.14], "Music can talk! The first half asks a question, and the second half answers it. Listen to the question.": [81.154, 88.0], "A question ends away from home, like on G. It sounds like it is waiting.": [89.303, 94.28], "Tip: copy the question into the answer, then change the ending so it comes home to C.": [95.745, 101.36], "Repeating makes music easy to remember!": [102.838, 105.5], "Question and answer! Your song tells a little story.": [107.141, 110.36], "Harmony means playing notes together. Notes that skip one are friends.": [112.2, 116.54], "On the ladder, tap C, then skip a step and tap E, then skip again and tap G.": [117.647, 124.22], "You built the Home chord! C, E, G. It feels safe and cozy.": [125.484, 130.94], "You built the Trip chord! F, A, C. It feels like going somewhere.": [132.524, 137.74], "You built the Almost home chord! G, B, D. It wants to go home.": [139.323, 145.4], "You built the Rainy chord! A, C, E. It sounds a little sad.": [147.173, 152.363], "Crunchy! Next-door notes rub together. Try skipping one.": [152.425, 156.92], "Try this: tap one, skip one, tap one, skip one, tap one.": [158.349, 163.82], "Bonus! A, C, E makes a rainy, sad chord. You can use it too.": [164.092, 171.32], "Now put chords under your tune. Start at home and end at home.": [173.274, 177.76], "See the sparkles? Those melody notes are friends with their chord.": [179.369, 183.66], "Harmony! Your song sounds full and warm.": [185.099, 188.22], "The bass plays the low notes. It's the floor that holds up the whole song.": [189.544, 194.58], "Give each box a bass note with the same letter as its chord.": [195.911, 199.88], "Look at the chord above each box. Use the same letter!": [201.303, 204.8], "Listen to the bass and the chords together.": [206.308, 208.78], "Feel that? Now your song stands on a strong floor!": [209.927, 214.02], "Instruments live in families: strings, woodwinds, brass, keyboards and percussion.": [215.991, 221.5], "Pick an instrument for the melody, the chords and the bass. Tap a tab, then an instrument.": [222.551, 228.82], "A string instrument! You play it with a bow or by plucking.": [230.189, 233.86], "A woodwind! You blow air through it.": [235.229, 237.72], "Brass! You buzz your lips into it.": [239.485, 241.6], "A keyboard! You press keys.": [243.231, 245.44], "Percussion! You hit it or shake it.": [247.193, 249.74], "That one does not fit this part. Try another one!": [251.282, 254.52], "Here comes your band!": [256.098, 257.4], "What a band! Every family has its own sound.": [258.722, 262.2], "This is your studio! Change anything you want, then press Perform.": [263.723, 268.62], "A fresh page! What will you write?": [269.969, 272.48], "Bravo! You are a real composer!": [274.247, 277.04], "You finished composer school!": [278.437, 280.16]}], "uk": ["12cc8da8e15685a4eee67b0c2967d6f1", {"Привіт, я Ключик! У моїй лабораторії ти напишеш справжню пісню, крок за кроком. Почни з першого уроку!": [0.027, 10.44], "Обери наступний урок! Той, що світиться, — наступний.": [13.086, 19.38], "У кожної пісні є ритм. Це серце музики: бум, бум, бум, бум!": [22.632, 30.86], "Торкнись БУМ на чотирьох блискучих долях.": [33.592, 40.34], "Ти зробив рівне серцебиття!": [41.015, 43.74], "Тепер додай ТУК на другу й четверту долю. Бум, тук, бум, тук!": [46.277, 54.46], "Розсип трохи ЦЬ, де тобі подобається!": [56.502, 60.202], "Оце ритм! У твоєї пісні є серце.": [62.642, 66.82], "Мелодія — це те, що можна заспівати. Її ноти йдуть угору й униз.": [69.091, 76.36], "Піднімися сходинками! Торкайся нот, що світяться.": [78.061, 82.58], "Ноти-сусіди — це кроки. Чуєш, як плавно?": [84.161, 88.84], "Тепер закінчи мелодію в другій половині. Додай стрибок і закінчи вдома, на До, там, де будиночок.": [90.846, 100.76], "Ух! Оце стрибок!": [102.1, 104.38], "Послухай свою музику!": [106.215, 108.1], "Ти написав мелодію! Вона мандрує й повертається додому.": [109.833, 115.46], "Музика вміє розмовляти! Перша половина питає, а друга відповідає. Послухай питання.": [116.73, 126.02], "Питання закінчується не вдома, наприклад на Соль. Ніби чекає на відповідь.": [127.628, 134.94], "Підказка: скопіюй питання у відповідь, а тоді зміни кінець, щоб він повернувся додому, на До.": [136.455, 145.12], "Повтор робить музику легкою для запам’ятовування!": [147.175, 151.3], "Питання й відповідь! Твоя пісня розповідає маленьку історію.": [152.73, 158.86], "Гармонія — це коли ноти звучать разом. Ноти, що стоять через одну, — друзі.": [160.455, 167.8], "На драбинці торкнись До, переступи одну й торкнись Мі, а тоді знову переступи й торкнись Соль.": [168.967, 178.9], "Ти склав акорд «Дім»! До, Мі, Соль. Він затишний і спокійний.": [180.407, 188.22], "Ти склав акорд «Мандрівка»! Фа, Ля, До. Ніби кудись ідемо.": [190.073, 197.32], "Ти склав акорд «Майже вдома»! Соль, Сі, Ре. Він хоче додому.": [198.887, 206.42], "Ти склав акорд «Дощик»! Ля, До, Мі. Він трошки сумний.": [208.167, 215.584], "Хрум! Ноти-сусіди труться одна об одну. Спробуй переступати через одну.": [215.554, 222.66], "Спробуй так: торкнись, переступи, торкнись, переступи, торкнись.": [226.335, 235.34], "Бонус! Ля, До, Мі — це сумний акорд «Дощик». Його теж можна брати.": [238.752, 246.86], "Тепер поклади акорди під свою мелодію. Почни вдома й закінчи вдома.": [250.642, 257.08], "Бачиш іскорки? Ці ноти мелодії дружать зі своїм акордом.": [260.112, 266.0], "Гармонія! Твоя пісня звучить повно й тепло.": [268.622, 273.34], "Бас грає низькі ноти. Це підлога, на якій стоїть уся пісня.": [276.671, 282.48], "Дай кожній клітинці басову ноту з тією самою назвою, що й акорд.": [284.514, 290.42], "Подивись на акорд над кожною клітинкою. Візьми ту саму ноту!": [293.054, 298.52], "Послухай бас і акорди разом.": [299.934, 302.42], "Чуєш? Тепер твоя пісня стоїть на міцній підлозі!": [305.394, 310.6], "Інструменти живуть родинами: струнні, дерев'яні духові, мідні духові, клавішні та ударні.": [312.737, 321.84], "Обери інструмент для мелодії, акордів і басу. Торкнись вкладки, а тоді інструмента.": [322.977, 330.86], "Струнний інструмент! На ньому грають смичком або щипком.": [334.257, 339.18], "Дерев'яний духовий! У нього дмухають.": [341.392, 345.34], "Мідний духовий! У нього дмухають, наче дзижчать губами.": [347.322, 352.48], "Клавішний! Натискаєш на клавіші.": [355.242, 358.56], "Ударний! По ньому б’ють або трусять.": [361.482, 365.1], "Цей не підходить для цієї партії. Спробуй інший!": [367.0, 371.26], "А ось і твій оркестр!": [373.09, 375.14], "Оце оркестр! У кожної родини свій звук.": [376.83, 381.3], "Це твоя студія! Змінюй що хочеш, а тоді натисни «Виступити».": [383.38, 389.7], "Чиста сторінка! Що напишеш?": [391.349, 394.28], "Браво! Ти справжній композитор!": [395.737, 398.62], "Ти закінчив школу композитора!": [399.581, 402.26]}]}; }
+  ASSETS() { return {"bg_lab": "d29eca4092ff205e445035ee42ad5b72", "clef_talk": "ab52d85431d6a2712d719f1605fdd768", "clef_cheer": "88100789be2029fdfa2efd394982abb9", "clef_think": "191ae9b58b244b633753f6ea5f6dac40", "clef_gold": "8a332a22cffd4a56fe8ac0b55fdc1ce5", "star": "86e544714cbd8dc3554c7d02647c9fff", "note": "7cc5d0fa8abd2ed9cafcd5e03e789dd9", "grand_talk": "2327d43fcf29b768dca1f4afd4a20bc8", "violin": "27af70af5056137a02ba56e046f7f386", "cello": "2a1b4a87ab3c44125990b9c1d0059c2b", "harp": "2095c3c49aa5a01814fe8690a89ae5e7", "flute": "cdf0bfd12c4611a7318fbe76739128b3", "clarinet": "1f6c78c8588e3b3e97d2a733fe29b08c", "trumpet": "2557ac513cd29a193d1b8bec966eabfe", "horn": "24f1313e92a93d79a75a08a22fcbbfb5", "tuba": "f5e7d62ff375e6f8861c6d20c8a31b02", "timpani": "941c0a0a8c49cc6a8539eac1c8e4bcbc", "snare": "510d791f175cf08e6de18a1a6b52ef9d", "cymbals": "bba835a1c7bbae8ee5d0b05b32e38c46", "piano_pack": "2c50a35646a6389c20fa8798aa8ac05d.json"}; }
+  TXT(uk) { return uk ? {"back": "До Мелодії", "sayAgain": "Скажи ще раз", "starsAria": "Зірочки", "grownups": "Для дорослих", "ask": "Спитайте вдома:", "again": "Грати знову", "rotate": "Поверни пристрій боком, щоб грати!", "title": "Лабораторія композитора", "buddy": "Ключик", "notes": ["До", "Ре", "Мі", "Фа", "Соль", "Ля", "Сі"], "lessons": "☰ Уроки", "clHub": "Школа композитора: пишемо одну пісню крок за кроком", "doneToday": "На сьогодні досить ✓", "hearSong": "Послухати мою пісню", "nextLesson": "Наступний урок ➜", "clCards": [["beat", "Рівний ритм", "Барабани: бум, тук, ць", "🥁"], ["tune", "Мелодія", "Кроки, стрибки й дім", "🎵"], ["answer", "Питання й відповідь", "Повтори й повернись додому", "💬"], ["chords", "Гармонія", "Склади акорди з нот-друзів", "🌈"], ["bass", "Бас", "Низькі ноти тримають пісню", "🎻"], ["band", "Твій оркестр", "Родини інструментів", "🎺"], ["studio", "Моя пісня", "Змінюй що хочеш і виступай!", "🎤"]], "mission": "Завдання", "play": "Грати", "stop": "Стоп", "tempo": "Швидкість", "edTitles": {"roll": "🎵 Машина мелодій", "drums": "🥁 Машина ритму", "chords": "🌈 Машина гармонії", "bass": "🎻 Басова підлога", "band": "🎺 Кімната оркестру", "builder": "🧪 Конструктор акордів"}, "tracks": {"mel": "Мелодія", "chd": "Акорди", "bas": "Бас", "drm": "Барабани"}, "bandTab": "Оркестр", "drums": {"kick": "БУМ", "snare": "ТУК", "hat": "ЦЬ"}, "inst": {"piano": "Фортепіано", "violin": "Скрипка", "cello": "Віолончель", "harp": "Арфа", "flute": "Флейта", "clarinet": "Кларнет", "trumpet": "Труба", "horn": "Валторна", "tuba": "Туба", "timpani": "Литаври", "snare": "Малий барабан", "cymbals": "Тарілки", "kit": "Барабани"}, "fams": {"strings": "Струнні", "wood": "Дерев'яні духові", "brass": "Мідні духові", "keys": "Клавішні", "perc": "Ударні"}, "chordNames": {"C": ["Дім", "До Мі Соль"], "F": ["Мандрівка", "Фа Ля До"], "G": ["Майже вдома", "Соль Сі Ре"], "Am": ["Дощик", "Ля До Мі"]}, "question1": "Питання", "answer1": "Відповідь", "leapTag": "стрибок!", "copyQ": "Скопіюй питання ➜ у відповідь", "pickChord": "Обери акорд і торкнись клітинки:", "pickBass": "Обери низьку ноту й торкнись клітинки:", "buildWant": "Склади акорд «{c}». Почни з {r}!", "buildHint": "Торкнись трьох нот на драбинці", "together": "▶ Разом", "clear": "Очистити", "perform": "Виступити!", "newSong": "Нова пісня", "sure": "Торкнись ще раз, щоб очистити", "concert": "Концерт!", "g_kick": "БУМ на 4 блискучих долях", "g_snare": "ТУК на долях 2 і 4", "g_hat": "Додай 4 чи більше ЦЬ", "g_stairs": "Піднімися сходинками: До Ре Мі Фа Соль", "g_fill2": "Додай 3 ноти в другій половині", "g_leap": "Зроби один стрибок", "g_home": "Закінчи вдома, на До 🏠", "g_qEnd": "Питання закінчується не вдома", "g_aStart": "Відповідь починається, як питання", "g_aEnd": "Відповідь закінчується вдома, на До 🏠", "g_buildC": "Склади «Дім»: До Мі Соль", "g_buildF": "Склади «Мандрівку»: Фа Ля До", "g_buildG": "Склади «Майже вдома»: Соль Сі Ре", "g_startHome": "Почни з акорду «Дім»", "g_endHome": "Закінчи акордом «Дім»", "g_twoCh": "Заповни всі 4 клітинки, візьми 2 чи більше акорди", "g_bass": "У кожній клітинці та сама нота, що й назва акорду", "g_insMel": "Обери інструмент для мелодії", "g_insChd": "Обери інструмент для акордів", "g_insBas": "Обери інструмент для басу", "g_fams": "Візьми 3 різні родини", "cl_hi": "Привіт, я Ключик! У моїй лабораторії ти напишеш справжню пісню, крок за кроком. Почни з першого уроку!", "cl_pick": "Обери наступний урок! Той, що світиться, — наступний.", "cl_beat1": "У кожної пісні є ритм. Це серце музики: бум, бум, бум, бум!", "cl_beat2": "Торкнись БУМ на чотирьох блискучих долях.", "cl_beatGood": "Ти зробив рівне серцебиття!", "cl_beat3": "Тепер додай ТУК на другу й четверту долю. Бум, тук, бум, тук!", "cl_beat4": "Розсип трохи ЦЬ, де тобі подобається!", "cl_beatDone": "Оце ритм! У твоєї пісні є серце.", "cl_tune1": "Мелодія — це те, що можна заспівати. Її ноти йдуть угору й униз.", "cl_tune2": "Піднімися сходинками! Торкайся нот, що світяться.", "cl_step": "Ноти-сусіди — це кроки. Чуєш, як плавно?", "cl_tune3": "Тепер закінчи мелодію в другій половині. Додай стрибок і закінчи вдома, на До, там, де будиночок.", "cl_leap": "Ух! Оце стрибок!", "cl_listenIt": "Послухай свою музику!", "cl_tuneDone": "Ти написав мелодію! Вона мандрує й повертається додому.", "cl_ans1": "Музика вміє розмовляти! Перша половина питає, а друга відповідає. Послухай питання.", "cl_ans2": "Питання закінчується не вдома, наприклад на Соль. Ніби чекає на відповідь.", "cl_ans3": "Підказка: скопіюй питання у відповідь, а тоді зміни кінець, щоб він повернувся додому, на До.", "cl_repeat": "Повтор робить музику легкою для запам’ятовування!", "cl_ansDone": "Питання й відповідь! Твоя пісня розповідає маленьку історію.", "cl_ch1": "Гармонія — це коли ноти звучать разом. Ноти, що стоять через одну, — друзі.", "cl_ch1b": "На драбинці торкнись До, переступи одну й торкнись Мі, а тоді знову переступи й торкнись Соль.", "cl_got": {"C": "Ти склав акорд «Дім»! До, Мі, Соль. Він затишний і спокійний.", "F": "Ти склав акорд «Мандрівка»! Фа, Ля, До. Ніби кудись ідемо.", "G": "Ти склав акорд «Майже вдома»! Соль, Сі, Ре. Він хоче додому.", "Am": "Ти склав акорд «Дощик»! Ля, До, Мі. Він трошки сумний."}, "cl_crunchy": "Хрум! Ноти-сусіди труться одна об одну. Спробуй переступати через одну.", "cl_skip": "Спробуй так: торкнись, переступи, торкнись, переступи, торкнись.", "cl_bonusAm": "Бонус! Ля, До, Мі — це сумний акорд «Дощик». Його теж можна брати.", "cl_ch2": "Тепер поклади акорди під свою мелодію. Почни вдома й закінчи вдома.", "cl_sparkle": "Бачиш іскорки? Ці ноти мелодії дружать зі своїм акордом.", "cl_chDone": "Гармонія! Твоя пісня звучить повно й тепло.", "cl_bass1": "Бас грає низькі ноти. Це підлога, на якій стоїть уся пісня.", "cl_bass2": "Дай кожній клітинці басову ноту з тією самою назвою, що й акорд.", "cl_bassHint": "Подивись на акорд над кожною клітинкою. Візьми ту саму ноту!", "cl_bassHear": "Послухай бас і акорди разом.", "cl_bassDone": "Чуєш? Тепер твоя пісня стоїть на міцній підлозі!", "cl_band1": "Інструменти живуть родинами: струнні, дерев'яні духові, мідні духові, клавішні та ударні.", "cl_band2": "Обери інструмент для мелодії, акордів і басу. Торкнись вкладки, а тоді інструмента.", "cl_fam": {"strings": "Струнний інструмент! На ньому грають смичком або щипком.", "wood": "Дерев'яний духовий! У нього дмухають.", "brass": "Мідний духовий! У нього дмухають, наче дзижчать губами.", "keys": "Клавішний! Натискаєш на клавіші.", "perc": "Ударний! По ньому б’ють або трусять."}, "cl_notHere": "Цей не підходить для цієї партії. Спробуй інший!", "cl_bandHear": "А ось і твій оркестр!", "cl_bandDone": "Оце оркестр! У кожної родини свій звук.", "cl_studio": "Це твоя студія! Змінюй що хочеш, а тоді натисни «Виступити».", "cl_fresh": "Чиста сторінка! Що напишеш?", "cl_bravoSong": "Браво! Ти справжній композитор!", "cl_bravo": "Ти закінчив школу композитора!", "recap": "Дитина пройшла уроків композиції: {n}. Крок за кроком написала одну пісню: рівний ритм барабанів, мелодію з кроками й стрибками, що закінчується на До, питання й відповідь, акорди (До, Фа, Соль), бас, що збігається з акордами, і оркестр із різних родин інструментів.", "question": "Попросіть заграти пісню! Яка частина звучить як дім, а яка — як мандрівка?"} : {"back": "Back to Melody", "sayAgain": "Say it again", "starsAria": "Stars", "grownups": "For grown-ups", "ask": "Ask at home:", "again": "Play again", "rotate": "Turn your device sideways to play!", "title": "Composer Lab", "buddy": "Clef", "notes": ["C", "D", "E", "F", "G", "A", "B"], "lessons": "☰ Lessons", "clHub": "Composer school: build one song, step by step", "doneToday": "Done for today ✓", "hearSong": "Hear my song", "nextLesson": "Next lesson ➜", "clCards": [["beat", "Steady beat", "Drums: boom, tap, tss", "🥁"], ["tune", "Make a melody", "Steps, leaps and home", "🎵"], ["answer", "Question & answer", "Repeat, then come home", "💬"], ["chords", "Harmony", "Build chords, notes that are friends", "🌈"], ["bass", "Bass line", "Low notes hold the song up", "🎻"], ["band", "Pick your band", "Instrument families", "🎺"], ["studio", "My song", "Change anything, then perform!", "🎤"]], "mission": "Mission", "play": "Play", "stop": "Stop", "tempo": "Speed", "edTitles": {"roll": "🎵 Melody machine", "drums": "🥁 Beat machine", "chords": "🌈 Harmony machine", "bass": "🎻 Bass floor", "band": "🎺 Band room", "builder": "🧪 Chord builder"}, "tracks": {"mel": "Melody", "chd": "Chords", "bas": "Bass", "drm": "Drums"}, "bandTab": "Band", "drums": {"kick": "BOOM", "snare": "TAP", "hat": "TSS"}, "inst": {"piano": "Piano", "violin": "Violin", "cello": "Cello", "harp": "Harp", "flute": "Flute", "clarinet": "Clarinet", "trumpet": "Trumpet", "horn": "Horn", "tuba": "Tuba", "timpani": "Timpani", "snare": "Snare", "cymbals": "Cymbals", "kit": "Drums"}, "fams": {"strings": "Strings", "wood": "Woodwinds", "brass": "Brass", "keys": "Keyboards", "perc": "Percussion"}, "chordNames": {"C": ["Home", "C E G"], "F": ["Trip", "F A C"], "G": ["Almost home", "G B D"], "Am": ["Rainy", "A C E"]}, "question1": "Question", "answer1": "Answer", "leapTag": "leap!", "copyQ": "Copy question ➜ answer", "pickChord": "Pick a chord, then tap a box:", "pickBass": "Pick a low note, then tap a box:", "buildWant": "Build the {c} chord. Start on {r}!", "buildHint": "Tap 3 notes on the ladder", "together": "▶ Together", "clear": "Clear", "perform": "Perform!", "newSong": "New song", "sure": "Tap again to clear", "concert": "Concert time!", "g_kick": "BOOM on the 4 glowing beats", "g_snare": "TAP on beats 2 and 4", "g_hat": "Sprinkle 4 or more TSS", "g_stairs": "Climb the stairs: C D E F G", "g_fill2": "Add 3 notes in the second half", "g_leap": "Make one leap (a big jump)", "g_home": "End on home C 🏠", "g_qEnd": "The question ends away from home", "g_aStart": "The answer starts like the question", "g_aEnd": "The answer ends on home C 🏠", "g_buildC": "Build Home: C E G", "g_buildF": "Build Trip: F A C", "g_buildG": "Build Almost home: G B D", "g_startHome": "Start with the Home chord", "g_endHome": "End with the Home chord", "g_twoCh": "Fill all 4 boxes, use 2 or more chords", "g_bass": "Each box gets the same letter as its chord", "g_insMel": "Pick a melody instrument", "g_insChd": "Pick a chords instrument", "g_insBas": "Pick a bass instrument", "g_fams": "Use 3 different families", "cl_hi": "Hi, I'm Clef! In my lab, you'll write a real song, one step at a time. Start with lesson one!", "cl_pick": "Pick the next lesson! The glowing one is next.", "cl_beat1": "Every song has a beat. It is the heartbeat of music: boom, boom, boom, boom!", "cl_beat2": "Tap BOOM on the four glowing beats.", "cl_beatGood": "You made a steady heartbeat!", "cl_beat3": "Now add TAP on beats two and four. Boom, tap, boom, tap!", "cl_beat4": "Sprinkle some TSS anywhere you like!", "cl_beatDone": "That's a groove! Your song has a heartbeat.", "cl_tune1": "A melody is the part you can sing. Its notes go up and down.", "cl_tune2": "Climb the stairs! Tap the glowing notes.", "cl_step": "Next-door notes are called steps. Hear how smooth they are?", "cl_tune3": "Now finish the tune in the second half. Add a leap, a big jump, and end on home C, the note with the house.", "cl_leap": "Whee! That's a leap!", "cl_listenIt": "Listen to your music!", "cl_tuneDone": "You wrote a melody! It goes on a trip and comes home.", "cl_ans1": "Music can talk! The first half asks a question, and the second half answers it. Listen to the question.", "cl_ans2": "A question ends away from home, like on G. It sounds like it is waiting.", "cl_ans3": "Tip: copy the question into the answer, then change the ending so it comes home to C.", "cl_repeat": "Repeating makes music easy to remember!", "cl_ansDone": "Question and answer! Your song tells a little story.", "cl_ch1": "Harmony means playing notes together. Notes that skip one are friends.", "cl_ch1b": "On the ladder, tap C, then skip a step and tap E, then skip again and tap G.", "cl_got": {"C": "You built the Home chord! C, E, G. It feels safe and cozy.", "F": "You built the Trip chord! F, A, C. It feels like going somewhere.", "G": "You built the Almost home chord! G, B, D. It wants to go home.", "Am": "You built the Rainy chord! A, C, E. It sounds a little sad."}, "cl_crunchy": "Crunchy! Next-door notes rub together. Try skipping one.", "cl_skip": "Try this: tap one, skip one, tap one, skip one, tap one.", "cl_bonusAm": "Bonus! A, C, E makes a rainy, sad chord. You can use it too.", "cl_ch2": "Now put chords under your tune. Start at home and end at home.", "cl_sparkle": "See the sparkles? Those melody notes are friends with their chord.", "cl_chDone": "Harmony! Your song sounds full and warm.", "cl_bass1": "The bass plays the low notes. It's the floor that holds up the whole song.", "cl_bass2": "Give each box a bass note with the same letter as its chord.", "cl_bassHint": "Look at the chord above each box. Use the same letter!", "cl_bassHear": "Listen to the bass and the chords together.", "cl_bassDone": "Feel that? Now your song stands on a strong floor!", "cl_band1": "Instruments live in families: strings, woodwinds, brass, keyboards and percussion.", "cl_band2": "Pick an instrument for the melody, the chords and the bass. Tap a tab, then an instrument.", "cl_fam": {"strings": "A string instrument! You play it with a bow or by plucking.", "wood": "A woodwind! You blow air through it.", "brass": "Brass! You buzz your lips into it.", "keys": "A keyboard! You press keys.", "perc": "Percussion! You hit it or shake it."}, "cl_notHere": "That one does not fit this part. Try another one!", "cl_bandHear": "Here comes your band!", "cl_bandDone": "What a band! Every family has its own sound.", "cl_studio": "This is your studio! Change anything you want, then press Perform.", "cl_fresh": "A fresh page! What will you write?", "cl_bravoSong": "Bravo! You are a real composer!", "cl_bravo": "You finished composer school!", "recap": "Your child finished {n} composing lessons and wrote one song step by step: a steady drum beat, a melody with steps and leaps that ends on home C, a question and an answer, chords (C, F, G), a bass line that matches the chords, and an orchestra of instrument families.", "question": "Ask to hear the song! Which part feels like home, and which part feels like a trip?"}; }
+}
+</script>
+</body>
+</html>
