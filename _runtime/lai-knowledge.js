@@ -27,6 +27,14 @@
     return 'position:absolute;left:' + (left * 100).toFixed(2) + '%;top:' + (top * 100).toFixed(2) + '%;width:' + (wf * 100).toFixed(2) + '%;height:auto;pointer-events:none';
   }
   function heroAR(hid) { var m = HM[hid]; return m ? m[0] : 0.37; }
+  // Custom hero from Dress-up Island: a picture saved on this device (lai_hero_img) + its head metrics (lai_hero_meta).
+  function customHero() {
+    try { var d = localStorage.getItem('lai_hero_img'), m = JSON.parse(localStorage.getItem('lai_hero_meta') || 'null'); if (d && m) { A.hero_custom = 'custom'; HM.hero_custom = m; return d; } } catch (e) {}
+    delete A.hero_custom; return null;
+  }
+  customHero();
+  var assetFile = asset;
+  asset = function (k) { if (k === 'hero_custom') return customHero() || assetFile('hero_b0'); return assetFile(k); };
   var PER_KEY = 10;
   var page = (location.pathname.split('/').pop() || 'index.html').replace(/\.dc\.html$/, '').replace(/\.html$/, '');
   if (page === '' || page === 'index') page = 'Main';
@@ -256,6 +264,6 @@
     }
     window.addEventListener('storage', function (e) { if (!e || e.key === 'lai_knowledge' || e.key === 'lai_lang' || e.key === 'lai_hero') fire(); });
   }
-  window.LAIK = { load: load, save: save, add: add, say: say, stop: stop, chime: chime, toast: toast, asset: asset, A: A, ISL: ISL, keysFree: keysFree, hero: hero, hatStyle: hatStyle, heroAR: heroAR, HATS: HATS, passport: passport, refresh: fire, gameDone: gameDone, uk: uk };
+  window.LAIK = { load: load, save: save, add: add, say: say, stop: stop, chime: chime, toast: toast, asset: asset, A: A, ISL: ISL, keysFree: keysFree, hero: hero, customHero: customHero, hatStyle: hatStyle, heroAR: heroAR, HATS: HATS, passport: passport, refresh: fire, gameDone: gameDone, uk: uk };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
