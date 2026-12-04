@@ -138,7 +138,7 @@ class Component extends DCLogic {
       try { if (this.i18nMO) this.i18nMO.disconnect(); this.i18nMO = new MutationObserver((ms) => { if (!this.i18nOn) return; ms.forEach((m) => { if (m.type === 'characterData') this.i18nNode(m.target); else if (m.type === 'attributes') this.i18nAttr(m.target); else m.addedNodes.forEach((n) => this.i18nWalk(n)); }); }); this.i18nMO.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['aria-label', 'placeholder', 'alt', 'title', 'src'] }); } catch (e) {}
     };
     if (this.i18nD) { go(this.i18nD); return; }
-    fetch('./assets/e8e59fe510e76abaee2550c8f9975401.json').then((r) => r.json()).then((D) => { D.rx = D.r.map((p) => [new RegExp(p[0]), p[1]]); go(D); }).catch(() => {});
+    fetch('./assets/c9d2d39b90cc2256313b1bc3e0f829cd.json').then((r) => r.json()).then((D) => { D.rx = D.r.map((p) => [new RegExp(p[0]), p[1]]); go(D); }).catch(() => {});
   }
   i18nStop() {
     if (!this.i18nOn) return; this.i18nOn = false;
@@ -204,8 +204,8 @@ class Component extends DCLogic {
     ['muscle', 'MuscleTug', 'Muscle Tug-of-War', 'green', 'I lifted the cup with my muscles!', 'Muscles work in pairs', false],
     ['teeth', 'BrushBattle', 'Brush Battle', 'green', 'I swept away the sugar castles!', 'Why we brush our teeth', 'play', 'BrushBattle.dc.html'],
     ['guards', 'BodyGuards', 'Body Guards', 'purple', 'My guard cells beat the germs!', 'How your immune system fights germs, and what a fever does', 'play', 'BodyGuards.dc.html'],
-    ['bugs', 'GoodBugGarden', 'Good Bug Garden', 'purple', 'I grew friendly bugs in my tummy!', 'Not all bacteria are bad', false],
-    ['memory', 'MemoryHall', 'Memory Hall', 'purple', 'The guards remembered the germ!', 'Your body remembers germs it has met', false]
+    ['bugs', 'GermDetectives', 'Germ Detectives', 'purple', 'I found the clues and caught the germ!', 'How germs spread: sneezes, dirty hands and shared cups', 'play', 'GermDetectives.dc.html'],
+    ['memory', 'DoctorDetective', 'Doctor Detective', 'purple', 'I found out why my friend felt bad and helped!', 'Why we feel sick: sweets, screens before bed and hot days', 'play', 'DoctorDetective.dc.html']
   ]; }
   componentDidMount() { this.i18nInit();
     let tries = 0;

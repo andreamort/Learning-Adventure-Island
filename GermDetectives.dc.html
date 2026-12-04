@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Germ Detectives</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<script src="./_runtime/lai-knowledge.js"></script>
+<script>window.__DET = {"id": "GermDetectives", "title": ["Germ Detectives", "Детективи мікробів"], "intro": ["Hi! I'm Detective Pip. Germs are too tiny to see, but they always leave clues. Let's crack the case!", "Привіт! Я детектив Піп. Мікроби такі крихітні, що їх не видно, але вони завжди залишають підказки. Розкриймо справу!"], "done": ["You cracked all the germ cases! You are a real Germ Detective!", "Ти розкрив усі справи про мікробів! Ти справжній детектив мікробів!"], "cases": [{"id": "sneeze", "bg": "bg_class", "title": ["The Sneezy Classroom", "Чхання в класі"], "cast": [["bear", 0.27, 0.96, 0.46], ["bunny", 0.5, 0.96, 0.46], ["fox", 0.73, 0.96, 0.46]], "story": ["Oh no! The crayons are covered in germs! Someone sneezed and did not cover it. Use your magnifying glass to find the clues!", "Ой! Олівці вкриті мікробами! Хтось чхнув і не прикрився. Візьми лупу і знайди підказки!"], "clues": [["crayons", 0.14, 0.66, 0.1, ["Germy crayons on Bear's desk!", "Олівці з мікробами на парті Ведмедика!"]], ["tissuebox", 0.37, 0.7, 0.09, ["Bear's tissue box is still full. He used no tissues!", "Коробка серветок Ведмедика повна. Він не взяв жодної серветки!"]], ["bin", 0.61, 0.8, 0.07, ["Bunny's bin has a used tissue. Bunny covered her sneeze!", "У смітнику Зайки є серветка. Зайка прикрилася, коли чхала!"]], ["sanitizer", 0.87, 0.64, 0.06, ["Fox cleaned his paws with hand gel.", "Лисик почистив лапки гелем."]]], "ask": ["Who sneezed on the crayons?", "Хто чхнув на олівці?"], "kind": "who", "options": ["bear", "bunny", "fox"], "answer": "bear", "reveal": ["It was Bear! He has a cold. He sneezed into his paws and then touched the crayons. Achoo!", "Це Ведмедик! У нього застуда. Він чхнув у лапки, а потім узяв олівці. Апчхи!"], "fix": {"type": "drag", "items": ["tissuebox"], "target": "bear", "say": ["Help Bear! Give him a tissue.", "Допоможи Ведмедику! Дай йому серветку."]}, "lesson": ["Super! Remember: sneeze into a tissue or your elbow, never your hands.", "Супер! Пам'ятай: чхай у серветку або в лікоть, а не в долоні."], "patient": null}, {"id": "cookies", "bg": "bg_kitchen", "title": ["The Muddy Cookie Mystery", "Таємниця брудного печива"], "cast": [["bunny", 0.2, 0.95, 0.5], ["kitten", 0.44, 0.95, 0.5], ["fox", 0.8, 0.95, 0.5]], "story": ["Someone ate cookies with muddy paws! Now there are germs in their tummy. Find the clues!", "Хтось їв печиво брудними лапками! Тепер у животику мікроби. Знайди підказки!"], "clues": [["paws", 0.64, 0.9, 0.11, ["Muddy paw prints come in from the back door!", "Брудні сліди лап ведуть від задніх дверей!"]], ["mudball", 0.93, 0.86, 0.08, ["A muddy soccer ball, right next to Fox.", "Брудний м'яч, просто біля Лисика."]], ["soap", 0.22, 0.43, 0.08, ["The soap is totally dry. Nobody washed!", "Мило зовсім сухе. Ніхто не мив лапки!"]], ["cookiejar", 0.58, 0.4, 0.08, ["The cookie jar is open, with crumbs everywhere.", "Банка з печивом відкрита, всюди крихти."]]], "ask": ["Who ate cookies with muddy paws?", "Хто їв печиво брудними лапками?"], "kind": "who", "options": ["bunny", "kitten", "fox"], "answer": "fox", "reveal": ["It was Fox! He played soccer outside, ran in, and grabbed cookies without washing his paws.", "Це Лисик! Він грав у футбол надворі, забіг до кухні й схопив печиво, не помивши лапки."], "fix": {"type": "scrub", "items": ["soap"], "target": "fox", "say": ["Grab the soap and scrub Fox's paws! Rub, rub, rub!", "Бери мило і мий Лисикові лапки! Три, три, три!"]}, "lesson": ["Sparkly clean! Wash with soap for as long as it takes to sing Happy Birthday twice.", "Блищить! Мий лапки з милом стільки, скільки триває пісенька «З днем народження» двічі."], "patient": null}, {"id": "picnic", "bg": "bg_park", "title": ["The Picnic Sniffles", "Пікнік із нежитем"], "cast": [["kitten", 0.25, 0.97, 0.46], ["bear", 0.55, 0.97, 0.46], ["bunny", 0.84, 0.97, 0.46]], "story": ["Kitten had a cold at the picnic. The next day, Bear and Bunny got sniffles too! How did the germs travel? Find the clues!", "На пікніку Киця була застуджена. Наступного дня Ведмедик і Зайка теж зачхали! Як мандрували мікроби? Знайди підказки!"], "clues": [["tissues", 0.33, 0.8, 0.08, ["Tissues and a thermometer. Kitten is sick.", "Серветки й термометр. Киця хворіє."]], ["juice", 0.43, 0.76, 0.05, ["Only one juice bottle, with three straws!", "Лише одна пляшка соку, а в ній три соломинки!"]], ["sandwich", 0.7, 0.86, 0.07, ["Everyone had their own sandwich.", "Кожен мав свій бутерброд."]]], "ask": ["How did Bear and Bunny catch the cold?", "Як Ведмедик і Зайка підхопили застуду?"], "kind": "what", "options": [["juice", ["Sharing one drink", "Пили з однієї пляшки"]], ["sandwich", ["Eating sandwiches", "Їли бутерброди"]], ["mudball", ["Playing ball", "Грали в м'яч"]]], "answer": "juice", "reveal": ["They all drank from the same bottle! Kitten's germs swam right up the other straws. Sneaky!", "Вони пили з однієї пляшки! Мікроби Киці поплили по інших соломинках. Хитро!"], "fix": {"type": "drag", "items": ["water", "water", "water"], "target": ["kitten", "bear", "bunny"], "say": ["Give each friend their very own drink.", "Дай кожному друзяці його власний напій."]}, "lesson": ["Case closed! Everyone has their own cup, and the germs have nowhere to go.", "Справу закрито! У кожного своя чашка, і мікробам нікуди подітися."], "patient": null}], "common": {"found": ["Clue!", "Підказка!"], "more": ["Keep looking! There are more clues.", "Шукай далі! Є ще підказки."], "all": ["You found all the clues! Now, think...", "Ти знайшов усі підказки! А тепер подумай..."], "wrong": ["Hmm, not quite. Look at your clues again!", "Хм, не зовсім. Подивись ще раз на підказки!"], "right": ["Yes! You got it!", "Так! Ти розгадав!"], "nice": ["Great job!", "Чудово!"]}, "names": {"bear": ["Bear", "Ведмедик"], "bunny": ["Bunny", "Зайка"], "fox": ["Fox", "Лисик"], "kitten": ["Kitten", "Киця"], "pip": ["Detective Pip", "Детектив Піп"]}, "spr": {"bear": ["6cd4ee2bd520bdf91ec9acafc717f93e.webp", 332, 700], "bg_class": ["51b304d2a52ac838d1bd0e4fde3810ed.webp", 1344, 768], "bg_kitchen": ["87caa3db8c9e2a1c405d488157e7a50d.webp", 1344, 768], "bg_park": ["a59c53e329938fafdf27d8550c531c20.webp", 1344, 768], "bin": ["f471eef6422d106a118c791002d8fcf9.webp", 222, 296], "bunny": ["fe47249a06229023f7ed3876de020e3c.webp", 283, 700], "cookiejar": ["8911f41ff7997ab76673260c473cfa66.webp", 257, 317], "crayons": ["557af72a5be015a8645003864faa911f.webp", 293, 330], "fox": ["5a08391b342314f7926bd66cdbaca9ec.webp", 380, 700], "juice": ["3cd17a775048434e3f33c95d03974733.webp", 202, 340], "kitten": ["6fa08cda44d0c3d6c68e4c18b8c2636c.webp", 387, 700], "mudball": ["ad68114eff484ca603d14424d441ba18.webp", 302, 295], "paws": ["1c3c573a3c98ef41db637a90b14c0b29.webp", 347, 142], "pip": ["3b2705b8741c9b2af841aa793c108f0c.webp", 451, 700], "sandwich": ["83f48db90168b55e520b804abb823b71.webp", 298, 222], "sanitizer": ["96116c816823d632be94c35e958bbd96.webp", 174, 311], "soap": ["100cd061abe7b0debde48ba2d3cc04d1.webp", 321, 226], "tissuebox": ["4bb93aade5a9eeca5674fd7825c78c6b.webp", 350, 293], "tissues": ["2678c8cb9b17e2f6f2eaf34de5c8b00a.webp", 351, 234], "water": ["5e0e3a31a62c5794282cb864ac7f98f3.webp", 186, 286]}, "vo": {"en": ["bb66c7b609956148f9af1bd7d3aa8bb8.mp3", {"Hi! I'm Detective Pip. Germs are too tiny to see, but they always leave clues. Let's crack the case!": [0.287, 9.16], "Oh no! The crayons are covered in germs! Someone sneezed and did not cover it. Use your magnifying glass to find the clues!": [9.833, 21.16], "Germy crayons on Bear's desk!": [22.788, 25.648], "Bear's tissue box is still full. He used no tissues!": [27.244, 32.688], "Bunny's bin has a used tissue. Bunny covered her sneeze!": [34.224, 39.577], "Fox cleaned his paws with hand gel.": [41.287, 44.947], "Who sneezed on the crayons?": [45.442, 47.747], "It was Bear! He has a cold. He sneezed into his paws and then touched the crayons. Achoo!": [49.194, 58.147], "Help Bear! Give him a tissue.": [59.391, 62.147], "Super! Remember: sneeze into a tissue or your elbow, never your hands.": [63.777, 71.357], "Someone ate cookies with muddy paws! Now there are germs in their tummy. Find the clues!": [72.767, 81.6], "Muddy paw prints come in from the back door!": [83.09, 86.88], "A muddy soccer ball, right next to Fox.": [88.29, 92.76], "The soap is totally dry. Nobody washed!": [93.405, 98.52], "The cookie jar is open, with crumbs everywhere.": [99.229, 103.449], "Who ate cookies with muddy paws?": [104.344, 107.289], "It was Fox! He played soccer outside, ran in, and grabbed cookies without washing his paws.": [108.922, 117.209], "Grab the soap and scrub Fox's paws! Rub, rub, rub!": [118.749, 124.257], "Sparkly clean! Wash with soap for as long as it takes to sing Happy Birthday twice.": [125.932, 133.705], "Kitten had a cold at the picnic. The next day, Bear and Bunny got sniffles too! How did the germs travel? Find the clues!": [135.345, 147.305], "Tissues and a thermometer. Kitten is sick.": [148.774, 153.674], "Only one juice bottle, with three straws!": [154.494, 158.194], "Everyone had their own sandwich.": [159.285, 161.714], "How did Bear and Bunny catch the cold?": [162.849, 165.794], "They all drank from the same bottle! Kitten's germs swam right up the other straws. Sneaky!": [167.552, 176.276], "Give each friend their very own drink.": [177.641, 181.765], "Case closed! Everyone has their own cup, and the germs have nowhere to go.": [182.425, 189.565], "You cracked all the germ cases! You are a real Germ Detective!": [191.035, 197.085], "Keep looking! There are more clues.": [197.801, 201.685], "You found all the clues! Now, think...": [202.475, 208.285], "Hmm, not quite. Look at your clues again!": [208.501, 212.845], "Yes! You got it!": [214.815, 216.555]}], "uk": ["eb69eec8bdfa862f789aa8a28fa95a30.mp3", {"Привіт! Я детектив Піп. Мікроби такі крихітні, що їх не видно, але вони завжди залишають підказки. Розкриймо справу!": [0.009, 11.48], "Ой! Олівці вкриті мікробами! Хтось чхнув і не прикрився. Візьми лупу і знайди підказки!": [11.76, 18.16], "Олівці з мікробами на парті Ведмедика!": [20.7, 23.4], "Коробка серветок Ведмедика повна. Він не взяв жодної серветки!": [24.885, 29.16], "У смітнику Зайки є серветка. Зайка прикрилася, коли чхала!": [30.73, 34.921], "Лисик почистив лапки гелем.": [36.64, 39.8], "Хто чхнув на олівці?": [40.64, 42.201], "Це Ведмедик! У нього застуда. Він чхнув у лапки, а потім узяв олівці. Апчхи!": [44.06, 50.04], "Допоможи Ведмедику! Дай йому серветку.": [51.29, 54.04], "Супер! Пам'ятай: чхай у серветку або в лікоть, а не в долоні.": [55.05, 60.32], "Хтось їв печиво брудними лапками! Тепер у животику мікроби. Знайди підказки!": [60.96, 66.44], "Брудні сліди лап ведуть від задніх дверей!": [67.93, 70.92], "Брудний м'яч, просто біля Лисика.": [71.368, 73.888], "Мило зовсім сухе. Ніхто не мив лапки!": [75.601, 78.448], "Банка з печивом відкрита, всюди крихти.": [79.132, 81.968], "Хто їв печиво брудними лапками?": [82.658, 84.928], "Це Лисик! Він грав у футбол надворі, забіг до кухні й схопив печиво, не помивши лапки.": [86.117, 93.097], "Бери мило і мий Лисикові лапки! Три, три, три!": [93.787, 97.737], "Блищить! Мий лапки з милом стільки, скільки триває пісенька «З днем народження» двічі.": [98.187, 104.217], "На пікніку Киця була застуджена. Наступного дня Ведмедик і Зайка теж зачхали! Як мандрували мікроби? Знайди підказки!": [105.69, 114.377], "Серветки й термометр. Киця хворіє.": [115.847, 118.457], "Лише одна пляшка соку, а в ній три соломинки!": [119.597, 123.337], "Кожен мав свій бутерброд.": [124.265, 126.465], "Як Ведмедик і Зайка підхопили застуду?": [126.667, 129.914], "Вони пили з однієї пляшки! Мікроби Киці поплили по інших соломинках. Хитро!": [130.486, 136.314], "Дай кожному друзяці його власний напій.": [137.404, 140.314], "Справу закрито! У кожного своя чашка, і мікробам нікуди подітися.": [141.484, 146.074], "Ти розкрив усі справи про мікробів! Ти справжній детектив мікробів!": [146.441, 151.674], "Шукай далі! Є ще підказки.": [151.884, 154.154], "Ти знайшов усі підказки! А тепер подумай...": [155.307, 158.794], "Хм, не зовсім. Подивись ще раз на підказки!": [159.164, 162.714], "Так! Ти розгадав!": [163.769, 165.064]}]}};</script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Nunito:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#2B2350}
+.dt-root{position:fixed;inset:0;overflow:hidden;font-family:Nunito,system-ui,sans-serif;color:#1E3A5F;background:radial-gradient(ellipse at 50% 30%,#4A3C86,#221A40)}
+.dt-wrap{position:absolute;left:50%;top:50%;width:min(100vw,177.78vh);aspect-ratio:16/9;transform:translate(-50%,-50%)}
+.dt-stage{position:absolute;inset:0;container-type:inline-size;overflow:hidden;border-radius:min(2vw,18px);box-shadow:0 20px 60px rgba(0,0,0,.45);touch-action:none;user-select:none;-webkit-user-select:none}
+.dt-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.dt-kid{position:absolute;cursor:default;transition:filter .2s}
+.dt-kid>img.me{width:100%;height:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 1cqw .8cqw rgba(40,20,60,.35));pointer-events:none}
+.dt-kid.pick{cursor:pointer;animation:dtpulse 1.4s ease-in-out infinite}
+.dt-kid.pick:hover{filter:drop-shadow(0 0 1.2cqw #FFD54A)}
+@keyframes dtpulse{0%,100%{filter:drop-shadow(0 0 0 rgba(255,213,74,0))}50%{filter:drop-shadow(0 0 1.4cqw rgba(255,213,74,.95))}}
+.dt-kid.no{animation:dtshake .45s}
+@keyframes dtshake{0%,100%{transform:translateX(0)}20%{transform:translateX(-4%)}40%{transform:translateX(4%)}60%{transform:translateX(-3%)}80%{transform:translateX(3%)}}
+.dt-kid.star{filter:drop-shadow(0 0 1.6cqw rgba(255,213,74,.95))}
+.dt-kid.sick>img.me{animation:dtwob 2.4s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes dtwob{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg)}}
+.dt-kid.yay>img.me{animation:dthop .7s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes dthop{0%,100%{transform:translateY(0)}50%{transform:translateY(-6%)}}
+.dt-kid .held{position:absolute;height:auto;pointer-events:none;filter:drop-shadow(0 .4cqw .4cqw rgba(0,0,0,.25));animation:dtin .35s cubic-bezier(.2,1.5,.4,1)}
+@keyframes dtin{0%{transform:scale(.2)}100%{transform:scale(1)}}
+.dt-clue{position:absolute;transform:translate(-50%,-50%);padding:0;border:0;background:none;cursor:pointer;transition:transform .25s,filter .25s,opacity .25s}
+.dt-clue img{width:100%;height:auto;display:block;pointer-events:none}
+.dt-clue:not(.got){filter:saturate(.75) brightness(.97)}
+.dt-clue.hot{transform:translate(-50%,-50%) scale(1.25);filter:drop-shadow(0 0 1.4cqw #FFE27A)}
+.dt-clue.hint::after,.dt-clue.hot::after{content:'';position:absolute;inset:-25%;border-radius:50%;border:.35cqw dashed #FFD54A;animation:dtspin 3s linear infinite}
+@keyframes dtspin{to{transform:rotate(360deg)}}
+.dt-clue.gone{opacity:0;transform:translate(-50%,-50%) scale(.3);pointer-events:none}
+.dt-clue.got{filter:drop-shadow(0 0 .9cqw rgba(255,213,74,.9))}
+.dt-clue.pop{animation:dtpop .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes dtpop{0%{transform:translate(-50%,-50%) scale(1)}40%{transform:translate(-50%,-50%) scale(1.6)}100%{transform:translate(-50%,-50%) scale(1)}}
+.dt-clue .num{position:absolute;right:-8%;top:-8%;width:2.6cqw;height:2.6cqw;border-radius:50%;background:#FFC93C;color:#5A3A00;font:800 1.5cqw/2.6cqw Fredoka,sans-serif;text-align:center;box-shadow:0 .3cqw .6cqw rgba(0,0,0,.25)}
+.dt-clue .spot{display:block;width:100%;aspect-ratio:1;border-radius:50%}
+.dt-clue.got .spot{box-shadow:0 0 0 .5cqw #FFC93C,0 0 2cqw #FFE27A}
+.dt-sparkle{position:absolute;left:50%;top:-10%;color:#fff;font-size:2cqw;text-shadow:0 0 1cqw #fff;animation:dttw 1.8s ease-in-out infinite;pointer-events:none}
+.dt-clue.got .dt-sparkle,.dt-clue.idle .dt-sparkle{display:none}
+@keyframes dttw{0%,100%{opacity:.15;transform:scale(.6)}50%{opacity:1;transform:scale(1.1)}}
+.dt-lens{position:absolute;left:50%;top:50%;width:11cqw;height:11cqw;transform:translate(-30%,-30%);pointer-events:none;opacity:0;transition:opacity .2s;z-index:20}
+.dt-lens .ring{position:absolute;left:0;top:0;width:72%;height:72%;border-radius:50%;border:1.1cqw solid #E7A92C;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.55),rgba(200,230,255,.18) 55%,rgba(255,255,255,.08));box-shadow:0 .6cqw 1.4cqw rgba(0,0,0,.35),inset 0 0 1cqw rgba(255,255,255,.6);backdrop-filter:brightness(1.15) saturate(1.3)}
+.dt-lens .handle{position:absolute;left:62%;top:62%;width:14%;height:42%;background:#7A4B2A;border-radius:1cqw;transform:rotate(-45deg);transform-origin:50% 0;box-shadow:0 .4cqw .8cqw rgba(0,0,0,.3)}
+.dt-ghost{position:absolute;width:10cqw;height:10cqw;background:center/contain no-repeat;transform:translate(-50%,-60%) scale(1.1);pointer-events:none;display:none;z-index:30;filter:drop-shadow(0 1cqw 1cqw rgba(0,0,0,.35))}
+.dt-fx{position:absolute;width:9cqw;height:9cqw;transform:translate(-50%,-50%);pointer-events:none;z-index:6}
+.dt-fx span{position:absolute;display:none}
+.dt-fx.zzz span.z{display:block;font:800 3cqw Fredoka,sans-serif;color:#6C7BEA;text-shadow:0 .2cqw 0 #fff;animation:dtz 2.6s ease-in infinite}
+.dt-fx.zzz span.z:nth-child(2){animation-delay:.9s;font-size:2.2cqw}.dt-fx.zzz span.z:nth-child(3){animation-delay:1.8s;font-size:1.6cqw}
+@keyframes dtz{0%{transform:translate(0,4cqw);opacity:0}30%{opacity:1}100%{transform:translate(4cqw,-3cqw);opacity:0}}
+.dt-fx.tummy span.sw{display:block;left:22%;top:22%;width:5cqw;height:5cqw;border-radius:50%;border:.5cqw dashed #D9534F;animation:dtspin 1.6s linear infinite}
+.dt-fx.tummy span.d,.dt-fx.dizzy span.d{display:block;left:88%;top:-30%;width:1.4cqw;height:2cqw;background:#7CC8F2;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;animation:dtdrip 1.8s ease-in infinite}
+@keyframes dtdrip{0%{transform:translateY(0);opacity:1}100%{transform:translateY(3cqw);opacity:0}}
+.dt-fx.dizzy span.s{display:block;font-size:2.4cqw;color:#FFC93C;text-shadow:0 0 .6cqw #fff;animation:dtorbit 1.8s linear infinite}
+.dt-fx.dizzy span.s:nth-child(2){animation-delay:-.6s}.dt-fx.dizzy span.s:nth-child(3){animation-delay:-1.2s}
+@keyframes dtorbit{0%{transform:translate(0,3cqw)}25%{transform:translate(3.5cqw,1.5cqw)}50%{transform:translate(7cqw,3cqw)}75%{transform:translate(3.5cqw,4.5cqw)}100%{transform:translate(0,3cqw)}}
+.dt-fx.achoo span.a{display:block;left:-40%;top:0;padding:.6cqw 1.4cqw;border-radius:2cqw;background:#fff;font:700 2.2cqw Fredoka,sans-serif;color:#3C8E3C;box-shadow:0 .4cqw 1cqw rgba(0,0,0,.2);animation:dtin .4s cubic-bezier(.2,1.6,.4,1)}
+.dt-fx.achoo span.g{display:block;width:1.4cqw;height:1.4cqw;border-radius:50%;background:#8BD34A;box-shadow:inset -.2cqw -.2cqw 0 #5FA22E;animation:dtgerm 1.6s ease-out infinite}
+.dt-fx.achoo span.g:nth-child(3){animation-delay:.3s}.dt-fx.achoo span.g:nth-child(4){animation-delay:.6s}.dt-fx.achoo span.g:nth-child(5){animation-delay:.9s}
+@keyframes dtgerm{0%{transform:translate(0,4cqw) scale(.4);opacity:1}100%{transform:translate(-7cqw,9cqw) scale(1.1);opacity:0}}
+.dt-mud{position:absolute;aspect-ratio:3/1;pointer-events:none;z-index:5;background:radial-gradient(ellipse 18% 40% at 14% 50%,#7A4A22 60%,transparent 62%),radial-gradient(ellipse 18% 40% at 86% 50%,#7A4A22 60%,transparent 62%),radial-gradient(ellipse 8% 18% at 22% 30%,#8E5A2C 60%,transparent 62%),radial-gradient(ellipse 8% 18% at 78% 70%,#8E5A2C 60%,transparent 62%);transition:opacity .2s}
+.dt-bubbles{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 20% 70%,rgba(255,255,255,.9) 6%,transparent 7%),radial-gradient(circle at 70% 40%,rgba(255,255,255,.85) 5%,transparent 6%),radial-gradient(circle at 45% 85%,rgba(255,255,255,.8) 7%,transparent 8%)}
+.dt-top{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;gap:1cqw;padding:1.2cqw 1.4cqw;z-index:25;pointer-events:none}
+.dt-top>*{pointer-events:auto}
+.dt-chip{display:inline-flex;align-items:center;gap:.6cqw;padding:.8cqw 1.4cqw;border-radius:999px;background:rgba(255,255,255,.94);border:0;font:700 1.4cqw Nunito,sans-serif;color:#1E3A5F;text-decoration:none;cursor:pointer;box-shadow:0 .4cqw 1cqw rgba(30,20,60,.25)}
+.dt-title{font:600 2.4cqw Fredoka,sans-serif;color:#fff;text-shadow:0 .25cqw 0 #6A4FC0,0 .6cqw 1.2cqw rgba(0,0,0,.35);margin-right:auto;margin-left:1cqw}
+.dt-note{display:flex;gap:.6cqw;align-items:center;padding:.6cqw .9cqw;border-radius:1.6cqw;background:#FFF8E6;border:.3cqw solid #F2C14E;box-shadow:0 .4cqw 1cqw rgba(30,20,60,.25);margin-right:9cqw}
+.dt-note .lbl{font:800 1.1cqw Nunito,sans-serif;color:#9A6A00;margin-right:.3cqw}
+.dt-note .slot{width:4.2cqw;height:4.2cqw;border-radius:1cqw;background:#F3E6C4 center/80% no-repeat;border:.25cqw dashed #D9B868}
+.dt-note .slot.on{background-color:#fff;border-style:solid;border-color:#F2C14E;animation:dtin .4s cubic-bezier(.2,1.6,.4,1)}
+.dt-note .slot.sun{background-image:radial-gradient(circle,#FFD23F 40%,#FFB020 42%,transparent 60%)}
+.dt-pip{position:absolute;left:1cqw;bottom:0;height:24%;z-index:22;pointer-events:none;filter:drop-shadow(0 .6cqw .8cqw rgba(0,0,0,.35));animation:dtbob 3s ease-in-out infinite}
+@keyframes dtbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-.6cqw)}}
+.dt-bubble{position:absolute;left:12.5cqw;bottom:1.4cqw;max-width:44cqw;z-index:22;display:flex;align-items:flex-start;gap:.8cqw;padding:1cqw 1.4cqw;border-radius:2cqw;background:rgba(255,255,255,.96);box-shadow:0 .6cqw 1.6cqw rgba(30,20,60,.3);font:700 1.55cqw/1.3 Nunito,sans-serif}
+.dt-bubble::before{content:'';position:absolute;left:-1.2cqw;bottom:1.6cqw;border:.8cqw solid transparent;border-right:1.2cqw solid rgba(255,255,255,.96);border-left:0}
+.dt-bubble button{flex:none;width:3cqw;height:3cqw;border-radius:50%;border:0;background:#FFF1D6;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.dt-bubble button svg{width:1.7cqw;height:1.7cqw}
+.dt-big{position:absolute;z-index:24;padding:1.4cqw 3cqw;border-radius:999px;border:0;cursor:pointer;font:600 2.3cqw Fredoka,sans-serif;color:#fff;background:#FF8A5B;box-shadow:0 .6cqw 0 #D9643A,0 1cqw 2cqw rgba(0,0,0,.3);animation:dtbtn 1.6s ease-in-out infinite}
+@keyframes dtbtn{0%,100%{transform:translate(-50%,0) scale(1)}50%{transform:translate(-50%,0) scale(1.05)}}
+.dt-opts{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);display:flex;gap:2cqw;z-index:24}
+.dt-opt{width:17cqw;padding:1.2cqw;border-radius:2.4cqw;border:.5cqw solid #fff;background:rgba(255,255,255,.95);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:.6cqw;box-shadow:0 1cqw 2cqw rgba(30,20,60,.35);font:700 1.6cqw/1.2 Nunito,sans-serif;color:#1E3A5F;animation:dtin .4s cubic-bezier(.2,1.5,.4,1) both}
+.dt-opt:nth-child(2){animation-delay:.08s}.dt-opt:nth-child(3){animation-delay:.16s}
+.dt-opt:hover{border-color:#FFC93C;transform:translateY(-.5cqw)}
+.dt-opt img{width:11cqw;height:9cqw;object-fit:contain}
+.dt-opt.no{animation:dtshake .45s;border-color:#F28B82}
+.dt-tray{position:absolute;right:1.4cqw;top:50%;transform:translateY(-45%);display:flex;flex-direction:column;gap:1.2cqw;padding:1.2cqw;border-radius:2.4cqw;background:rgba(255,255,255,.95);z-index:24;box-shadow:0 1cqw 2cqw rgba(30,20,60,.35)}
+.dt-item{width:9cqw;height:9cqw;border-radius:1.6cqw;background:#FFF6E0 center/80% no-repeat;cursor:grab;touch-action:none;animation:dtwig 1.2s ease-in-out infinite}
+@keyframes dtwig{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.dt-meter{position:absolute;left:50%;top:15%;transform:translateX(-50%);width:30cqw;height:2.6cqw;border-radius:999px;background:rgba(255,255,255,.9);z-index:24;overflow:hidden;box-shadow:0 .5cqw 1cqw rgba(0,0,0,.25)}
+.dt-meter i{display:block;height:100%;background:linear-gradient(90deg,#9BE3FF,#6EC1F2);border-radius:999px;transition:width .15s}
+.dt-meter span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:800 1.3cqw Nunito,sans-serif;color:#1E3A5F}
+.dt-win{position:absolute;inset:0;z-index:23;pointer-events:none}
+.dt-stamp{position:absolute;left:50%;top:22%;transform:translate(-50%,-50%) rotate(-8deg);padding:1cqw 3cqw;border:.6cqw solid #E2505C;border-radius:1.4cqw;color:#E2505C;font:700 4.4cqw Fredoka,sans-serif;background:rgba(255,255,255,.88);animation:dtstamp .5s cubic-bezier(.2,1.6,.4,1) both;letter-spacing:.1cqw}
+@keyframes dtstamp{0%{transform:translate(-50%,-50%) rotate(-8deg) scale(3);opacity:0}100%{transform:translate(-50%,-50%) rotate(-8deg) scale(1);opacity:1}}
+.dt-conf{position:absolute;top:-5%;width:1.2cqw;height:1.8cqw;border-radius:.3cqw;animation:dtfall 2.8s linear infinite}
+@keyframes dtfall{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(60cqw) rotate(720deg)}}
+.dt-winbtns{position:absolute;right:2cqw;bottom:2cqw;display:flex;gap:1cqw;z-index:24}
+.dt-menu{position:absolute;inset:0;z-index:21;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2cqw;background:linear-gradient(180deg,rgba(40,25,90,.25),rgba(40,25,90,.55));backdrop-filter:blur(.4cqw)}
+.dt-menu h1{margin:0;font:600 5cqw Fredoka,sans-serif;color:#fff;text-shadow:0 .4cqw 0 #6A4FC0,0 1cqw 2cqw rgba(0,0,0,.4)}
+.dt-cards{display:flex;gap:2.4cqw;margin-bottom:8cqw}
+.dt-card{position:relative;width:22cqw;border-radius:2.4cqw;overflow:visible;border:.6cqw solid #fff;background:#fff;cursor:pointer;padding:0;box-shadow:0 1.2cqw 2.4cqw rgba(0,0,0,.35);transition:transform .2s}
+.dt-card:hover{transform:translateY(-1cqw) rotate(-1deg)}
+.dt-card .ph{display:block;width:100%;aspect-ratio:16/10;border-radius:1.8cqw 1.8cqw 0 0;background:center/cover no-repeat;position:relative}
+.dt-card .face{position:absolute;right:4%;bottom:-6%;height:80%}
+.dt-card .tt{display:block;padding:1cqw;font:600 1.8cqw/1.15 Fredoka,sans-serif;color:#1E3A5F;text-align:left}
+.dt-card .n{position:absolute;left:-1.2cqw;top:-1.2cqw;width:4cqw;height:4cqw;border-radius:50%;background:#6A4FC0;color:#fff;font:700 2cqw/4cqw Fredoka,sans-serif;text-align:center;box-shadow:0 .4cqw .8cqw rgba(0,0,0,.3)}
+.dt-card .ok{position:absolute;right:-1.2cqw;top:-1.2cqw;width:4.4cqw;height:4.4cqw;border-radius:50%;background:#2F9E5B;color:#fff;font:800 2.4cqw/4.4cqw Fredoka,sans-serif;text-align:center;box-shadow:0 .4cqw .8cqw rgba(0,0,0,.3)}
+.dt-sun{position:fixed;right:14px;top:12px;width:84px;height:110px;z-index:40;pointer-events:none}
+.dt-rot{display:none}
+@media (orientation:portrait) and (max-width:700px){.dt-rot{display:flex;position:fixed;left:0;right:0;bottom:4vh;justify-content:center;z-index:50;pointer-events:none}.dt-rot span{padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.92);font:700 15px Nunito,sans-serif;color:#1E3A5F}}
+@media (prefers-reduced-motion:reduce){.dt-kid,.dt-kid>img.me,.dt-clue,.dt-pip,.dt-big,.dt-item,.dt-conf,.dt-fx span{animation:none!important}}
+</style>
+</helmet>
+<div class="dt-root">
+<div class="dt-wrap">
+<div class="dt-stage" ref="{{stageRef}}">
+<img class="dt-bg" src="{{bg}}" alt="">
+
+<sc-if value="{{isCase}}" hint-placeholder-val="{{ true }}">
+
+<sc-for list="{{cast}}" as="k" hint-placeholder-count="3">
+<div class="{{k.cls}}" onClick="{{k.pick}}" style="left: {{k.left}}; top: {{k.top}}; width: {{k.w}}; height: {{k.h}}" aria-label="{{k.name}}" role="button">
+<img class="me" src="{{k.img}}" alt="{{k.name}}">
+<sc-for list="{{k.held}}" as="h" hint-placeholder-count="0"><img class="held" src="{{h.img}}" alt="" style="left: {{h.l}}; top: {{h.t}}; width: {{h.w}}; transform: {{h.tr}}"></sc-for>
+</div>
+</sc-for>
+<sc-for list="{{clues}}" as="c" hint-placeholder-count="3">
+<button class="{{c.cls}}" onClick="{{c.find}}" style="left: {{c.left}}; top: {{c.top}}; width: {{c.w}}" aria-label="clue">
+<sc-if value="{{c.spot}}" hint-placeholder-val="{{ false }}"><span class="spot"></span></sc-if>
+<sc-if value="{{c.img}}" hint-placeholder-val="{{ true }}"><img src="{{c.img}}" alt=""></sc-if>
+<span class="dt-sparkle">✦</span>
+<sc-if value="{{c.got}}" hint-placeholder-val="{{ false }}"><span class="num">{{c.n}}</span></sc-if>
+</button>
+</sc-for>
+<sc-if value="{{hasMud}}" hint-placeholder-val="{{ false }}"><div class="dt-mud" style="left: {{mudL}}; top: {{mudT}}; width: {{mudW}}; opacity: {{mudO}}"><sc-if value="{{hasScrub}}" hint-placeholder-val="{{ false }}"><div class="dt-bubbles"></div></sc-if></div></sc-if>
+<sc-for list="{{fx}}" as="f" hint-placeholder-count="0">
+<div class="dt-fx {{f.kind}}" style="left: {{f.left}}; top: {{f.top}}"><span class="z">Z</span><span class="z">Z</span><span class="z">z</span><span class="sw"></span><span class="d"></span><span class="s">★</span><span class="s">★</span><span class="s">★</span><span class="a">Achoo!</span><span class="g"></span><span class="g"></span><span class="g"></span><span class="g"></span></div>
+</sc-for>
+<sc-if value="{{isSearch}}" hint-placeholder-val="{{ false }}"><div class="dt-lens" ref="{{lensRef}}"><div class="handle"></div><div class="ring"></div></div></sc-if>
+<div class="dt-ghost" ref="{{ghostRef}}"></div>
+
+<sc-if value="{{isStory}}" hint-placeholder-val="{{ false }}"><button class="dt-big" onClick="{{startSearch}}" style="left: 50%; top: 40%">🔍 {{t.search}}</button></sc-if>
+<sc-if value="{{isReveal}}" hint-placeholder-val="{{ false }}"><button class="dt-big" onClick="{{help}}" style="left: 50%; top: 22%; background: #2F9E5B; box-shadow: 0 .6cqw 0 #1E7A42, 0 1cqw 2cqw rgba(0,0,0,.3)">💚 {{t.help}}</button></sc-if>
+<sc-if value="{{isWhat}}" hint-placeholder-val="{{ false }}">
+<div class="dt-opts">
+<sc-for list="{{opts}}" as="o" hint-placeholder-count="3"><button class="{{o.cls}}" onClick="{{o.pick}}"><img src="{{o.img}}" alt=""><span>{{o.label}}</span></button></sc-for>
+</div>
+</sc-if>
+<sc-if value="{{isFix}}" hint-placeholder-val="{{ false }}">
+<div class="dt-tray">
+<sc-for list="{{tray}}" as="i" hint-placeholder-count="2"><div class="dt-item" onPointerDown="{{i.grab}}" style="background-image: url({{i.img}})" role="button" aria-label="drag"></div></sc-for>
+</div>
+</sc-if>
+<sc-if value="{{hasScrub}}" hint-placeholder-val="{{ false }}"><div class="dt-meter"><i style="width: {{scrubW}}"></i><span>🧼 🫧 🫧 🫧</span></div></sc-if>
+<sc-if value="{{isWin}}" hint-placeholder-val="{{ false }}">
+<div class="dt-win">
+<span class="dt-conf" style="left: 8%; background: #FF8A5B"></span><span class="dt-conf" style="left: 20%; background: #6EC1F2; animation-delay: .4s"></span><span class="dt-conf" style="left: 33%; background: #FFD23F; animation-delay: 1s"></span><span class="dt-conf" style="left: 47%; background: #8ED9A8; animation-delay: .2s"></span><span class="dt-conf" style="left: 60%; background: #C9A7F0; animation-delay: 1.3s"></span><span class="dt-conf" style="left: 74%; background: #FF8A5B; animation-delay: .7s"></span><span class="dt-conf" style="left: 88%; background: #6EC1F2; animation-delay: 1.6s"></span>
+<div class="dt-stamp">{{t.closed}}</div>
+</div>
+<div class="dt-winbtns"><sc-if value="{{notLast}}" hint-placeholder-val="{{ true }}"><button class="dt-chip" onClick="{{toMenu}}">{{t.cases}}</button></sc-if><button class="dt-chip" onClick="{{next}}" style="background: #FF8A5B; color: #fff; font-size: 1.8cqw; padding: 1cqw 2.2cqw">{{nextLabel}} →</button></div>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{isMenu}}" hint-placeholder-val="{{ false }}">
+<div class="dt-menu">
+<h1>🔍 {{title}}</h1>
+<div class="dt-cards">
+<sc-for list="{{cards}}" as="c" hint-placeholder-count="3">
+<button class="dt-card" onClick="{{c.open}}"><span class="ph" style="background-image: url({{c.img}})"><img class="face" src="{{c.who}}" alt=""></span><span class="tt">{{c.title}}</span><span class="n">{{c.n}}</span><sc-if value="{{c.done}}" hint-placeholder-val="{{ false }}"><span class="ok">✓</span></sc-if></button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<div class="dt-top">
+<a class="dt-chip" href="HeartbeatTown.dc.html"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="#1E3A5F" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>{{t.back}}</a>
+<sc-if value="{{isCase}}" hint-placeholder-val="{{ true }}"><button class="dt-chip" onClick="{{toMenu}}">🗂 {{t.cases}}</button><span class="dt-title">{{caseTitle}}</span>
+<div class="dt-note" aria-label="{{t.notebook}}"><span class="lbl">{{t.clueN}}</span><sc-for list="{{dots}}" as="d" hint-placeholder-count="3"><span class="{{d.cls}}" style="background-image: {{d.bgi}}"></span></sc-for></div></sc-if>
+</div>
+
+<img class="dt-pip" src="{{pip}}" alt="Pip">
+<sc-if value="{{line}}" hint-placeholder-val="{{ true }}"><div class="dt-bubble"><span>{{line}}</span><button onClick="{{sayAgain}}" aria-label="{{t.say}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#1E3A5F"></path><path d="M16 8.5a4.5 4.5 0 010 7" stroke="#1E3A5F" stroke-width="2" fill="none" stroke-linecap="round"></path></svg></button></div></sc-if>
+</div>
+</div>
+<div class="dt-rot"><span>↻ Turn your tablet sideways · Поверни планшет</span></div>
+<div class="dt-sun"><dc-import name="PlaytimeSun"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  L() { try { return window.localStorage.getItem('lai_lang') === 'uk' ? 'uk' : 'en'; } catch (e) { return 'en'; } }
+  D() { return window.__DET; }
+  T(p) { return p ? p[this.L() === 'uk' ? 1 : 0] : ''; }
+  UI() { return this.L() === 'uk' ? {
+    back: 'Серцебиття', cases: 'Справи', search: 'Шукати підказки', next: 'Наступна справа', again: 'Ще раз', help: 'Допомогти!', notebook: 'Блокнот детектива',
+    closed: 'Справу закрито!', pick: 'Обери справу', say: 'Скажи ще раз', clueN: 'Підказки', play: 'Грати'
+  } : {
+    back: 'Heartbeat', cases: 'Cases', search: 'Find the clues', next: 'Next case', again: 'Play again', help: 'Help!', notebook: 'Detective notebook',
+    closed: 'Case closed!', pick: 'Pick a case', say: 'Say it again', clueN: 'Clues', play: 'Play'
+  }; }
+  constructor(props) {
+    super(props);
+    let done = {}; try { done = JSON.parse(localStorage.getItem(this.key()) || '{}') || {}; } catch (e) {}
+    this.state = { scr: 'menu', ci: 0, phase: 'story', found: [], wrong: null, need: [], given: [], scrub: 0, line: '', done, tick: 0, hint: -1, pop: null };
+    this.stageRef = (el) => { if (el && el !== this.stage) { this.stage = el; this.bindStage(el); } };
+    this.lensRef = (el) => { this.lens = el; };
+    this.ghostRef = (el) => { this.ghost = el; };
+  }
+  key() { return 'hb_det_' + (this.D() ? this.D().id : 'x'); }
+  componentDidMount() {
+    this.onSt = (e) => { if (!e || e.key === 'lai_lang') { this.stopVO(); this.setState({ tick: this.state.tick + 1 }); } };
+    try { window.addEventListener('storage', this.onSt); } catch (e) {}
+    this.t0 = setTimeout(() => this.say(this.D().intro), 700);
+  }
+  componentWillUnmount() { this.dead = true; this.stopVO(); clearTimeout(this.t0); clearTimeout(this.idle); try { window.removeEventListener('storage', this.onSt); } catch (e) {} }
+  // ---------- voice ----------
+  say(pair, then) {
+    const L = this.L(), txt = this.T(pair); this.setState({ line: txt });
+    this.stopVO(); const V = (this.D().vo || {})[L]; const seg = V && V[1][txt];
+    const done = () => { if (!this.dead && then) then(); };
+    if (window.__detFast) { this.voT = setTimeout(done, 60); return; }
+    if (!seg) { this.voT = setTimeout(done, Math.min(6000, 900 + txt.length * 55)); return; }
+    try {
+      if (!this.au || this.auL !== L) { this.au = new Audio('./assets/' + V[0]); this.auL = L; this.au.preload = 'auto'; }
+      const a = this.au; a.currentTime = seg[0]; const p = a.play(); if (p && p.catch) p.catch(() => {});
+      const my = (this.voTok = (this.voTok || 0) + 1);
+      this.voT = setTimeout(() => { if (this.voTok === my) { try { a.pause(); } catch (e) {} done(); } }, (seg[1] - seg[0]) * 1000);
+    } catch (e) { this.voT = setTimeout(done, 1500); }
+  }
+  stopVO() { clearTimeout(this.voT); this.voTok = (this.voTok || 0) + 1; try { this.au && this.au.pause(); } catch (e) {} }
+  sfx(kind) {
+    try {
+      const C = window.AudioContext || window.webkitAudioContext; if (!C) return; this.ac = this.ac || new C(); const ac = this.ac, t = ac.currentTime;
+      const tone = (f, d, w, v, at) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = w || 'sine'; o.frequency.setValueAtTime(f, t + (at || 0)); g.gain.setValueAtTime(0.0001, t + (at || 0)); g.gain.exponentialRampToValueAtTime(v || 0.18, t + (at || 0) + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + (at || 0) + d); o.connect(g); g.connect(ac.destination); o.start(t + (at || 0)); o.stop(t + (at || 0) + d + 0.05); };
+      if (kind === 'clue') { tone(880, .18, 'triangle', .16); tone(1320, .25, 'triangle', .14, .09); }
+      if (kind === 'good') { [523, 659, 784, 1047].forEach((f, i) => tone(f, .3, 'triangle', .15, i * .09)); }
+      if (kind === 'bad') { tone(220, .25, 'square', .06); tone(180, .3, 'square', .05, .12); }
+      if (kind === 'pop') tone(660, .12, 'sine', .14);
+      if (kind === 'scrub') tone(300 + Math.random() * 500, .06, 'sine', .05);
+    } catch (e) {}
+  }
+  // ---------- flow ----------
+  C() { return this.D().cases[this.state.ci]; }
+  openCase(i) {
+    this.stopVO(); const c = this.D().cases[i];
+    const need = (c.fix.items || []).map((it, k) => [it, Array.isArray(c.fix.target) ? c.fix.target[k] : c.fix.target]);
+    this.setState({ scr: 'case', ci: i, phase: 'story', found: [], wrong: null, need, given: [], scrub: 0, hint: -1, pop: null, screen: 'play' });
+    setTimeout(() => this.say(c.story, () => { if (this.state.phase === 'story' && this.state.ci === i && this.state.scr === 'case') this.startSearch(); }), 350);
+  }
+  startSearch() { if (this.state.phase !== 'story') return; this.setState({ phase: 'search' }); this.armIdle(); }
+  armIdle() {
+    clearTimeout(this.idle);
+    this.idle = setTimeout(() => {
+      const S = this.state; if (this.dead || S.scr !== 'case' || S.phase !== 'search') return;
+      const c = this.C(), k = c.clues.findIndex((_, i) => S.found.indexOf(i) < 0); if (k < 0) return;
+      this.setState({ hint: k }); this.say(this.D().common.more); this.armIdle();
+    }, 11000);
+  }
+  findClue(i) {
+    const S = this.state; if (S.phase !== 'search' || S.found.indexOf(i) >= 0) return;
+    const c = this.C(), found = S.found.concat([i]); this.sfx('clue');
+    this.setState({ found, hint: -1, pop: i }); this.armIdle();
+    this.say(c.clues[i][4], () => {
+      if (found.length === c.clues.length && this.state.phase === 'search') {
+        clearTimeout(this.idle); this.setState({ phase: 'ask' }); this.say(this.D().common.all, () => this.say(c.ask));
+      }
+    });
+  }
+  answer(id) {
+    const S = this.state, c = this.C(); if (S.phase !== 'ask') return;
+    if (id !== c.answer) { this.sfx('bad'); this.setState({ wrong: id }); this.say(this.D().common.wrong); setTimeout(() => { if (this.state.wrong === id) this.setState({ wrong: null }); }, 900); return; }
+    this.sfx('good'); this.setState({ phase: 'reveal', wrong: null });
+    this.say(this.D().common.right, () => this.say(c.reveal, () => { if (this.state.phase === 'reveal') this.startFix(); }));
+  }
+  startFix() { if (this.state.phase !== 'reveal') return; const c = this.C(); this.setState({ phase: 'fix' }); this.say(c.fix.say); }
+  deliver(item, target) {
+    const S = this.state, c = this.C(); if (S.phase !== 'fix') return false;
+    const k = S.need.findIndex((n, j) => n[0] === item && n[1] === target && S.given.indexOf(j) < 0); if (k < 0) return false;
+    const given = S.given.concat([k]); this.sfx('pop'); this.setState({ given });
+    if (c.fix.type === 'scrub') { this.say(c.fix.say); return true; }
+    if (given.length === S.need.length) this.win();
+    return true;
+  }
+  scrubMove(dist) {
+    const S = this.state, c = this.C(); if (S.phase !== 'fix' || c.fix.type !== 'scrub' || !S.given.length) return;
+    const v = Math.min(1, S.scrub + dist / 2600); if (Math.random() < .3) this.sfx('scrub');
+    this.setState({ scrub: v }); if (v >= 1) this.win();
+  }
+  win() {
+    if (this.state.phase === 'win') return; const c = this.C(), done = Object.assign({}, this.state.done, { [c.id]: 1 });
+    try { localStorage.setItem(this.key(), JSON.stringify(done)); } catch (e) {}
+    this.sfx('good'); this.setState({ phase: 'win', done, screen: 'win' });
+    setTimeout(() => this.say(c.lesson), 500);
+  }
+  toMenu() {
+    this.stopVO(); clearTimeout(this.idle); const all = this.D().cases.every((c) => this.state.done[c.id]);
+    this.setState({ scr: 'menu', screen: 'menu' }); setTimeout(() => this.say(all ? this.D().done : this.D().intro), 300);
+  }
+  // ---------- pointer: magnifier, dragging, scrubbing ----------
+  rel(e) { const r = this.stage.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height, r }; }
+  bindStage(el) {
+    const move = (e) => {
+      const S = this.state, p = this.rel(e);
+      if (this.lens && S.phase === 'search') { this.lens.style.left = (p.x * 100) + '%'; this.lens.style.top = (p.y * 100) + '%'; this.lens.style.opacity = '1'; this.lensNear(p); }
+      if (this.drag && this.ghost) { this.ghost.style.left = (p.x * 100) + '%'; this.ghost.style.top = (p.y * 100) + '%'; }
+      if (this.scrubbing && S.phase === 'fix') { const d = this.last ? Math.hypot(e.clientX - this.last.x, e.clientY - this.last.y) : 0; this.last = { x: e.clientX, y: e.clientY }; if (this.overTarget(p, 'fox')) this.scrubMove(d); }
+    };
+    el.addEventListener('pointermove', move);
+    el.addEventListener('pointerdown', (e) => { move(e); const S = this.state, c = S.scr === 'case' ? this.C() : null; if (c && S.phase === 'fix' && c.fix.type === 'scrub' && S.given.length) { this.scrubbing = true; this.last = { x: e.clientX, y: e.clientY }; } });
+    const up = (e) => {
+      this.scrubbing = false; this.last = null;
+      if (!this.drag) return; const p = this.rel(e), it = this.drag; this.drag = null; if (this.ghost) this.ghost.style.display = 'none';
+      const S = this.state, c = this.C(); const ok = S.need.some((n, j) => { if (S.given.indexOf(j) >= 0 || n[0] !== it) return false; if (this.overTarget(p, n[1])) return this.deliver(it, n[1]); return false; });
+      if (!ok) this.sfx('bad');
+      this.setState({ tick: this.state.tick + 1 });
+    };
+    el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+    el.addEventListener('pointerleave', () => { if (this.lens) this.lens.style.opacity = '.0'; });
+  }
+  lensNear(p) {
+    const S = this.state, c = this.C(), ar = 16 / 9; let hot = -1;
+    c.clues.forEach((cl, i) => { if (S.found.indexOf(i) >= 0) return; const dx = (p.x - cl[1]) * ar, dy = p.y - cl[2]; if (Math.hypot(dx, dy) < Math.max(.09, cl[3] * ar * .6)) hot = i; });
+    if (hot !== this.hot) { this.hot = hot; clearTimeout(this.dwell); this.setState({ tick: this.state.tick + 1 }); if (hot >= 0) this.dwell = setTimeout(() => { if (this.hot === hot) this.findClue(hot); }, 650); }
+  }
+  boxOf(id) {
+    const c = this.C(); if (id === 'toybox') return { x0: .78, x1: .99, y0: .62, y1: .92 };
+    const m = c.cast.find((k) => k[0] === id); if (!m) return null; const sp = this.D().spr[id];
+    const h = m[3], w = h * sp[1] / sp[2] * 9 / 16; return { x0: m[1] - w / 2, x1: m[1] + w / 2, y0: m[2] - h, y1: m[2] };
+  }
+  overTarget(p, id) { const b = this.boxOf(id); if (!b) return false; const pad = .03; return p.x > b.x0 - pad && p.x < b.x1 + pad && p.y > b.y0 - pad && p.y < b.y1 + pad; }
+  grab(item, e) {
+    if (this.state.phase !== 'fix') return; this.drag = item;
+    if (this.ghost) { this.ghost.style.display = 'block'; this.ghost.style.backgroundImage = 'url(' + this.img(item) + ')'; const p = this.rel(e); this.ghost.style.left = (p.x * 100) + '%'; this.ghost.style.top = (p.y * 100) + '%'; }
+    try { this.stage.setPointerCapture && e.pointerId != null && this.stage.setPointerCapture(e.pointerId); } catch (x) {}
+  }
+  img(name) { const f = this.D().spr[name]; return f ? './assets/' + f[0] : ''; }
+  // ---------- view ----------
+  renderVals() {
+    const S = this.state, D = this.D(), U = this.UI(), uk = this.L() === 'uk';
+    const T = (p) => this.T(p), pct = (v) => (v * 100).toFixed(2) + '%';
+    const NM = (id) => (D.names[id] ? D.names[id][uk ? 1 : 0] : id);
+    const base = { t: U, title: T(D.title), line: S.line, isMenu: S.scr === 'menu', isCase: S.scr === 'case', stageRef: this.stageRef, lensRef: this.lensRef, ghostRef: this.ghostRef,
+      pip: this.img('pip'), sayAgain: () => { if (S.scr === 'menu') this.say(D.intro); else { const c = this.C(); this.say(S.phase === 'ask' ? c.ask : S.phase === 'fix' ? c.fix.say : S.phase === 'story' ? c.story : S.phase === 'reveal' ? c.reveal : S.phase === 'win' ? c.lesson : D.common.more); } } };
+    if (S.scr === 'menu') {
+      const all = D.cases.every((c) => S.done[c.id]);
+      return Object.assign(base, {
+        bg: this.img(D.cases[0].bg), allDone: all,
+        cards: D.cases.map((c, i) => ({ title: T(c.title), n: String(i + 1), img: this.img(c.bg), who: this.img(c.patient || (c.cast.some((k) => k[0] === c.answer) ? c.answer : c.cast[0][0])), done: !!S.done[c.id], open: () => this.openCase(i) })),
+        cast: [], clues: [], fx: [], tray: [], opts: [], dots: [], isSearch: false, isAsk: false, isFix: false, isWin: false, isStory: false, isReveal: false, isWhat: false, hasMud: false, hasScrub: false
+      });
+    }
+    const c = this.C(), ph = S.phase, F = c.fix;
+    const delivered = (id) => S.need.filter((n, j) => S.given.indexOf(j) >= 0 && n[1] === id).map((n) => n[0]);
+    const fixed = ph === 'win';
+    const cast = c.cast.map(([id, x, y, h]) => {
+      const sp = D.spr[id], w = h * sp[1] / sp[2] * 9 / 16, isAns = id === c.answer;
+      let cls = 'dt-kid';
+      if (ph === 'ask' && c.kind === 'who') cls += ' pick';
+      if (S.wrong === id) cls += ' no';
+      if ((ph === 'reveal' || ph === 'fix') && (isAns || id === c.patient)) cls += ' star';
+      if (fixed) cls += ' yay';
+      if (c.patient === id && !fixed) cls += ' sick';
+      const held = delivered(id).map((it, k) => (it === 'cap' ? { img: this.img(it), l: '19%', t: '-3%', w: '62%', tr: 'rotate(-6deg)' } : { img: this.img(it), l: k % 2 ? '70%' : '-4%', t: '50%', w: '36%', tr: 'none' }));
+      return { id, img: this.img(id), cls, left: pct(x - w / 2), top: pct(y - h), w: pct(w), h: pct(h), name: NM(id), held,
+        pick: () => { if (ph === 'ask' && c.kind === 'who') this.answer(id); } };
+    });
+    const used = S.need.filter((n, j) => S.given.indexOf(j) >= 0).map((n) => n[0]);
+    const clues = c.clues.map((cl, i) => {
+      const got = S.found.indexOf(i) >= 0, sz = cl[3];
+      let cls = 'dt-clue' + (got ? ' got' : '') + (this.hot === i && !got ? ' hot' : '') + (S.hint === i && !got ? ' hint' : '') + (S.pop === i ? ' pop' : '');
+      if (ph !== 'search' && !got) cls += ' idle';
+      if (cl[0] && used.indexOf(cl[0]) >= 0 && cl[0] !== 'soap') cls += ' gone';
+      return { img: cl[0] ? this.img(cl[0]) : '', spot: !cl[0], cls, left: pct(cl[1]), top: pct(cl[2]), w: pct(sz), n: String(S.found.indexOf(i) + 1), got, find: () => { if (ph === 'search') this.findClue(i); } };
+    });
+    const fx = [];
+    const at = (id, fxk, fy, fxx) => { const m = c.cast.find((k) => k[0] === id); if (!m) return; const sp = D.spr[id], w = m[3] * sp[1] / sp[2] * 9 / 16; fx.push({ kind: fxk, left: pct(m[1] + w * (fxx || 0)), top: pct(m[2] - m[3] * fy) }); };
+    if (c.patient && !fixed) at(c.patient, c.fx, c.fx === 'tummy' ? .36 : c.fx === 'zzz' ? .9 : .97, c.fx === 'zzz' ? .35 : 0);
+    if (ph === 'reveal' && c.id === 'sneeze') at('bear', 'achoo', .85, .45);
+    if ((ph === 'reveal' || ph === 'fix') && c.id === 'picnic') at('kitten', 'achoo', .85, .45);
+    const foxM = c.cast.find((k) => k[0] === 'fox');
+    const hasMud = c.id === 'cookies' && ph !== 'win';
+    const mud = hasMud ? { l: pct(foxM[1] - .085), t: pct(foxM[2] - foxM[3] * .43), w: pct(.17), o: (1 - S.scrub).toFixed(2) } : { l: '0', t: '0', w: '0', o: '0' };
+    const trayItems = []; S.need.forEach((n, j) => { if (S.given.indexOf(j) < 0 && !trayItems.some((t) => t.it === n[0])) trayItems.push({ it: n[0] }); });
+    const tray = ph === 'fix' ? trayItems.map((t) => ({ img: this.img(t.it), grab: (e) => this.grab(t.it, e) })) : [];
+    const opts = (ph === 'ask' && c.kind === 'what') ? c.options.map((o) => ({ img: this.img(o[0]), label: T(o[1]), cls: 'dt-opt' + (S.wrong === o[0] ? ' no' : ''), pick: () => this.answer(o[0]) })) : [];
+    const dots = c.clues.map((cl, i) => { const on = S.found.indexOf(i) >= 0; return { cls: 'slot' + (on ? ' on' : '') + (on && !cl[0] ? ' sun' : ''), bgi: on && cl[0] ? 'url(' + this.img(cl[0]) + ')' : (on ? 'radial-gradient(circle, #FFD23F 40%, #FFB020 42%, transparent 60%)' : 'none') }; });
+    const last = S.ci + 1 >= D.cases.length;
+    return Object.assign(base, {
+      bg: this.img(c.bg), caseTitle: T(c.title), cast, clues, fx, tray, opts, dots, cards: [],
+      isStory: ph === 'story', isSearch: ph === 'search', isAsk: ph === 'ask', isWhat: ph === 'ask' && c.kind === 'what', isReveal: ph === 'reveal', isFix: ph === 'fix', isWin: ph === 'win',
+      hasMud, mudL: mud.l, mudT: mud.t, mudW: mud.w, mudO: mud.o, hasScrub: ph === 'fix' && F.type === 'scrub' && S.given.length > 0, scrubW: pct(S.scrub), allDone: false,
+      startSearch: () => this.startSearch(), help: () => this.startFix(), toMenu: () => this.toMenu(),
+      notLast: !last, nextLabel: last ? U.cases : U.next, next: () => (last ? this.toMenu() : this.openCase(S.ci + 1)),
+      bubbleFix: ph === 'fix' && F.type === 'scrub' && S.given.length > 0
+    });
+  }
+}
+
+</script>
+</body>
+</html>
