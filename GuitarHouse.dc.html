@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Guitar House</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<script src="./_runtime/lai-knowledge.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;family=Nunito:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#2a1450;overflow:hidden}
+.mg{position:fixed;inset:0;overflow:hidden;font-family:Nunito,system-ui,sans-serif;color:#1E3A5F;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.mg *{box-sizing:border-box}
+.mg button{font-family:inherit;cursor:pointer}
+.mg-bg{position:absolute;inset:0;background-size:cover;background-position:center;transform:scale(1.02)}
+.mg-tint{position:absolute;inset:0;pointer-events:none}
+.mg-fx{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.mg-fx i{position:absolute;bottom:-60px;font-style:normal;opacity:.5;text-shadow:0 0 12px currentColor;animation:mgfloat linear infinite}
+@keyframes mgfloat{0%{transform:translateY(0) rotate(-10deg);opacity:0}10%{opacity:.6}90%{opacity:.45}100%{transform:translateY(-110vh) rotate(14deg);opacity:0}}
+.mg-top{position:absolute;left:0;right:0;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:14px 124px 10px max(2vw,12px);pointer-events:none}
+.mg-back{pointer-events:auto;display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;background:rgba(255,255,255,.95);text-decoration:none;font-weight:800;color:#1E3A5F;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.mg-title{flex:1;text-align:center;font-family:Fredoka,Nunito,sans-serif;font-weight:600;font-size:clamp(22px,3.2vw,40px);color:#fff;text-shadow:0 3px 0 var(--ac2,#7a2a8a),0 0 24px var(--ac,#ff7ad1),0 8px 18px rgba(0,0,0,.35);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mg-stars{pointer-events:auto;display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 16px;border-radius:999px;background:rgba(255,255,255,.95);font-weight:800;font-size:18px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.mg-stars img{width:26px;height:26px;object-fit:contain}
+.mg-stars.pop{animation:mgpop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes mgpop{40%{transform:scale(1.35)}}
+.mg-main{position:absolute;left:0;right:0;top:72px;bottom:0;z-index:5}
+.mg-buddy{position:absolute;z-index:30;display:flex;align-items:flex-end;gap:6px;pointer-events:none;left:max(1.2vw,8px);bottom:10px;max-width:min(620px,92vw)}
+.mg-buddy.tl{bottom:auto;top:78px;align-items:flex-start}
+.mg-buddy .bimg{flex:none;height:clamp(120px,24vh,230px);width:auto;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35));transform-origin:50% 100%;animation:mgidle 3.2s ease-in-out infinite}
+.mg-buddy.tl .bimg{height:clamp(110px,22vh,200px)}
+.mg-buddy .bimg.bounce{animation:mgbounce .55s cubic-bezier(.3,1.6,.5,1),mgidle 3.2s .55s ease-in-out infinite}
+@keyframes mgidle{50%{transform:translateY(-6px) rotate(-1.5deg)}}
+@keyframes mgbounce{0%{transform:scale(.9,1.08)}45%{transform:scale(1.08,.94) translateY(-10px)}100%{transform:none}}
+.mg-bub{position:relative;pointer-events:auto;background:#fff;border-radius:24px;padding:10px 46px 11px 16px;margin-bottom:calc(clamp(120px,24vh,230px) * .45);box-shadow:0 5px 0 rgba(0,0,0,.08),0 12px 26px rgba(0,0,0,.28);opacity:0;transform:translateY(10px) scale(.96);transition:opacity .2s,transform .3s cubic-bezier(.3,1.5,.5,1);max-width:min(440px,60vw)}
+.mg-buddy.tl .mg-bub{margin:calc(clamp(110px,22vh,200px) * .25) 0 0}
+.mg-bub.show{opacity:1;transform:none}
+.mg-bub::before{content:"";position:absolute;left:-12px;bottom:22px;border:11px solid transparent;border-right-color:#fff;border-left:0}
+.mg-buddy.tl .mg-bub::before{bottom:auto;top:22px}
+.mg-bub b{display:block;font-family:Fredoka,Nunito,sans-serif;font-weight:600;font-size:clamp(16px,2.1vw,22px);line-height:1.2;color:#2b2340}
+.mg-bub small{display:block;font-weight:800;font-size:12px;color:var(--ac2,#7a2a8a);letter-spacing:.04em;text-transform:uppercase;margin-bottom:2px}
+.mg-say{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;border:0;background:#f2ecff;display:grid;place-items:center;padding:0}
+.mg-say svg{width:18px;height:18px}
+.mg-hub{position:absolute;inset:0;z-index:12;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px 20px 30px;animation:mgin .3s}
+.mg-hub.side{padding-left:min(30vw,330px)}
+@keyframes mgin{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
+.mg-htitle{font-family:Fredoka,Nunito,sans-serif;font-weight:600;font-size:clamp(24px,3.4vw,38px);color:#fff;text-shadow:0 3px 0 var(--ac2,#7a2a8a),0 0 20px var(--ac,#ff7ad1)}
+.mg-cards{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;max-width:980px}
+.mg-card{position:relative;width:clamp(150px,17vw,200px);padding:14px 10px 16px;border-radius:26px;border:4px solid rgba(255,255,255,.95);background:linear-gradient(160deg,rgba(255,255,255,.97),rgba(255,240,250,.92));box-shadow:0 8px 0 var(--cs,#d9b8f5),0 16px 30px rgba(0,0,0,.28);display:flex;flex-direction:column;align-items:center;gap:4px;color:#2b2340;transition:transform .15s}
+.mg-card:hover{transform:translateY(-4px) rotate(-1deg)}
+.mg-card:active{transform:translateY(5px);box-shadow:0 3px 0 var(--cs,#d9b8f5),0 8px 16px rgba(0,0,0,.25)}
+.mg-card .ic{height:clamp(64px,9vw,96px);width:100%;display:grid;place-items:center;font-size:clamp(40px,5vw,58px);line-height:1;flex:none}
+.mg-card .ic img{max-height:100%;max-width:90%;object-fit:contain;filter:drop-shadow(0 6px 8px rgba(0,0,0,.25))}
+.mg-card b{font-family:Fredoka,Nunito,sans-serif;font-weight:600;font-size:clamp(16px,1.9vw,21px);line-height:1.1;text-align:center}
+.mg-card small{font-size:13px;font-weight:700;opacity:.65;line-height:1.2;text-align:center}
+.mg-card em{position:absolute;right:-10px;top:-12px;width:40px;height:40px;display:grid;place-items:center}
+.mg-card em img{width:40px;height:40px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.3))}
+.mg-card.done{background:linear-gradient(160deg,#fff,#fff6d6)}
+.mg-pill{border:4px solid #fff;border-radius:999px;padding:8px 22px;font-family:Fredoka,Nunito,sans-serif;font-weight:600;font-size:clamp(16px,2vw,21px);color:#fff;background:var(--ac,#e44c8a);box-shadow:0 5px 0 var(--ac2,#7a2a8a),0 10px 20px rgba(0,0,0,.25)}
+.mg-pill:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ac2,#7a2a8a)}
+.mg-pill.light{background:#fff;color:#2b2340;border-color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.15),0 10px 20px rgba(0,0,0,.2)}
+.mg-tool{position:absolute;z-index:25;top:78px;right:max(1.2vw,10px);display:flex;gap:8px}
+.mg-confetti{position:absolute;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+.mg-confetti i{position:absolute;top:-60px;font-style:normal;font-size:30px;animation:mgfall linear forwards}
+.mg-confetti img{position:absolute;top:-60px;width:40px;height:40px;object-fit:contain;animation:mgfall linear forwards}
+@keyframes mgfall{to{transform:translateY(115vh) rotate(540deg)}}
+.mg-win{position:absolute;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:rgba(30,10,60,.45);animation:mgin .35s;padding:16px}
+.mg-wcard{position:relative;width:min(560px,100%);max-height:calc(100% - 20px);overflow:auto;background:#fff;border-radius:34px;padding:22px 24px 22px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.45);border-top:12px solid var(--ac,#e44c8a)}
+.mg-wcard .wb{height:150px;margin:-90px auto 0;display:block;filter:drop-shadow(0 10px 12px rgba(0,0,0,.3));animation:mgidle 2.4s ease-in-out infinite}
+.mg-wcard h2{margin:6px 0 4px;font-family:Fredoka,Nunito,sans-serif;font-weight:600;font-size:clamp(28px,4vw,38px);color:#2b2340}
+.mg-wstars{display:flex;justify-content:center;gap:6px;margin:4px 0 10px}
+.mg-wstars img{width:46px;height:46px;animation:mgpop .6s cubic-bezier(.3,1.6,.5,1) both}
+.mg-wstars img.off{filter:grayscale(1) opacity(.3)}
+.mg-recap{text-align:left;background:#f6f1ff;border-radius:20px;padding:12px 16px;margin:6px 0 14px;font-size:15px;line-height:1.45}
+.mg-recap b{display:block;font-size:12px;font-weight:800;color:#6a5aa0;text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px}
+.mg-recap p{margin:0 0 8px}
+.mg-recap .ask{background:#fff1c9;border-radius:14px;padding:8px 12px;margin:0}
+.mg-wbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.mg-wbtns a{text-decoration:none;display:inline-block}
+.mg-rot{position:absolute;inset:0;z-index:70;display:none;align-items:center;justify-content:center;background:rgba(30,10,60,.92);color:#fff;font-family:Fredoka,Nunito,sans-serif;font-size:22px;text-align:center;padding:30px}
+@media (max-width:700px) and (orientation:portrait){.mg-rot.need{display:flex}}
+@media (prefers-reduced-motion:reduce){.mg-fx,.mg-buddy .bimg{animation:none!important}.mg-fx{display:none}}
+
+.gt2{position:absolute;inset:0;display:flex;flex-direction:column;gap:8px;padding:0 14px 10px}
+.gt-top{position:relative;flex:1 1 auto;min-height:0;margin-left:min(31vw,420px);margin-right:150px;padding-top:30px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.gt-board{background:rgba(255,255,255,.96);border-radius:24px;padding:10px 16px;box-shadow:0 6px 0 #C9822E,0 14px 30px rgba(90,50,10,.22);border:4px solid #fff;max-width:100%;max-height:100%;display:flex;justify-content:center}
+.gt-board.empty,.gt-board:empty{display:none}
+.gt-panel:empty{display:none}
+.gt-panel{display:flex;flex-direction:column;align-items:center;gap:8px;max-width:100%}
+.gt-tools{position:absolute;right:118px;top:6px;z-index:6}
+.gt-tools .pn2-tool{background:rgba(255,255,255,.92);color:#7A4A14;border:3px solid #fff;box-shadow:0 3px 0 #f0d2a6}
+.pn2-tool{border:3px solid #fff;font:800 14px Fredoka,sans-serif;border-radius:999px;padding:2px 12px;cursor:pointer}
+/* board widgets */
+.gt-card{display:grid;grid-template-columns:auto auto;grid-template-areas:'big staff' 'sub staff';align-items:center;column-gap:16px}
+.gt-card .nb{grid-area:big;font:600 clamp(36px,5vw,84px)/1 Fredoka,sans-serif;min-width:1.6em}
+.gt-card .ns{grid-area:sub;font-weight:800;font-size:clamp(12px,1.2vw,18px);color:#7a5a3a;max-width:220px}
+.gt-staff{grid-area:staff;width:clamp(170px,19vw,320px);height:auto}
+.gt-staff .sl{stroke:#3a2a20;stroke-width:1.6}.gt-staff .clef{font-size:88px;fill:#3a2a20}.gt-staff .acc{font:700 26px Fredoka,sans-serif}
+.gt-choice{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.gt-cbtn{min-width:clamp(120px,14vw,220px);padding:12px 16px;border-radius:22px;border:4px solid #fff;background:rgba(255,255,255,.95);box-shadow:0 6px 0 #f0d2a6,0 12px 24px rgba(90,50,10,.2);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font:inherit;color:#3a2410}
+.gt-cbtn span{font-size:clamp(30px,3.6vw,52px);line-height:1}
+.gt-cbtn b{font:700 clamp(15px,1.5vw,22px) Fredoka,sans-serif}
+.gt-cbtn.ok{border-color:#7cc36a;background:#e3f6ea}.gt-cbtn.no{opacity:.55;animation:gtno .4s}
+@keyframes gtno{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.gt-song,.gt-steps{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;max-width:min(62vw,900px);background:rgba(255,255,255,.93);border-radius:20px;padding:8px 12px}
+.gt-sname{font-weight:800;font-size:13px;color:#7a5a3a;background:rgba(255,255,255,.9);border-radius:999px;padding:2px 10px}
+.gt-song i,.gt-steps .nt{--nc:#999;font:600 clamp(14px,1.3vw,20px) Fredoka,sans-serif;font-style:normal;min-width:38px;padding:6px 5px;border-radius:12px;text-align:center;border:3px solid #f1e2cc;background:#fff;color:#3a2a20}
+.gt-song i.done,.gt-steps .nt.done{background:#e3f6ea;border-color:#7cc36a}
+.gt-song i.now,.gt-steps .nt.now{border-color:var(--nc);box-shadow:0 0 0 4px color-mix(in srgb,var(--nc) 30%,transparent);transform:translateY(-3px)}
+.gt-song i.hi{background:var(--nc);color:#fff;border-color:var(--nc)}
+.gt-steps{align-items:center}
+.gt-steps .nt.pair{background:#fff3c2;border-color:#ffd23f}
+.gt-steps .st{font:800 13px Nunito,sans-serif;font-style:normal;padding:2px 6px;border-radius:8px}
+.gt-steps .st.W{background:#dbeafe;color:#1e40af}.gt-steps .st.H{background:#fde2e2;color:#9b1c1c}.gt-steps .st.q{background:#ffd23f;color:#3a2410}
+/* hub, age picker, big Boom on menus */
+.gt-hubwrap{position:absolute;inset:0;z-index:12;background:linear-gradient(160deg,rgba(255,196,120,.62) 0%,rgba(240,150,120,.58) 50%,rgba(150,140,230,.6) 100%);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.gt-hubwrap .mg-hub{padding:60px 24px 20px;justify-content:center;align-items:center}
+.gt-hubwrap .mg-cards{gap:12px}.gt-hubwrap .mg-card{width:clamp(120px,12.5vw,170px)}
+.gt-hubbtns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.gt-bighub .mg-cards{display:grid;grid-template-columns:repeat(4,clamp(120px,12vw,165px));gap:10px}
+.gt-bighub .mg-card{width:auto}
+.gt-agehub .mg-card{width:clamp(170px,20vw,240px)}
+.gt-agehub .mg-card .ic{font-size:clamp(44px,5vw,64px);height:auto}
+.mg-buddy.nobub .mg-bub{display:none}
+.mg-buddy.tl{flex-direction:column;align-items:flex-start;gap:4px;max-width:calc(min(31vw,350px) - 24px)}
+.mg-buddy.tl .bimg{height:clamp(90px,19vh,180px)}
+.mg-buddy.tl .mg-bub{margin:0;max-width:none}
+.mg-buddy.tl .mg-bub::before{left:30px;top:-9px;bottom:auto;transform:rotate(45deg)}
+.mg-buddy.tl.nobub{top:auto;bottom:0;left:max(.5vw,4px)}
+.mg-buddy.tl.nobub .bimg{height:clamp(160px,40vh,340px)}
+
+.gt-top{margin-left:min(31vw,420px)}
+
+.gt-top{margin-left:min(31vw,420px)}
+.gt-stage{position:relative;flex:0 0 auto;height:clamp(210px,42vh,820px);display:flex;gap:0;align-items:stretch}
+.gt-neck{position:relative;flex:1 1 auto;border-radius:24px 0 0 24px;background:linear-gradient(90deg,#e7c08a 0 7%,#3a2416 7% 100%);box-shadow:inset 0 0 0 5px rgba(255,255,255,.55),0 10px 0 #5a3414,0 18px 30px rgba(60,30,10,.3)}
+.gt-neck .nut{position:absolute;left:7%;top:4%;bottom:4%;width:1.1%;background:#f6eedc;border-radius:3px}
+.gt-neck .fw{position:absolute;top:3%;bottom:3%;width:.5%;min-width:3px;background:linear-gradient(90deg,#9a9a9a,#f2f2f2,#9a9a9a);border-radius:2px;transform:translateX(-50%)}
+.gt-neck .inlay{position:absolute;top:50%;width:clamp(10px,1.2vw,20px);aspect-ratio:1;border-radius:50%;background:#f1e6d0;opacity:.7;transform:translate(-50%,-50%)}
+.gt-str{position:absolute;left:0;right:0;height:14%;transform:translateY(-50%)}
+.gt-str .wire,.gt-pad .pw{position:absolute;left:8%;right:0;top:50%;transform:translateY(-50%);background:linear-gradient(180deg,#fff,#cfcfcf 50%,#8d8d8d);border-radius:3px;pointer-events:none}
+.gt-str.s5 .wire,.gt-pad .pw.s5{height:2px}.gt-str.s4 .wire,.gt-pad .pw.s4{height:3px}.gt-str.s3 .wire,.gt-pad .pw.s3{height:3px;background:linear-gradient(180deg,#f5e2b0,#c8a050 50%,#8a6a2a)}
+.gt-str.s2 .wire,.gt-pad .pw.s2{height:4px;background:linear-gradient(180deg,#f5e2b0,#c8a050 50%,#8a6a2a)}.gt-str.s1 .wire,.gt-pad .pw.s1{height:5px;background:linear-gradient(180deg,#f5e2b0,#b78a3a 50%,#7a5520)}.gt-str.s0 .wire,.gt-pad .pw.s0{height:6px;background:linear-gradient(180deg,#f5e2b0,#b78a3a 50%,#7a5520)}
+.gt-str.ring .wire{animation:gtring .5s ease-out}
+@keyframes gtring{0%,100%{transform:translateY(-50%)}15%{transform:translateY(calc(-50% + 2px));box-shadow:0 0 10px #ffd23f}30%{transform:translateY(calc(-50% - 2px))}45%{transform:translateY(calc(-50% + 1px))}}
+.gt-str.muted .wire{opacity:.35}
+.gt-open{position:absolute;left:.6%;top:50%;transform:translateY(-50%);width:5.6%;min-width:30px;aspect-ratio:1;border-radius:50%;border:3px solid #fff;background:#fff3e2;color:#7A4A14;font:700 clamp(13px,1.5vw,24px) Fredoka,sans-serif;cursor:pointer;padding:0;display:grid;place-items:center;touch-action:manipulation}
+.gt-open.muted{background:#ddd;color:#999;text-decoration:line-through}
+.gt-dot{position:absolute;top:50%;transform:translate(-50%,-50%);width:clamp(26px,3vw,76px);aspect-ratio:1;border-radius:50%;border:3px solid rgba(255,255,255,.4);background:rgba(255,255,255,.1);cursor:pointer;padding:0;touch-action:manipulation;transition:transform .1s}
+.gt-dot.on{background:#ffb347;border-color:#fff;transform:translate(-50%,-50%) scale(1.12);box-shadow:0 0 0 4px rgba(255,179,71,.45)}
+.gt-dot.want,.gt-open.want{animation:gtglow 1.1s ease-in-out infinite;border-color:#ffd23f}
+.gt-fnums{position:absolute;left:0;right:0;bottom:0;height:0}.gt-fnums span{position:absolute;bottom:3px;transform:translateX(-50%);font:800 clamp(9px,.9vw,13px) Nunito,sans-serif;color:rgba(255,255,255,.6)}
+.gt-pad{position:relative;flex:0 0 clamp(180px,24%,480px);border-radius:0 24px 24px 0;background:radial-gradient(ellipse at 40% 50%,#f0c98c,#d79a52 70%,#b37a3a);box-shadow:inset 0 0 0 5px rgba(255,255,255,.55),0 10px 0 #5a3414,0 18px 30px rgba(60,30,10,.3);cursor:ns-resize;touch-action:none;overflow:hidden;user-select:none;-webkit-user-select:none}
+.gt-pad .hole{position:absolute;left:18%;top:12%;width:64%;aspect-ratio:1;max-height:76%;border-radius:50%;background:radial-gradient(circle,#1a0f08 60%,#3a2416 62%,#d9a35c 64%,#8a5a2a 70%,transparent 71%);pointer-events:none}
+.gt-pad .pw{left:0}
+.gt-pad .hint{position:absolute;left:0;right:0;bottom:6px;text-align:center;font:800 clamp(10px,1vw,14px) Nunito,sans-serif;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.4);pointer-events:none}
+.gt-pad .arrow{position:absolute;right:8%;top:50%;transform:translateY(-50%);font:700 clamp(40px,5vw,84px) Fredoka,sans-serif;font-style:normal;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.25);pointer-events:none}
+.gt-pad .arrow.down,.gt-pad .arrow.up{animation:gtpulse 1s ease-in-out infinite}
+@keyframes gtpulse{50%{transform:translateY(-50%) scale(1.15)}}
+.gt-pad.sd{animation:gtsd .3s}.gt-pad.su{animation:gtsu .3s}
+@keyframes gtsd{40%{box-shadow:inset 0 -14px 24px rgba(255,210,60,.6),0 10px 0 #5a3414}}@keyframes gtsu{40%{box-shadow:inset 0 14px 24px rgba(255,210,60,.6),0 10px 0 #5a3414}}
+.gt-chords{display:flex;gap:10px;justify-content:center;min-height:0}.gt-chords:empty{display:none}
+.gt-cb{--c:#999;min-width:clamp(64px,7vw,120px);padding:8px 14px;border-radius:18px;border:4px solid #fff;background:var(--c);color:#fff;font:700 clamp(18px,2vw,30px) Fredoka,sans-serif;box-shadow:0 5px 0 color-mix(in srgb,var(--c) 60%,#000);cursor:pointer;touch-action:manipulation}
+.gt-cb.on{transform:translateY(3px);box-shadow:0 2px 0 color-mix(in srgb,var(--c) 60%,#000),0 0 0 5px rgba(255,255,255,.6)}
+.gt-cb.want{animation:gtglow 1.1s ease-in-out infinite}
+.gt-card .nb{min-width:1.8em;text-align:center}
+.gt-staff{grid-area:staff;width:clamp(170px,19vw,320px);height:auto}
+.gt-staff .sl{stroke:#3a2410;stroke-width:1.6}.gt-staff .clef{font-size:88px;fill:#3a2410}.gt-staff .oct{font:700 16px Nunito,sans-serif;fill:#3a2410}.gt-staff .acc{font:700 26px Fredoka,sans-serif}
+.gt-pic{position:relative;height:min(40vh,860px);aspect-ratio:335/807}
+.gt-pic img{width:100%;height:100%;object-fit:contain;display:block}
+.gt-hot{position:absolute;width:30%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:4px solid #ffd23f;background:rgba(255,210,60,.25);cursor:pointer;animation:gtglow 1.1s ease-in-out infinite;padding:0}
+.gt-hot.seen{animation:none;border-color:#4cc36a;background:rgba(76,195,106,.3)}
+.gt-seq{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:min(62vw,900px);background:rgba(255,255,255,.93);border-radius:20px;padding:8px 12px}
+.gt-seq i{--nc:#999;font:700 clamp(15px,1.4vw,22px) Fredoka,sans-serif;font-style:normal;min-width:44px;padding:6px 8px;border-radius:12px;text-align:center;border:3px solid var(--nc);background:#fff;color:var(--nc)}
+.gt-seq i.done{background:#e3f6ea;border-color:#7cc36a;color:#2f7a3a}.gt-seq i.now{background:var(--nc);color:#fff;transform:translateY(-3px)}
+.gt-sname{font-weight:800;font-size:13px;color:#7a5a3a;background:rgba(255,255,255,.9);border-radius:999px;padding:2px 10px}
+.gt-tri{display:flex;gap:14px;padding:8px 12px}
+.gt-tri .tn{display:flex;flex-direction:column;align-items:center;padding:8px 18px;border-radius:16px;border:3px solid #f1e2cc;background:#fff}
+.gt-tri .tn b{font:600 clamp(30px,3.4vw,54px) Fredoka,sans-serif;color:#C9822E}.gt-tri .tn small{font-weight:800;color:#7a5a3a}
+.gt-tri .tn.hi{border-color:#C9822E;transform:translateY(-4px);box-shadow:0 0 0 5px rgba(201,130,46,.2)}
+.gt-shape{--c:#999;padding:6px 26px;border-radius:18px;background:var(--c)}.gt-shape b{font:700 clamp(40px,4.4vw,70px) Fredoka,sans-serif;color:#fff}
+.gt-pat{display:flex;gap:10px;padding:6px 10px}
+.gt-pat i{font:700 clamp(30px,3.2vw,52px) Fredoka,sans-serif;font-style:normal;width:1.6em;text-align:center;border-radius:14px;border:3px solid #f1e2cc;background:#fff;color:#3a2410}
+.gt-pat i.now{border-color:#C9822E;transform:translateY(-4px);background:#fff3e2}.gt-pat i.done{background:#e3f6ea;border-color:#7cc36a}
+@media (orientation:portrait){.gt-top{margin-left:0;margin-top:min(26vh,230px)}.gt-hubwrap .mg-hub{padding-left:20px}.gt-stage{height:40vh}.gt-pad{flex-basis:26%}}
+@media (max-height:520px) and (orientation:landscape){.gt2{gap:4px;padding-bottom:4px}.gt-stage{height:48vh}.gt-board{padding:4px 10px;border-radius:16px}.gt-pic{height:32vh}
+ .gt-hubwrap .mg-hub{gap:6px;padding-top:56px}.gt-hubwrap .mg-card small{display:none}.gt-bighub .mg-cards{grid-template-columns:repeat(4,clamp(100px,14vw,140px));gap:6px}.mg-buddy.tl{top:60px}.mg-buddy.tl .bimg{height:62px}}
+
+</style>
+</helmet>
+<div class="mg" ref="{{rootRef}}" aria-label="Guitar House"></div>
+<div style="position: fixed; right: 14px; top: 12px; width: 84px; height: 110px; z-index: 40; pointer-events: none"><dc-import name="PlaytimeSun"></dc-import></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  /* ===== Melody shell: stage, buddy with voice, hub, stars, celebrations (built imperatively inside one root) ===== */
+  constructor(props) {
+    super(props);
+    this.timers = []; this.run = 0; this.starsN = 0;
+    this.rootRef = (el) => { if (el && el !== this.rootEl) { this.rootEl = el; setTimeout(() => { if (!this.dead) this.boot(); }, 0); } };
+  }
+  renderVals() { return { rootRef: this.rootRef }; }
+  L() { try { return window.localStorage.getItem('lai_lang') === 'uk' ? 'uk' : 'en'; } catch (e) { return 'en'; } }
+  uk() { return this.L() === 'uk'; }
+  T() { return this.TXT(this.uk()); }
+  A(k) { const a = this.ASSETS()[k]; return a ? './assets/' + a : ''; }
+  componentDidMount() {
+    try { window.__laiGame = this; } catch (e) {}
+    this.onLang = (e) => { if (e && e.key === 'lai_lang') { try { location.reload(); } catch (e2) {} } };
+    try { window.addEventListener('storage', this.onLang); } catch (e) {}
+    this.unlock = () => { this.audio(); };
+    try { window.addEventListener('pointerdown', this.unlock, true); window.addEventListener('keydown', this.unlock, true); } catch (e) {}
+  }
+  componentWillUnmount() {
+    this.dead = true; this.stopAll();
+    try { window.removeEventListener('storage', this.onLang); window.removeEventListener('pointerdown', this.unlock, true); window.removeEventListener('keydown', this.unlock, true); } catch (e) {}
+    try { if (this.onKeyH) window.removeEventListener('keydown', this.onKeyH); if (this.onKeyU) window.removeEventListener('keyup', this.onKeyU); } catch (e) {}
+    try { if (this.ac) this.ac.close(); } catch (e) {}
+    if (this.raf) cancelAnimationFrame(this.raf);
+  }
+  mk(tag, cls, parent, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; if (parent) parent.appendChild(e); return e; }
+  later(fn, ms) { const id = setTimeout(() => { this.timers = this.timers.filter((x) => x !== id); if (!this.dead) fn(); }, ms); this.timers.push(id); return id; }
+  wait(ms) { const r = this.run; return new Promise((res) => this.later(() => res(this.run === r), ms)); }
+  stopAll() { (this.timers || []).forEach((x) => clearTimeout(x)); this.timers = []; this.voStop(); if (this.stopGame) { try { this.stopGame(); } catch (e) {} } }
+  pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  rnd(a, b) { return a + Math.random() * (b - a); }
+  boot() {
+    const G = this.GAME(), t = this.T(), root = this.rootEl; root.innerHTML = '';
+    root.style.setProperty('--ac', G.ac); root.style.setProperty('--ac2', G.ac2); root.style.setProperty('--cs', G.cs || '#e9d5ff');
+    const bg = this.mk('div', 'mg-bg', root); bg.style.backgroundImage = 'url(' + this.A(G.bg) + ')';
+    this.tint = this.mk('div', 'mg-tint', root); if (G.tint) this.tint.style.background = G.tint;
+    const fx = this.mk('div', 'mg-fx', root); this.fxLayer = fx;
+    if (G.fx !== false) for (let i = 0; i < 12; i++) { const n = this.mk('i', '', fx, this.pick(['♪', '♫', '♩', '♬'])); n.style.left = this.rnd(2, 98) + '%'; n.style.animationDelay = -this.rnd(0, 16) + 's'; n.style.animationDuration = this.rnd(11, 19) + 's'; n.style.fontSize = this.rnd(18, 40) + 'px'; n.style.color = this.pick(G.fxCols || ['#fff', '#ffd6f2', '#ffe58a']); }
+    const top = this.mk('div', 'mg-top', root);
+    const back = this.mk('a', 'mg-back', top); back.href = 'MelodyTown.dc.html'; back.innerHTML = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="#1E3A5F" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'; this.mk('span', '', back, t.back);
+    this.mk('div', 'mg-title', top, t.title);
+    const st = this.mk('div', 'mg-stars', top); const si = this.mk('img', '', st); si.src = this.A('star'); si.alt = ''; this.starEl = this.mk('span', '', st, '0'); st.setAttribute('aria-label', t.starsAria || 'Stars');
+    this.main = this.mk('div', 'mg-main', root);
+    const bd = this.mk('div', 'mg-buddy' + (G.buddyPos ? ' ' + G.buddyPos : ''), root); this.buddyEl = bd;
+    this.bimg = this.mk('img', 'bimg', bd); this.bimg.alt = t.buddy; this.bimg.src = this.A(G.buddy + '_talk');
+    ['talk', 'cheer', 'think'].forEach((x) => { const im = new Image(); im.src = this.A(G.buddy + '_' + x); });
+    this.bub = this.mk('div', 'mg-bub', bd); this.bubName = this.mk('small', '', this.bub, t.buddy); this.bubText = this.mk('b', '', this.bub, '');
+    const sayB = this.mk('button', 'mg-say', this.bub); sayB.setAttribute('aria-label', t.sayAgain || 'Say it again'); sayB.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#5b34c4"/><path d="M16 8.5a4.5 4.5 0 010 7M18.5 6a8 8 0 010 12" stroke="#5b34c4" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+    sayB.onclick = () => { if (this.lastLine) this.speak(this.lastLine); };
+    this.tools = this.mk('div', 'mg-tool', root);
+    this.confLayer = this.mk('div', 'mg-confetti', root);
+    const rot = this.mk('div', 'mg-rot need', root, t.rotate || 'Turn your device sideways to play!'); if (!G.needLandscape) rot.classList.remove('need');
+    this.start();
+  }
+  /* ---- buddy ---- */
+  face(expr) { const G = this.GAME(); if (!this.bimg) return; const src = this.A(G.buddy + '_' + (expr || 'talk')); if (this.bimg.getAttribute('src') !== src) this.bimg.src = src; this.bimg.classList.remove('bounce'); void this.bimg.offsetWidth; this.bimg.classList.add('bounce'); }
+  talk(text, expr) {
+    if (!this.bub) return Promise.resolve(); this.lastLine = text; this.bubText.textContent = text; this.bub.classList.remove('show'); void this.bub.offsetWidth; this.bub.classList.add('show'); this.face(expr || 'talk');
+    return this.speak(text);
+  }
+  /* ---- voice: one recorded take per language, cut into clips; browser voice as a fallback ---- */
+  audio() {
+    if (!this.ac) { try { const AC = window.AudioContext || window.webkitAudioContext; this.ac = new AC(); this.out = this.ac.createGain(); this.out.gain.value = 0.9; this.out.connect(this.ac.destination); this.voOut = this.ac.createGain(); this.voOut.gain.value = 1; this.voOut.connect(this.ac.destination); } catch (e) { return null; } }
+    if (this.ac.state === 'suspended') { try { this.ac.resume(); } catch (e) {} }
+    return this.ac;
+  }
+  voLoad(lang) {
+    const V = (this.VO() || {})[lang]; if (!V || !this.audio()) return null; this.voBuf = this.voBuf || {};
+    if (!this.voBuf[lang]) this.voBuf[lang] = fetch('assets/' + V[0]).then((r) => r.arrayBuffer()).then((b) => new Promise((res, rej) => this.ac.decodeAudioData(b, res, rej))).catch(() => null);
+    return this.voBuf[lang];
+  }
+  voStop() { try { if (this.voSrc) { this.voSrc.onended = null; this.voSrc.stop(); } } catch (e) {} this.voSrc = null; try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {} if (this.voDone) { const d = this.voDone; this.voDone = null; d(); } }
+  speak(text) {
+    if (!text) return Promise.resolve(); text = String(text); this.voStop();
+    const lang = this.L(), V = (this.VO() || {})[lang], seg = V && V[1][text], tok = this.voTok = (this.voTok || 0) + 1;
+    return new Promise((res) => {
+      let done = false; const fin = () => { if (done) return; done = true; if (this.voDone === fin) this.voDone = null; res(); }; this.voDone = fin;
+      const est = Math.max(1100, text.length * 62);
+      const tts = () => { try { const ss = window.speechSynthesis; if (!ss) { setTimeout(fin, est); return; } const u = new SpeechSynthesisUtterance(text); u.lang = lang === 'uk' ? 'uk-UA' : 'en-US'; u.rate = 0.95; u.pitch = 1.1; u.onend = fin; u.onerror = fin; ss.speak(u); setTimeout(fin, est + 2500); } catch (e) { setTimeout(fin, est); } };
+      const p = seg ? this.voLoad(lang) : null; if (!p) { tts(); return; }
+      p.then((buf) => { if (tok !== this.voTok) { fin(); return; } if (!buf) { tts(); return; }
+        try { const s = this.ac.createBufferSource(); s.buffer = buf; s.connect(this.voOut); s.onended = fin; s.start(0, seg[0], Math.max(0.05, seg[1] - seg[0])); this.voSrc = s; setTimeout(fin, (seg[1] - seg[0]) * 1000 + 600); } catch (e) { tts(); } });
+    });
+  }
+  /* ---- little sounds ---- */
+  hz(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+  tone(m, dur, type, vol, at, filt) {
+    const ac = this.audio(); if (!ac) return; const t0 = ac.currentTime + (at || 0);
+    const o = ac.createOscillator(), g = ac.createGain(); o.type = type || 'triangle'; o.frequency.value = this.hz(m);
+    let last = o; if (filt) { const f = ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = filt; o.connect(f); last = f; }
+    last.connect(g); g.connect(this.out); const v = vol || 0.2;
+    g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(v, t0 + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.start(t0); o.stop(t0 + dur + 0.05);
+  }
+  chime() { [84, 88, 91, 96].forEach((m, i) => this.tone(m, 0.5, 'sine', 0.12, i * 0.07)); }
+  pop() { this.tone(79, 0.12, 'sine', 0.15); this.tone(86, 0.14, 'sine', 0.1, 0.05); }
+  boop() { this.tone(52, 0.22, 'triangle', 0.18, 0, 900); }
+  /* ---- stars, confetti, hub, win ---- */
+  star() { this.starsN++; this.starEl.textContent = String(this.starsN); const p = this.starEl.parentNode; p.classList.remove('pop'); void p.offsetWidth; p.classList.add('pop'); this.chime(); }
+  confetti(n, imgs) {
+    const L = this.confLayer; if (!L) return;
+    for (let i = 0; i < (n || 18); i++) { const useImg = imgs && imgs.length && Math.random() < 0.6; const e = useImg ? this.mk('img', '', L) : this.mk('i', '', L, this.pick(['♪', '♫', '★', '♬']));
+      if (useImg) e.src = this.A(this.pick(imgs)); else e.style.color = this.pick(['#ff4d5e', '#ffb02e', '#ffd23f', '#4cd964', '#2ec4d6', '#8b5cf6', '#ff6ec7']);
+      e.style.left = this.rnd(0, 100) + '%'; e.style.animationDuration = this.rnd(1.8, 3.4) + 's'; e.style.animationDelay = this.rnd(0, 0.6) + 's'; setTimeout(() => e.remove(), 4200); }
+  }
+  hub(title, cards, onPick, side) {
+    this.clearMain(); const h = this.mk('div', 'mg-hub' + (side ? ' side' : ''), this.main); this.mk('div', 'mg-htitle', h, title);
+    const row = this.mk('div', 'mg-cards', h);
+    cards.forEach((c) => { const b = this.mk('button', 'mg-card' + (c.done ? ' done' : ''), row); const ic = this.mk('div', 'ic', b);
+      if (c.img) { const im = this.mk('img', '', ic); im.src = this.A(c.img); im.alt = ''; } else ic.textContent = c.icon || '♪';
+      this.mk('b', '', b, c.title); if (c.sub) this.mk('small', '', b, c.sub);
+      if (c.done) { const em = this.mk('em', '', b); const s = this.mk('img', '', em); s.src = this.A('star'); s.alt = ''; }
+      b.onclick = () => { this.pop(); onPick(c.id); }; });
+    return h;
+  }
+  clearMain() { this.run++; this.stopAll(); if (this.main) this.main.innerHTML = ''; }
+  win(o) {
+    const t = this.T(), G = this.GAME(), w = this.mk('div', 'mg-win', this.rootEl), c = this.mk('div', 'mg-wcard', w);
+    const im = this.mk('img', 'wb', c); im.src = this.A(G.buddy + '_cheer'); im.alt = '';
+    this.mk('h2', '', c, o.title);
+    const ws = this.mk('div', 'mg-wstars', c); for (let i = 0; i < 3; i++) { const s = this.mk('img', i < (o.stars == null ? 3 : o.stars) ? '' : 'off', ws); s.src = this.A('star'); s.alt = ''; s.style.animationDelay = (0.15 + i * 0.18) + 's'; }
+    if (o.recap) { const r = this.mk('div', 'mg-recap', c); this.mk('b', '', r, t.grownups); this.mk('p', '', r, o.recap); if (t.question) { const q = this.mk('p', 'ask', r); const qb = this.mk('strong', '', q, t.ask + ' '); q.appendChild(document.createTextNode(t.question)); } }
+    const bb = this.mk('div', 'mg-wbtns', c);
+    const again = this.mk('button', 'mg-pill', bb, o.again || t.again); again.onclick = () => { w.remove(); (o.onAgain || (() => this.start()))(); };
+    const home = this.mk('a', 'mg-pill light', bb, t.back); home.href = 'MelodyTown.dc.html';
+    this.confetti(28, ['star', 'note']); this.chime(); this.talk(o.title, 'cheer');
+  }
+  keys(down, up) { this.onKeyH = down; this.onKeyU = up; if (down) window.addEventListener('keydown', down); if (up) window.addEventListener('keyup', up); }
+  unkeys() { try { if (this.onKeyH) window.removeEventListener('keydown', this.onKeyH); if (this.onKeyU) window.removeEventListener('keyup', this.onKeyU); } catch (e) {} this.onKeyH = this.onKeyU = null; }
+
+  /* ===== Guitar House: Gus the guitar. Little (4-5): meet the guitar, thick and thin strings, strumming, happy and sad chords, strum-along song.
+     Big (6-9): parts, string names and frets (half steps), finding notes, building chords (root-third-fifth), major vs minor, strum patterns, four-chord song ===== */
+  GAME() { return { bg: 'bg_guitar', buddy: 'gus', buddyPos: 'tl', ac: '#C9822E', ac2: '#7A4A14', cs: '#FFF0D8', tint: 'linear-gradient(180deg,rgba(80,40,10,0) 45%,rgba(80,40,10,.2))', fxCols: ['#ffffff', '#ffe6b8', '#ffd6a0', '#e6d8ff'] }; }
+  /* strings low to high; drawn with the thin high e on top, like guitar tab */
+  STR() { return [{ id: 'E', m: 40 }, { id: 'A', m: 45 }, { id: 'D', m: 50 }, { id: 'G', m: 55 }, { id: 'B', m: 59 }, { id: 'e', m: 64 }]; }
+  NF() { return this.big ? 5 : 3; }
+  CHORDS() { return { C: [-1, 3, 2, 0, 1, 0], G: [3, 2, 0, 0, 3, 3], Am: [-1, 0, 2, 2, 1, 0], F: [-1, -1, 3, 2, 1, 1], Em: [0, 2, 2, 0, 0, 0], E: [0, 2, 2, 1, 0, 0], D: [-1, -1, 0, 2, 3, 2] }; }
+  CCOL() { return { C: '#ff5a5a', G: '#3cc45a', Am: '#4a7dff', F: '#a45cff', Em: '#2ec4d6', E: '#ff9a2e', D: '#f5b400' }; }
+  LET() { return ['C', 'C', 'D', 'D', 'E', 'F', 'F', 'G', 'G', 'A', 'A', 'B']; }
+  isAcc(m) { return [1, 3, 6, 8, 10].indexOf(m % 12) >= 0; }
+  COLS() { return ['#ff5a5a', '#ff7f50', '#ff9a2e', '#f5b400', '#e8b400', '#3cc45a', '#20b08a', '#2ec4d6', '#2b9bd8', '#4a7dff', '#7a5cff', '#a45cff']; }
+  noteName(m) { return this.T().names12[m % 12]; }
+  ageGet() { try { const v = localStorage.getItem('gt_age'); return v === 'big' || v === 'little' ? v : null; } catch (e) { return null; } }
+  ageSet(v) { try { if (v) localStorage.setItem('gt_age', v); else localStorage.removeItem('gt_age'); } catch (e) {} }
+  sm(s) { const f = this.fret[s]; return f < 0 ? null : this.STR()[s].m + f; }
+  /* ---- sound: nylon guitar samples (FluidR3 GM, MIT), 2.4s slot per semitone from E2 ---- */
+  gLoad() { if (this.gBufP) return this.gBufP; const a = this.audio(); if (!a) return null; this.gBufP = fetch(this.A('gt_snd')).then((r) => r.arrayBuffer()).then((b) => new Promise((res, rej) => a.decodeAudioData(b, res, rej))).then((b) => (this.gBuf = b)).catch(() => null); return this.gBufP; }
+  note(m, at, vel, s) { const a = this.audio(); if (!a) return; this.gLoad(); const t = a.currentTime + (at || 0), v = vel == null ? 0.9 : vel;
+    if (s != null) { const old = this.ring && this.ring[s]; if (old) { try { old.g.gain.setTargetAtTime(0, t, 0.02); old.src.stop(t + 0.1); } catch (e) {} } }
+    const g = a.createGain(); g.gain.value = v; g.connect(this.out); let src;
+    if (this.gBuf) { const k = Math.max(40, Math.min(76, Math.round(m))); src = a.createBufferSource(); src.buffer = this.gBuf; src.playbackRate.value = Math.pow(2, (m - k) / 12); src.connect(g); src.start(t, (k - 40) * 2.4 + 0.026, 2.3); }
+    else { src = a.createOscillator(); src.type = 'triangle'; src.frequency.value = this.hz(m); src.connect(g); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.3 * v, t + 0.005); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.6); src.start(t); src.stop(t + 1.7); }
+    if (s != null) { this.ring = this.ring || {}; this.ring[s] = { src, g }; this.vib(s); } }
+  vib(s) { const r = this.rows && this.rows[s]; if (!r) return; r.classList.remove('ring'); void r.offsetWidth; r.classList.add('ring'); }
+  pluckS(s, at, vel) { const m = this.sm(s); if (m == null) { this.thud(); return; } this.note(m, at, vel, s); }
+  thud() { const a = this.audio(); if (!a) return; const t = a.currentTime, n = a.createBufferSource(), b = a.createBuffer(1, 1500, a.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 4);
+    const bp = a.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 300; const g = a.createGain(); g.gain.value = 0.25; n.buffer = b; n.connect(bp); bp.connect(g); g.connect(this.out); n.start(t); }
+  /* Gus strums a chord (works while locked) */
+  strumDemo(name, dir) { this.setChord(name); const order = dir === 'up' ? [5, 4, 3, 2, 1, 0] : [0, 1, 2, 3, 4, 5]; order.forEach((s, i) => { if (this.fret[s] >= 0) this.pluckS(s, i * 0.022, 0.75); }); this.padFlash(dir || 'down'); }
+  /* ---- layout ---- */
+  start() {
+    this.doneL = this.doneL || {}; this.doneB = this.doneB || {}; this.clearMain(); const t = this.T(), m = this.main;
+    const age = this.ageGet(); if (!age) { this.agePicker(); return; }
+    this.big = age === 'big'; this.done = this.big ? this.doneB : this.doneL; this.fret = [0, 0, 0, 0, 0, 0]; this.target = null;
+    const root = this.mk('div', 'gt2' + (this.big ? ' big' : ''), m);
+    const top = this.mk('div', 'gt-top', root); this.board = this.mk('div', 'gt-board', top); this.panel = this.mk('div', 'gt-panel', top);
+    const tools = this.mk('div', 'gt-tools', root); const lb = this.mk('button', 'pn2-tool', tools, t.lessons); lb.onclick = () => this.showHub();
+    const stage = this.mk('div', 'gt-stage', root); const neck = this.mk('div', 'gt-neck', stage); this.neck = neck; this.spot = {}; this.rows = []; this.openBtn = [];
+    const NF = this.NF(); this.mk('i', 'nut', neck);
+    for (let f = 1; f <= NF; f++) { const w = this.mk('i', 'fw', neck); w.style.left = (8 + f * 92 / (NF + 0.4)) + '%'; if (f === 3 || f === 5) { const d = this.mk('i', 'inlay', neck); d.style.left = (8 + (f - 0.5) * 92 / (NF + 0.4)) + '%'; } }
+    const fx = (f) => 8 + (f - 0.5) * 92 / (NF + 0.4);
+    [5, 4, 3, 2, 1, 0].forEach((s, row) => { const S = this.STR()[s]; const r = this.mk('div', 'gt-str s' + s, neck); r.style.top = (9 + row * 16.4) + '%'; this.mk('i', 'wire', r); this.rows[s] = r;
+      const ob = this.mk('button', 'gt-open', r, S.id); ob.addEventListener('pointerdown', (e) => { e.preventDefault(); if (this.lock) return; this.press(s, 0); }); this.openBtn[s] = ob; this.spot[s + ':0'] = ob;
+      for (let f = 1; f <= NF; f++) { const b = this.mk('button', 'gt-dot', r); b.style.left = fx(f) + '%'; b.addEventListener('pointerdown', (e) => { e.preventDefault(); if (this.lock) return; this.press(s, f); }); this.spot[s + ':' + f] = b; } });
+    const fn = this.mk('div', 'gt-fnums', neck); for (let f = 1; f <= NF; f++) { const sp = this.mk('span', '', fn, String(f)); sp.style.left = fx(f) + '%'; }
+    // strum zone: the strings continue over the sound hole; crossing a string plucks it
+    const pad = this.mk('div', 'gt-pad', stage); this.pad = pad; this.mk('i', 'hole', pad); this.padWires = [];
+    [5, 4, 3, 2, 1, 0].forEach((s, row) => { const w = this.mk('i', 'pw s' + s, pad); w.style.top = (9 + row * 16.4) + '%'; this.padWires[s] = w; });
+    this.mk('b', 'hint', pad, t.strumHint); this.padArrow = this.mk('em', 'arrow', pad, '');
+    this.wirePad(pad);
+    this.chordRow = this.mk('div', 'gt-chords', root);
+    this.unkeys(); this.keys((e) => { if (this.lock || e.repeat) return; const k = (e.key || '').toLowerCase(); const i = ['1', '2', '3', '4', '5', '6'].indexOf(k); if (i >= 0) this.press(5 - i, this.fret[5 - i] < 0 ? 0 : this.fret[5 - i]);
+      if (k === 'arrowdown' || k === ' ') { e.preventDefault(); this.strumNow('down'); } if (k === 'arrowup') { e.preventDefault(); this.strumNow('up'); } });
+    this.paint(); this.showHub(true);
+  }
+  /* tap a fret spot: press that finger (tap the pressed spot again to lift it) and pluck the string */
+  press(s, f) { if (f > 0 && this.fret[s] === f && !this.chordLock) f = 0; if (!this.chordLock) this.fret[s] = f; this.pluckS(s); this.paint(); if (this.onPluck) this.onPluck({ s, f: this.fret[s], m: this.sm(s) }); }
+  strumNow(dir) { const order = dir === 'up' ? [5, 4, 3, 2, 1, 0] : [0, 1, 2, 3, 4, 5]; order.forEach((s, i) => this.pluckS(s, i * 0.02, 0.8)); this.padFlash(dir); if (this.onStrum) this.onStrum({ dir, strings: order, n: 6 }); }
+  wirePad(pad) {
+    let cur = null; const rowAt = (y) => { const r = pad.getBoundingClientRect(), p = (y - r.top) / r.height * 100; return p; };
+    const lines = () => [5, 4, 3, 2, 1, 0].map((s, row) => ({ s, y: 9 + row * 16.4 }));
+    const fin = () => { if (!cur) return; const c = cur; cur = null; if (c.hits.length >= 3 && this.onStrum) this.onStrum({ dir: c.dir, strings: c.hits, n: c.hits.length, t: performance.now() }); else if (c.hits.length && c.hits.length < 3 && this.onPluck) { const s = c.hits[c.hits.length - 1]; this.onPluck({ s, f: this.fret[s], m: this.sm(s) }); } };
+    pad.addEventListener('pointerdown', (e) => { e.preventDefault(); if (this.lock) return; try { pad.setPointerCapture(e.pointerId); } catch (x) {} this.audio(); fin(); const y = rowAt(e.clientY);
+      cur = { y, hits: [], dir: null, t: performance.now() }; const near = lines().find((L) => Math.abs(L.y - y) < 4); if (near) { this.pluckS(near.s); cur.hits.push(near.s); } });
+    pad.addEventListener('pointermove', (e) => { if (!cur) return; const y = rowAt(e.clientY); lines().forEach((L) => { if ((cur.y - L.y) * (y - L.y) < 0 && cur.hits[cur.hits.length - 1] !== L.s) { const d = y > cur.y ? 'down' : 'up'; if (cur.dir && cur.dir !== d) { fin(); cur = { y, hits: [], dir: d, t: performance.now() }; } cur.dir = d; this.pluckS(L.s, 0, 0.8); cur.hits.push(L.s); } }); cur.y = y; });
+    const up = () => fin(); pad.addEventListener('pointerup', up); pad.addEventListener('pointercancel', up); pad.addEventListener('lostpointercapture', up);
+  }
+  padFlash(dir) { if (!this.pad) return; this.pad.classList.remove('sd', 'su'); void this.pad.offsetWidth; this.pad.classList.add(dir === 'up' ? 'su' : 'sd'); [0, 1, 2, 3, 4, 5].forEach((s) => this.vib(s)); }
+  arrow(dir) { if (!this.padArrow) return; this.padArrow.textContent = dir === 'down' ? '↓' : dir === 'up' ? '↑' : ''; this.padArrow.className = 'arrow' + (dir ? ' ' + dir : ''); }
+  setChord(name) { const C = this.CHORDS()[name]; if (!C) return; this.fret = C.slice(); this.chordName = name; this.paint(); }
+  paint() {
+    Object.keys(this.spot || {}).forEach((k) => { const [s, f] = k.split(':').map(Number), b = this.spot[k], tg = this.target, on = this.fret[s] === f && (f > 0 || this.fret[s] === 0);
+      b.classList.toggle('on', f > 0 && this.fret[s] === f); b.classList.toggle('want', !!tg && [].concat(tg).some((x) => x.s === s && x.f === f) && !(this.fret[s] === f && f > 0) && !(f === 0 && this.fret[s] === 0 && [].concat(tg).some((x) => x.mute))); if (f === 0) b.classList.toggle('muted', this.fret[s] < 0); });
+    (this.rows || []).forEach((r, s) => r.classList.toggle('muted', this.fret[s] < 0));
+  }
+  /* note card */
+  noteBoard() { const b = this.setBoard(); const c = this.mk('div', 'gt-card', b); this.nBig = this.mk('div', 'nb', c); this.nSub = this.mk('div', 'ns', c);
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('viewBox', '0 -34 220 168'); svg.classList.add('gt-staff'); c.appendChild(svg); this.svg = svg; this.drawStaff(null); }
+  showNote(m, sub) { if (!this.nBig || m == null) return; const col = this.COLS()[m % 12]; this.nBig.textContent = this.noteName(m); this.nBig.style.color = col; this.nSub.textContent = sub || ''; this.drawStaff(m + 12, col); }
+  stepOf(m) { const oct = Math.floor(m / 12) - 1; return 'CDEFGAB'.indexOf(this.LET()[m % 12]) + 7 * (oct - 4) - 2; }
+  drawStaff(m, col) { const svg = this.svg; if (!svg) return; const NS = 'http://www.w3.org/2000/svg'; svg.innerHTML = ''; const add = (tag, at, txt) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (txt) e.textContent = txt; svg.appendChild(e); return e; };
+    for (let i = 0; i < 5; i++) add('line', { x1: 8, x2: 212, y1: 22 + i * 14, y2: 22 + i * 14, class: 'sl' });
+    add('text', { x: 14, y: 86, class: 'clef' }, '𝄞'); add('text', { x: 26, y: 120, class: 'oct' }, '8'); if (m == null) return;
+    const st = this.stepOf(m), y = 78 - st * 7, x = 132, acc = this.isAcc(m) ? '♯' : '';
+    for (let s = -2; s >= st; s -= 2) add('line', { x1: x - 17, x2: x + 17, y1: 78 - s * 7, y2: 78 - s * 7, class: 'sl' });
+    for (let s = 10; s <= st; s += 2) add('line', { x1: x - 17, x2: x + 17, y1: 78 - s * 7, y2: 78 - s * 7, class: 'sl' });
+    if (acc) add('text', { x: x - 32, y: y + 8, class: 'acc', fill: col }, acc);
+    add('ellipse', { cx: x, cy: y, rx: 9.5, ry: 7, transform: 'rotate(-20 ' + x + ' ' + y + ')', fill: col }); const up = st < 4; add('line', { x1: up ? x + 8.6 : x - 8.6, x2: up ? x + 8.6 : x - 8.6, y1: y, y2: up ? y - 44 : y + 44, stroke: col, 'stroke-width': 2.6 }); }
+  setBoard(html) { this.nBig = null; this.svg = null; this.board.innerHTML = ''; this.board.classList.toggle('empty', html === ''); if (html) this.board.innerHTML = html; return this.board; }
+  chordButtons(names, onPick) { this.chordRow.innerHTML = ''; this.cBtn = {}; names.forEach((n) => { const b = this.mk('button', 'gt-cb', this.chordRow, n); b.style.setProperty('--c', this.CCOL()[n]); b.addEventListener('pointerdown', (e) => { e.preventDefault(); if (this.lock) return; this.setChord(n); this.markChord(n); if (onPick) onPick(n); }); this.cBtn[n] = b; }); }
+  markChord(n, want) { Object.keys(this.cBtn || {}).forEach((k) => { this.cBtn[k].classList.toggle('on', k === n); this.cBtn[k].classList.toggle('want', k === want); }); }
+  /* ---- hub ---- */
+  agePicker() { const t = this.T(); this.run++; this.voStop(); this.clearMain(); if (this.buddyEl) this.buddyEl.classList.add('nobub');
+    const wrap = this.mk('div', 'gt-hubwrap', this.main); this.hubWrap = wrap; const save = this.main; this.main = wrap;
+    const h = this.hub(t.ageQ, [{ id: 'little', icon: '🐣', title: t.ageLittle, sub: t.ageLittleSub }, { id: 'big', icon: '🎓', title: t.ageBig, sub: t.ageBigSub }], (id) => { this.ageSet(id); this.hubWrap = null; this.start(); });
+    h.classList.add('gt-agehub'); this.main = save; this.talk(t.gt_age, 'talk'); }
+  cards() { const t = this.T(); return this.big ? t.gtBigCards : t.gtCards; }
+  showHub(first) {
+    if (this.buddyEl) this.buddyEl.classList.add('nobub');
+    this.run++; this.voStop(); this.gLoad(); this.resetHooks(); this.lock = true; this.chordLock = false; this.target = null; this.panel.innerHTML = ''; this.setBoard(''); this.arrow(null); this.chordRow.innerHTML = ''; this.fret = [0, 0, 0, 0, 0, 0]; this.paint();
+    if (this.hubWrap) this.hubWrap.remove(); const wrap = this.mk('div', 'gt-hubwrap', this.main); this.hubWrap = wrap; const t = this.T(), save = this.main; this.main = wrap;
+    const h = this.hub(t.gtHub, this.cards().map((c) => ({ id: c[0], icon: c[3], title: c[1], sub: c[2], done: !!this.done[c[0]] })), (id) => this.startLesson(id)); this.main = save;
+    if (this.big) h.classList.add('gt-bighub');
+    const row = this.mk('div', 'gt-hubbtns', h); const ag = this.mk('button', 'mg-pill light', row, (this.big ? '🎓 6–9' : '🐣 4–5') + ' · ' + t.ageChange); ag.onclick = () => { this.ageSet(''); this.agePicker(); };
+    if (Object.keys(this.done).length) { const fin = this.mk('button', 'mg-pill', row, t.doneToday); fin.onclick = () => this.finishAll(); }
+    this.talk(first ? (this.big ? t.gt2_hi : t.gt_hi) : t.gt_pick, first ? 'talk' : 'think');
+  }
+  resetHooks() { this.onPluck = null; this.onStrum = null; this.onPart = null; this.onChord = null; }
+  hideHub() { if (this.buddyEl) this.buddyEl.classList.remove('nobub'); if (this.hubWrap) { this.hubWrap.remove(); this.hubWrap = null; } }
+  startLesson(id) { this.hideHub(); const r = ++this.run; this.resetHooks(); this.lock = false; this.chordLock = false; this._ans = this._want = this._sp = null; this.chordName = null; this.target = null; this.panel.innerHTML = ''; this.setBoard(''); this.arrow(null); this.chordRow.innerHTML = ''; this.fret = [0, 0, 0, 0, 0, 0]; this.paint();
+    ({ meet: () => this.lTour(r, 'meet'), strings: () => this.lStrings(r), strum: () => this.lStrum(r), moods: () => this.lMoods(r), along: () => this.lAlong(r), free: () => this.lFree(r),
+       parts: () => this.lTour(r, 'parts'), frets: () => this.lFrets(r), find: () => this.lFind(r), build: () => this.lBuild(r), minor: () => this.lMinor(r), pattern: () => this.lPattern(r), four: () => this.lFour(r) })[id](); }
+  lessonDone(id, text) {
+    const isNew = id !== 'free' && !this.done[id]; if (isNew) { this.done[id] = 1; this.star(); }
+    this.resetHooks(); this.target = null; this.arrow(null); this.paint(); this.chime(); this.confetti(18, ['note', 'star']); this.talk(text, 'cheer'); const r = this.run, need = this.cards().length - 1;
+    if (isNew && Object.keys(this.done).length === need) { this.later(() => { if (this.run === r) this.finishAll(); }, 3000); return; }
+    this.later(() => { if (this.run === r) this.showHub(); }, 3400);
+  }
+  finishAll() { const t = this.T(), n = Object.keys(this.done).length; this.run++; this.resetHooks(); this.setState({ screen: 'win' });
+    this.win({ title: t.gt_bravo, stars: Math.min(3, Math.max(1, n - (this.big ? 4 : 2))), recap: (this.big ? t.recap2 : t.recap).replace('{n}', n), onAgain: () => this.showHub() }); }
+  stopGame() { this.resetHooks(); }
+  panelChoice(opts) { const row = this.mk('div', 'gt-choice', this.panel), bs = {}; opts.forEach(([k, lb, ic]) => { const b = this.mk('button', 'gt-cbtn', row); b.dataset.k = k; if (ic) this.mk('span', '', b, ic); this.mk('b', '', b, lb); bs[k] = b; });
+    return { pick: () => new Promise((res) => { Object.keys(bs).forEach((k) => { bs[k].onclick = () => res(k); }); }), mark: (k, ok) => bs[k].classList.add(ok ? 'ok' : 'no') }; }
+  async ask(r, opts, ans, replay, hint) { const row = this.panelChoice(opts); this._ans = ans; let ok = false;
+    while (!ok) { const got = await row.pick(); if (this.run !== r) return false; ok = got === ans; if (!ok) { this.boop(); row.mark(got, false); if (hint) this.talk(hint(got), 'think'); if (replay) await replay(); } else row.mark(got, true); }
+    this._ans = null; return true; }
+  waitPluck(s, f) { const r = this.run; this.target = { s, f }; this._sp = { s, f }; this.paint(); return new Promise((res) => { this.onPluck = (ev) => { if (this.run !== r) return; if (ev.s === s && ev.f === f) { this.onPluck = null; this.target = null; this._sp = null; this.paint(); res(true); } }; }); }
+  waitStrum(dir, chord) { const r = this.run; this._strum = { dir, chord }; return new Promise((res) => { this.onStrum = (ev) => { if (this.run !== r) return; if ((!dir || ev.dir === dir) && (!chord || this.chordName === chord)) { this.onStrum = null; this._strum = null; res(ev); } else if (dir && ev.dir !== dir) { this.boop(); this.talk(dir === 'down' ? this.T().gt_wantDown : this.T().gt_wantUp, 'think'); } }; }); }
+  /* ===================== shared ===================== */
+  TOUR(kind) { return kind === 'meet' ? [['head', 50, 8], ['neck', 50, 30], ['hole', 47, 62], ['strings', 52, 75], ['body', 30, 82]]
+    : [['head', 50, 6], ['nut', 50, 18], ['frets', 50, 33], ['hole', 47, 62], ['bridge', 50, 79], ['body', 28, 84], ['strings', 54, 70]]; }
+  async lTour(r, kind) {
+    const t = this.T(), b = this.setBoard(); const pic = this.mk('div', 'gt-pic', b); const im = this.mk('img', '', pic); im.src = this.A('gt_guitar'); im.alt = '';
+    const L = kind === 'meet' ? t.gt_part : t.gt2_part; this.lock = true; await this.talk(kind === 'meet' ? t.gt_meet1 : t.gt2_parts1); if (this.run !== r) return;
+    for (const [id, x, y] of this.TOUR(kind)) {
+      const hs = this.mk('button', 'gt-hot', pic); hs.style.left = x + '%'; hs.style.top = y + '%';
+      await new Promise((res) => { hs.onclick = res; this.onPart = res; }); if (this.run !== r) return;
+      this.pop(); hs.classList.add('seen'); hs.disabled = true; if (id === 'strings') this.strumDemo('G'); if (id === 'hole') this.note(52, 0, 0.8);
+      await this.talk(L[id]); if (this.run !== r) return; }
+    this.lock = false; this.setBoard(''); this.lessonDone(kind, kind === 'meet' ? t.gt_meetDone : t.gt2_partsDone);
+  }
+  lFree() { const t = this.T(); this.noteBoard(); this.lock = false; this.onPluck = (ev) => this.showNote(ev.m); this.chordButtons(this.big ? ['C', 'G', 'Am', 'F', 'Em', 'D'] : ['C', 'G'], (n) => { this.chordName = n; });
+    this.talk(this.big ? t.gt2_free : t.gt_free, 'cheer'); }
+  /* ===================== little ===================== */
+  async lStrings(r) {
+    const t = this.T(); this.noteBoard(); await this.talk(t.gt_str1); if (this.run !== r) return;
+    for (const s of [0, 5]) { this.talk(s === 0 ? t.gt_thick : t.gt_thin); await this.waitPluck(s, 0); if (this.run !== r) return; this.showNote(this.STR()[s].m); this.star(); if (!(await this.wait(1600))) return; }
+    this.lock = true; this.setBoard(''); await this.talk(t.gt_strQ1); if (this.run !== r) return;
+    for (const s of [0, 5, 5, 0]) { this.panel.innerHTML = ''; const ans = s === 0 ? 'low' : 'high', play = () => { this.fret = [0, 0, 0, 0, 0, 0]; this.pluckS(s); return this.wait(900); }; await play(); this.talk(t.gt_strQ, 'think');
+      if (!(await this.ask(r, [['low', t.low, '🐻'], ['high', t.high, '🐦']], ans, play))) return; this.star(); this.talk(s === 0 ? t.gt_lowYes : t.gt_highYes, 'cheer'); if (!(await this.wait(2000))) return; }
+    this.panel.innerHTML = ''; this.lock = false; this.lessonDone('strings', t.gt_strDone);
+  }
+  async lStrum(r) {
+    const t = this.T(); this.lock = true; await this.talk(t.gt_sm1); if (this.run !== r) return; this.strumDemo('G', 'down'); if (!(await this.wait(900))) return; this.strumDemo('G', 'down'); if (!(await this.wait(900))) return;
+    this.fret = [0, 0, 0, 0, 0, 0]; this.paint(); this.lock = false; this.talk(t.gt_sm2);
+    for (let k = 0; k < 3; k++) { this.arrow('down'); await this.waitStrum('down'); if (this.run !== r) return; this.pop(); }
+    this.star(); await this.talk(t.gt_sm3); if (this.run !== r) return;
+    for (const d of ['down', 'up', 'down', 'up']) { this.arrow(d); await this.waitStrum(d); if (this.run !== r) return; this.pop(); }
+    this.arrow(null); this.lessonDone('strum', t.gt_smDone);
+  }
+  async lMoods(r) {
+    const t = this.T(); this.lock = true; await this.talk(t.gt_md1); if (this.run !== r) return;
+    this.strumDemo('C'); if (!(await this.wait(1400))) return; await this.talk(t.gt_mdHappy); if (this.run !== r) return; this.strumDemo('Am'); if (!(await this.wait(1400))) return; await this.talk(t.gt_mdSad); if (this.run !== r) return;
+    for (const [ch, ans] of [['G', 'happy'], ['Em', 'sad'], ['Am', 'sad'], ['C', 'happy']]) { this.panel.innerHTML = ''; const play = async () => { this.strumDemo(ch); await this.wait(500); this.strumDemo(ch, 'up'); await this.wait(900); };
+      await play(); if (this.run !== r) return; this.talk(t.gt_mdQ, 'think'); if (!(await this.ask(r, [['happy', t.happy, '😊'], ['sad', t.sad, '😢']], ans, play))) return;
+      this.star(); this.talk(this.pick(t.gt_yes), 'cheer'); if (!(await this.wait(1500))) return; }
+    this.panel.innerHTML = ''; this.fret = [0, 0, 0, 0, 0, 0]; this.paint(); this.lock = false; this.lessonDone('moods', t.gt_mdDone);
+  }
+  drawSeq(seq, now, name) { this.panel.innerHTML = ''; if (name) this.mk('small', 'gt-sname', this.panel, name); const row = this.mk('div', 'gt-seq', this.panel);
+    seq.forEach((x, k) => { const c = this.mk('i', '', row, x.c + (x.d ? (x.d === 'down' ? ' ↓' : ' ↑') : '')); c.style.setProperty('--nc', this.CCOL()[x.c]); if (k < now) c.classList.add('done'); if (k === now) c.classList.add('now'); }); }
+  async playChordSeq(r, seq, name, gap) { this.lock = true; for (let k = 0; k < seq.length; k++) { this.drawSeq(seq, k, name); this.markChord(seq[k].c); this.strumDemo(seq[k].c, seq[k].d); if (!(await this.wait(gap || 650))) return false; } this.lock = false; return true; }
+  async doChordSeq(r, seq, name) { this.chordLock = true;
+    for (let k = 0; k < seq.length; k++) { const x = seq[k]; this.drawSeq(seq, k, name); this.markChord(this.chordName, x.c); this._want = x;
+      if (this.chordName !== x.c) { await new Promise((res) => { this.onChord = (n) => { if (n === x.c) { this.onChord = null; res(); } }; }); if (this.run !== r) return false; }
+      this.markChord(x.c); this.arrow(x.d || 'down'); await this.waitStrum(x.d || null, x.c); if (this.run !== r) return false; this.pop(); }
+    this.chordLock = false; this.arrow(null); this._want = null; return true; }
+  async lAlong(r) {
+    const t = this.T(); const D = (c, d) => ({ c, d: d || 'down' }); const seq = [D('C'), D('C'), D('G'), D('G'), D('C'), D('C'), D('G'), D('C')];
+    this.chordButtons(['C', 'G'], (n) => { if (this.onChord) this.onChord(n); }); await this.talk(t.gt_al1); if (this.run !== r) return;
+    if (!(await this.playChordSeq(r, seq, t.alongName))) return; this.fret = [0, 0, 0, 0, 0, 0]; this.paint(); this.talk(t.gt_al2);
+    if (!(await this.doChordSeq(r, seq, t.alongName))) return; this.drawSeq(seq, seq.length, t.alongName); this.lessonDone('along', t.gt_alDone);
+  }
+  /* ===================== big: theory ===================== */
+  async lFrets(r) {
+    const t = this.T(); this.noteBoard(); await this.talk(t.gt2_fr1); if (this.run !== r) return;
+    for (const s of [0, 1, 2, 3, 4, 5]) { await this.waitPluck(s, 0); if (this.run !== r) return; this.showNote(this.STR()[s].m, t.strName.replace('{s}', this.STR()[s].id)); this.pop(); }
+    await this.talk(t.gt2_fr2); if (this.run !== r) return;
+    for (let f = 1; f <= 5; f++) { await this.waitPluck(0, f); if (this.run !== r) return; this.showNote(40 + f, t.fretN.replace('{f}', f)); this.pop(); }
+    await this.talk(t.gt2_fr3); if (this.run !== r) return; await this.waitPluck(1, 0); if (this.run !== r) return; this.showNote(45); this.star();
+    this.lessonDone('frets', t.gt2_frDone);
+  }
+  async lFind(r) {
+    const t = this.T(); this.noteBoard(); await this.talk(t.gt2_fd1); if (this.run !== r) return;
+    const Q = [[0, 3], [1, 2], [2, 2], [3, 2], [4, 1], [5, 3], [1, 3], [4, 3]];
+    for (const [k, [s, f]] of Q.entries()) { const m = this.STR()[s].m + f; this.nBig.textContent = '?'; this.nBig.style.color = '#3a2410'; this.nSub.textContent = t.findOn.replace('{s}', this.STR()[s].id); this.drawStaff(m + 12, '#3a2410'); this._want = { s, f };
+      this.talk(k === 0 ? t.gt2_fd2 : this.pick(t.gt2_fdNext), 'think'); let tries = 0; const r2 = this.run;
+      await new Promise((res) => { this.onPluck = (ev) => { if (this.run !== r2) return; if (ev.s === s && ev.f === f) { this.onPluck = null; res(); } else if (ev.s === s) { tries++; this.boop(); if (tries >= 2) { this.target = { s, f }; this.paint(); this.talk(t.gt2_fdHint, 'think'); } else this.talk(ev.f < f ? t.gt2_higher : t.gt2_lower, 'think'); } }; });
+      if (this.run !== r) return; this.target = null; this.paint(); this.showNote(m, t.fretOn.replace('{f}', f).replace('{s}', this.STR()[s].id)); this.star(); this.talk(this.pick(t.gt_yes), 'cheer'); if (!(await this.wait(1600))) return; }
+    this._want = null; this.lessonDone('find', t.gt2_fdDone);
+  }
+  async placeShape(r, name) { const C = this.CHORDS()[name]; this.fret = C.map((f) => (f > 0 ? 0 : f)); this.paint(); const need = []; C.forEach((f, s) => { if (f > 0) need.push({ s, f }); });
+    this._shape = need; this.target = need.slice(); this.paint();
+    await new Promise((res) => { this.onPluck = (ev) => { const ok = need.every((x) => this.fret[x.s] === x.f); this.target = need.filter((x) => this.fret[x.s] !== x.f); if (!this.target.length) this.target = null; this.paint(); if (ok) { this.onPluck = null; res(); } }; });
+    this._shape = null; this.chordName = name; }
+  async lBuild(r) {
+    const t = this.T(); const b = this.setBoard(); const tri = this.mk('div', 'gt-tri', b); await this.talk(t.gt2_bd1); if (this.run !== r) return;
+    const show = (names, hi) => { tri.innerHTML = ''; names.forEach((n, i) => { const c = this.mk('div', 'tn' + (i === hi ? ' hi' : ''), tri); this.mk('b', '', c, n[0]); this.mk('small', '', c, n[1]); }); };
+    show([['C', t.root], ['E', t.third], ['G', t.fifth]], -1); this.lock = true; for (const [i, m] of [[0, 60], [1, 64], [2, 67]]) { show([['C', t.root], ['E', t.third], ['G', t.fifth]], i); this.note(m, 0, 0.8); if (!(await this.wait(700))) return; }
+    this.note(60, 0, 0.6); this.note(64, 0.02, 0.6); this.note(67, 0.04, 0.6); this.lock = false; await this.talk(t.gt2_bd2); if (this.run !== r) return;
+    for (const name of ['C', 'G', 'Em']) { tri.innerHTML = ''; const c = this.mk('div', 'gt-shape', tri); this.mk('b', '', c, name); c.style.setProperty('--c', this.CCOL()[name]);
+      this.talk(name === 'C' ? t.gt2_bdC : this.pick(t.gt2_bdNext), 'think'); await this.placeShape(r, name); if (this.run !== r) return; this.chordLock = true; this.arrow('down'); this.talk(t.gt2_bdStrum);
+      await this.waitStrum(null); if (this.run !== r) return; this.chordLock = false; this.arrow(null); this.star(); this.talk(this.pick(t.gt_yes), 'cheer'); if (!(await this.wait(1500))) return; }
+    this.setBoard(''); this.fret = [0, 0, 0, 0, 0, 0]; this.paint(); this.lessonDone('build', t.gt2_bdDone);
+  }
+  async lMinor(r) {
+    const t = this.T(); this.lock = true; await this.talk(t.gt2_mn1); if (this.run !== r) return;
+    this.strumDemo('E'); if (!(await this.wait(1500))) return; this.strumDemo('Em'); if (!(await this.wait(1500))) return; await this.talk(t.gt2_mn2); if (this.run !== r) return;
+    this.lock = false; this.setChord('Em'); this.target = { s: 3, f: 1 }; this._sp = { s: 3, f: 1 }; this.paint(); this.talk(t.gt2_mnDo);
+    await new Promise((res) => { this.onPluck = (ev) => { if (ev.s === 3 && ev.f === 1) { this.onPluck = null; res(); } }; }); if (this.run !== r) return; this.target = null; this._sp = null; this.paint(); this.chordLock = true; this.chordName = 'E'; this.arrow('down');
+    await this.waitStrum(null); if (this.run !== r) return; this.chordLock = false; this.arrow(null); this.star(); await this.talk(t.gt2_mnYes); if (this.run !== r) return; this.lock = true;
+    for (const [ch, ans] of [['D', 'major'], ['Am', 'minor'], ['G', 'major'], ['Em', 'minor'], ['C', 'major']]) { this.panel.innerHTML = ''; const play = async () => { this.strumDemo(ch); await this.wait(1100); };
+      await play(); if (this.run !== r) return; this.talk(t.gt2_mnQ, 'think'); if (!(await this.ask(r, [['major', t.major, '😊'], ['minor', t.minor, '😢']], ans, play))) return; this.star(); this.talk(this.pick(t.gt_yes), 'cheer'); if (!(await this.wait(1400))) return; }
+    this.panel.innerHTML = ''; this.lock = false; this.fret = [0, 0, 0, 0, 0, 0]; this.paint(); this.lessonDone('minor', t.gt2_mnDone);
+  }
+  async lPattern(r) {
+    const t = this.T(); this.setChord('G'); this.chordLock = true; await this.talk(t.gt2_pt1); if (this.run !== r) return;
+    const PAT = [['down', 'down', 'down', 'down'], ['down', 'down', 'up', 'down'], ['down', 'down', 'up', 'up', 'down', 'up']];
+    for (const p of PAT) { const b = this.setBoard(); const row = this.mk('div', 'gt-pat', b); const draw = (i) => { row.innerHTML = ''; p.forEach((d, k) => { const c = this.mk('i', (k < i ? 'done' : '') + (k === i ? ' now' : ''), row, d === 'down' ? '↓' : '↑'); }); };
+      draw(-1); this.lock = true; for (let k = 0; k < p.length; k++) { draw(k); this.strumDemo('G', p[k]); if (!(await this.wait(p[k] === 'up' ? 300 : 600))) return; } this.lock = false; this.talk(t.gt_yourTurn); this._pat = p;
+      for (let k = 0; k < p.length; k++) { draw(k); this.arrow(p[k]); this._pk = k; await this.waitStrum(p[k]); if (this.run !== r) return; } draw(p.length); this.arrow(null); this.star(); this.talk(this.pick(t.gt_yes), 'cheer'); if (!(await this.wait(1500))) return; }
+    this._pat = null; this.chordLock = false; this.setBoard(''); this.lessonDone('pattern', t.gt2_ptDone);
+  }
+  async lFour(r) {
+    const t = this.T(); const seq = ['C', 'C', 'Am', 'Am', 'F', 'F', 'G', 'G', 'C'].map((c) => ({ c, d: 'down' }));
+    this.chordButtons(['C', 'Am', 'F', 'G'], (n) => { if (this.onChord) this.onChord(n); }); await this.talk(t.gt2_fo1); if (this.run !== r) return;
+    if (!(await this.playChordSeq(r, seq, t.fourName, 700))) return; this.fret = [0, 0, 0, 0, 0, 0]; this.paint(); this.talk(t.gt_yourTurn);
+    if (!(await this.doChordSeq(r, seq, t.fourName))) return; this.drawSeq(seq, seq.length, t.fourName); this.lessonDone('four', t.gt2_foDone);
+  }
+
+  VO() { return {"en": ["7fbf4f9e402e2a60bd2726dee5d3321c", {"Who is playing today? Pick little guitarist or big guitarist.": [0, 10.6], "Hi, I'm Gus, the guitar! Let's pluck and strum together. Pick a lesson!": [12.633, 21.88], "Pick a lesson!": [25.878, 29.242], "Groovy!": [30.811, 33.251], "Nice sound!": [35.231, 37.491], "Yes!": [40.156, 41.731], "Awesome!": [42.88, 45.02], "Your turn!": [46.632, 48.62], "Strum down! Swipe from the top to the bottom.": [50.155, 55.66], "Strum up! Swipe from the bottom to the top.": [57.29, 61.82], "This is a guitar! Tap each glowing circle to meet its parts.": [63.96, 70.14], "This is the head. The tuning pegs turn to tune the strings.": [72.056, 78.54], "This long part is the neck. Your fingers press the strings here.": [80.538, 87.262], "This is the sound hole. The sound comes out here!": [88.979, 94.511], "These are the six strings. Pluck them or strum them!": [95.568, 101.031], "This is the body. It is hollow, so the sound gets big.": [102.947, 108.551], "Now you know the guitar!": [109.896, 111.911], "A guitar has six strings. Some are thick and some are thin. Tap the glowing string.": [113.481, 123.031], "This is the thickest string. Listen how low it sounds, like a bear!": [124.307, 131.911], "This is the thinnest string. It sounds high, like a bird!": [133.603, 139.671], "Now listen. Was that string low or high?": [141.061, 147.031], "Low like a bear, or high like a bird?": [148.12, 152.56], "Low! That was the thick string.": [154.755, 158.0], "High! That was the thin string.": [159.788, 162.8], "You know thick and thin strings!": [163.949, 168.129], "Strumming means brushing across all the strings at once. Listen!": [168.787, 175.977], "Now you! Swipe down across the strings over the sound hole.": [176.897, 182.897], "Guitarists strum down and up. Follow the arrows!": [184.374, 190.337], "Great strumming!": [191.866, 193.059], "Chords are a few notes played together. Some chords sound happy, some sound sad. Listen.": [194.3, 205.547], "That one sounds happy and bright!": [206.999, 210.027], "And that one sounds a little sad.": [211.337, 215.147], "Does this chord sound happy or sad?": [215.863, 219.867], "You can hear happy and sad chords!": [221.236, 224.836], "Let's strum along! Red is the C chord, green is the G chord. Listen first.": [225.898, 235.238], "Your turn! Tap the chord button, then strum down.": [237.17, 242.599], "You played your first song on the guitar!": [243.748, 247.158], "Tap the strings, press the frets, or pick a chord and strum. You are the guitarist now!": [248.358, 257.638], "Bravo! You are a real guitarist!": [259.355, 264.038], "Welcome, big guitarist! Today we learn real theory: strings and frets, finding notes, building chords, major and minor, and strum patterns.": [265.238, 280.598], "Every part of the guitar has a job. Tap each glowing circle.": [281.939, 287.726], "The head holds the tuning pegs. Turning a peg makes a string tighter and higher, or looser and lower.": [289.116, 300.206], "The nut is the little bar at the top of the neck. Open strings ring from here.": [301.611, 309.766], "The metal lines are frets. Each fret makes the note one half step higher.": [310.485, 318.415], "The sound hole lets the sound out of the hollow body.": [319.023, 323.263], "The bridge holds the strings and passes their vibration into the body.": [324.333, 330.864], "The body is hollow wood. It makes the sound big and warm.": [332.108, 339.223], "Six strings, tuned E, A, D, G, B, E, from low to high.": [340.045, 350.705], "You know every part, like a real guitar maker!": [351.855, 356.145], "The open strings from low to high are E, A, D, G, B, E. Remember: Eddie Ate Dynamite, Good Bye Eddie! Pluck each glowing string.": [357.387, 375.747], "Now the frets. Each fret raises the note one half step. Climb up the low E string, fret by fret.": [376.947, 388.467], "Five frets up from E is A, the same note as the next open string! Pluck the open A string.": [389.807, 401.187], "You know strings and frets!": [401.842, 404.227], "Now let's read music. Guitar music is written an octave higher than it sounds; that is what the little 8 under the clef means.": [405.557, 417.227], "Find this note on the string I show you, and pluck it.": [418.367, 422.947], "Next note!": [424.623, 426.227], "Find this one.": [427.023, 428.147], "And this one?": [429.615, 431.475], "Here is a hint: look at the glowing fret.": [432.247, 436.315], "Higher! Move up a fret or two.": [437.998, 442.435], "Lower! Move back a fret.": [443.458, 447.115], "You can read notes on the guitar!": [447.64, 450.155], "A chord is three notes stacked together: the root, the third, and the fifth. Listen: C, E, G. Together they make a C major chord.": [451.304, 469.204], "On a guitar you make chords with a finger shape. Press the glowing frets.": [470.437, 477.364], "Make a C chord. Press the three glowing frets.": [478.8, 483.764], "Now a G chord.": [485.204, 486.804], "Now E minor. It is an easy one!": [488.084, 492.444], "Great shape! Now strum it.": [493.181, 496.084], "You can build chords!": [497.233, 499.573], "Major chords sound happy. Minor chords sound sad. Listen to E major, then E minor.": [500.31, 511.053], "The only difference is the third. In minor, the third is one half step lower.": [512.195, 520.415], "This is E minor. Add one finger on the glowing fret to make the third higher, then strum.": [521.883, 532.335], "You turned E minor into E major with one finger!": [532.864, 538.184], "Major or minor? Listen to the mood.": [539.601, 543.464], "Your ears know major and minor!": [544.372, 547.624], "Strum patterns give songs their rhythm. Down strums land on the beat, up strums fall between. Listen, then copy me.": [547.996, 562.276], "You can play strum patterns!": [566.556, 568.836], "Lots of songs use just four chords: C, A minor, F and G. Listen first.": [571.264, 584.196], "You played a real chord progression!": [587.536, 592.596], "Play any fret or any chord. I will show you the note on the staff.": [594.128, 601.556]}], "uk": ["812272bec8dcce52b0689d87275daa80", {"Хто сьогодні грає? Обери маленького або великого гітариста.": [0, 3.72], "Привіт, я Гас, гітара! Пощипаймо й побренькаймо разом. Обери урок!": [5.727, 11.68], "Обери урок!": [12.727, 13.64], "Клас!": [16.84, 17.96], "Гарний звук!": [20.82, 21.88], "Так!": [24.64, 25.16], "Чудово!": [27.32, 29.24], "Твоя черга!": [30.82, 32.12], "Донизу! Проведи згори вниз.": [34.64, 37.08], "Догори! Проведи знизу вгору.": [39.569, 41.969], "Це гітара! Торкайся кружечків, що світяться, щоб познайомитися з її частинами.": [44.162, 49.009], "Це голова. Кілки на ній налаштовують струни.": [51.042, 53.729], "Ця довга частина — гриф. Тут пальці притискають струни.": [54.497, 58.217], "Це резонаторний отвір. Звук виходить звідси!": [59.61, 62.457], "Це шість струн. Їх можна щипати або бренькати!": [62.978, 66.465], "Це корпус. Він порожній, тож звук стає великим.": [67.698, 71.185], "Тепер ти знаєш гітару!": [71.454, 73.154], "У гітари шість струн. Є товсті, а є тонкі. Торкнись струни, що світиться.": [73.185, 78.245], "Це найтовща струна. Послухай, як низько вона звучить, як ведмідь!": [79.398, 83.605], "Це найтонша струна. Вона звучить високо, як пташка!": [85.332, 88.965], "Тепер послухай. Ця струна звучала низько чи високо?": [90.5, 94.525], "Низько, як ведмідь, чи високо, як пташка?": [94.935, 97.605], "Низько! Це була товста струна.": [99.013, 101.213], "Високо! Це була тонка струна.": [102.622, 104.815], "Ти знаєш товсті й тонкі струни!": [105.742, 108.415], "Бренькати — це провести по всіх струнах одразу. Послухай!": [108.295, 111.775], "Тепер ти! Проведи донизу по струнах над отвором.": [113.31, 116.935], "Гітаристи бренькають донизу й догори. Стеж за стрілками!": [117.425, 121.055], "Чудово бренькаєш!": [122.545, 124.335], "Акорд — це кілька нот разом. Одні акорди звучать весело, інші — сумно. Послухай.": [124.855, 131.135], "Цей звучить весело й світло!": [131.825, 133.695], "А цей звучить трішки сумно.": [134.865, 136.815], "Цей акорд звучить весело чи сумно?": [138.385, 141.455], "Ти чуєш веселі й сумні акорди!": [141.982, 144.255], "Заграймо разом! Червоний — акорд До, зелений — акорд Соль. Спершу послухай.": [144.365, 150.015], "Твоя черга! Натисни кнопку акорду, а тоді бренькни донизу.": [151.585, 155.778], "Ти зіграв першу пісню на гітарі!": [157.105, 159.618], "Торкайся струн, притискай лади або обери акорд і бренькай. Тепер гітарист — ти!": [160.068, 165.778], "Браво! Ти справжній гітарист!": [167.108, 169.178], "Вітаю, великий гітаристе! Сьогодні вчимо справжню теорію: струни й лади, пошук нот, будову акордів, мажор і мінор та ритми бою.": [169.188, 179.538], "Кожна частина гітари має свою роботу. Торкайся кружечків, що світяться.": [180.868, 185.458], "На голові — кілки. Якщо крутити кілок, струна натягується й звучить вище або послаблюється й звучить нижче.": [186.851, 193.778], "Поріжок — маленька планка вгорі грифа. Звідси звучать відкриті струни.": [195.108, 200.458], "Металеві смужки — це лади. Кожен лад підвищує ноту на півтон.": [201.248, 205.458], "Резонаторний отвір випускає звук із порожнього корпусу.": [206.368, 210.298], "Підставка тримає струни й передає їхнє коливання в корпус.": [210.761, 215.101], "Корпус — порожнє дерево. Він робить звук великим і теплим.": [215.796, 220.301], "Шість струн: Мі, Ля, Ре, Соль, Сі, Мі, від низької до високої.": [220.871, 227.221], "Ти знаєш кожну частину, як справжній майстер гітар!": [228.374, 232.541], "Відкриті струни від низької до високої: Мі, Ля, Ре, Соль, Сі, Мі. Пощипай кожну струну, що світиться.": [233.171, 242.581], "Тепер лади. Кожен лад підвищує ноту на півтон. Піднімайся по низькій струні Мі лад за ладом.": [243.299, 250.429], "П’ять ладів угору від Мі — це Ля, та сама нота, що й наступна відкрита струна! Пощипай відкриту струну Ля.": [251.119, 259.389], "Ти знаєш струни й лади!": [260.076, 261.789], "А тепер читаймо ноти. Гітарні ноти пишуть на октаву вище, ніж вони звучать, — це означає маленька вісімка під ключем.": [262.185, 269.949], "Знайди цю ноту на показаній струні й пощипай її.": [270.464, 274.391], "Наступна нота!": [274.721, 276.031], "Знайди цю.": [276.264, 277.871], "А цю?": [278.711, 280.311], "Підказка: глянь на лад, що світиться.": [281.371, 284.551], "Вище! Пересунься на лад-два вгору.": [285.398, 287.792], "Нижче! Пересунься на лад назад.": [289.271, 292.231], "Ти вмієш читати ноти на гітарі!": [293.011, 295.231], "Акорд — це три ноти разом: основа, терція і квінта. Послухай: До, Мі, Соль. Разом це акорд До мажор.": [295.511, 304.671], "На гітарі акорди беруть формою пальців. Притисни лади, що світяться.": [305.758, 310.631], "Візьми акорд До. Притисни три лади, що світяться.": [311.121, 315.191], "Тепер акорд Соль.": [315.769, 317.719], "Тепер Мі мінор. Він легкий!": [318.374, 321.439], "Гарна форма! Тепер бренькни.": [322.374, 324.959], "Ти вмієш будувати акорди!": [325.526, 327.759], "Мажорні акорди звучать весело. Мінорні — сумно. Послухай Мі мажор, а тоді Мі мінор.": [328.459, 335.639], "Різниця лише в терції. У мінорі терція на півтон нижча.": [336.169, 340.759], "Це Мі мінор. Додай один палець на лад, що світиться, щоб підняти терцію, і бренькни.": [341.387, 347.007], "Ти перетворив Мі мінор на Мі мажор одним пальцем!": [348.08, 351.887], "Мажор чи мінор? Послухай настрій.": [352.407, 354.928], "Твої вуха розрізняють мажор і мінор!": [355.203, 358.487], "Ритм бою дає пісні характер. Удари донизу — на долю, удари догори — між долями. Послухай і повтори.": [359.137, 367.167], "Ти вмієш грати ритми бою!": [367.694, 370.087], "Багато пісень мають лише чотири акорди: До, Ля мінор, Фа і Соль. Спершу послухай.": [370.647, 377.807], "Ти зіграв справжню акордову послідовність!": [378.226, 384.426], "Грай будь-який лад чи акорд. Я покажу ноту на нотному стані.": [387.246, 391.466]}]}; }
+  ASSETS() { return {"bg_guitar": "9bcc94f4b7d0b01ca2cc0fe5367d2f92", "gus_talk": "0ac082fa4baeb9f8dc4623fccd7bd8b2", "gus_cheer": "10221a765c5655bc7a90a580d892d34e", "gus_think": "0f471a8cdd07d825a87e3bde6730825d", "star": "86e544714cbd8dc3554c7d02647c9fff", "note": "7cc5d0fa8abd2ed9cafcd5e03e789dd9", "gt_guitar": "977cd2692d8654e237b6b5afee0644ec", "gt_snd": "c58c808839a24288aab464b2e521bb87"}; }
+  TXT(uk) { return uk ? {"back": "До Мелодії", "sayAgain": "Скажи ще раз", "starsAria": "Зірочки", "grownups": "Для дорослих", "ask": "Спитайте вдома:", "again": "Грати знову", "rotate": "Поверни пристрій боком, щоб грати!", "title": "Гітарний будиночок", "buddy": "Гас", "lessons": "☰ Уроки", "gtHub": "Обери урок", "doneToday": "На сьогодні досить ✓", "ageQ": "Хто грає?", "ageLittle": "Маленький гітарист", "ageLittleSub": "4–5 років · струни, бренькання, весело й сумно", "ageBig": "Великий гітарист", "ageBigSub": "6–9 років · справжня теорія музики", "ageChange": "змінити", "gtCards": [["meet", "Знайомство", "Торкнись кожної частини", "🎸"], ["strings", "Товсті й тонкі", "Низькі й високі струни", "🐻"], ["strum", "Бренькання", "Донизу й догори", "👋"], ["moods", "Весело чи сумно?", "Два види акордів", "😊"], ["along", "Грай разом", "Твоя перша пісня", "⭐"], ["free", "Вільна гра", "Грай що хочеш", "✨"]], "gtBigCards": [["parts", "Частини гітари", "Кожна частина та її робота", "🔍"], ["frets", "Струни й лади", "Мі Ля Ре Соль Сі Мі, півтони", "🎚"], ["find", "Знайди ноту", "З нотного стану на лад", "🎼"], ["build", "Збери акорд", "Основа, терція і квінта", "🧱"], ["minor", "Мажор і мінор", "Один палець змінює настрій", "😢"], ["pattern", "Ритми бою", "Донизу й догори", "↕"], ["four", "Пісня на 4 акорди", "C, Am, F, G", "🎵"], ["free", "Вільна гра", "Ноти й акорди", "✨"]], "names12": ["До", "До♯", "Ре", "Ре♯", "Мі", "Фа", "Фа♯", "Соль", "Соль♯", "Ля", "Ля♯", "Сі"], "strumHint": "Проведи пальцем по струнах", "low": "Низько", "high": "Високо", "happy": "Весело", "sad": "Сумно", "major": "Мажор", "minor": "Мінор", "strName": "струна {s}", "fretN": "{f} лад", "findOn": "на струні {s}", "fretOn": "{f} лад на струні {s}", "root": "основа", "third": "терція", "fifth": "квінта", "alongName": "Грай разом", "fourName": "Пісня на 4 акорди", "gt_age": "Хто сьогодні грає? Обери маленького або великого гітариста.", "gt_hi": "Привіт, я Гас, гітара! Пощипаймо й побренькаймо разом. Обери урок!", "gt_pick": "Обери урок!", "gt_yes": ["Клас!", "Гарний звук!", "Так!", "Чудово!"], "gt_yourTurn": "Твоя черга!", "gt_wantDown": "Донизу! Проведи згори вниз.", "gt_wantUp": "Догори! Проведи знизу вгору.", "gt_meet1": "Це гітара! Торкайся кружечків, що світяться, щоб познайомитися з її частинами.", "gt_part": {"head": "Це голова. Кілки на ній налаштовують струни.", "neck": "Ця довга частина — гриф. Тут пальці притискають струни.", "hole": "Це резонаторний отвір. Звук виходить звідси!", "strings": "Це шість струн. Їх можна щипати або бренькати!", "body": "Це корпус. Він порожній, тож звук стає великим."}, "gt_meetDone": "Тепер ти знаєш гітару!", "gt_str1": "У гітари шість струн. Є товсті, а є тонкі. Торкнись струни, що світиться.", "gt_thick": "Це найтовща струна. Послухай, як низько вона звучить, як ведмідь!", "gt_thin": "Це найтонша струна. Вона звучить високо, як пташка!", "gt_strQ1": "Тепер послухай. Ця струна звучала низько чи високо?", "gt_strQ": "Низько, як ведмідь, чи високо, як пташка?", "gt_lowYes": "Низько! Це була товста струна.", "gt_highYes": "Високо! Це була тонка струна.", "gt_strDone": "Ти знаєш товсті й тонкі струни!", "gt_sm1": "Бренькати — це провести по всіх струнах одразу. Послухай!", "gt_sm2": "Тепер ти! Проведи донизу по струнах над отвором.", "gt_sm3": "Гітаристи бренькають донизу й догори. Стеж за стрілками!", "gt_smDone": "Чудово бренькаєш!", "gt_md1": "Акорд — це кілька нот разом. Одні акорди звучать весело, інші — сумно. Послухай.", "gt_mdHappy": "Цей звучить весело й світло!", "gt_mdSad": "А цей звучить трішки сумно.", "gt_mdQ": "Цей акорд звучить весело чи сумно?", "gt_mdDone": "Ти чуєш веселі й сумні акорди!", "gt_al1": "Заграймо разом! Червоний — акорд До, зелений — акорд Соль. Спершу послухай.", "gt_al2": "Твоя черга! Натисни кнопку акорду, а тоді бренькни донизу.", "gt_alDone": "Ти зіграв першу пісню на гітарі!", "gt_free": "Торкайся струн, притискай лади або обери акорд і бренькай. Тепер гітарист — ти!", "gt_bravo": "Браво! Ти справжній гітарист!", "gt2_hi": "Вітаю, великий гітаристе! Сьогодні вчимо справжню теорію: струни й лади, пошук нот, будову акордів, мажор і мінор та ритми бою.", "gt2_parts1": "Кожна частина гітари має свою роботу. Торкайся кружечків, що світяться.", "gt2_part": {"head": "На голові — кілки. Якщо крутити кілок, струна натягується й звучить вище або послаблюється й звучить нижче.", "nut": "Поріжок — маленька планка вгорі грифа. Звідси звучать відкриті струни.", "frets": "Металеві смужки — це лади. Кожен лад підвищує ноту на півтон.", "hole": "Резонаторний отвір випускає звук із порожнього корпусу.", "bridge": "Підставка тримає струни й передає їхнє коливання в корпус.", "body": "Корпус — порожнє дерево. Він робить звук великим і теплим.", "strings": "Шість струн: Мі, Ля, Ре, Соль, Сі, Мі, від низької до високої."}, "gt2_partsDone": "Ти знаєш кожну частину, як справжній майстер гітар!", "gt2_fr1": "Відкриті струни від низької до високої: Мі, Ля, Ре, Соль, Сі, Мі. Пощипай кожну струну, що світиться.", "gt2_fr2": "Тепер лади. Кожен лад підвищує ноту на півтон. Піднімайся по низькій струні Мі лад за ладом.", "gt2_fr3": "П’ять ладів угору від Мі — це Ля, та сама нота, що й наступна відкрита струна! Пощипай відкриту струну Ля.", "gt2_frDone": "Ти знаєш струни й лади!", "gt2_fd1": "А тепер читаймо ноти. Гітарні ноти пишуть на октаву вище, ніж вони звучать, — це означає маленька вісімка під ключем.", "gt2_fd2": "Знайди цю ноту на показаній струні й пощипай її.", "gt2_fdNext": ["Наступна нота!", "Знайди цю.", "А цю?"], "gt2_fdHint": "Підказка: глянь на лад, що світиться.", "gt2_higher": "Вище! Пересунься на лад-два вгору.", "gt2_lower": "Нижче! Пересунься на лад назад.", "gt2_fdDone": "Ти вмієш читати ноти на гітарі!", "gt2_bd1": "Акорд — це три ноти разом: основа, терція і квінта. Послухай: До, Мі, Соль. Разом це акорд До мажор.", "gt2_bd2": "На гітарі акорди беруть формою пальців. Притисни лади, що світяться.", "gt2_bdC": "Візьми акорд До. Притисни три лади, що світяться.", "gt2_bdNext": ["Тепер акорд Соль.", "Тепер Мі мінор. Він легкий!"], "gt2_bdStrum": "Гарна форма! Тепер бренькни.", "gt2_bdDone": "Ти вмієш будувати акорди!", "gt2_mn1": "Мажорні акорди звучать весело. Мінорні — сумно. Послухай Мі мажор, а тоді Мі мінор.", "gt2_mn2": "Різниця лише в терції. У мінорі терція на півтон нижча.", "gt2_mnDo": "Це Мі мінор. Додай один палець на лад, що світиться, щоб підняти терцію, і бренькни.", "gt2_mnYes": "Ти перетворив Мі мінор на Мі мажор одним пальцем!", "gt2_mnQ": "Мажор чи мінор? Послухай настрій.", "gt2_mnDone": "Твої вуха розрізняють мажор і мінор!", "gt2_pt1": "Ритм бою дає пісні характер. Удари донизу — на долю, удари догори — між долями. Послухай і повтори.", "gt2_ptDone": "Ти вмієш грати ритми бою!", "gt2_fo1": "Багато пісень мають лише чотири акорди: До, Ля мінор, Фа і Соль. Спершу послухай.", "gt2_foDone": "Ти зіграв справжню акордову послідовність!", "gt2_free": "Грай будь-який лад чи акорд. Я покажу ноту на нотному стані.", "recap": "Дитина пройшла уроків гітари: {n}. Вивчила частини гітари, товсті низькі й тонкі високі струни, бренькання донизу й догори, веселі й сумні акорди та першу пісню.", "recap2": "Дитина пройшла уроків великого гітариста: {n}. Вивчила частини гітари, назви струн і лади як півтони, читання нот, будову акорду з основи, терції й квінти, мажор і мінор, ритми бою та послідовність із чотирьох акордів.", "question": "Натягніть гумку на відкриту коробку й пощипайте її. Що станеться, якщо натягнути сильніше?"} : {"back": "Back to Melody", "sayAgain": "Say it again", "starsAria": "Stars", "grownups": "For grown-ups", "ask": "Ask at home:", "again": "Play again", "rotate": "Turn your device sideways to play!", "title": "Guitar House", "buddy": "Gus", "lessons": "☰ Lessons", "gtHub": "Pick a lesson", "doneToday": "Done for today ✓", "ageQ": "Who is playing?", "ageLittle": "Little guitarist", "ageLittleSub": "Ages 4–5 · strings, strumming, happy and sad", "ageBig": "Big guitarist", "ageBigSub": "Ages 6–9 · real music theory", "ageChange": "change", "gtCards": [["meet", "Meet the guitar", "Tap each part", "🎸"], ["strings", "Thick and thin", "Low and high strings", "🐻"], ["strum", "Strumming", "Down and up", "👋"], ["moods", "Happy or sad?", "Two kinds of chords", "😊"], ["along", "Strum along", "Your first song", "⭐"], ["free", "Free play", "Play anything", "✨"]], "gtBigCards": [["parts", "Guitar parts", "Every part and its job", "🔍"], ["frets", "Strings and frets", "E A D G B E, half steps", "🎚"], ["find", "Find the note", "From the staff to the fret", "🎼"], ["build", "Build a chord", "Root, third and fifth", "🧱"], ["minor", "Major and minor", "One finger changes the mood", "😢"], ["pattern", "Strum patterns", "Down and up rhythms", "↕"], ["four", "Four-chord song", "C, Am, F, G", "🎵"], ["free", "Free play", "Notes and chords", "✨"]], "names12": ["C", "C♯", "D", "D♯", "E", "F", "F♯", "G", "G♯", "A", "A♯", "B"], "strumHint": "Swipe across the strings", "low": "Low", "high": "High", "happy": "Happy", "sad": "Sad", "major": "Major", "minor": "Minor", "strName": "{s} string", "fretN": "fret {f}", "findOn": "on the {s} string", "fretOn": "fret {f} on the {s} string", "root": "root", "third": "third", "fifth": "fifth", "alongName": "Strum along", "fourName": "Four-chord song", "gt_age": "Who is playing today? Pick little guitarist or big guitarist.", "gt_hi": "Hi, I'm Gus, the guitar! Let's pluck and strum together. Pick a lesson!", "gt_pick": "Pick a lesson!", "gt_yes": ["Groovy!", "Nice sound!", "Yes!", "Awesome!"], "gt_yourTurn": "Your turn!", "gt_wantDown": "Strum down! Swipe from the top to the bottom.", "gt_wantUp": "Strum up! Swipe from the bottom to the top.", "gt_meet1": "This is a guitar! Tap each glowing circle to meet its parts.", "gt_part": {"head": "This is the head. The tuning pegs turn to tune the strings.", "neck": "This long part is the neck. Your fingers press the strings here.", "hole": "This is the sound hole. The sound comes out here!", "strings": "These are the six strings. Pluck them or strum them!", "body": "This is the body. It is hollow, so the sound gets big."}, "gt_meetDone": "Now you know the guitar!", "gt_str1": "A guitar has six strings. Some are thick and some are thin. Tap the glowing string.", "gt_thick": "This is the thickest string. Listen how low it sounds, like a bear!", "gt_thin": "This is the thinnest string. It sounds high, like a bird!", "gt_strQ1": "Now listen. Was that string low or high?", "gt_strQ": "Low like a bear, or high like a bird?", "gt_lowYes": "Low! That was the thick string.", "gt_highYes": "High! That was the thin string.", "gt_strDone": "You know thick and thin strings!", "gt_sm1": "Strumming means brushing across all the strings at once. Listen!", "gt_sm2": "Now you! Swipe down across the strings over the sound hole.", "gt_sm3": "Guitarists strum down and up. Follow the arrows!", "gt_smDone": "Great strumming!", "gt_md1": "Chords are a few notes played together. Some chords sound happy, some sound sad. Listen.", "gt_mdHappy": "That one sounds happy and bright!", "gt_mdSad": "And that one sounds a little sad.", "gt_mdQ": "Does this chord sound happy or sad?", "gt_mdDone": "You can hear happy and sad chords!", "gt_al1": "Let's strum along! Red is the C chord, green is the G chord. Listen first.", "gt_al2": "Your turn! Tap the chord button, then strum down.", "gt_alDone": "You played your first song on the guitar!", "gt_free": "Tap the strings, press the frets, or pick a chord and strum. You are the guitarist now!", "gt_bravo": "Bravo! You are a real guitarist!", "gt2_hi": "Welcome, big guitarist! Today we learn real theory: strings and frets, finding notes, building chords, major and minor, and strum patterns.", "gt2_parts1": "Every part of the guitar has a job. Tap each glowing circle.", "gt2_part": {"head": "The head holds the tuning pegs. Turning a peg makes a string tighter and higher, or looser and lower.", "nut": "The nut is the little bar at the top of the neck. Open strings ring from here.", "frets": "The metal lines are frets. Each fret makes the note one half step higher.", "hole": "The sound hole lets the sound out of the hollow body.", "bridge": "The bridge holds the strings and passes their vibration into the body.", "body": "The body is hollow wood. It makes the sound big and warm.", "strings": "Six strings, tuned E, A, D, G, B, E, from low to high."}, "gt2_partsDone": "You know every part, like a real guitar maker!", "gt2_fr1": "The open strings from low to high are E, A, D, G, B, E. Remember: Eddie Ate Dynamite, Good Bye Eddie! Pluck each glowing string.", "gt2_fr2": "Now the frets. Each fret raises the note one half step. Climb up the low E string, fret by fret.", "gt2_fr3": "Five frets up from E is A, the same note as the next open string! Pluck the open A string.", "gt2_frDone": "You know strings and frets!", "gt2_fd1": "Now let's read music. Guitar music is written an octave higher than it sounds; that is what the little 8 under the clef means.", "gt2_fd2": "Find this note on the string I show you, and pluck it.", "gt2_fdNext": ["Next note!", "Find this one.", "And this one?"], "gt2_fdHint": "Here is a hint: look at the glowing fret.", "gt2_higher": "Higher! Move up a fret or two.", "gt2_lower": "Lower! Move back a fret.", "gt2_fdDone": "You can read notes on the guitar!", "gt2_bd1": "A chord is three notes stacked together: the root, the third, and the fifth. Listen: C, E, G. Together they make a C major chord.", "gt2_bd2": "On a guitar you make chords with a finger shape. Press the glowing frets.", "gt2_bdC": "Make a C chord. Press the three glowing frets.", "gt2_bdNext": ["Now a G chord.", "Now E minor. It is an easy one!"], "gt2_bdStrum": "Great shape! Now strum it.", "gt2_bdDone": "You can build chords!", "gt2_mn1": "Major chords sound happy. Minor chords sound sad. Listen to E major, then E minor.", "gt2_mn2": "The only difference is the third. In minor, the third is one half step lower.", "gt2_mnDo": "This is E minor. Add one finger on the glowing fret to make the third higher, then strum.", "gt2_mnYes": "You turned E minor into E major with one finger!", "gt2_mnQ": "Major or minor? Listen to the mood.", "gt2_mnDone": "Your ears know major and minor!", "gt2_pt1": "Strum patterns give songs their rhythm. Down strums land on the beat, up strums fall between. Listen, then copy me.", "gt2_ptDone": "You can play strum patterns!", "gt2_fo1": "Lots of songs use just four chords: C, A minor, F and G. Listen first.", "gt2_foDone": "You played a real chord progression!", "gt2_free": "Play any fret or any chord. I will show you the note on the staff.", "recap": "Your child finished {n} guitar lessons: the parts of the guitar, thick low strings and thin high strings, strumming down and up, happy and sad chords, and their first strum-along song.", "recap2": "Your child finished {n} big-guitarist lessons: the guitar’s parts, string names and frets as half steps, reading notes, building chords from root, third and fifth, major and minor, strum patterns, and a four-chord progression.", "question": "Stretch a rubber band over an open box and pluck it. What happens when you stretch it tighter?"}; }
+}
+</script>
+</body>
+</html>
