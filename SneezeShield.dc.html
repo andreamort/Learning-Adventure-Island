@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sneeze Shield</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;family=Nunito:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#BFE6C2}
+a{color:#1E3A5F}a:hover{color:#E8665A}
+.gb:focus-visible{outline:3px solid #FFC94A;outline-offset:3px}
+@keyframes gpulse{50%{transform:scale(1.06)}}
+.gpulse{animation:gpulse 1.6s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.gpulse{animation:none}}
+@media (max-width:760px){.gpad{bottom:100px !important}}
+@media (max-width:640px){.gtitle{font-size:22px !important}.gbar{bottom:10px !important}}
+</style>
+</helmet>
+<div style="font-family: Nunito, system-ui, sans-serif; color: #1E3A5F">
+<section aria-label="{{t.title}}" style="position: relative; height: 100vh; min-height: 560px; overflow: hidden; background: #BFE6C2">
+<canvas ref="{{canvasRef}}" aria-label="{{t.canvas}}" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none"></canvas>
+
+<div style="position: absolute; top: 0; left: 0; right: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 124px 14px max(2vw, 12px); pointer-events: none">
+<a href="HeartbeatTown.dc.html" style="pointer-events: auto; display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 999px; background: rgba(255,255,255,.95); text-decoration: none; font-weight: 700; box-shadow: 0 4px 12px rgba(0,0,0,.2)">
+<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="#1E3A5F" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>{{t.back}}</a>
+<div class="gtitle" style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(24px, 3vw, 40px); color: #FFFFFF; text-shadow: 0 3px 0 #3C8FB8, 0 8px 18px rgba(0,0,0,.35)">{{t.title}}</div>
+<div style="display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 999px; background: rgba(255,255,255,.9); font-weight: 800; font-size: 15px">{{progress}}</div>
+</div>
+
+
+
+<div class="gbar" style="position: absolute; left: max(2vw, 12px); bottom: 18px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; max-width: calc(100% - 24px); pointer-events: none">
+<button class="gb" onClick="{{showMe}}" aria-label="{{t.showMe}}" style="pointer-events: auto; display: inline-flex; align-items: center; gap: 8px; min-height: 56px; padding: 8px 18px 8px 10px; border-radius: 999px; border: 0; background: #FFF6E8; cursor: pointer; font: inherit; font-weight: 800; color: #1E3A5F; box-shadow: 0 4px 14px rgba(0,0,0,.25)">
+<svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 6c-7 0-13 7-13 15 0 4 2 8 5 10h16c3-2 5-6 5-10 0-8-6-15-13-15z" fill="#FFB6A3"></path><path d="M20 8v22M13 12l4 18M27 12l-4 18M9 19l7 11M31 19l-7 11" stroke="#E8665A" stroke-width="1.6" fill="none" stroke-linecap="round"></path><rect x="12" y="30" width="16" height="4" rx="2" fill="#E8665A"></rect></svg>{{t.showMe}}</button>
+<button class="gb" onClick="{{sayIt}}" aria-label="{{t.sayIt}}" style="pointer-events: auto; display: inline-flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 50%; border: 0; background: #FFF6E8; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.25)">
+<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#1E3A5F"></path><path d="M16 8.5a4.5 4.5 0 010 7M18.5 6a8 8 0 010 12" stroke="#1E3A5F" stroke-width="2" fill="none" stroke-linecap="round"></path></svg></button>
+<div style="padding: 10px 16px; border-radius: 18px; background: rgba(255,255,255,.95); font-weight: 800; font-size: 17px; max-width: min(560px, 70vw); box-shadow: 0 4px 14px rgba(0,0,0,.25)"><sc-if value="{{hasTurn}}" hint-placeholder-val="{{ false }}"><span style="display: inline-block; margin-right: 8px; padding: 2px 10px; border-radius: 999px; background: {{turnBg}}; font-size: 13px">{{turnLabel}}</span></sc-if>{{instruction}}</div>
+</div>
+
+<sc-if value="{{hasChoices}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 50%; bottom: 96px; transform: translateX(-50%); width: min(640px, calc(100% - 24px)); background: rgba(255,255,255,.97); border-radius: 26px; padding: 16px 18px; box-shadow: 0 14px 40px rgba(0,0,0,.3); box-sizing: border-box; text-align: center">
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 22px; line-height: 1.15; margin-bottom: 12px">{{prompt}}</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center">
+<sc-for list="{{choices}}" as="c" hint-placeholder-count="3">
+<button class="gb" onClick="{{c.pick}}" style="flex: 1 1 150px; min-height: 64px; padding: 6px 14px; border: 3px solid {{c.ring}}; border-radius: 18px; background: {{c.bg}}; cursor: pointer; font: inherit; font-weight: 800; font-size: {{c.size}}; color: #1E3A5F">{{c.label}}</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isStart}}" hint-placeholder-val="{{ true }}">
+<div role="dialog" aria-label="{{t.who}}" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(580px, calc(100% - 28px)); background: #FFFFFF; border-radius: 30px; padding: 26px 24px; box-shadow: 0 20px 50px rgba(0,0,0,.4); text-align: center; box-sizing: border-box">
+<img src="./assets/032c2833fb7709c8d4e2bf9cb127b4cb" alt="" style="height: 110px; width: auto; max-width: 70%; object-fit: contain; margin-bottom: 6px">
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 30px; line-height: 1.1; margin-bottom: 6px">{{t.title}}</div>
+<div style="font-size: 17px; margin-bottom: 18px; color: #3D5A7A">{{t.intro}}</div>
+<div style="font-weight: 800; margin-bottom: 10px">{{t.who}}</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+<button class="gb" onClick="{{pickLittle}}" style="min-height: 84px; border: 0; border-radius: 20px; background: #FFE9B8; cursor: pointer; font: inherit; font-weight: 800; font-size: 17px; color: #5A4300"><span style="display: block; font-size: 13px; opacity: .8">{{t.littleAge}}</span>{{t.little}}</button>
+<button class="gb" onClick="{{pickBig}}" style="min-height: 84px; border: 0; border-radius: 20px; background: #DDEFFB; cursor: pointer; font: inherit; font-weight: 800; font-size: 17px; color: #1E3A5F"><span style="display: block; font-size: 13px; opacity: .8">{{t.bigAge}}</span>{{t.big}}</button>
+<button class="gb" onClick="{{pickBoth}}" style="min-height: 84px; border: 0; border-radius: 20px; background: #DDF7EA; cursor: pointer; font: inherit; font-weight: 800; font-size: 17px; color: #14532D"><span style="display: block; font-size: 13px; opacity: .8">{{t.bothSub}}</span>{{t.both}}</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isCard}}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-label="{{card.title}}" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(540px, calc(100% - 28px)); max-height: calc(100% - 40px); overflow: auto; background: #FFFFFF; border-radius: 30px; padding: 22px 24px; box-shadow: 0 20px 50px rgba(0,0,0,.4); text-align: center; box-sizing: border-box; border-top: 10px solid {{card.color}}">
+<sc-if value="{{card.hasImg}}" hint-placeholder-val="{{ true }}"><img src="{{card.img}}" alt="" style="height: 130px; width: auto; max-width: 80%; object-fit: contain; margin-bottom: 4px"></sc-if>
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 30px; line-height: 1.1; margin-bottom: 8px">{{card.title}}</div>
+<div style="font-size: 18px; line-height: 1.45; margin-bottom: 16px">{{card.body}}</div>
+<button class="gb gpulse" onClick="{{cardNext}}" style="min-height: 56px; padding: 0 30px; border: 0; border-radius: 999px; background: #FF8A7A; color: #FFFFFF; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 21px; box-shadow: 0 5px 0 #D9675A">{{card.next}}</button>
+</div>
+</sc-if>
+
+<sc-if value="{{isRecap}}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-label="{{t.grownups}}" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(560px, calc(100% - 28px)); background: #FFFFFF; border-radius: 30px; padding: 24px; box-shadow: 0 20px 50px rgba(0,0,0,.4); box-sizing: border-box">
+<div style="font-size: 13px; font-weight: 800; color: #6A7FA0; margin-bottom: 4px">{{t.grownups}}</div>
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 24px; line-height: 1.2; margin-bottom: 12px">{{recapSeen}}</div>
+<div style="padding: 14px 16px; border-radius: 18px; background: #FFF1C9; font-size: 17px; margin-bottom: 16px"><span style="font-weight: 800">{{t.ask}} </span>{{t.question}}</div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap">
+<button class="gb" onClick="{{again}}" style="min-height: 52px; padding: 0 22px; border: 0; border-radius: 999px; background: #FF8A7A; color: #FFFFFF; cursor: pointer; font: inherit; font-weight: 800; font-size: 17px">{{t.again}}</button>
+<a href="HeartbeatTown.dc.html" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 22px; border-radius: 999px; background: #EEF6FC; text-decoration: none; font-weight: 800; font-size: 17px">{{t.back}}</a>
+</div>
+</div>
+</sc-if>
+</section>
+<div style="position: fixed; right: 14px; top: 12px; width: 84px; height: 110px; z-index: 40; pointer-events: none"><dc-import name="PlaytimeSun"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  /*LAI_I18N*/ L() { try { return window.localStorage.getItem('lai_lang') === 'uk' ? 'uk' : 'en'; } catch (e) { return 'en'; } }
+  VOUK() { return null; }
+  i18nInit() {
+    if (!this.i18nL) { this.i18nL = (e) => { if (!e || e.key === 'lai_lang') { try { this.setState({}); } catch (e2) {} } }; try { window.addEventListener('storage', this.i18nL); } catch (e) {} }
+  }
+  BASE(uk) { return uk ? {
+    showMe: 'Покажи', sayIt: 'Скажи ще раз', who: 'Хто грає?', little: 'Малюк', big: 'Старший', both: 'Граємо разом',
+    littleAge: '4–5 років', bigAge: '6–8 років', bothSub: 'По черзі', grownups: 'Для дорослих', ask: 'Спитайте вдома:', again: 'Грати знову',
+    turnLittle: 'Хід малюка', turnBig: 'Хід старшого', chooseWho: 'Обери, хто грає: малюк, старший чи разом.'
+  } : {
+    showMe: 'Show me', sayIt: 'Say it again', who: "Who's playing?", little: 'Little player', big: 'Big player', both: 'Play together',
+    littleAge: 'Ages 4–5', bigAge: 'Ages 6–8', bothSub: 'Take turns', grownups: 'For grown-ups', ask: 'Ask at home:', again: 'Play again',
+    turnLittle: "Little player's turn", turnBig: "Big player's turn", chooseWho: 'Choose who is playing: little, big or together.'
+  }; }
+  T() { const uk = this.L() === 'uk'; return Object.assign({}, this.BASE(uk), this.TXT(uk)); }
+  uk() { return this.L() === 'uk'; }
+  tr(en, uk) { return this.uk() ? uk : en; }
+  // ElevenLabs voice: one recorded take per language, cut into clips; falls back to the browser voice for any line not recorded
+  voInit() {
+    if (this.vo0) return; this.vo0 = true;
+    try { const AC = window.AudioContext || window.webkitAudioContext; if (AC) this.ac = new AC(); } catch (e) {}
+    this.voBuf = {};
+  }
+  voLoad(lang) {
+    const V = this.VO()[lang]; if (!V || !this.ac) return null;
+    if (!this.voBuf[lang]) this.voBuf[lang] = fetch('assets/' + V[0]).then((r) => r.arrayBuffer()).then((b) => new Promise((res, rej) => this.ac.decodeAudioData(b, res, rej))).catch(() => null);
+    return this.voBuf[lang];
+  }
+  voStop() { try { if (this.voSrc) { this.voSrc.onended = null; this.voSrc.stop(); } } catch (e) {} this.voSrc = null; try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {} }
+  speak(text) {
+    if (!text) return; text = String(text); this.voInit(); this.voStop();
+    const lang = this.uk() ? 'uk' : 'en', V = this.VO()[lang], seg = V && V[1][text], tok = this.voTok = (this.voTok || 0) + 1;
+    const tts = () => { try { const ss = window.speechSynthesis; if (!ss) return; const u = new SpeechSynthesisUtterance(text); u.lang = lang === 'uk' ? 'uk-UA' : 'en-US'; u.rate = 0.92; u.pitch = 1.05; ss.speak(u); } catch (e) {} };
+    const p = seg ? this.voLoad(lang) : null;
+    if (!p) { tts(); return; }
+    try { if (this.ac.state === 'suspended') this.ac.resume(); } catch (e) {}
+    p.then((buf) => { if (tok !== this.voTok) return; if (!buf) { tts(); return; }
+      try { const s = this.ac.createBufferSource(); s.buffer = buf; s.connect(this.ac.destination); s.start(0, seg[0], Math.max(0.05, seg[1] - seg[0])); this.voSrc = s; } catch (e) { tts(); } });
+  }
+  constructor(props) {
+    super(props);
+    this.state = Object.assign({ screen: 'start', mode: 'little', turn: 0, choices: null, prompt: '', card: null, msg: '' }, this.init0());
+    this.canvasRef = (el) => { this.canvas = el; };
+    this.img = {};
+    const A = this.ASSETS();
+    Object.keys(A).forEach((k) => { try { const im = new Image(); im.decoding = 'async'; im.src = 'assets/' + A[k]; this.img[k] = im; } catch (e) {} });
+  }
+  role() { const S = this.state; return S.mode === 'both' ? (S.turn % 2 ? 'big' : 'little') : S.mode; }
+  big() { return this.role() === 'big'; }
+  componentDidMount() {
+    this.i18nInit(); try { window.__laiGame = this; } catch (e) {}
+    this.reduce = false; try { this.reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    this.fit = () => { const c = this.canvas; if (!c) return; this.dpr = Math.min(window.devicePixelRatio || 1, 2); this.W = c.clientWidth; this.H = c.clientHeight; c.width = Math.max(1, this.W * this.dpr); c.height = Math.max(1, this.H * this.dpr); if (this.onResize) this.onResize(); };
+    try { this.ro = new ResizeObserver(this.fit); if (this.canvas) this.ro.observe(this.canvas); } catch (e) {}
+    this.fit();
+    const c = this.canvas;
+    if (c) {
+      const pos = (e) => { const r = c.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+      this.hD = (e) => { this.voInit(); try { if (this.ac && this.ac.state === 'suspended') this.ac.resume(); } catch (e2) {} this.down = true; const p = pos(e); this.px = p[0]; this.py = p[1]; this.demoT = 0; if (this.state.screen === 'play' && this.pDown) this.pDown(p[0], p[1]); };
+      this.hM = (e) => { const p = pos(e); this.px = p[0]; this.py = p[1]; if (this.state.screen === 'play' && this.pMove) this.pMove(p[0], p[1], this.down); };
+      this.hU = (e) => { if (!this.down) return; this.down = false; const p = pos(e); if (this.state.screen === 'play' && this.pUp) this.pUp(p[0], p[1]); };
+      c.addEventListener('pointerdown', this.hD); c.addEventListener('pointermove', this.hM); window.addEventListener('pointerup', this.hU);
+    }
+    this.hG = () => { this.voInit(); try { if (this.ac && this.ac.state === 'suspended') this.ac.resume(); } catch (e) {} }; try { window.addEventListener('pointerdown', this.hG, true); } catch (e) {}
+    this.last = performance.now(); this.tt = 0;
+    const loop = (now) => { if (this.dead) return; const dt = Math.min(0.05, (now - this.last) / 1000); this.last = now; this.tt += dt; this.draw(dt, this.tt); this.raf = requestAnimationFrame(loop); };
+    this.raf = requestAnimationFrame(loop);
+    setTimeout(() => { if (!this.dead) this.speak(this.T().chooseWho); }, 700);
+  }
+  componentWillUnmount() {
+    this.dead = true; if (this.raf) cancelAnimationFrame(this.raf);
+    try { this.ro && this.ro.disconnect(); } catch (e) {}
+    try { window.removeEventListener('pointerup', this.hU); } catch (e) {}
+    this.voStop();
+    try { window.removeEventListener('pointerdown', this.hG, true); } catch (e) {}
+    try { if (this.ac) this.ac.close(); } catch (e) {}
+    try { if (this.i18nL) window.removeEventListener('storage', this.i18nL); } catch (e) {}
+  }
+  draw(dt, now) {
+    const c = this.canvas; if (!c) return; if (c.clientWidth !== this.W || c.clientHeight !== this.H) this.fit();
+    const x = c.getContext('2d'); if (!x) return;
+    x.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+    try { this.frame(x, this.W, this.H, dt, now); } catch (e) { if (!this.errOnce) { this.errOnce = true; try { console.error(e); } catch (e2) {} } }
+    if (this.demoT > 0) { this.demoT -= dt; if (this.demoP) { x.save(); x.globalAlpha = 0.85; x.fillStyle = '#FFFFFF'; x.strokeStyle = '#E8665A'; x.lineWidth = 4; x.beginPath(); x.arc(this.demoP[0], this.demoP[1], 18, 0, 6.283); x.fill(); x.stroke(); x.restore(); } }
+  }
+  // background drawn to cover the screen; returns a mapper from image (0..1) to screen
+  cover(x, key, W, H, color) {
+    const im = this.img[key]; let s = 1, ox = 0, oy = 0, iw = 1920, ih = 1072;
+    if (im && im.complete && im.naturalWidth) { iw = im.naturalWidth; ih = im.naturalHeight; }
+    s = Math.max(W / iw, H / ih); ox = (W - iw * s) / 2; oy = (H - ih * s) / 2;
+    x.fillStyle = color || '#CFE6F2'; x.fillRect(0, 0, W, H);
+    if (im && im.complete && im.naturalWidth) x.drawImage(im, ox, oy, iw * s, ih * s);
+    this.map = { s, ox, oy, iw, ih, X: (u) => ox + u * iw * s, Y: (v) => oy + v * ih * s };
+    return this.map;
+  }
+  // draw sprite with its height h (px), centred at cx,cy; anchor 'bottom' puts its base at cy
+  spr(x, key, cx, cy, h, o) {
+    o = o || {}; const im = this.img[key]; if (!im || !im.complete || !im.naturalWidth) return 0;
+    const w = h * im.naturalWidth / im.naturalHeight, ay = o.bottom ? 1 : 0.5;
+    x.save(); x.translate(cx, cy); if (o.rot) x.rotate(o.rot); if (o.a != null) x.globalAlpha = o.a; if (o.sx) x.scale(o.sx, 1);
+    if (o.shadow) { x.shadowColor = 'rgba(40,30,20,.3)'; x.shadowBlur = 14; x.shadowOffsetY = 6; }
+    x.drawImage(im, -w / 2, -h * ay, w, h); x.restore(); return w;
+  }
+  label(x, text, cx, cy, size, fill, bg) {
+    x.save(); x.font = '800 ' + size + 'px Fredoka, Nunito, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
+    if (bg) { const w = x.measureText(text).width + size; x.fillStyle = bg; x.beginPath(); if (x.roundRect) x.roundRect(cx - w / 2, cy - size * 0.75, w, size * 1.5, size * 0.75); else x.rect(cx - w / 2, cy - size * 0.75, w, size * 1.5); x.fill(); }
+    x.fillStyle = fill || '#1E3A5F'; x.fillText(text, cx, cy); x.restore();
+  }
+  say(msg) { this.setState({ msg }); this.speak(msg); }
+  ask(prompt, opts, cb) { this.askCb = cb; this.setState({ prompt, choices: opts.map((o) => Object.assign({ state: '' }, o)) }, () => this.speak(prompt)); }
+  clearAsk() { this.askCb = null; this.setState({ choices: null, prompt: '' }); }
+  showCard(card, cb) { this.cardCb = cb; this.setState({ screen: 'card', card, choices: null }, () => this.speak(card.title + '. ' + card.body)); }
+  play(extra, cb) { this.setState(Object.assign({ screen: 'play', msg: '' }, extra || {}), () => { this.speak(this.instruction()); if (cb) cb(); }); }
+  begin(mode) { this.setState({ mode, turn: 0, choices: null, card: null }, () => this.start()); }
+  nextTurn() { this.setState({ turn: this.state.turn + 1 }); }
+  finish() { this.setState({ screen: 'recap', choices: null }, () => this.speak(this.T().question)); }
+  instruction() { const S = this.state; if (S.screen === 'start') return this.T().chooseWho; if (S.msg) return S.msg; return this.say0 ? this.say0() : ''; }
+  renderVals() {
+    const S = this.state, t = this.T(), uk = this.uk();
+    const choices = (S.choices || []).map((c, i) => ({ label: c.label, size: c.size || '19px',
+      bg: c.state === 'right' ? '#DDF7EA' : c.state === 'wrong' ? '#FFE3DD' : c.glow ? '#FFF1C9' : '#F4F7FB',
+      ring: c.state === 'right' ? '#2F9E5B' : c.state === 'wrong' ? '#E8665A' : c.glow ? '#FFC94A' : '#DCE6F0',
+      pick: () => { if (this.askCb) this.askCb(c, i); } }));
+    const card = S.card ? Object.assign({ color: '#FF8A7A', next: t.next || 'Next', hasImg: !!S.card.img, img: S.card.img ? 'assets/' + S.card.img : '' }, S.card)
+      : { title: '', body: '', next: '', color: '#FF8A7A', hasImg: false, img: '' };
+    const r = this.role();
+    const base = {
+      t, canvasRef: this.canvasRef, instruction: this.instruction(),
+      isStart: S.screen === 'start', isCard: S.screen === 'card', isRecap: S.screen === 'recap',
+      hasChoices: S.screen === 'play' && !!S.choices && S.choices.length > 0, choices, prompt: S.prompt,
+      card, cardNext: () => { const cb = this.cardCb; this.cardCb = null; if (cb) cb(); },
+      hasTurn: S.screen === 'play' && S.mode === 'both', turnLabel: r === 'big' ? t.turnBig : t.turnLittle, turnBg: r === 'big' ? '#DDEFFB' : '#FFE9B8',
+      pickLittle: () => this.begin('little'), pickBig: () => this.begin('big'), pickBoth: () => this.begin('both'),
+      again: () => this.setState({ screen: 'start', choices: null, card: null, msg: '' }, () => this.speak(t.chooseWho)),
+      sayIt: () => this.speak(this.instruction()),
+      showMe: () => { if (S.screen === 'play' && this.onShowMe) this.onShowMe(); else this.speak(this.instruction()); },
+      progress: this.progressText ? this.progressText() : '', recapSeen: this.recapText ? this.recapText() : ''
+    };
+    return Object.assign(base, this.extraVals ? this.extraVals() : {});
+  }
+  VO() { return {"en": ["a5aa7496b3f0771ea5c1af3e76c26f3b", {"Choose who is playing: little, big or together.": [0.185, 5.02], "Yes, that's right!": [5.845, 7.62], "Not quite. Try another one!": [7.635, 10.14], "Watch out, a sneeze is coming!": [10.529, 12.83], "Ah... ah... Quick! How should he sneeze?": [13.716, 17.469], "Achoo! Great block! The germs got caught.": [18.677, 23.717], "Achoo! Now the germs are on his hands. Scrub them off with soap!": [24.847, 31.157], "Rub the soap over the germs!": [32.219, 34.279], "Squeaky clean hands!": [35.049, 36.759], "Achoo! Too late, the germs flew everywhere. Let's try again!": [37.759, 44.679], "Germs and dust are flying at the nose! Tap them so the nose hairs and slime can catch them.": [45.814, 52.759], "Ah-choo! The nose blasted that one out!": [53.978, 58.362], "Watch: lift your elbow up to your face before the sneeze.": [59.619, 64.042], "Watch: tap the germ before it reaches the nose.": [65.282, 69.322], "Watch: I rub the soap over a germ.": [70.793, 73.884], "Practice a pretend sneeze into your elbow together. Who can do the silliest achoo?": [74.957, 82.604], "Germs stopped!. A sneeze shoots out tiny drops that can fly all the way across a room, and they can carry germs.": [83.592, 93.012], "What comes out when you sneeze?": [94.16, 96.132], "Germs stopped!. Sneeze into your elbow or a tissue. It catches the drops so germs don't land on your friends.": [97.427, 107.012], "Where is the best place to sneeze?": [107.582, 110.652], "Germs stopped!. If germs get on your hands, wash with soap and water while you sing Happy Birthday two times.": [111.412, 119.892], "What gets germs off your hands?": [121.031, 123.494], "Germs stopped!. Your nose is a germ filter! Tiny hairs and sticky slime called mucus catch dust and germs, and a sneeze blasts them out.": [124.934, 137.414], "What catches dust and germs inside your nose?": [138.612, 142.136]}], "uk": ["c3855b245dec7f31f4f65e1ee67ca7e7", {"Обери, хто грає: малюк, старший чи разом.": [0.107, 3.7], "Так, правильно!": [5.3, 7.18], "Не зовсім. Спробуй іншу відповідь!": [8.061, 10.588], "Обережно, зараз буде чхання!": [11.963, 15.377], "А... а... Швидше! Як йому чхнути?": [15.347, 19.007], "Апчхи! Чудово закрив! Мікробів упіймано.": [20.337, 24.367], "Апчхи! Тепер мікроби на долонях. Змий їх милом!": [25.457, 30.407], "Три милом по мікробах!": [30.977, 32.967], "Ручки чистенькі!": [33.137, 34.687], "Апчхи! Запізно — мікроби розлетілися всюди. Спробуймо ще раз!": [35.696, 41.249], "Мікроби й пил летять до носа! Торкайся їх, щоб волоски й слиз у носі їх зловили.": [41.972, 47.972], "Апчхи! Ніс вичхнув його геть!": [49.222, 52.372], "Дивись: підніми лікоть до обличчя ще до чхання.": [52.977, 56.892], "Дивись: торкнися мікроба, поки він не долетів до носа.": [57.297, 61.172], "Дивись: я тру милом по мікробу.": [62.482, 64.932], "Потренуйтеся разом чхати в лікоть. У кого найсмішніше апчхи?": [65.281, 69.901], "Мікробів зупинено!. Під час чхання вилітають крихітні краплі. Вони можуть долетіти через усю кімнату й нести мікроби.": [70.911, 80.061], "Що вилітає, коли чхаєш?": [80.77, 82.71], "Мікробів зупинено!. Чхай у лікоть або в серветку. Так краплі не долетять до друзів.": [83.799, 90.672], "Куди найкраще чхати?": [91.082, 92.712], "Мікробів зупинено!. Якщо мікроби потрапили на руки, мий їх із милом, поки двічі проспіваєш «З днем народження».": [93.82, 102.232], "Що змиває мікроби з рук?": [103.052, 104.712], "Мікробів зупинено!. Твій ніс — це фільтр для мікробів! Крихітні волоски й липкий слиз ловлять пил і мікроби, а чхання викидає їх геть.": [105.642, 116.672], "Що ловить пил і мікроби в носі?": [117.279, 120.872]}]}; }
+  ASSETS() { return {"bg_sneeze": "4e8ff509a08ea420bf897eaec25c685b", "k_ahh": "1a3fa3543d715a1dd4ac512ca364e04b", "k_elbow": "032c2833fb7709c8d4e2bf9cb127b4cb", "k_tissue": "653080ec2ea3f2ba23c38df3b42a5d80", "k_hands": "368ff056afd16a8f4afc2633abec49cf", "k_happy": "74296447d5618d27ffa288a7793d3aee", "germ1": "a212145fffa1600bef60704480f80542", "germ2": "12eb9c8362446aefc1caf7d8464bfb01", "spray": "48fa3daf7c48a76e19904c4df2f60fd6", "tissue": "bd78239093e0e0fb1397faec93b73d97", "soap": "a0ebdc6b848ce14847fc2072f90b3054", "nose": "483e48a82f31c21ddb115ed17a496f3b", "pollen": "72eb944e46b8c8cbd4a093095a795357", "slime": "1a7cfd517303fba5f056042b0647cccb"}; }
+
+  TXT(uk) { return uk ? {"title": "Щит від чхання", "back": "До Серцебиття", "next": "Далі", "intro": "Ой, зараз хтось чхне! Допоможи закрити чхання, поки мікроби не розлетілися.", "ready": "Обережно, зараз буде чхання!", "quick": "А... а... Швидше! Як йому чхнути?", "elbow": "💪 У лікоть", "tissue": "🤧 У серветку", "hands": "✋ У долоні", "blocked": "Апчхи! Чудово закрив! Мікробів упіймано.", "handsOops": "Апчхи! Тепер мікроби на долонях. Змий їх милом!", "wash": "Три милом по мікробах!", "washed": "Ручки чистенькі!", "tooLate": "Апчхи! Запізно — мікроби розлетілися всюди. Спробуймо ще раз!", "noseGo": "Мікроби й пил летять до носа! Торкайся їх, щоб волоски й слиз у носі їх зловили.", "noseSneeze": "Апчхи! Ніс вичхнув його геть!", "demo": "Дивись: підніми лікоть до обличчя ще до чхання.", "demoNose": "Дивись: торкнися мікроба, поки він не долетів до носа.", "demoWash": "Дивись: я тру милом по мікробу.", "made": "Мікробів зупинено!", "right": "Так, правильно!", "wrong": "Не зовсім. Спробуй іншу відповідь!", "done": "Майстер захисту!", "caught": "Є!", "question": "Потренуйтеся разом чхати в лікоть. У кого найсмішніше апчхи?", "canvas": "Парк. Хлопчик от-от чхне, а поруч літають мікроби й пил."} : {"title": "Sneeze Shield", "back": "Back to Heartbeat", "next": "Next", "intro": "Uh oh, a sneeze is coming! Help block it before the germs fly out.", "ready": "Watch out, a sneeze is coming!", "quick": "Ah... ah... Quick! How should he sneeze?", "elbow": "💪 Into the elbow", "tissue": "🤧 Into a tissue", "hands": "✋ Into the hands", "blocked": "Achoo! Great block! The germs got caught.", "handsOops": "Achoo! Now the germs are on his hands. Scrub them off with soap!", "wash": "Rub the soap over the germs!", "washed": "Squeaky clean hands!", "tooLate": "Achoo! Too late, the germs flew everywhere. Let's try again!", "noseGo": "Germs and dust are flying at the nose! Tap them so the nose hairs and slime can catch them.", "noseSneeze": "Ah-choo! The nose blasted that one out!", "demo": "Watch: lift your elbow up to your face before the sneeze.", "demoNose": "Watch: tap the germ before it reaches the nose.", "demoWash": "Watch: I rub the soap over a germ.", "made": "Germs stopped!", "right": "Yes, that's right!", "wrong": "Not quite. Try another one!", "done": "Shield master!", "caught": "Caught!", "question": "Practice a pretend sneeze into your elbow together. Who can do the silliest achoo?", "canvas": "A park. A boy is about to sneeze, and germs and dust float nearby."}; }
+  ROUNDS() { return [{"type": "sneeze", "en": "A sneeze shoots out tiny drops that can fly all the way across a room, and they can carry germs.", "uk": "Під час чхання вилітають крихітні краплі. Вони можуть долетіти через усю кімнату й нести мікроби.", "q_en": "What comes out when you sneeze?", "q_uk": "Що вилітає, коли чхаєш?", "a": [["Tiny drops with germs", "Крихітні краплі з мікробами", 1], ["Soap bubbles", "Мильні бульбашки", 0], ["Sparkles", "Блискітки", 0]]}, {"type": "sneeze", "en": "Sneeze into your elbow or a tissue. It catches the drops so germs don't land on your friends.", "uk": "Чхай у лікоть або в серветку. Так краплі не долетять до друзів.", "q_en": "Where is the best place to sneeze?", "q_uk": "Куди найкраще чхати?", "a": [["Into my elbow", "У лікоть", 1], ["Into my hands", "У долоні", 0], ["At my friend", "На друга", 0]]}, {"type": "sneeze", "en": "If germs get on your hands, wash with soap and water while you sing Happy Birthday two times.", "uk": "Якщо мікроби потрапили на руки, мий їх із милом, поки двічі проспіваєш «З днем народження».", "q_en": "What gets germs off your hands?", "q_uk": "Що змиває мікроби з рук?", "a": [["Soap and water", "Мило й вода", 1], ["Wiping on my pants", "Витерти об штани", 0], ["Blowing on them", "Подмухати на них", 0]]}, {"type": "nose", "en": "Your nose is a germ filter! Tiny hairs and sticky slime called mucus catch dust and germs, and a sneeze blasts them out.", "uk": "Твій ніс — це фільтр для мікробів! Крихітні волоски й липкий слиз ловлять пил і мікроби, а чхання викидає їх геть.", "q_en": "What catches dust and germs inside your nose?", "q_uk": "Що ловить пил і мікроби в носі?", "a": [["Hairs and mucus", "Волоски й слиз", 1], ["My teeth", "Зуби", 0], ["My ears", "Вуха", 0]]}]; }
+  LIST() { const R = this.ROUNDS(); return this.state.mode === 'little' ? [R[0], R[1], R[3]] : R; }
+  init0() { return { round: 0, blocked: 0, caught: 0, washes: 0 }; }
+  progressText() { return (this.uk() ? 'Раунд ' : 'Round ') + Math.min(this.state.round + 1, this.LIST().length) + ' / ' + this.LIST().length; }
+  say0() { const S = this.state; if (S.screen !== 'play') return ''; const r = this.LIST()[S.round]; if (!r) return '';
+    if (r.type === 'nose') return this.T().noseGo; if (this.phase === 'wash') return this.T().wash; return this.phase === 'ahh' ? this.T().quick : this.T().ready; }
+  start() { this.setState({ round: 0, blocked: 0, caught: 0, washes: 0 }, () => this.newRound()); }
+  newRound() {
+    const r = this.LIST()[this.state.round]; this.busy = false; this.auto = null; this.fx = []; this.germs = []; this.parts = []; this.clearAsk();
+    if (r.type === 'nose') { this.phase = 'nose'; this.need = this.big() ? 10 : 6; this.got = 0; this.spawnT = 0.6; this.noseT = 0; this.play({}); return; }
+    this.phase = 'ready'; this.pose = 'k_happy'; this.ahh = 0; this.play({});
+    clearTimeout(this.tmr); this.tmr = setTimeout(() => { if (this.dead || this.phase !== 'ready') return; this.startAhh(); }, 1600);
+  }
+  ahhDur() { return this.big() ? 3.4 : 5.5; }
+  startAhh() {
+    const t = this.T(); this.phase = 'ahh'; this.pose = 'k_ahh'; this.ahh = 0;
+    let opts = [{ label: t.elbow, v: 'elbow', size: '20px' }, { label: t.hands, v: 'hands', size: '20px' }];
+    if (this.big()) { opts = [{ label: t.elbow, v: 'elbow', size: '19px' }, { label: t.tissue, v: 'tissue', size: '19px' }, { label: t.hands, v: 'hands', size: '19px' }]; opts.sort(() => Math.random() - 0.5); }
+    this.ask(t.quick, opts, (c) => this.choose(c.v));
+  }
+  choose(v) {
+    if (this.phase !== 'ahh') return; const t = this.T(); this.askCb = null;
+    this.setState({ choices: this.state.choices.map((o) => o.v === v ? Object.assign({}, o, { state: v === 'hands' ? 'wrong' : 'right' }) : o) });
+    setTimeout(() => this.clearAsk(), 500);
+    if (v === 'hands') { this.phase = 'wash'; this.pose = 'k_hands'; this.achoo = 1;
+      const g = this.geo(this.W, this.H); this.germs = [0, 1, 2, 3].map((i) => ({ dx: (i % 2 ? 1 : -1) * (0.04 + Math.random() * 0.05), dy: -0.66 + (i < 2 ? -0.04 : 0.04), hp: 1, k: i % 2 ? 'germ2' : 'germ1', ph: Math.random() * 6 }));
+      this.setState({ msg: '' }); this.speak(t.handsOops); return; }
+    this.phase = 'blocked'; this.pose = v === 'tissue' ? 'k_tissue' : 'k_elbow'; this.achoo = 1; this.setState({ blocked: this.state.blocked + 1 }); this.speak(t.blocked);
+    setTimeout(() => { if (!this.dead) { this.pose = 'k_happy'; this.roundDone(); } }, 1900);
+  }
+  tooLate() {
+    const t = this.T(); this.clearAsk(); this.phase = 'spray'; this.pose = 'k_ahh'; this.achoo = 1; this.sprayT = 0; this.speak(t.tooLate);
+    setTimeout(() => { if (!this.dead && this.phase === 'spray') this.newRound(); }, 3200);
+  }
+  geo(W, H) { const feet = Math.min(H * 0.8, H - 215), kh = Math.min(feet - H * 0.2, W * 0.5), kx = W * 0.5; return { kh, kx, feet, face: [kx + kh * 0.02, feet - kh * 0.82] }; }
+  pDown(x, y) {
+    if (this.busy || this.auto) return; const S = this.state;
+    if (this.phase === 'nose') { let best = -1, bd = 1e9; this.parts.forEach((p, i) => { if (p.stuck) return; const d = Math.hypot(p.x - x, p.y - y); if (d < bd) { bd = d; best = i; } });
+      const lim = Math.max(60, this.H * 0.08); if (best >= 0 && bd < lim) this.catchPart(best); return; }
+    if (this.phase === 'wash') { this.soap = [x, y]; this.lastP = [x, y]; }
+  }
+  pMove(x, y, down) { if (this.phase === 'wash') { this.soap = [x, y]; if (down && !this.auto) this.washAt(x, y); } }
+  pUp() { this.lastP = null; }
+  washAt(x, y) {
+    const lp = this.lastP; this.lastP = [x, y]; if (!lp) return; const d = Math.min(80, Math.hypot(x - lp[0], y - lp[1]));
+    const g = this.geo(this.W, this.H), R = g.kh * 0.12;
+    this.germs.forEach((gm) => { if (gm.hp <= 0) return; const gx = g.kx + gm.dx * g.kh, gy = g.feet + gm.dy * g.kh; if (Math.hypot(gx - x, gy - y) < R) { gm.hp -= d / (this.big() ? 520 : 380);
+      if (Math.random() < 0.5) (this.fx = this.fx || []).push({ k: 'bub', x: gx + (Math.random() - 0.5) * 30, y: gy, life: 0.8 }); if (gm.hp <= 0) this.fx.push({ k: 'spark', x: gx, y: gy, life: 1 }); } });
+    if (this.germs.every((gm) => gm.hp <= 0) && this.phase === 'wash') { this.phase = 'blocked'; this.pose = 'k_happy'; this.setState({ washes: this.state.washes + 1 }); this.speak(this.T().washed);
+      setTimeout(() => { if (!this.dead) this.roundDone(); }, 1600); }
+  }
+  catchPart(i) { const p = this.parts[i]; p.stuck = true; p.life = 1.1; this.got++; this.setState({ caught: this.state.caught + 1 });
+    (this.fx = this.fx || []).push({ k: 'lbl', x: p.x, y: p.y - 30, life: 0.8 });
+    if (this.got >= this.need) { this.busy = true; setTimeout(() => { if (!this.dead) this.roundDone(); }, 900); } }
+  roundDone() {
+    const S = this.state, it = this.LIST()[S.round], uk = this.uk(), t = this.T(); this.busy = true; this.auto = null;
+    const card = () => { const last = S.round >= this.LIST().length - 1;
+      this.showCard({ title: t.made, body: uk ? it.uk : it.en, img: this.ASSETS().k_elbow, color: '#6EC1F2', next: last ? t.done : t.next }, () => {
+        if (last) { this.finish(); return; } this.setState({ round: S.round + 1, turn: S.turn + 1 }, () => this.newRound()); }); };
+    setTimeout(() => { if (this.dead) return; if (this.big()) this.quiz(it, card); else card(); }, 700);
+  }
+  quiz(it, cb) {
+    const uk = this.uk(), t = this.T();
+    const opts = it.a.map((a) => ({ label: uk ? a[1] : a[0], v: a[2], size: '19px' }));
+    this.ask(uk ? it.q_uk : it.q_en, opts, (c) => {
+      if (c.v) { this.setState({ choices: this.state.choices.map((o) => o.label === c.label ? Object.assign({}, o, { state: 'right' }) : o) }); this.speak(t.right); this.askCb = null;
+        setTimeout(() => { if (this.dead) return; this.clearAsk(); cb(); }, 1300); }
+      else { this.setState({ choices: this.state.choices.map((o) => o.label === c.label ? Object.assign({}, o, { state: 'wrong' }) : o) }); this.speak(t.wrong); }
+    });
+  }
+  onShowMe() {
+    const t = this.T(); if (this.busy || this.auto) return;
+    if (this.phase === 'ahh') { this.speak(t.demo); this.setState({ choices: this.state.choices.map((o) => o.v === 'elbow' ? Object.assign({}, o, { glow: true }) : o) }); this.demoHold = true;
+      setTimeout(() => { this.demoHold = false; if (!this.dead && this.phase === 'ahh') this.choose('elbow'); }, 2600); return; }
+    if (this.phase === 'ready') { this.speak(t.ready); return; }
+    if (this.phase === 'nose') { const i = this.parts.findIndex((p) => !p.stuck); if (i < 0) return; this.speak(t.demoNose); this.auto = { k: 'nose', i, t: 0 }; return; }
+    if (this.phase === 'wash') { const gm = this.germs.find((g) => g.hp > 0); if (!gm) return; this.speak(t.demoWash); this.auto = { k: 'wash', gm, t: 0 }; this.lastP = null; }
+  }
+  frame(x, W, H, dt, now) {
+    const m = this.cover(x, 'bg_sneeze', W, H, '#BFE6C2'); const S = this.state, t = this.T(), play = S.screen === 'play';
+    const r = this.LIST()[S.round]; if (!r || S.screen === 'start') return;
+    this.fx = (this.fx || []).filter((f) => (f.life -= dt) > 0);
+    if (this.phase === 'nose' || (r.type === 'nose' && S.screen !== 'play')) { this.noseFrame(x, W, H, dt, now); this.drawFx(x, H); return; }
+    const g = this.geo(W, H);
+    if (play && this.phase === 'ahh' && !this.demoHold) { this.ahh += dt / this.ahhDur(); if (this.ahh >= 1) this.tooLate(); }
+    this.achoo = Math.max(0, (this.achoo || 0) - dt * 0.7);
+    const shake = this.phase === 'ahh' ? Math.sin(now * 30) * this.ahh * 4 : 0, lean = this.phase === 'ahh' ? -this.ahh * 0.05 : 0;
+    this.spr(x, this.pose || 'k_happy', g.kx + shake, g.feet, g.kh * (1 + (this.phase === 'ahh' ? this.ahh * 0.03 : 0)), { bottom: true, shadow: true, rot: lean });
+    // the "ah... ah..." meter over his head
+    if (play && this.phase === 'ahh') { const bx = g.kx, by = g.feet - g.kh * 1.08, w = Math.min(260, W * 0.4);
+      x.save(); x.fillStyle = 'rgba(255,255,255,.92)'; x.beginPath(); if (x.roundRect) x.roundRect(bx - w / 2, by - 18, w, 36, 18); else x.rect(bx - w / 2, by - 18, w, 36); x.fill();
+      x.fillStyle = this.ahh > 0.7 ? '#E8665A' : '#FFB547'; x.beginPath(); if (x.roundRect) x.roundRect(bx - w / 2 + 5, by - 13, (w - 10) * Math.min(1, this.ahh), 26, 13); else x.rect(bx - w / 2 + 5, by - 13, (w - 10) * this.ahh, 26); x.fill(); x.restore();
+      this.label(x, 'A' + 'h'.repeat(1 + Math.floor(this.ahh * 4)) + '...', bx, by - 42, 26 + this.ahh * 10, '#1E3A5F', null); }
+    // achoo!
+    if (this.achoo > 0) this.label(x, this.uk() ? 'АПЧХИ!' : 'ACHOO!', g.face[0] + g.kh * 0.35, g.face[1] - g.kh * 0.1, 30 + (1 - this.achoo) * 14, '#E8665A', 'rgba(255,255,255,.9)');
+    if (this.phase === 'blocked' && this.achoo > 0) this.spr(x, 'spray', g.face[0] + g.kh * 0.05, g.face[1] + g.kh * 0.05, g.kh * 0.12 * (1 + (1 - this.achoo)), { a: this.achoo * 0.6, sx: 0.6 });
+    // too late: the spray and germs fly out
+    if (this.phase === 'spray') { this.sprayT += dt; const u = Math.min(1, this.sprayT * 1.6);
+      this.spr(x, 'spray', g.face[0] + g.kh * (0.25 + u * 0.35), g.face[1] + g.kh * 0.05, g.kh * (0.2 + u * 0.25), { a: 1 - Math.max(0, this.sprayT - 1.6) });
+      ['germ1', 'germ2', 'germ1', 'germ2', 'germ1'].forEach((k, i) => { const a = -0.5 + i * 0.25, d = g.kh * (0.25 + u * (0.5 + i * 0.08));
+        this.spr(x, k, g.face[0] + Math.cos(a) * d, g.face[1] + Math.sin(a) * d * 0.6 + Math.sin(now * 3 + i) * 8, g.kh * 0.11, { rot: Math.sin(now * 2 + i) * 0.3 }); }); }
+    // germs on his hands: scrub them off with soap
+    if (this.phase === 'wash' || (this.germs && this.germs.some((gm) => gm.hp > 0))) {
+      this.germs.forEach((gm) => { if (gm.hp <= 0) return; const gx = g.kx + gm.dx * g.kh, gy = g.feet + gm.dy * g.kh + Math.sin(now * 4 + gm.ph) * 3; this.spr(x, gm.k, gx, gy, g.kh * 0.1 * (0.5 + gm.hp * 0.5), { a: 0.4 + gm.hp * 0.6, rot: Math.sin(now * 3 + gm.ph) * 0.3 }); });
+      if (this.auto && this.auto.k === 'wash') { const a = this.auto; a.t += dt; const gm = a.gm; const gx = g.kx + gm.dx * g.kh + Math.sin(a.t * 10) * 26, gy = g.feet + gm.dy * g.kh + Math.cos(a.t * 6) * 10; this.soap = [gx, gy]; this.washAt(gx, gy); this.demoP = [gx, gy]; this.demoT = 0.1; if (a.t > 2.2 || gm.hp <= 0) { this.auto = null; this.lastP = null; } }
+      if (this.phase === 'wash') { const p = this.soap || [g.kx + g.kh * 0.45, g.feet - g.kh * 0.5]; this.spr(x, 'soap', p[0], p[1], g.kh * 0.13, { rot: -0.2 });
+        if (!this.soap) this.label(x, t.wash, p[0], p[1] - g.kh * 0.13, 18, '#1E3A5F', 'rgba(255,255,255,.92)'); }
+    }
+    this.drawFx(x, H);
+  }
+  noseFrame(x, W, H, dt, now) {
+    const S = this.state, play = S.screen === 'play' && this.phase === 'nose', nh = Math.min(H * 0.5, W * 0.36), nx = Math.max(nh * 0.6, W * 0.22), ny = H * 0.52;
+    const nost = [nx + nh * 0.12, ny + nh * 0.34];
+    this.noseT = Math.max(0, (this.noseT || 0) - dt);
+    this.spr(x, 'nose', nx + (this.noseT > 0 ? Math.sin(now * 40) * 6 : 0), ny, nh, { shadow: true, sx: 1 + this.noseT * 0.15 });
+    // the nose's slime and hairs hold what was caught
+    if (play && !this.busy) { this.spawnT -= dt; if (this.spawnT <= 0 && this.parts.filter((p) => !p.stuck).length < (this.big() ? 4 : 3)) { this.spawnT = this.big() ? 0.9 : 1.4;
+      const k = ['pollen', 'germ1', 'germ2'][Math.floor(Math.random() * 3)]; this.parts.push({ k, x: W + 40, y: H * (0.18 + Math.random() * 0.6), sp: (this.big() ? 150 : 95) * (0.85 + Math.random() * 0.3), ph: Math.random() * 6 }); } }
+    this.parts = this.parts.filter((p) => {
+      if (p.stuck) { p.life -= dt; const tx = nost[0] + (p.ph % 1 - 0.5) * nh * 0.5, ty = nost[1] - nh * 0.05; p.x += (tx - p.x) * Math.min(1, dt * 6); p.y += (ty - p.y) * Math.min(1, dt * 6);
+        this.spr(x, 'slime', p.x, p.y + 6, nh * 0.14, { a: Math.min(1, p.life * 2) }); this.spr(x, p.k, p.x, p.y, nh * 0.08, { a: Math.min(1, p.life * 2) }); return p.life > 0; }
+      if (p.blown) { p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 300 * dt; this.spr(x, p.k, p.x, p.y, nh * 0.12, { rot: now * 6 }); return p.x < W + 80 && p.y < H + 80; }
+      if (play && !this.busy) { const dx = nost[0] - p.x, dy = nost[1] - p.y, d = Math.hypot(dx, dy); p.x += dx / d * p.sp * dt; p.y += dy / d * p.sp * dt + Math.sin(now * 3 + p.ph) * 0.8;
+        if (d < nh * 0.12) { p.blown = true; p.vx = 520; p.vy = -260; this.noseT = 0.5; this.speak(this.T().noseSneeze); } }
+      if (this.auto && this.auto.k === 'nose' && this.parts.indexOf(p) === this.auto.i) { this.auto.t += dt; this.demoP = [p.x, p.y]; this.demoT = 0.1; if (this.auto.t > 1.2) { const i = this.auto.i; this.auto = null; this.catchPart(i); } }
+      this.spr(x, p.k, p.x, p.y, nh * 0.15, { rot: Math.sin(now * 2 + p.ph) * 0.3 }); return true; });
+    if (S.screen === 'play') { const r = Math.min(46, H * 0.07); this.label(x, (this.got || 0) + ' / ' + (this.need || 0), W - r * 2.6, H - 130, 26, '#1E3A5F', 'rgba(255,255,255,.92)'); }
+  }
+  drawFx(x, H) { (this.fx || []).forEach((f) => {
+    if (f.k === 'bub') this.spr(x, 'soap', f.x, f.y - (0.8 - f.life) * 50, H * 0.025, { a: f.life });
+    else if (f.k === 'lbl') this.label(x, this.T().caught, f.x, f.y - (0.8 - f.life) * 40, 22, '#2F9E5B', 'rgba(255,255,255,.9)');
+    else this.label(x, '✨', f.x, f.y - (1 - f.life) * 30, 30, '#FFC94A', null); }); }
+  recapText() { const uk = this.uk(), S = this.state;
+    return uk ? 'Закритих чхань: ' + S.blocked + '. Упійманих порошинок і мікробів: ' + S.caught + '. Дитина дізналася, що чхати треба в лікоть або серветку, а ніс ловить пил і мікроби.'
+      : 'Your child blocked ' + S.blocked + ' sneezes and helped the nose catch ' + S.caught + ' bits of dust and germs. They learned to sneeze into an elbow or tissue, and that the nose is a germ filter.'; }
+
+}
+</script>
+</body>
+</html>

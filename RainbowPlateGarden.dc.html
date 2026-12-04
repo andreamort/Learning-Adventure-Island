@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rainbow Plate Garden</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;family=Nunito:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#BFE6A8}
+a{color:#1E3A5F}a:hover{color:#E8665A}
+.gb:focus-visible{outline:3px solid #FFC94A;outline-offset:3px}
+@keyframes gpulse{50%{transform:scale(1.06)}}
+.gpulse{animation:gpulse 1.6s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.gpulse{animation:none}}
+@media (max-width:760px){.gpad{bottom:100px !important}}
+@media (max-width:640px){.gtitle{font-size:22px !important}.gbar{bottom:10px !important}}
+</style>
+</helmet>
+<div style="font-family: Nunito, system-ui, sans-serif; color: #1E3A5F">
+<section aria-label="{{t.title}}" style="position: relative; height: 100vh; min-height: 560px; overflow: hidden; background: #BFE6A8">
+<canvas ref="{{canvasRef}}" aria-label="{{t.canvas}}" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none"></canvas>
+
+<div style="position: absolute; top: 0; left: 0; right: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 124px 14px max(2vw, 12px); pointer-events: none">
+<a href="HeartbeatTown.dc.html" style="pointer-events: auto; display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 999px; background: rgba(255,255,255,.95); text-decoration: none; font-weight: 700; box-shadow: 0 4px 12px rgba(0,0,0,.2)">
+<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="#1E3A5F" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>{{t.back}}</a>
+<div class="gtitle" style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(24px, 3vw, 40px); color: #FFFFFF; text-shadow: 0 3px 0 #C9852A, 0 8px 18px rgba(0,0,0,.35)">{{t.title}}</div>
+<div style="display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 999px; background: rgba(255,255,255,.9); font-weight: 800; font-size: 15px">{{progress}}</div>
+</div>
+
+
+
+<div class="gbar" style="position: absolute; left: max(2vw, 12px); bottom: 18px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; max-width: calc(100% - 24px); pointer-events: none">
+<button class="gb" onClick="{{showMe}}" aria-label="{{t.showMe}}" style="pointer-events: auto; display: inline-flex; align-items: center; gap: 8px; min-height: 56px; padding: 8px 18px 8px 10px; border-radius: 999px; border: 0; background: #FFF6E8; cursor: pointer; font: inherit; font-weight: 800; color: #1E3A5F; box-shadow: 0 4px 14px rgba(0,0,0,.25)">
+<svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 6c-7 0-13 7-13 15 0 4 2 8 5 10h16c3-2 5-6 5-10 0-8-6-15-13-15z" fill="#FFB6A3"></path><path d="M20 8v22M13 12l4 18M27 12l-4 18M9 19l7 11M31 19l-7 11" stroke="#E8665A" stroke-width="1.6" fill="none" stroke-linecap="round"></path><rect x="12" y="30" width="16" height="4" rx="2" fill="#E8665A"></rect></svg>{{t.showMe}}</button>
+<button class="gb" onClick="{{sayIt}}" aria-label="{{t.sayIt}}" style="pointer-events: auto; display: inline-flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 50%; border: 0; background: #FFF6E8; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.25)">
+<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#1E3A5F"></path><path d="M16 8.5a4.5 4.5 0 010 7M18.5 6a8 8 0 010 12" stroke="#1E3A5F" stroke-width="2" fill="none" stroke-linecap="round"></path></svg></button>
+<div style="padding: 10px 16px; border-radius: 18px; background: rgba(255,255,255,.95); font-weight: 800; font-size: 17px; max-width: min(560px, 70vw); box-shadow: 0 4px 14px rgba(0,0,0,.25)"><sc-if value="{{hasTurn}}" hint-placeholder-val="{{ false }}"><span style="display: inline-block; margin-right: 8px; padding: 2px 10px; border-radius: 999px; background: {{turnBg}}; font-size: 13px">{{turnLabel}}</span></sc-if>{{instruction}}</div>
+</div>
+
+<sc-if value="{{hasChoices}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 50%; bottom: 96px; transform: translateX(-50%); width: min(640px, calc(100% - 24px)); background: rgba(255,255,255,.97); border-radius: 26px; padding: 16px 18px; box-shadow: 0 14px 40px rgba(0,0,0,.3); box-sizing: border-box; text-align: center">
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 22px; line-height: 1.15; margin-bottom: 12px">{{prompt}}</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center">
+<sc-for list="{{choices}}" as="c" hint-placeholder-count="3">
+<button class="gb" onClick="{{c.pick}}" style="flex: 1 1 150px; min-height: 64px; padding: 6px 14px; border: 3px solid {{c.ring}}; border-radius: 18px; background: {{c.bg}}; cursor: pointer; font: inherit; font-weight: 800; font-size: {{c.size}}; color: #1E3A5F">{{c.label}}</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isStart}}" hint-placeholder-val="{{ true }}">
+<div role="dialog" aria-label="{{t.who}}" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(580px, calc(100% - 28px)); background: #FFFFFF; border-radius: 30px; padding: 26px 24px; box-shadow: 0 20px 50px rgba(0,0,0,.4); text-align: center; box-sizing: border-box">
+<img src="./assets/469251028fde68e18a1c325da0e10d76" alt="" style="height: 110px; width: auto; max-width: 70%; object-fit: contain; margin-bottom: 6px">
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 30px; line-height: 1.1; margin-bottom: 6px">{{t.title}}</div>
+<div style="font-size: 17px; margin-bottom: 18px; color: #3D5A7A">{{t.intro}}</div>
+<div style="font-weight: 800; margin-bottom: 10px">{{t.who}}</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+<button class="gb" onClick="{{pickLittle}}" style="min-height: 84px; border: 0; border-radius: 20px; background: #FFE9B8; cursor: pointer; font: inherit; font-weight: 800; font-size: 17px; color: #5A4300"><span style="display: block; font-size: 13px; opacity: .8">{{t.littleAge}}</span>{{t.little}}</button>
+<button class="gb" onClick="{{pickBig}}" style="min-height: 84px; border: 0; border-radius: 20px; background: #DDEFFB; cursor: pointer; font: inherit; font-weight: 800; font-size: 17px; color: #1E3A5F"><span style="display: block; font-size: 13px; opacity: .8">{{t.bigAge}}</span>{{t.big}}</button>
+<button class="gb" onClick="{{pickBoth}}" style="min-height: 84px; border: 0; border-radius: 20px; background: #DDF7EA; cursor: pointer; font: inherit; font-weight: 800; font-size: 17px; color: #14532D"><span style="display: block; font-size: 13px; opacity: .8">{{t.bothSub}}</span>{{t.both}}</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isCard}}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-label="{{card.title}}" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(540px, calc(100% - 28px)); max-height: calc(100% - 40px); overflow: auto; background: #FFFFFF; border-radius: 30px; padding: 22px 24px; box-shadow: 0 20px 50px rgba(0,0,0,.4); text-align: center; box-sizing: border-box; border-top: 10px solid {{card.color}}">
+<sc-if value="{{card.hasImg}}" hint-placeholder-val="{{ true }}"><img src="{{card.img}}" alt="" style="height: 130px; width: auto; max-width: 80%; object-fit: contain; margin-bottom: 4px"></sc-if>
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 30px; line-height: 1.1; margin-bottom: 8px">{{card.title}}</div>
+<div style="font-size: 18px; line-height: 1.45; margin-bottom: 16px">{{card.body}}</div>
+<button class="gb gpulse" onClick="{{cardNext}}" style="min-height: 56px; padding: 0 30px; border: 0; border-radius: 999px; background: #FF8A7A; color: #FFFFFF; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 21px; box-shadow: 0 5px 0 #D9675A">{{card.next}}</button>
+</div>
+</sc-if>
+
+<sc-if value="{{isRecap}}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-label="{{t.grownups}}" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(560px, calc(100% - 28px)); background: #FFFFFF; border-radius: 30px; padding: 24px; box-shadow: 0 20px 50px rgba(0,0,0,.4); box-sizing: border-box">
+<div style="font-size: 13px; font-weight: 800; color: #6A7FA0; margin-bottom: 4px">{{t.grownups}}</div>
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 24px; line-height: 1.2; margin-bottom: 12px">{{recapSeen}}</div>
+<div style="padding: 14px 16px; border-radius: 18px; background: #FFF1C9; font-size: 17px; margin-bottom: 16px"><span style="font-weight: 800">{{t.ask}} </span>{{t.question}}</div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap">
+<button class="gb" onClick="{{again}}" style="min-height: 52px; padding: 0 22px; border: 0; border-radius: 999px; background: #FF8A7A; color: #FFFFFF; cursor: pointer; font: inherit; font-weight: 800; font-size: 17px">{{t.again}}</button>
+<a href="HeartbeatTown.dc.html" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 22px; border-radius: 999px; background: #EEF6FC; text-decoration: none; font-weight: 800; font-size: 17px">{{t.back}}</a>
+</div>
+</div>
+</sc-if>
+</section>
+<div style="position: fixed; right: 14px; top: 12px; width: 84px; height: 110px; z-index: 40; pointer-events: none"><dc-import name="PlaytimeSun"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  /*LAI_I18N*/ L() { try { return window.localStorage.getItem('lai_lang') === 'uk' ? 'uk' : 'en'; } catch (e) { return 'en'; } }
+  VOUK() { return null; }
+  i18nInit() {
+    if (!this.i18nL) { this.i18nL = (e) => { if (!e || e.key === 'lai_lang') { try { this.setState({}); } catch (e2) {} } }; try { window.addEventListener('storage', this.i18nL); } catch (e) {} }
+  }
+  BASE(uk) { return uk ? {
+    showMe: 'Покажи', sayIt: 'Скажи ще раз', who: 'Хто грає?', little: 'Малюк', big: 'Старший', both: 'Граємо разом',
+    littleAge: '4–5 років', bigAge: '6–8 років', bothSub: 'По черзі', grownups: 'Для дорослих', ask: 'Спитайте вдома:', again: 'Грати знову',
+    turnLittle: 'Хід малюка', turnBig: 'Хід старшого', chooseWho: 'Обери, хто грає: малюк, старший чи разом.'
+  } : {
+    showMe: 'Show me', sayIt: 'Say it again', who: "Who's playing?", little: 'Little player', big: 'Big player', both: 'Play together',
+    littleAge: 'Ages 4–5', bigAge: 'Ages 6–8', bothSub: 'Take turns', grownups: 'For grown-ups', ask: 'Ask at home:', again: 'Play again',
+    turnLittle: "Little player's turn", turnBig: "Big player's turn", chooseWho: 'Choose who is playing: little, big or together.'
+  }; }
+  T() { const uk = this.L() === 'uk'; return Object.assign({}, this.BASE(uk), this.TXT(uk)); }
+  uk() { return this.L() === 'uk'; }
+  tr(en, uk) { return this.uk() ? uk : en; }
+  // ElevenLabs voice: one recorded take per language, cut into clips; falls back to the browser voice for any line not recorded
+  voInit() {
+    if (this.vo0) return; this.vo0 = true;
+    try { const AC = window.AudioContext || window.webkitAudioContext; if (AC) this.ac = new AC(); } catch (e) {}
+    this.voBuf = {};
+  }
+  voLoad(lang) {
+    const V = this.VO()[lang]; if (!V || !this.ac) return null;
+    if (!this.voBuf[lang]) this.voBuf[lang] = fetch('assets/' + V[0]).then((r) => r.arrayBuffer()).then((b) => new Promise((res, rej) => this.ac.decodeAudioData(b, res, rej))).catch(() => null);
+    return this.voBuf[lang];
+  }
+  voStop() { try { if (this.voSrc) { this.voSrc.onended = null; this.voSrc.stop(); } } catch (e) {} this.voSrc = null; try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {} }
+  speak(text) {
+    if (!text) return; text = String(text); this.voInit(); this.voStop();
+    const lang = this.uk() ? 'uk' : 'en', V = this.VO()[lang], seg = V && V[1][text], tok = this.voTok = (this.voTok || 0) + 1;
+    const tts = () => { try { const ss = window.speechSynthesis; if (!ss) return; const u = new SpeechSynthesisUtterance(text); u.lang = lang === 'uk' ? 'uk-UA' : 'en-US'; u.rate = 0.92; u.pitch = 1.05; ss.speak(u); } catch (e) {} };
+    const p = seg ? this.voLoad(lang) : null;
+    if (!p) { tts(); return; }
+    try { if (this.ac.state === 'suspended') this.ac.resume(); } catch (e) {}
+    p.then((buf) => { if (tok !== this.voTok) return; if (!buf) { tts(); return; }
+      try { const s = this.ac.createBufferSource(); s.buffer = buf; s.connect(this.ac.destination); s.start(0, seg[0], Math.max(0.05, seg[1] - seg[0])); this.voSrc = s; } catch (e) { tts(); } });
+  }
+  constructor(props) {
+    super(props);
+    this.state = Object.assign({ screen: 'start', mode: 'little', turn: 0, choices: null, prompt: '', card: null, msg: '' }, this.init0());
+    this.canvasRef = (el) => { this.canvas = el; };
+    this.img = {};
+    const A = this.ASSETS();
+    Object.keys(A).forEach((k) => { try { const im = new Image(); im.decoding = 'async'; im.src = 'assets/' + A[k]; this.img[k] = im; } catch (e) {} });
+  }
+  role() { const S = this.state; return S.mode === 'both' ? (S.turn % 2 ? 'big' : 'little') : S.mode; }
+  big() { return this.role() === 'big'; }
+  componentDidMount() {
+    this.i18nInit(); try { window.__laiGame = this; } catch (e) {}
+    this.reduce = false; try { this.reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+    this.fit = () => { const c = this.canvas; if (!c) return; this.dpr = Math.min(window.devicePixelRatio || 1, 2); this.W = c.clientWidth; this.H = c.clientHeight; c.width = Math.max(1, this.W * this.dpr); c.height = Math.max(1, this.H * this.dpr); if (this.onResize) this.onResize(); };
+    try { this.ro = new ResizeObserver(this.fit); if (this.canvas) this.ro.observe(this.canvas); } catch (e) {}
+    this.fit();
+    const c = this.canvas;
+    if (c) {
+      const pos = (e) => { const r = c.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+      this.hD = (e) => { this.voInit(); try { if (this.ac && this.ac.state === 'suspended') this.ac.resume(); } catch (e2) {} this.down = true; const p = pos(e); this.px = p[0]; this.py = p[1]; this.demoT = 0; if (this.state.screen === 'play' && this.pDown) this.pDown(p[0], p[1]); };
+      this.hM = (e) => { const p = pos(e); this.px = p[0]; this.py = p[1]; if (this.state.screen === 'play' && this.pMove) this.pMove(p[0], p[1], this.down); };
+      this.hU = (e) => { if (!this.down) return; this.down = false; const p = pos(e); if (this.state.screen === 'play' && this.pUp) this.pUp(p[0], p[1]); };
+      c.addEventListener('pointerdown', this.hD); c.addEventListener('pointermove', this.hM); window.addEventListener('pointerup', this.hU);
+    }
+    this.hG = () => { this.voInit(); try { if (this.ac && this.ac.state === 'suspended') this.ac.resume(); } catch (e) {} }; try { window.addEventListener('pointerdown', this.hG, true); } catch (e) {}
+    this.last = performance.now(); this.tt = 0;
+    const loop = (now) => { if (this.dead) return; const dt = Math.min(0.05, (now - this.last) / 1000); this.last = now; this.tt += dt; this.draw(dt, this.tt); this.raf = requestAnimationFrame(loop); };
+    this.raf = requestAnimationFrame(loop);
+    setTimeout(() => { if (!this.dead) this.speak(this.T().chooseWho); }, 700);
+  }
+  componentWillUnmount() {
+    this.dead = true; if (this.raf) cancelAnimationFrame(this.raf);
+    try { this.ro && this.ro.disconnect(); } catch (e) {}
+    try { window.removeEventListener('pointerup', this.hU); } catch (e) {}
+    this.voStop();
+    try { window.removeEventListener('pointerdown', this.hG, true); } catch (e) {}
+    try { if (this.ac) this.ac.close(); } catch (e) {}
+    try { if (this.i18nL) window.removeEventListener('storage', this.i18nL); } catch (e) {}
+  }
+  draw(dt, now) {
+    const c = this.canvas; if (!c) return; if (c.clientWidth !== this.W || c.clientHeight !== this.H) this.fit();
+    const x = c.getContext('2d'); if (!x) return;
+    x.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+    try { this.frame(x, this.W, this.H, dt, now); } catch (e) { if (!this.errOnce) { this.errOnce = true; try { console.error(e); } catch (e2) {} } }
+    if (this.demoT > 0) { this.demoT -= dt; if (this.demoP) { x.save(); x.globalAlpha = 0.85; x.fillStyle = '#FFFFFF'; x.strokeStyle = '#E8665A'; x.lineWidth = 4; x.beginPath(); x.arc(this.demoP[0], this.demoP[1], 18, 0, 6.283); x.fill(); x.stroke(); x.restore(); } }
+  }
+  // background drawn to cover the screen; returns a mapper from image (0..1) to screen
+  cover(x, key, W, H, color) {
+    const im = this.img[key]; let s = 1, ox = 0, oy = 0, iw = 1920, ih = 1072;
+    if (im && im.complete && im.naturalWidth) { iw = im.naturalWidth; ih = im.naturalHeight; }
+    s = Math.max(W / iw, H / ih); ox = (W - iw * s) / 2; oy = (H - ih * s) / 2;
+    x.fillStyle = color || '#CFE6F2'; x.fillRect(0, 0, W, H);
+    if (im && im.complete && im.naturalWidth) x.drawImage(im, ox, oy, iw * s, ih * s);
+    this.map = { s, ox, oy, iw, ih, X: (u) => ox + u * iw * s, Y: (v) => oy + v * ih * s };
+    return this.map;
+  }
+  // draw sprite with its height h (px), centred at cx,cy; anchor 'bottom' puts its base at cy
+  spr(x, key, cx, cy, h, o) {
+    o = o || {}; const im = this.img[key]; if (!im || !im.complete || !im.naturalWidth) return 0;
+    const w = h * im.naturalWidth / im.naturalHeight, ay = o.bottom ? 1 : 0.5;
+    x.save(); x.translate(cx, cy); if (o.rot) x.rotate(o.rot); if (o.a != null) x.globalAlpha = o.a; if (o.sx) x.scale(o.sx, 1);
+    if (o.shadow) { x.shadowColor = 'rgba(40,30,20,.3)'; x.shadowBlur = 14; x.shadowOffsetY = 6; }
+    x.drawImage(im, -w / 2, -h * ay, w, h); x.restore(); return w;
+  }
+  label(x, text, cx, cy, size, fill, bg) {
+    x.save(); x.font = '800 ' + size + 'px Fredoka, Nunito, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
+    if (bg) { const w = x.measureText(text).width + size; x.fillStyle = bg; x.beginPath(); if (x.roundRect) x.roundRect(cx - w / 2, cy - size * 0.75, w, size * 1.5, size * 0.75); else x.rect(cx - w / 2, cy - size * 0.75, w, size * 1.5); x.fill(); }
+    x.fillStyle = fill || '#1E3A5F'; x.fillText(text, cx, cy); x.restore();
+  }
+  say(msg) { this.setState({ msg }); this.speak(msg); }
+  ask(prompt, opts, cb) { this.askCb = cb; this.setState({ prompt, choices: opts.map((o) => Object.assign({ state: '' }, o)) }, () => this.speak(prompt)); }
+  clearAsk() { this.askCb = null; this.setState({ choices: null, prompt: '' }); }
+  showCard(card, cb) { this.cardCb = cb; this.setState({ screen: 'card', card, choices: null }, () => this.speak(card.title + '. ' + card.body)); }
+  play(extra, cb) { this.setState(Object.assign({ screen: 'play', msg: '' }, extra || {}), () => { this.speak(this.instruction()); if (cb) cb(); }); }
+  begin(mode) { this.setState({ mode, turn: 0, choices: null, card: null }, () => this.start()); }
+  nextTurn() { this.setState({ turn: this.state.turn + 1 }); }
+  finish() { this.setState({ screen: 'recap', choices: null }, () => this.speak(this.T().question)); }
+  instruction() { const S = this.state; if (S.screen === 'start') return this.T().chooseWho; if (S.msg) return S.msg; return this.say0 ? this.say0() : ''; }
+  renderVals() {
+    const S = this.state, t = this.T(), uk = this.uk();
+    const choices = (S.choices || []).map((c, i) => ({ label: c.label, size: c.size || '19px',
+      bg: c.state === 'right' ? '#DDF7EA' : c.state === 'wrong' ? '#FFE3DD' : c.glow ? '#FFF1C9' : '#F4F7FB',
+      ring: c.state === 'right' ? '#2F9E5B' : c.state === 'wrong' ? '#E8665A' : c.glow ? '#FFC94A' : '#DCE6F0',
+      pick: () => { if (this.askCb) this.askCb(c, i); } }));
+    const card = S.card ? Object.assign({ color: '#FF8A7A', next: t.next || 'Next', hasImg: !!S.card.img, img: S.card.img ? 'assets/' + S.card.img : '' }, S.card)
+      : { title: '', body: '', next: '', color: '#FF8A7A', hasImg: false, img: '' };
+    const r = this.role();
+    const base = {
+      t, canvasRef: this.canvasRef, instruction: this.instruction(),
+      isStart: S.screen === 'start', isCard: S.screen === 'card', isRecap: S.screen === 'recap',
+      hasChoices: S.screen === 'play' && !!S.choices && S.choices.length > 0, choices, prompt: S.prompt,
+      card, cardNext: () => { const cb = this.cardCb; this.cardCb = null; if (cb) cb(); },
+      hasTurn: S.screen === 'play' && S.mode === 'both', turnLabel: r === 'big' ? t.turnBig : t.turnLittle, turnBg: r === 'big' ? '#DDEFFB' : '#FFE9B8',
+      pickLittle: () => this.begin('little'), pickBig: () => this.begin('big'), pickBoth: () => this.begin('both'),
+      again: () => this.setState({ screen: 'start', choices: null, card: null, msg: '' }, () => this.speak(t.chooseWho)),
+      sayIt: () => this.speak(this.instruction()),
+      showMe: () => { if (S.screen === 'play' && this.onShowMe) this.onShowMe(); else this.speak(this.instruction()); },
+      progress: this.progressText ? this.progressText() : '', recapSeen: this.recapText ? this.recapText() : ''
+    };
+    return Object.assign(base, this.extraVals ? this.extraVals() : {});
+  }
+  VO() { return {"en": ["4756d987aa38062652ed790ab4b8f08e", {"Choose who is playing: little, big or together.": [0.251, 4.74], "Yes, that's right!": [6.448, 7.788], "Not quite. Try another one!": [8.83, 10.75], "Tap the sprouts to water them and see what grows!": [11.9, 15.15], "Find the RED foods and drag them onto the plate!": [16.508, 19.872], "Find the ORANGE foods and drag them onto the plate!": [21.324, 24.752], "Find the YELLOW foods and drag them onto the plate!": [26.268, 29.712], "Find the GREEN foods and drag them onto the plate!": [31.404, 35.072], "Find the PURPLE foods and drag them onto the plate!": [36.565, 40.441], "Treats go in the sometimes jar. Healthy food goes on the plate!": [41.954, 46.681], "Hmm, that one is a different color. Try another!": [47.626, 51.081], "That one helps you grow. Put it on the plate!": [52.613, 55.721], "That's a treat! It goes in the sometimes jar.": [57.173, 59.961], "Watch: I drag the food onto the plate.": [61.294, 64.363], "At your next meal, count the colors on your plate. Can you find three?": [65.61, 70.203], "Yum!. Red foods like strawberries and tomatoes have vitamin C. It helps cuts heal and helps your body fight germs.": [71.531, 80.851], "What do red foods help with?": [81.855, 83.891], "Yum!. Orange foods like carrots help your eyes see well, even when it is a little dark.": [85.301, 92.131], "Carrots help your...": [93.121, 94.531], "Yum!. Yellow foods like bananas and corn give you energy and help your muscles work.": [95.701, 102.931], "Bananas help your...": [103.506, 105.011], "Yum!. Green foods like broccoli and spinach help build strong bones.": [106.261, 112.211], "Green veggies help build strong...": [113.324, 115.651], "Yum!. Purple foods like blueberries and eggplant help keep your brain and body healthy.": [116.981, 123.971], "Blueberries are good for your...": [124.783, 127.651], "Yum!. Cookies and donuts are treats for sometimes. They taste yummy, but they don't help you grow strong.": [127.621, 135.731], "How often should we eat treats?": [136.961, 138.851]}], "uk": ["78aab93fb8099fff03839c7d6be3a5fc", {"Обери, хто грає: малюк, старший чи разом.": [0.133, 4.1], "Так, правильно!": [6.675, 7.94], "Не зовсім. Спробуй іншу відповідь!": [9.475, 13.228], "Торкайся паростків, щоб полити їх, і дивись, що виросте!": [14.076, 18.356], "Знайди ЧЕРВОНУ їжу й перетягни її на тарілку!": [19.926, 24.116], "Знайди ПОМАРАНЧЕВУ їжу й перетягни її на тарілку!": [25.846, 30.036], "Знайди ЖОВТУ їжу й перетягни її на тарілку!": [31.686, 35.796], "Знайди ЗЕЛЕНУ їжу й перетягни її на тарілку!": [37.526, 41.796], "Знайди ФІОЛЕТОВУ їжу й перетягни її на тарілку!": [43.196, 47.396], "Ласощі — у баночку «іноді». Корисна їжа — на тарілку!": [49.286, 54.276], "Хм, це інший колір. Спробуй іншу!": [55.846, 58.756], "Це допомагає тобі рости. Поклади на тарілку!": [60.456, 63.716], "Це ласощі! Їм місце в баночці «іноді».": [65.109, 68.516], "Дивись: я перетягую їжу на тарілку.": [69.731, 74.116], "Під час наступної їжі порахуйте кольори на тарілці. Чи знайдете три?": [74.801, 79.636], "Смакота!. Червона їжа, як-от полуниця й помідор, має вітамін C. Він допомагає ранкам загоюватися, а тілу — боротися з мікробами.": [81.029, 92.276], "З чим допомагає червона їжа?": [92.806, 95.236], "Смакота!. Помаранчева їжа, як-от морква, допомагає очам добре бачити, навіть коли трохи темно.": [96.685, 104.198], "Морква допомагає твоїм...": [105.173, 106.998], "Смакота!. Жовта їжа, як-от банан і кукурудза, дає енергію й допомагає м’язам працювати.": [108.071, 116.198], "Банани допомагають твоїм...": [116.568, 118.678], "Смакота!. Зелена їжа, як-от броколі та шпинат, допомагає будувати міцні кістки.": [119.591, 126.198], "Зелені овочі допомагають будувати міцні...": [126.808, 130.278], "Смакота!. Фіолетова їжа, як-от лохина й баклажан, допомагає мозку й тілу бути здоровими.": [131.031, 138.598], "Лохина корисна для твого...": [139.41, 141.558], "Смакота!. Печиво й пончики — ласощі на «іноді». Вони смачні, але не допомагають рости сильним.": [142.311, 150.438], "Як часто можна їсти ласощі?": [151.498, 153.878]}]}; }
+  ASSETS() { return {"bg_garden": "3d9fc3fda0a425ba45641644ea0b50d1", "plate": "a2f3b0741618760893e0707c51cc7361", "strawberry": "09fd83c3446ef9ee0bd68e331b03c299", "tomato": "ba48fabd57d3e58103346d94bacc2092", "carrot": "469251028fde68e18a1c325da0e10d76", "orangef": "4b3fc271853bf954803d44b387a76792", "banana": "e3839e78ded9c43ebf22a92848827c4d", "corn": "f127328b2b8dd43d51c6f6f30c7b2964", "broccoli": "f2f5b48987d6d003583730a51f817886", "spinach": "48f8cf75d5d09088757e9333c17322e4", "blueberry": "68008f5d81b52a7d2127cf4f714d3ebc", "eggplant": "03dddae439fbbf898cd013715f9f1072", "cookie": "c1e97c54b0228c9f74f50cdddc219d19", "donut": "eba96d23a330d3a6d5f62ff0a2eacff0", "jar": "66011ab8a74190640b729166a8459092", "sprout": "cfd368d2648681d3a1521aceced0a831", "can": "3ed4207e2d95d3f67b95d0cf37dec971"}; }
+
+  TXT(uk) { return uk ? {"title": "Райдужний город", "back": "До Серцебиття", "next": "Далі", "intro": "Вирощуй їжу всіх кольорів веселки й наповни свою тарілку!", "grow": "Торкайся паростків, щоб полити їх, і дивись, що виросте!", "red": "Знайди ЧЕРВОНУ їжу й перетягни її на тарілку!", "orange": "Знайди ПОМАРАНЧЕВУ їжу й перетягни її на тарілку!", "yellow": "Знайди ЖОВТУ їжу й перетягни її на тарілку!", "green": "Знайди ЗЕЛЕНУ їжу й перетягни її на тарілку!", "purple": "Знайди ФІОЛЕТОВУ їжу й перетягни її на тарілку!", "treat": "Ласощі — у баночку «іноді». Корисна їжа — на тарілку!", "wrongColor": "Хм, це інший колір. Спробуй іншу!", "jarNo": "Це допомагає тобі рости. Поклади на тарілку!", "plateNo": "Це ласощі! Їм місце в баночці «іноді».", "demo": "Дивись: я перетягую їжу на тарілку.", "made": "Смакота!", "right": "Так, правильно!", "wrong": "Не зовсім. Спробуй іншу відповідь!", "done": "Райдужна тарілка!", "jar": "Іноді", "question": "Під час наступної їжі порахуйте кольори на тарілці. Чи знайдете три?", "canvas": "Город із п’ятьма грядками, тарілка з райдужними частинками й баночка для ласощів."} : {"title": "Rainbow Plate Garden", "back": "Back to Heartbeat", "next": "Next", "intro": "Grow foods in every color of the rainbow and fill your plate!", "grow": "Tap the sprouts to water them and see what grows!", "red": "Find the RED foods and drag them onto the plate!", "orange": "Find the ORANGE foods and drag them onto the plate!", "yellow": "Find the YELLOW foods and drag them onto the plate!", "green": "Find the GREEN foods and drag them onto the plate!", "purple": "Find the PURPLE foods and drag them onto the plate!", "treat": "Treats go in the sometimes jar. Healthy food goes on the plate!", "wrongColor": "Hmm, that one is a different color. Try another!", "jarNo": "That one helps you grow. Put it on the plate!", "plateNo": "That's a treat! It goes in the sometimes jar.", "demo": "Watch: I drag the food onto the plate.", "made": "Yum!", "right": "Yes, that's right!", "wrong": "Not quite. Try another one!", "done": "Rainbow plate!", "jar": "Sometimes", "question": "At your next meal, count the colors on your plate. Can you find three?", "canvas": "A garden with five beds, a plate with rainbow sections and a treat jar."}; }
+  ROUNDS() { return [{"c": "red", "col": "#E8504A", "foods": ["strawberry", "tomato"], "decoy": "banana", "en": "Red foods like strawberries and tomatoes have vitamin C. It helps cuts heal and helps your body fight germs.", "uk": "Червона їжа, як-от полуниця й помідор, має вітамін C. Він допомагає ранкам загоюватися, а тілу — боротися з мікробами.", "q_en": "What do red foods help with?", "q_uk": "З чим допомагає червона їжа?", "a": [["Healing cuts", "Загоювати ранки", 1], ["Making me sleepy", "Присипляти", 0], ["Turning hair blue", "Фарбувати волосся в синій", 0]]}, {"c": "orange", "col": "#F59A2F", "foods": ["carrot", "orangef"], "decoy": "broccoli", "en": "Orange foods like carrots help your eyes see well, even when it is a little dark.", "uk": "Помаранчева їжа, як-от морква, допомагає очам добре бачити, навіть коли трохи темно.", "q_en": "Carrots help your...", "q_uk": "Морква допомагає твоїм...", "a": [["Eyes", "Очам", 1], ["Elbows", "Ліктям", 0], ["Toenails", "Нігтикам на ногах", 0]]}, {"c": "yellow", "col": "#F5C83A", "foods": ["banana", "corn"], "decoy": "eggplant", "en": "Yellow foods like bananas and corn give you energy and help your muscles work.", "uk": "Жовта їжа, як-от банан і кукурудза, дає енергію й допомагає м’язам працювати.", "q_en": "Bananas help your...", "q_uk": "Банани допомагають твоїм...", "a": [["Muscles", "М’язам", 1], ["Hair", "Волоссю", 0], ["Shoes", "Черевикам", 0]]}, {"c": "green", "col": "#4DB35E", "foods": ["broccoli", "spinach"], "decoy": "tomato", "en": "Green foods like broccoli and spinach help build strong bones.", "uk": "Зелена їжа, як-от броколі та шпинат, допомагає будувати міцні кістки.", "q_en": "Green veggies help build strong...", "q_uk": "Зелені овочі допомагають будувати міцні...", "a": [["Bones", "Кістки", 1], ["Cookies", "Печива", 0], ["Clouds", "Хмари", 0]]}, {"c": "purple", "col": "#8A5CC7", "foods": ["blueberry", "eggplant"], "decoy": "carrot", "en": "Purple foods like blueberries and eggplant help keep your brain and body healthy.", "uk": "Фіолетова їжа, як-от лохина й баклажан, допомагає мозку й тілу бути здоровими.", "q_en": "Blueberries are good for your...", "q_uk": "Лохина корисна для твого...", "a": [["Brain", "Мозку", 1], ["Socks", "Шкарпеток", 0], ["Toys", "Іграшок", 0]]}, {"c": "treat", "col": "#FF8FB1", "foods": ["cookie", "donut"], "decoy": "spinach", "en": "Cookies and donuts are treats for sometimes. They taste yummy, but they don't help you grow strong.", "uk": "Печиво й пончики — ласощі на «іноді». Вони смачні, але не допомагають рости сильним.", "q_en": "How often should we eat treats?", "q_uk": "Як часто можна їсти ласощі?", "a": [["Sometimes", "Іноді", 1], ["Every meal", "Щоразу, коли їмо", 0], ["All day long", "Цілий день", 0]]}]; }
+  LIST() { return this.state.mode === 'little' ? this.ROUNDS().slice(0, 5) : this.ROUNDS(); }
+  init0() { return { round: 0, placed: 0, treats: 0 }; }
+  progressText() { return (this.uk() ? 'Колір ' : 'Color ') + Math.min(this.state.round + 1, this.LIST().length) + ' / ' + this.LIST().length; }
+  say0() { const S = this.state; if (S.screen !== 'play') return ''; const r = this.LIST()[S.round]; if (!r) return ''; return this.grown < 3 ? this.T().grow : this.T()[r.c]; }
+  start() { this.onPlate = []; this.inJar = []; this.setState({ round: 0, placed: 0, treats: 0 }, () => this.newRound()); }
+  newRound() {
+    const r = this.LIST()[this.state.round], beds = [0, 1, 2, 3, 4].sort(() => Math.random() - 0.5).slice(0, 3).sort();
+    const foods = r.foods.concat([r.decoy]).sort(() => Math.random() - 0.5);
+    this.items = foods.map((k, i) => ({ k, bed: beds[i], grown: false, grow: 0, target: r.foods.indexOf(k) >= 0, treat: k === 'cookie' || k === 'donut', x: 0, y: 0, home: null, done: false, back: 0 }));
+    this.grown = 0; this.drag = null; this.busy = false; this.auto = null; this.water = null; this.play({});
+  }
+  BEDS() { return [0.106, 0.326, 0.515, 0.705, 0.886]; }
+  geo(W, H) { const m = this.map, X = (u) => m ? m.X(u) : u * W, Y = (v) => m ? m.Y(v) : v * H;
+    const top = Y(0.64), bot = H - 84, r = Math.max(70, Math.min((bot - top) / 2 * 0.98, W * 0.14)), px = W / 2, py = Math.max(top + r * 0.9, (top + bot) / 2), fh = Math.min(H * 0.15, W * 0.11);
+    return { r, px, py, fh, jar: [Math.min(W - r * 0.8, px + r * 2.8), py], beds: this.BEDS().map((u) => [X(u), Y(0.555)]) }; }
+  slot(i) { // where the i-th placed food sits on the plate (by its color sector)
+    const g = this.geo(this.W, this.H), o = this.onPlate[i], C = ['red', 'orange', 'yellow', 'green', 'purple'], s = C.indexOf(o.c), n = this.onPlate.slice(0, i).filter((p) => p.c === o.c).length;
+    const a = -Math.PI / 2 + (s + 0.5) * (Math.PI * 2 / 5) + (n - 0.5) * 0.42 + (s < 0 ? 0 : 0), rr = g.r * 0.55; if (s < 0) return [g.px + (n - 0.5) * g.r * 0.4, g.py];
+    return [g.px + Math.cos(a) * rr, g.py + Math.sin(a) * rr * 0.92]; }
+  pDown(x, y) {
+    if (this.busy || this.auto || this.state.choices) return; const g = this.geo(this.W, this.H);
+    for (const it of this.items) { if (it.grown || it.grow > 0) continue; const b = g.beds[it.bed]; if (Math.hypot(x - b[0], y - (b[1] - g.fh * 0.3)) < g.fh * 0.8) { this.waterIt(it); return; } }
+    let best = null, bd = 1e9; this.items.forEach((it) => { if (!it.grown || it.done) return; const d = Math.hypot(x - it.x, y - it.y); if (d < bd) { bd = d; best = it; } });
+    if (best && bd < g.fh * 0.75) { this.drag = { it: best, dx: best.x - x, dy: best.y - y }; }
+  }
+  waterIt(it) { it.grow = 0.0001; this.water = { it, t: 0 }; }
+  pMove(x, y, down) { if (this.drag && down) { this.drag.it.x = x + this.drag.dx; this.drag.it.y = y + this.drag.dy; } }
+  pUp(x, y) { const d = this.drag; this.drag = null; if (!d) return; this.dropIt(d.it); }
+  dropIt(it) {
+    const g = this.geo(this.W, this.H), t = this.T(), r = this.LIST()[this.state.round];
+    const onPlate = Math.hypot(it.x - g.px, (it.y - g.py) / 0.92) < g.r * 1.15, onJar = this.big() && Math.hypot(it.x - g.jar[0], it.y - g.jar[1]) < g.r * 0.85;
+    if (onJar) { if (it.treat) { it.done = true; this.inJar.push(it.k); this.setState({ treats: this.state.treats + 1 }); this.check(); } else { it.back = 1; this.speak(t.jarNo); } return; }
+    if (onPlate) {
+      if (it.treat) { it.back = 1; this.speak(t.plateNo); return; }
+      if (r.c === 'treat' || it.target) { it.done = true; this.onPlate.push({ k: it.k, c: this.colorOf(it.k) }); this.setState({ placed: this.state.placed + 1 }); this.check(); return; }
+      it.back = 1; this.speak(t.wrongColor); return; }
+    it.back = 1;
+  }
+  colorOf(k) { const M = { strawberry: 'red', tomato: 'red', carrot: 'orange', orangef: 'orange', banana: 'yellow', corn: 'yellow', broccoli: 'green', spinach: 'green', blueberry: 'purple', eggplant: 'purple' }; return M[k] || 'x'; }
+  check() {
+    const r = this.LIST()[this.state.round], left = this.items.filter((it) => !it.done && (r.c === 'treat' ? true : it.target));
+    if (left.length) return; this.roundDone();
+  }
+  roundDone() {
+    const S = this.state, it = this.LIST()[S.round], uk = this.uk(), t = this.T(); this.busy = true; this.auto = null;
+    const img = this.ASSETS()[it.foods[0]];
+    const card = () => { const last = S.round >= this.LIST().length - 1;
+      this.showCard({ title: t.made, body: uk ? it.uk : it.en, img, color: it.col, next: last ? t.done : t.next }, () => {
+        if (last) { this.finish(); return; } this.setState({ round: S.round + 1, turn: S.turn + 1 }, () => this.newRound()); }); };
+    setTimeout(() => { if (this.dead) return; if (this.big()) this.quiz(it, card); else card(); }, 900);
+  }
+  quiz(it, cb) {
+    const uk = this.uk(), t = this.T();
+    const opts = it.a.map((a) => ({ label: uk ? a[1] : a[0], v: a[2], size: '19px' }));
+    this.ask(uk ? it.q_uk : it.q_en, opts, (c) => {
+      if (c.v) { this.setState({ choices: this.state.choices.map((o) => o.label === c.label ? Object.assign({}, o, { state: 'right' }) : o) }); this.speak(t.right); this.askCb = null;
+        setTimeout(() => { if (this.dead) return; this.clearAsk(); cb(); }, 1300); }
+      else { this.setState({ choices: this.state.choices.map((o) => o.label === c.label ? Object.assign({}, o, { state: 'wrong' }) : o) }); this.speak(t.wrong); }
+    });
+  }
+  onShowMe() {
+    if (this.busy || this.auto || this.drag || this.state.choices) return;
+    const sp = this.items.find((it) => !it.grown && !it.grow); if (sp) { this.speak(this.T().grow); this.waterIt(sp); return; }
+    const r = this.LIST()[this.state.round], it = this.items.find((i) => i.grown && !i.done && (r.c === 'treat' ? !i.treat : i.target)); if (!it) return;
+    this.speak(this.T().demo); this.auto = { it, t: 0, x0: it.x, y0: it.y };
+  }
+  frame(x, W, H, dt, now) {
+    this.cover(x, 'bg_garden', W, H, '#BFE6A8'); const S = this.state, g = this.geo(W, H);
+    if (S.screen === 'start' || !this.items) return; const play = S.screen === 'play', r = this.LIST()[S.round];
+    // plate with five rainbow sectors
+    x.save(); x.fillStyle = 'rgba(30,58,95,.18)'; x.beginPath(); x.ellipse(g.px, g.py + g.r * 0.12, g.r * 1.06, g.r * 0.98, 0, 0, 6.283); x.fill(); x.restore();
+    this.spr(x, 'plate', g.px, g.py, g.r * 2.12, {});
+    const C = ['#E8504A', '#F59A2F', '#F5C83A', '#4DB35E', '#8A5CC7'], CN = ['red', 'orange', 'yellow', 'green', 'purple'];
+    C.forEach((c, s) => { const a0 = -Math.PI / 2 + s * Math.PI * 2 / 5 + 0.05, a1 = a0 + Math.PI * 2 / 5 - 0.1, hot = play && r && r.c === CN[s];
+      x.save(); x.globalAlpha = hot ? 0.55 + Math.sin(now * 5) * 0.2 : 0.28; x.strokeStyle = c; x.lineWidth = g.r * 0.16; x.lineCap = 'round'; x.beginPath(); x.ellipse(g.px, g.py, g.r * 0.8, g.r * 0.74, 0, a0, a1); x.stroke(); x.restore(); });
+    this.onPlate.forEach((o, i) => { const p = this.slot(i); this.spr(x, o.k, p[0], p[1], g.fh * 0.52, { shadow: true }); });
+    // sometimes jar (big player)
+    if (this.big()) { this.spr(x, 'jar', g.jar[0], g.jar[1], g.r * 1.15, { shadow: true }); this.inJar.forEach((k, i) => this.spr(x, k, g.jar[0] + (i % 2 - 0.5) * g.r * 0.3, g.jar[1] + g.r * 0.1 - Math.floor(i / 2) * g.r * 0.25, g.r * 0.32, {}));
+      this.label(x, this.T().jar, g.jar[0], g.jar[1] + g.r * 0.72, 17, '#8A4B6B', 'rgba(255,255,255,.92)'); }
+    // watering can
+    if (this.water) { const w = this.water, b = g.beds[w.it.bed]; w.t += dt; this.spr(x, 'can', b[0] - g.fh * 0.4, b[1] - g.fh * 1.0, g.fh * 0.75, { rot: Math.min(0.5, w.t * 1.5) });
+      for (let i = 0; i < 4; i++) { const u = (w.t * 2 + i / 4) % 1; x.fillStyle = 'rgba(110,193,242,' + (1 - u) + ')'; x.beginPath(); x.arc(b[0] - g.fh * 0.05 + i * 4, b[1] - g.fh * 0.8 + u * g.fh * 0.6, 4, 0, 6.283); x.fill(); }
+      if (w.t > 0.9) { w.it.grown = true; w.it.grow = 1; w.it.pop = 1; w.it.x = b[0]; w.it.y = b[1] - g.fh * 0.35; w.it.home = [w.it.x, w.it.y]; this.grown++; this.water = null; if (this.grown === 3) this.speak(this.T()[r.c]); } }
+    // demo drag
+    if (this.auto) { const a = this.auto; a.t += dt; const u = Math.min(1, a.t / 1.2), e = u * u * (3 - 2 * u), tx = g.px, ty = g.py; a.it.x = a.x0 + (tx - a.x0) * e; a.it.y = a.y0 + (ty - a.y0) * e - Math.sin(u * Math.PI) * 60; this.demoP = [a.it.x, a.it.y]; this.demoT = 0.1;
+      if (u >= 1) { this.auto = null; this.dropIt(a.it); } }
+    // beds: sprouts and grown food
+    this.items.forEach((it) => { const b = g.beds[it.bed];
+      if (!it.grown) { const s = 1 + (it.grow > 0 ? Math.sin(now * 20) * 0.05 : Math.sin(now * 3 + it.bed) * 0.04); this.spr(x, 'sprout', b[0], b[1], g.fh * 0.62 * s, { bottom: true });
+        if (play && !this.grownHint) this.label(x, '💧', b[0] + g.fh * 0.35, b[1] - g.fh * 0.6, 22, '#1E3A5F', null); return; }
+      if (it.done) return;
+      if (it.back > 0 && this.drag && this.drag.it !== it || it.back > 0 && !this.drag) { it.back = Math.max(0, it.back - dt * 2.5); it.x += (it.home[0] - it.x) * Math.min(1, dt * 9); it.y += (it.home[1] - it.y) * Math.min(1, dt * 9); }
+      it.pop = Math.max(0, (it.pop || 0) - dt * 2); const sc = 1 + Math.sin((1 - it.pop) * Math.PI) * it.pop * 0.25, lift = this.drag && this.drag.it === it ? 1.15 : 1;
+      this.spr(x, it.k, it.x, it.y, g.fh * 0.7 * sc * lift, { shadow: true, rot: this.drag && this.drag.it === it ? Math.sin(now * 8) * 0.06 : 0 }); });
+  }
+  recapText() { const uk = this.uk(), S = this.state;
+    return uk ? 'Покладено на тарілку: ' + S.placed + '. Дитина дізналася, що різні кольори їжі допомагають різним частинам тіла, а ласощі — це «іноді».'
+      : 'Your child put ' + S.placed + ' foods on the rainbow plate. They learned that each color of food helps a different part of the body, and that treats are for sometimes.'; }
+
+}
+</script>
+</body>
+</html>
