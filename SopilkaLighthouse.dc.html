@@ -117,7 +117,7 @@ body{margin:0;background:#2a1450;overflow:hidden}
 .sp-meter{position:absolute;right:0;bottom:4px;display:flex;gap:5px;background:rgba(60,30,10,.35);padding:6px 9px;border-radius:999px}
 .sp-meter i{width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,.25)}
 .sp-meter i.on{background:radial-gradient(circle,#fff6c0,#ffc24a);box-shadow:0 0 10px #ffd66b}
-.sp-tools{position:absolute;right:118px;top:6px}
+.sp-tools{position:absolute;right:118px;top:6px;z-index:6}
 .sp-tools .pn2-tool{background:rgba(255,255,255,.9);color:#7d2016;border:3px solid #fff;box-shadow:0 3px 0 #e3b48c}
 .sp-stage{position:relative;flex:0 0 auto;display:flex;align-items:center;gap:clamp(8px,2vw,22px);background:linear-gradient(180deg,rgba(255,248,236,.96),rgba(250,232,208,.96));border-radius:28px;padding:14px clamp(10px,2vw,22px) 10px;box-shadow:0 8px 0 #d9a678,0 18px 34px rgba(80,30,0,.3);border:4px solid #fff}
 .sp-blow{flex:none;width:clamp(86px,11vw,128px);aspect-ratio:1;border-radius:50%;border:5px solid #fff;background:radial-gradient(circle at 35% 30%,#ff8a7a,#d6453d 60%,#a52a22);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 7px 0 #7d2016,0 14px 24px rgba(0,0,0,.3);cursor:pointer;transition:transform .1s}
@@ -175,6 +175,11 @@ body{margin:0;background:#2a1450;overflow:hidden}
 .mg-bub b{font-size:clamp(14px,1.6vw,19px)}
 .sp-nbig.word{font-size:clamp(24px,3vw,36px)}
 @media (max-height:520px) and (orientation:landscape){.sp-blow b{font-size:12px}.sp-blow .ic{font-size:22px}.mg-buddy.tl .bimg{height:62px}.mg-bub b{font-size:12px}}
+/* centered note card + calm lesson picker */
+@media (min-width:1000px) and (min-height:521px){.sp-top{margin-left:min(31vw,350px);margin-right:min(31vw,350px);flex-direction:column;flex-wrap:nowrap;align-items:center;justify-content:center;gap:10px}.sp-top .sp-meter{position:static}}
+.sp-top{justify-content:center}
+.sp-hubwrap{background:radial-gradient(ellipse at 50% 55%,rgba(70,30,10,.72),rgba(40,15,0,.88));backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+.sp-hubwrap .mg-card{width:clamp(130px,14vw,190px)}.sp-hubwrap .mg-hub{padding-right:16px}.sp-hubwrap .mg-cards{gap:12px}
 
 </style>
 </helmet>
@@ -347,7 +352,7 @@ class Component extends DCLogic {
     this.dots = this.mk('div', 'sp-dots', card);
     this.songEl = this.mk('div', 'sp-song', top);
     this.lampMeter = this.mk('div', 'sp-meter', top);
-    const tools = this.mk('div', 'sp-tools', top); const lb = this.mk('button', 'pn2-tool', tools, t.lessons); lb.onclick = () => this.showHub();
+    const tools = this.mk('div', 'sp-tools', root); const lb = this.mk('button', 'pn2-tool', tools, t.lessons); lb.onclick = () => this.showHub();
     const stage = this.mk('div', 'sp-stage', root);
     const blow = this.mk('button', 'sp-blow', stage); this.blowBtn = blow; this.mk('span', 'ic', blow, '💨'); this.mk('b', '', blow, t.blow);
     blow.onclick = () => this.blowNow();
