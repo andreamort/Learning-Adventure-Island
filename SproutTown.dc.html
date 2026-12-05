@@ -133,13 +133,13 @@ class Component extends DCLogic {
     ['green', ['HF_Greenhouse'], 'Seed Greenhouse', 'Теплиця насінин', 'Building', 'Будинок', 'Seed to Flower', 'Від насінини до квітки', 'Plants need light, water and soil to grow from a seed into a flower.', 'Рослинам потрібні світло, вода й ґрунт, щоб із насінини вирости у квітку.', '#7CC36A'],
     ['bees', ['HF_Beehive'], 'Beehive & Bug Hotel', 'Вулик і будиночок для комах', 'Building', 'Будинок', 'Busy Bees', 'Працьовиті бджілки', 'Bees carry pollen from flower to flower so new fruit and seeds can grow.', 'Бджоли переносять пилок із квітки на квітку, щоб виросли нові плоди й насіння.', '#E7B54C'],
     ['tower', ['HF_BirdTower'], 'Birdwatching Tower', 'Вежа для спостереження за птахами', 'Building', 'Будинок', 'Bird Spotter', 'Шукач птахів', 'Spot birds by their shape, colour and song.', 'Впізнавай птахів за формою, кольором і співом.', '#B5582E'],
-    ['pond', ['Pond_Water', 'Frog0_Body', 'Frog1_Body'], 'Frog Pond', 'Жаб’ячий ставок', 'Place', 'Місце', 'Pond Detective', 'Детектив ставка', 'From egg to tadpole to frog, and who else lives in a pond.', 'Від ікринки до пуголовка й жаби, і хто ще живе у ставку.', '#4FA3C7'],
-    ['tide', ['Tide_Water'], 'Tide Pool', 'Припливна заводь', 'Place', 'Місце', 'Rock Pool Rescue', 'Порятунок у заводі', 'Coral, starfish and the sea creatures that live where the ocean meets the shore.', 'Корали, морські зірки та мешканці місця, де море зустрічає берег.', '#E8788A'],
-    ['snow', ['SnowBlock0', 'SnowBlock1', 'SnowBlock2', 'SnowBlock3', 'SnowBlock4', 'SnowBlock5', 'SnowBlock6', 'SnowBlock7'], 'Snowy Tundra', 'Сніжна тундра', 'Biome', 'Природна зона', 'Who Lives in the Cold?', 'Хто живе в холоді?', 'How animals stay warm with fur, fat and snowy hideouts.', 'Як тварини зігріваються хутром, жиром і сніговими сховками.', '#8EB8E0'],
-    ['desert', ['Cactus0', 'Cactus1', 'Cactus2', 'Cactus3', 'Cactus4', 'Cactus5'], 'Desert', 'Пустеля', 'Biome', 'Природна зона', 'Cactus Camp', 'Кактусовий табір', 'How cacti and desert animals live with very little water.', 'Як кактуси й тварини пустелі живуть майже без води.', '#D9A35B'],
-    ['well', ['Water_Well'], 'Rain Well', 'Дощова криниця', 'Place', 'Місце', 'Water Cycle', 'Кругообіг води', 'Water rises as vapour, makes clouds, falls as rain and flows back again.', 'Вода піднімається парою, утворює хмари, падає дощем і знову стікає назад.', '#5FA0D8'],
-    ['seasons', ['Seasons_Garden'], 'Four Seasons Garden', 'Сад чотирьох пір року', 'Place', 'Місце', 'Farmer\'s Year', 'Рік фермера', 'What farmers plant and harvest in spring, summer, fall and winter.', 'Що відбувається з рослинами навесні, влітку, восени та взимку.', '#F08A4B'],
-    ['worms', ['Worm_Tunnels'], 'Worm Tunnels', 'Тунелі черв’яків', 'Place', 'Місце', 'Compost Crew', 'Команда компосту', 'Worms turn old leaves into rich soil that helps plants grow.', 'Черв’яки перетворюють старе листя на поживний ґрунт для рослин.', '#E27C7C']
+    ['pond', ['Pond_Water', 'HF_FrogPad'], 'Frog Pond', 'Жаб’ячий ставок', 'Place', 'Місце', 'Pond Detective', 'Детектив ставка', 'From egg to tadpole to frog, and who else lives in a pond.', 'Від ікринки до пуголовка й жаби, і хто ще живе у ставку.', '#4FA3C7'],
+    ['tide', ['Tide_Water', 'HF_TidePool'], 'Tide Pool', 'Припливна заводь', 'Place', 'Місце', 'Rock Pool Rescue', 'Порятунок у заводі', 'Coral, starfish and the sea creatures that live where the ocean meets the shore.', 'Корали, морські зірки та мешканці місця, де море зустрічає берег.', '#E8788A'],
+    ['snow', ['SnowBlock0', 'SnowBlock1', 'SnowBlock2', 'SnowBlock3', 'SnowBlock4', 'SnowBlock5', 'SnowBlock6', 'SnowBlock7', 'HF_Igloo'], 'Snowy Tundra', 'Сніжна тундра', 'Biome', 'Природна зона', 'Who Lives in the Cold?', 'Хто живе в холоді?', 'How animals stay warm with fur, fat and snowy hideouts.', 'Як тварини зігріваються хутром, жиром і сніговими сховками.', '#8EB8E0'],
+    ['desert', ['HF_Desert'], 'Desert', 'Пустеля', 'Biome', 'Природна зона', 'Cactus Camp', 'Кактусовий табір', 'How cacti and desert animals live with very little water.', 'Як кактуси й тварини пустелі живуть майже без води.', '#D9A35B'],
+    ['well', ['HF_Well'], 'Rain Well', 'Дощова криниця', 'Place', 'Місце', 'Water Cycle', 'Кругообіг води', 'Water rises as vapour, makes clouds, falls as rain and flows back again.', 'Вода піднімається парою, утворює хмари, падає дощем і знову стікає назад.', '#5FA0D8'],
+    ['seasons', ['HF_SeasonsGarden', 'HF_Scarecrow'], 'Four Seasons Garden', 'Сад чотирьох пір року', 'Place', 'Місце', 'Farmer\'s Year', 'Рік фермера', 'What farmers plant and harvest in spring, summer, fall and winter.', 'Що відбувається з рослинами навесні, влітку, восени та взимку.', '#F08A4B'],
+    ['worms', ['HF_CompostBin'], 'Worm Tunnels', 'Тунелі черв’яків', 'Place', 'Місце', 'Compost Crew', 'Команда компосту', 'Worms turn old leaves into rich soil that helps plants grow.', 'Черв’яки перетворюють старе листя на поживний ґрунт для рослин.', '#E27C7C']
   ]; }
   CHIPS() { return ['tree', 'green', 'bees', 'tower', 'pond']; }
   componentDidMount() {
@@ -213,7 +213,7 @@ class Component extends DCLogic {
     ctr.screenSpacePanning = false; ctr.autoRotate = false;
     ctr.addEventListener('start', () => { this.fly = null; if (!this.state.touched) this.setState({ touched: true }); });
     const resize = () => {
-      const w = cv.clientWidth || 1, h = cv.clientHeight || 1;
+      const w = cv.clientWidth || 1, h = cv.clientHeight || 29440388;
       renderer.setSize(w, h, false); cam.aspect = w / h; cam.fov = w / h < 1 ? 58 : 36; cam.updateProjectionMatrix();
     };
     resize();
@@ -221,7 +221,7 @@ class Component extends DCLogic {
     this.groups = {}; this.pickables = []; this.labels = {}; this.pins = {}; this.anchors = {};
     const byNode = {}; this.P().forEach((p) => p[1].forEach((n) => { byNode[n] = p[0]; }));
     const loader = new T.GLTFLoader();
-    loader.load('./assets/22cb4c5b1768cb01c1f4209522a27bec.bin', (gltf) => {
+    loader.load('./assets/1f5022fe925a03119b67ef6e5ef8ed29.bin', (gltf) => {
       if (this.dead) return;
       const root = gltf.scene; scene.add(root); this.root = root;
       const aniso = renderer.capabilities.getMaxAnisotropy ? Math.min(8, renderer.capabilities.getMaxAnisotropy()) : 1;
@@ -282,7 +282,7 @@ class Component extends DCLogic {
       const mk = () => { try { this.makeLabels(); } catch (e) {} };
       try { (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(mk, mk); } catch (e) { mk(); }
       this.setState({ loading: false });
-    }, (x) => { const tot = (x && x.total) || 31630628; const p = Math.min(99, Math.round(100 * x.loaded / tot)); if (p !== this.state.pct) this.setState({ pct: p }); },
+    }, (x) => { const tot = (x && x.total) || 29440388; const p = Math.min(99, Math.round(100 * x.loaded / tot)); if (p !== this.state.pct) this.setState({ pct: p }); },
     () => { this.setState({ failed: true, loading: false }); });
     const ray = new T.Raycaster(), ndc = new T.Vector2();
     const hit = (ev) => {
