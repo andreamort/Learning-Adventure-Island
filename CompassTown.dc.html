@@ -141,9 +141,10 @@ class Component extends DCLogic {
     ['egypt', ['SA_pyramid'], 'Pyramids of Giza', 'Піраміди Гізи', 'Landmark', 'Пам’ятка', 'Weather Wardrobe', 'Шафа для погоди', 'Dress the traveler for snow, desert or rainforest.', 'Одягни мандрівника для снігу, пустелі чи тропічного лісу.', '#E8C27A'],
     ['ship', ['SH_'], 'Explorer Ship', 'Корабель дослідника', 'Place', 'Місце', 'Five Oceans Explorer', 'Дослідник п’яти океанів', 'Sail all five oceans and find a sea creature in each.', 'Пропливи всі п’ять океанів і знайди морську тварину в кожному.', '#A9673F'],
     ['ukraine', [], 'Kyiv, Ukraine', 'Київ, Україна', 'Landmark', 'Пам’ятка', 'Hello, Ukraine!', 'Привіт, Україно!', 'Golden domes of St. Michael’s Monastery and the Motherland statue with the Ukrainian trident on her shield.', 'Золоті бані Михайлівського монастиря й Батьківщина-мати з тризубом на щиті.', '#2F6FD6'],
-    ['berat', [], 'Berat, Albania', 'Берат, Албанія', 'Landmark', 'Пам’ятка', 'A Thousand Windows', 'Тисяча вікон', 'Berat is the “city of a thousand windows”: white houses climb a hill under an old castle.', 'Берат — «місто тисячі вікон»: білі будиночки піднімаються на пагорб до старовинного замку.', '#D8423A']
+    ['berat', [], 'Berat, Albania', 'Берат, Албанія', 'Landmark', 'Пам’ятка', 'A Thousand Windows', 'Тисяча вікон', 'Berat is the “city of a thousand windows”: white houses climb a hill under an old castle.', 'Берат — «місто тисячі вікон»: білі будиночки піднімаються на пагорб до старовинного замку.', '#D8423A'],
+    ['flamingo', [], 'Flamingo Island', 'Острів фламінго', 'Island', 'Острів', 'Pink Lagoon', 'Рожева лагуна', 'About 3,000 pink flamingos live at Narta Lagoon near Vlora, Albania. Locals call it the “Flamingo House”!', 'Близько 3000 рожевих фламінго живуть у лагуні Нарта біля Вльори в Албанії. Її називають «Домом фламінго»!', '#F06A9A']
   ]; }
-  CHIPS() { return ['lighthouse', 'ukraine', 'berat', 'globe', 'pagoda', 'baobab', 'pyramid']; }
+  CHIPS() { return ['lighthouse', 'ukraine', 'berat', 'flamingo', 'globe', 'pagoda', 'baobab', 'pyramid']; }
   componentDidMount() {
     this.i18nInit();
     try { if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) this.setState({ playing: false }); } catch (e) {}
@@ -298,7 +299,7 @@ class Component extends DCLogic {
   }
 
   /* ===== Compass upgrade: old-map sky, living ocean, Higgsfield landmarks, voyaging ships ===== */
-  CA() { return {"sky": "9a1e10c88eadcec248579765bc4a1376.webp", "lighthouse": "12d5cb3e996a4d9232832f46587c83ca.glb", "globe": "fb397be1a8700d7b1403870f880fdd51.glb", "pagoda": "344d726a30b8c51ccc19ea2cfb20411c.glb", "baobab": "47fc35cb724434c44dee33a2d55e581d.glb", "pyramid": "1949d9d9c4e46b01e4f26b0d998c51d4.glb", "ship": "6e6d9d96061d34c0b93d6cfdc6f848ed.glb", "ukraine": "8566e1d00dec3e547f5b5cad1b086527.glb", "berat": "f65d783836c29ea81e14aa4a1f08b7aa.glb"}; }
+  CA() { return {"sky": "9a1e10c88eadcec248579765bc4a1376.webp", "lighthouse": "12d5cb3e996a4d9232832f46587c83ca.glb", "globe": "fb397be1a8700d7b1403870f880fdd51.glb", "pagoda": "344d726a30b8c51ccc19ea2cfb20411c.glb", "baobab": "47fc35cb724434c44dee33a2d55e581d.glb", "pyramid": "1949d9d9c4e46b01e4f26b0d998c51d4.glb", "ship": "6e6d9d96061d34c0b93d6cfdc6f848ed.glb", "ukraine": "8566e1d00dec3e547f5b5cad1b086527.glb", "berat": "f65d783836c29ea81e14aa4a1f08b7aa.glb", "flamingoIsle": "5b38c25ca7546e3cbe9ae142e3702e7a.glb", "flamingo": "f7bbabc5eae3f825f0af9dcb0b983945.glb", "flagAL": "760e0a904c7ef861b065229579bd192a.webp"}; }
   makeSky(T, scene) {
     const A = this.CA();
     const geo = new T.SphereGeometry(300, 72, 36, 0, Math.PI * 2, 0, Math.PI * 0.6);
@@ -405,6 +406,65 @@ class Component extends DCLogic {
         try { this.makeLabels(); } catch (e) {}
       });
     });
+    // ---- Flamingo Island: lagoon islet, a big flock of flamingos, a little Albanian flag ----
+    if (A.flamingoIsle && A.flamingo) {
+      const FP = this.FLAMPOS(), FX = FP[0], FZ = FP[1], FW = FP[2];
+      this.flock = []; this.flagCloth = null;
+      gl.load('./assets/' + A.flamingoIsle, (gi) => {
+        if (this.dead) return;
+        const isle = gi.scene; isle.rotation.y = FP[3]; isle.updateMatrixWorld(true);
+        let b = new T.Box3().setFromObject(isle); const sz = b.getSize(new T.Vector3());
+        isle.scale.setScalar(FW / (Math.max(sz.x, sz.z) || 1)); isle.updateMatrixWorld(true); b.setFromObject(isle);
+        const c0 = b.getCenter(new T.Vector3()); isle.position.x += FX - c0.x; isle.position.z += FZ - c0.z; isle.position.y += (oy - 0.25) - b.min.y;
+        const meshes = [];
+        isle.traverse((o) => { if (!o.isMesh) return; o.receiveShadow = true; o.castShadow = true; o.userData.gid = 'flamingo'; meshes.push(o); if (o.material) { o.material.metalness = 0; o.material.roughness = Math.max(0.55, o.material.roughness || 0.7); } });
+        scene.add(isle); isle.updateMatrixWorld(true); b.setFromObject(isle);
+        const topY = b.max.y, rc = new T.Raycaster();
+        const isleMeshes = meshes.slice(); const groundAt = (x, z) => { rc.set(new T.Vector3(x, topY + 5, z), new T.Vector3(0, -1, 0)); const h = rc.intersectObjects(isleMeshes, false)[0]; return h ? h.point.y : null; };
+        const grp = { meshes, center: new T.Vector3(FX, (b.min.y + topY) / 2, FZ), topPos: new T.Vector3(FX, topY + 2.4, FZ), size: FW * 1.1 };
+        this.groups.flamingo = grp; this.pickables = this.pickables.concat(meshes);
+        // little Albanian flag on a pole at the edge, waving
+        new T.TextureLoader().load('./assets/' + A.flagAL, (ft) => {
+          if (this.dead) return; if (T.sRGBEncoding !== undefined) ft.encoding = T.sRGBEncoding;
+          const px = FX + FW * 0.36, pz = FZ - FW * 0.12, py = groundAt(px, pz); const base = py == null ? topY - 0.3 : py;
+          const pole = new T.Mesh(new T.CylinderGeometry(0.045, 0.06, 2.2, 10), new T.MeshStandardMaterial({ color: 0xf2eee6, roughness: 0.6 }));
+          pole.position.set(px, base + 1.1, pz); pole.castShadow = true; scene.add(pole);
+          const knob = new T.Mesh(new T.SphereGeometry(0.09, 12, 10), new T.MeshStandardMaterial({ color: 0xf3c440, roughness: 0.4 })); knob.position.set(px, base + 2.24, pz); scene.add(knob);
+          const fg = new T.PlaneGeometry(1.05, 0.75, 16, 6); fg.translate(0.525, 0, 0);
+          const cloth = new T.Mesh(fg, new T.MeshStandardMaterial({ map: ft, side: T.DoubleSide, roughness: 0.8 }));
+          cloth.position.set(px + 0.04, base + 1.78, pz); cloth.rotation.y = -0.5; cloth.castShadow = true; scene.add(cloth);
+          cloth.userData.base = Float32Array.from(fg.attributes.position.array); this.flagCloth = cloth;
+          [pole, knob, cloth].forEach((m) => { m.userData.gid = 'flamingo'; grp.meshes.push(m); this.pickables.push(m); });
+        });
+        // the flock
+        gl.load('./assets/' + A.flamingo, (gf) => {
+          if (this.dead) return;
+          const src = gf.scene; src.updateMatrixWorld(true);
+          const sb = new T.Box3().setFromObject(src), ss = sb.getSize(new T.Vector3());
+          const unit = 0.8 / (ss.y || 1); const sc0 = sb.getCenter(new T.Vector3());
+          src.traverse((o) => { if (o.isMesh) { o.castShadow = true; if (o.material) { o.material.metalness = 0; o.material.roughness = Math.max(0.5, o.material.roughness || 0.7); } } });
+          const N = this.FLOCK(), rr = FW * 0.4; let tries = 0; const spots = [];
+          let seed = 7; const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+          while (spots.length < N && tries++ < 2000) {
+            const a = rnd() * Math.PI * 2, r = Math.sqrt(rnd()) * rr, x = FX + Math.cos(a) * r, z = FZ + Math.sin(a) * r * 0.9;
+            if (Math.hypot(x - (FX + FW * 0.36), z - (FZ - FW * 0.12)) < 0.7) continue;
+            if (spots.some((q) => Math.hypot(q[0] - x, q[1] - z) < 0.62)) continue;
+            const y = groundAt(x, z); if (y == null) continue; spots.push([x, z, y]);
+          }
+          spots.forEach((q, i) => {
+            const inner = src.clone(true); inner.position.set(-sc0.x, -sb.min.y, -sc0.z);
+            const pivot = new T.Group(); pivot.add(inner);
+            const holder = new T.Group(); holder.add(pivot); const k = unit * (0.8 + rnd() * 0.4); holder.scale.setScalar(k);
+            holder.position.set(q[0], q[2] - 0.04, q[1]); holder.rotation.y = rnd() * Math.PI * 2; scene.add(holder);
+            inner.traverse((o) => { if (o.isMesh) { o.userData.gid = 'flamingo'; grp.meshes.push(o); this.pickables.push(o); } });
+            const walker = i % 5 === 0;
+            this.flock.push({ holder, pivot, seed: rnd() * 100, home: [q[0], q[1]], y: q[2] - 0.04, walker, wa: rnd() * 6.28, wr: 0.35 + rnd() * 0.35, ws: (rnd() < 0.5 ? -1 : 1) * (0.18 + rnd() * 0.15), dip: 0, nextDip: 1 + rnd() * 8, groundAt });
+          });
+          try { this.makeLabels(); } catch (e) {}
+        });
+        try { this.makeLabels(); } catch (e) {}
+      });
+    }
     // ---- voyaging ships sailing around the island ----
     this.ships = []; this.wakes = [];
     gl.load('./assets/' + A.ship, (gltf) => {
@@ -435,11 +495,27 @@ class Component extends DCLogic {
     });
   }
   SHIPFLIP() { return Math.PI; }
+  FLAMPOS() { return [2, -27, 9, 0.4]; } // x, z, width, turn
+  FLOCK() { return 34; }
+  FLFACE() { return 0; }
   NEWPOS() { return { ukraine: [-4.8, -3.8, 4.6, 0.3], berat: [-11.3, -4.4, 4.4, 0.2] }; } // x, z, footprint width, turn
   tickWorld(dt, cam) {
     this.wt = (this.wt || 0) + dt; const t = this.wt;
     if (this.sky) this.sky.rotation.y += dt * 0.006;
     if (this.sea) { const u = this.sea.material.uniforms; u.uT.value = t; u.uCam.value.copy(cam.position); }
+    (this.flock || []).forEach((f) => {
+      if (f.walker) { f.wa += dt * f.ws * 0.6; const x = f.home[0] + Math.cos(f.wa) * f.wr, z = f.home[1] + Math.sin(f.wa) * f.wr;
+        const gy = f.groundAt(x, z); if (gy != null) { f.y = gy - 0.04; }
+        f.holder.position.set(x, f.y, z); f.holder.rotation.y = Math.atan2(-Math.sin(f.wa) * Math.sign(f.ws), -Math.cos(f.wa) * Math.sign(f.ws)) - Math.PI / 2 + this.FLFACE(); }
+      // now and then a flamingo dips its head down to feed, then lifts it again
+      f.nextDip -= dt; if (f.nextDip <= 0 && !f.dip) { f.dip = 0.0001; f.nextDip = 4 + (f.seed % 7); }
+      let p = 0; if (f.dip) { f.dip += dt / 2.2; p = Math.sin(Math.min(1, f.dip) * Math.PI); if (f.dip >= 1) f.dip = 0; }
+      f.pivot.rotation.x = p * 0.55 + Math.sin(t * 1.4 + f.seed) * 0.025;
+      f.pivot.position.y = Math.sin(t * (f.walker ? 6 : 1.2) + f.seed) * (f.walker ? 0.012 : 0.006);
+    });
+    if (this.flagCloth) { const g = this.flagCloth.geometry, pa = g.attributes.position, b0 = this.flagCloth.userData.base;
+      for (let i = 0; i < pa.count; i++) { const x = b0[i * 3], y = b0[i * 3 + 1]; pa.array[i * 3 + 2] = Math.sin(x * 5.5 - t * 6) * 0.09 * x + Math.sin(y * 3 + t * 3) * 0.02 * x; }
+      pa.needsUpdate = true; g.computeVertexNormals(); }
     (this.ships || []).forEach((s) => {
       const rt = s.rt; s.a += dt * rt.sp;
       const x = Math.cos(s.a) * rt.r, z = Math.sin(s.a) * rt.r * rt.ry;
