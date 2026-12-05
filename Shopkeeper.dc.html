@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shopkeeper</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<script src="./_runtime/lai-knowledge.js"></script>
+<script>window.__G = {"id": "Shopkeeper", "spr": {"vincent": "dbee13f4f0237a6df5ff423e84817abc.webp", "bg_shop": "763ef4c8cefc682bd7b676f09532975e.webp", "cust0": "b451637b7bed08703d776231e4795285.webp", "cust1": "a072772eefb8b50691be26f8ba215678.webp", "cust2": "874ed7affce57b037ef4519b187c45d0.webp", "cust3": "14d92f770f2989675578e80c087fa960.webp", "cust4": "b3b1568fa82e7eb2641c9e14b001b040.webp", "cust5": "bf7c2fd1eb0bbd333fec83d5d0affe4f.webp", "groc0": "9a18286aff5042c323aa3a7fb5dce07a.webp", "groc1": "c3703ae179f08c0f50d7b9849391d85b.webp", "groc2": "060975359f6b571a2aa8bcb5b063a179.webp", "groc3": "3c0aa19a20e2abfb16c01be35bbb59fc.webp", "groc4": "91fdbeafc92e185cf5479ba2b13f494f.webp", "groc5": "f0a748f24b682cd1a903f644b92f744f.webp", "groc6": "74528d246fd2ef178c468afd6f66bb90.webp", "groc7": "a5f89fbb9a85538484653dbe797793d4.webp", "groc8": "ce6c967815b7e55fb10433e86dece73e.webp", "groc9": "5dec5d37363e85013dac576073f7c8d1.webp", "groc10": "23b959fd0922dee81310685f577c1fa4.webp", "groc11": "7476fa331d19c5dcbcdb1d4b33649ee5.webp", "groc12": "71e19a032b6c554479dd6316b921f67f.webp", "groc13": "b9fe580b2da9fac0ba078c26282ffc18.webp", "groc14": "0d683316273fbaec509d2419a2c65f5b.webp", "groc15": "ca38dfa0adeb93e66680854ee6075ded.webp"}, "ar": {"vincent": 1.0, "bg_shop": 1.7505, "cust0": 0.8624, "cust1": 0.8108, "cust2": 1.003, "cust3": 0.697, "cust4": 0.8211, "cust5": 0.8495, "groc0": 0.8734, "groc1": 1.3986, "groc2": 0.6108, "groc3": 2.5616, "groc4": 0.3467, "groc5": 0.6173, "groc6": 1.0233, "groc7": 0.5966, "groc8": 1.0178, "groc9": 0.5519, "groc10": 1.9524, "groc11": 1.1267, "groc12": 0.7184, "groc13": 0.9767, "groc14": 0.2136, "groc15": 0.7475}, "text": {"back": ["Hometown", "Містечко"], "levels": ["Ages", "Вік"], "again": ["Play again", "Ще раз"], "next": ["Big kid mode", "Для старших"], "won": ["You did it!", "Молодець!"], "lost": ["Try again", "Спробуй ще"], "lostp": ["Three oopsies and we start over. You can do it!", "Три помилки — і починаємо знову. У тебе вийде!"], "right": ["Right!", "Правильно!"], "wrong": ["Not quite", "Не зовсім"], "done": ["Done", "Готово"], "age0": ["Ages 4–5", "4–5 років"], "age1": ["Ages 6–9", "6–9 років"], "title": ["Shopkeeper", "Продавець"], "how": ["Run the corner shop! Learn real coins: penny 1¢, nickel 5¢, dime 10¢, quarter 25¢. Tap coins to put them on the counter, then press the green button.", "Попрацюй у крамничці! Вивчи справжні американські монети: пенні 1¢, нікель 5¢, дайм 10¢, квотер 25¢. Торкайся монет, щоб покласти їх на прилавок, і тисни зелену кнопку."], "lv0": ["Count the coins", "Рахуємо монетки"], "lv1": ["Make change", "Даємо решту"], "lvd0": ["Pay the exact price with pennies, nickels and dimes", "Заплати точну ціну пенні, нікелями й даймами"], "lvd1": ["Customer pays $1 — give back the right change", "Покупець платить $1 — дай правильну решту"], "c_penny": ["penny", "пенні"], "c_nickel": ["nickel", "нікель"], "c_dime": ["dime", "дайм"], "c_quarter": ["quarter", "квотер"], "c_dollar": ["dollar", "долар"], "b_pay": ["Please help me pay", "Допоможи заплатити"], "b_paid": ["I give you", "Я даю"], "b_price": ["It costs", "Коштує"], "t_pay": ["Put the coins here", "Клади монетки сюди"], "t_change": ["Change to give back", "Решта покупцю"], "total": ["Total", "Разом"], "thanks": ["Thank you!", "Дякую!"], "more": ["Need more!", "Треба більше!"], "less": ["Too much!", "Забагато!"], "wonp0": ["A penny is 1¢, a nickel 5¢, a dime 10¢. The dime is the smallest coin but worth the most of these three!", "Пенні — 1¢, нікель — 5¢, дайм — 10¢. Дайм найменший, але коштує найбільше з цих трьох!"], "wonp1": ["To make change, count up from the price to the money paid. 65¢ → 75¢ → $1.00 = 35¢ change.", "Щоб дати решту, рахуй від ціни до суми, яку дали. 65¢ → 75¢ → $1.00 = 35¢ решти."]}, "lines": {"win": ["You did it! I am so proud of you.", "Ти впорався! Я так тобою пишаюся."], "over": ["Oops! That's okay. Let's try again together.", "Ой! Нічого страшного. Спробуймо ще раз разом."], "champ": ["Wow, big kid mode done! You are a real hometown hero.", "Ого, рівень для старших пройдено! Ти справжній герой містечка."], "yay0": ["Yes! Great job.", "Так! Чудова робота."], "yay1": ["You got it!", "Правильно!"], "yay2": ["Super! Keep going.", "Супер! Далі."], "intro": ["Hi, I'm Vincent! Welcome to the corner shop. Today you are the shopkeeper. Let's learn real coins!", "Привіт, я Вінсент! Ласкаво просимо до крамнички. Сьогодні ти продавець. Вивчаймо справжні монети!"], "l1": ["A penny is one cent. A nickel is five. A dime is ten, even though it is the smallest!", "Пенні — один цент. Нікель — п’ять. Дайм — десять, хоча він найменший!"], "l2": ["Big kid mode! Customers pay with a dollar. A dollar is one hundred cents. You give back the change.", "Режим для старших! Покупці платять доларом. Долар — це сто центів. Ти даєш решту."], "pay1": ["Our first customer! Tap coins until they add up to the price. Then press the green button.", "Перший покупець! Торкайся монеток, доки не набереш ціну. Тоді тисни зелену кнопку."], "payN": ["Next customer! Count the coins for the price.", "Наступний покупець! Порахуй монетки на цю ціну."], "chg1": ["They paid one dollar. Count up from the price to one dollar. That is the change!", "Заплатили один долар. Рахуй від ціни до долара. Це і є решта!"], "chgN": ["Another dollar! How much change?", "Ще один долар! Скільки решти?"], "two": ["Two things this time! Add the prices first, then make the change.", "Цього разу дві речі! Спершу додай ціни, а тоді дай решту."], "y_pay": ["Exactly right! Ka-ching!", "Точно! Дзинь!"], "y_chg": ["Perfect change! The customer is happy.", "Ідеальна решта! Покупець задоволений."], "w_less": ["Not enough yet. Add another coin.", "Ще замало. Додай монетку."], "w_more": ["That is too much. Tap a coin on the counter to take it back.", "Забагато. Торкнись монетки на прилавку, щоб забрати її."], "w_lessc": ["A little more change. Count up again.", "Трохи більше решти. Порахуй ще раз."], "w_morec": ["Too much change! Take a coin back.", "Забагато решти! Забери монетку."]}, "vo": {}};</script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;family=Nunito:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#07080F}
+.g-root{position:fixed;inset:0;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#3A2A55,#1A1028);font-family:Nunito,system-ui,sans-serif;color:#EAF6FF}
+.g-wrap{position:absolute;left:50%;top:50%;width:min(100vw,177.78vh);aspect-ratio:16/9;transform:translate(-50%,-50%)}
+.g-sun{position:fixed;right:14px;top:12px;width:84px;height:110px;z-index:40;pointer-events:none}
+.g-rot{display:none}
+@media (orientation:portrait) and (max-width:700px){.g-rot{display:flex;position:fixed;left:0;right:0;bottom:4vh;justify-content:center;z-index:50;pointer-events:none}.g-rot span{padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.92);font:700 15px Nunito,sans-serif;color:#111}}
+.HUDF{font-family:'Chakra Petch',Nunito,sans-serif}
+
+.ar-stage{position:absolute;inset:0;container-type:inline-size;overflow:hidden;border-radius:min(1.4vw,14px);box-shadow:0 20px 60px rgba(0,0,0,.6);user-select:none;-webkit-user-select:none}
+.ar-cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:ns-resize}
+.ar-hud{position:absolute;left:0;right:0;top:0;padding:1.1cqw 1.3cqw;pointer-events:none;z-index:5}
+.ar-row{display:flex;align-items:center;gap:1.2cqw;margin-right:7cqw}
+.ar-row>*{pointer-events:auto}
+.ar-btn{font:700 1.3cqw 'Chakra Petch',sans-serif;color:#EAF6FF;background:rgba(10,12,24,.7);border:.15cqw solid rgba(120,220,255,.5);border-radius:.6cqw;padding:.6cqw 1.1cqw;cursor:pointer;text-decoration:none;letter-spacing:.05cqw}
+.ar-lvl{font:700 1.5cqw 'Chakra Petch',sans-serif;letter-spacing:.1cqw;color:#7FE3FF;text-transform:uppercase}
+.ar-lives{font-size:2cqw;color:#FF5FD2;letter-spacing:.2cqw;text-shadow:0 0 .8cqw rgba(255,60,90,.8)}.ar-lives i{color:rgba(255,255,255,.18);font-style:normal;text-shadow:none}
+.ar-cargo{display:flex;gap:.4cqw}.ar-cargo .b{font:700 .9cqw 'Chakra Petch';width:2.4cqw;height:2.4cqw;border-radius:50%;display:flex;align-items:center;justify-content:center;border:.15cqw solid rgba(95,224,255,.45);color:rgba(95,224,255,.45)}.ar-cargo .b.on{background:#5FE0FF;color:#02303D;box-shadow:0 0 1cqw #5FE0FF}
+.ar-cargo .co2{font:700 1.1cqw 'Chakra Petch';padding:.5cqw 1cqw;border-radius:2cqw;background:#9AA6B2;color:#1A1F25}
+.ar-prog{display:flex;gap:.4cqw;margin-left:auto}.ar-prog span{width:1.6cqw;height:1.6cqw;transform:rotate(45deg);border:.15cqw solid #FFD54A;opacity:.5}.ar-prog span.on{background:#FFD54A;opacity:1;box-shadow:0 0 .8cqw #FFD54A}
+.ar-heart{font-size:2.4cqw;color:#B45CFF;text-shadow:0 0 1cqw #B45CFF}.ar-heart.beat{animation:arb .3s ease-out}@keyframes arb{0%{transform:scale(1.5)}100%{transform:scale(1)}}
+.ar-mission{display:none;position:absolute;right:1.3cqw;top:5.2cqw;align-items:center;gap:1cqw;padding:.8cqw 1.4cqw .8cqw .8cqw;background:rgba(10,12,24,.78);border:.15cqw solid #FFD54A;border-radius:.8cqw;box-shadow:0 0 2cqw rgba(255,213,74,.3);animation:arm .5s}
+@keyframes arm{0%{transform:translateX(30%);opacity:0}100%{transform:none;opacity:1}}
+.ar-mission img{width:5cqw;height:5cqw;object-fit:contain}.ar-mission small{display:block;font:700 .9cqw 'Chakra Petch';color:#FFD54A;letter-spacing:.15cqw;text-transform:uppercase}.ar-mission b{font:700 1.5cqw 'Chakra Petch';color:#fff}
+.ar-mila{position:absolute;left:1cqw;bottom:1cqw;display:flex;align-items:flex-end;gap:.6cqw;pointer-events:none;z-index:6}
+.ar-mila img{width:9cqw;height:9cqw;object-fit:cover;object-position:50% 20%;border-radius:50%;border:.25cqw solid #5FE0FF;background:#0B1530;box-shadow:0 0 1.4cqw rgba(95,224,255,.6)}
+.ar-sub{max-width:40cqw;padding:.8cqw 1.2cqw;background:rgba(10,12,24,.85);border-left:.3cqw solid #5FE0FF;border-radius:.4cqw;font:700 1.35cqw/1.3 Nunito,sans-serif;transition:opacity .4s;margin-bottom:1cqw}
+.ar-pop{position:absolute;left:50%;top:18%;transform:translate(-50%,-50%) scale(.6);opacity:0;font:700 3.4cqw 'Chakra Petch';letter-spacing:.2cqw;text-transform:uppercase;pointer-events:none;transition:all .25s;z-index:6}
+.ar-pop.show{opacity:1;transform:translate(-50%,-50%) scale(1)}.ar-pop.good{color:#FFD54A;text-shadow:0 0 2cqw rgba(255,213,74,.8)}.ar-pop.bad{color:#FF5A6E;text-shadow:0 0 2cqw rgba(255,60,90,.8)}
+.ar-over{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(5,5,15,.62);backdrop-filter:blur(.4cqw);z-index:8}
+.ar-card{min-width:36cqw;max-width:64cqw;padding:2.4cqw 3cqw;background:linear-gradient(160deg,rgba(25,20,50,.95),rgba(10,10,25,.95));border:.2cqw solid rgba(127,227,255,.6);border-radius:1.2cqw;text-align:center;box-shadow:0 0 4cqw rgba(127,227,255,.25)}
+.ar-card.wide{max-width:80cqw}
+.ar-card h1{margin:0 0 .8cqw;font:700 3.6cqw 'Chakra Petch';letter-spacing:.3cqw;text-transform:uppercase;background:linear-gradient(90deg,#FF5FD2,#FFD54A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ar-card p{font:700 1.4cqw/1.4 Nunito;color:#C9D9EA;margin:0 0 1.6cqw}
+.ar-lvls{display:flex;gap:1.4cqw;justify-content:center}
+.ar-lvls button{position:relative;width:19cqw;padding:1.4cqw 1.2cqw;background:rgba(127,227,255,.06);border:.15cqw solid rgba(127,227,255,.5);border-radius:.8cqw;color:#EAF6FF;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:.4cqw;transition:transform .15s,background .15s}
+.ar-lvls button:hover{transform:translateY(-.4cqw);background:rgba(127,227,255,.14)}
+.ar-lvls .n{font:700 3cqw 'Chakra Petch';color:#FF5FD2}.ar-lvls b{font:700 1.6cqw 'Chakra Petch';text-transform:uppercase}.ar-lvls small{font:700 1.05cqw/1.35 Nunito;color:#A9BCD0}
+.ar-lvls .st,.ar-stars{color:#FFD54A;font-size:1.6cqw;letter-spacing:.2cqw}.ar-lvls .st i,.ar-stars i{color:rgba(255,255,255,.18);font-style:normal}.ar-stars{font-size:4cqw;margin:.4cqw 0 1cqw}
+.ar-acts{display:flex;gap:1cqw;justify-content:center}.ar-acts button{font:700 1.5cqw 'Chakra Petch';text-transform:uppercase;letter-spacing:.1cqw;padding:1cqw 2cqw;border-radius:.6cqw;border:.15cqw solid rgba(127,227,255,.6);background:transparent;color:#EAF6FF;cursor:pointer}.ar-acts .go{background:#B45CFF;border-color:#B45CFF;box-shadow:0 0 2cqw rgba(180,92,255,.5)}
+
+.ar-stage{position:absolute;inset:0;container-type:inline-size;overflow:hidden;border-radius:min(1.4vw,14px);box-shadow:0 20px 60px rgba(0,0,0,.45);user-select:none;-webkit-user-select:none;background:#FFF3E2;font-family:Fredoka,Nunito,sans-serif}
+.ar-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ar-cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.ar-play{position:absolute;inset:0;z-index:3;pointer-events:none}.ar-play>*{pointer-events:auto}
+.ar-hud{z-index:7}.ar-btn{font:600 1.4cqw Fredoka,Nunito;color:#3A2A55;background:rgba(255,255,255,.92);border:.2cqw solid #FFB347;border-radius:2cqw;padding:.6cqw 1.4cqw}
+.ar-lvl{font:600 1.5cqw Fredoka;color:#fff;background:#FF7A59;padding:.4cqw 1.2cqw;border-radius:2cqw;text-transform:none;letter-spacing:0}
+.ar-lives{color:#FF4F6D;text-shadow:0 .2cqw 0 rgba(0,0,0,.15)}.ar-lives i{color:rgba(0,0,0,.15)}
+.ar-prog span{border-color:#FFB347;background:rgba(255,255,255,.6);opacity:1}.ar-prog span.on{background:#FFB347;box-shadow:0 0 .8cqw #FFB347}
+.ar-extra{display:flex;gap:1cqw;font:600 1.5cqw Fredoka;color:#3A2A55}.ar-extra>span{background:rgba(255,255,255,.9);padding:.3cqw 1cqw;border-radius:2cqw}
+.ar-stage.shake{animation:arsh .35s}@keyframes arsh{25%{transform:translateX(-.6cqw)}75%{transform:translateX(.6cqw)}}
+.ar-mila img{object-position:50% 40%;border:.3cqw solid #FFB347;background:#fff;box-shadow:0 .4cqw 1.2cqw rgba(0,0,0,.25)}
+.ar-sub{background:rgba(255,255,255,.95);color:#3A2A55;border-left:.4cqw solid #FFB347;font:600 1.45cqw/1.3 Fredoka,Nunito;box-shadow:0 .3cqw 1cqw rgba(0,0,0,.15)}
+.ar-pop{font:600 3.6cqw Fredoka;text-transform:none;letter-spacing:0}.ar-pop.good{color:#fff;-webkit-text-stroke:.15cqw #2E9E5B;text-shadow:0 .3cqw 0 #2E9E5B}.ar-pop.bad{color:#fff;-webkit-text-stroke:.15cqw #E0455E;text-shadow:0 .3cqw 0 #E0455E}
+.ar-over{background:rgba(40,25,60,.45);backdrop-filter:blur(.3cqw)}
+.ar-card{background:#FFFDF7;border:.35cqw solid #FFB347;border-radius:2.4cqw;box-shadow:0 1cqw 3cqw rgba(0,0,0,.3);color:#3A2A55}
+.ar-card h1{font:600 3.8cqw Fredoka;letter-spacing:0;text-transform:none;background:none;color:#FF7A59;-webkit-text-fill-color:#FF7A59}
+.ar-card p{color:#5A4A70;font:500 1.5cqw/1.45 Nunito}
+.ar-lvls button{width:26cqw;background:#FFF3E2;border:.3cqw solid #FFB347;border-radius:1.6cqw;color:#3A2A55;align-items:center;text-align:center;padding:1.6cqw}
+.ar-lvls button.age1{background:#E8F1FF;border-color:#6FA8FF}
+.ar-lvls button:hover{background:#FFE7C7;transform:translateY(-.5cqw) scale(1.02)}
+.ar-lvls .n{font:600 2.6cqw Fredoka;color:#FF7A59}.ar-lvls .age1 .n{color:#3F7FE0}.ar-lvls b{font:600 1.7cqw Fredoka;text-transform:none}.ar-lvls small{color:#6A5A80;font:600 1.15cqw/1.35 Nunito}
+.ar-lvls .st i,.ar-stars i{color:rgba(0,0,0,.12)}.ar-lvls .st,.ar-stars{color:#FFB347}
+.ar-acts button{font:600 1.6cqw Fredoka;text-transform:none;letter-spacing:0;border-radius:2cqw;border:.25cqw solid #FFB347;color:#3A2A55;background:#fff}.ar-acts .go{background:#FF7A59;border-color:#FF7A59;color:#fff;box-shadow:none}
+.ar-ask{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);padding:2cqw 2.4cqw;background:#FFFDF7;border:.35cqw solid #FFB347;border-radius:2.2cqw;text-align:center;box-shadow:0 1cqw 3cqw rgba(0,0,0,.3);z-index:6;animation:askin .35s cubic-bezier(.2,1.6,.4,1);max-width:80cqw}
+@keyframes askin{0%{transform:translate(-50%,-50%) scale(.6);opacity:0}100%{transform:translate(-50%,-50%) scale(1);opacity:1}}
+.ar-ask .q{display:block;font:600 2.2cqw Fredoka;color:#3A2A55;margin-bottom:1.4cqw}
+.ar-ask .opts{display:flex;gap:1.2cqw;justify-content:center;flex-wrap:nowrap}.ar-ask{width:max-content}
+.ar-ask button{width:17cqw;min-height:13cqw;padding:1cqw;border-radius:1.6cqw;border:.3cqw solid #D9C9F0;background:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6cqw;transition:transform .12s}
+.ar-ask button:hover{transform:translateY(-.4cqw)}.ar-ask .ic{font-size:4.4cqw;line-height:1}.ar-ask .tx{font:600 1.35cqw/1.25 Fredoka,Nunito;color:#3A2A55}
+.ar-ask button.yes{background:#D9F7E4;border-color:#2E9E5B;transform:scale(1.08)}.ar-ask button.no{background:#FFE1E6;border-color:#E0455E;opacity:.55;text-decoration:line-through}
+
+.sh-cust{position:absolute;left:31cqw;top:6cqw;width:20cqw;text-align:center}
+.sh-cust img{height:20cqw;filter:drop-shadow(0 .6cqw .8cqw rgba(0,0,0,.2));animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-.5cqw)}}
+.sh-cust .bub{position:absolute;left:17cqw;top:0;width:22cqw;padding:1cqw 1.4cqw;background:#fff;border-radius:1.6cqw;font:600 1.6cqw/1.4 Fredoka;color:#3A2A55;box-shadow:0 .4cqw 1cqw rgba(0,0,0,.15);text-align:left}
+.sh-cust .bub b{font-size:2.6cqw;color:#E0455E}.sh-cust .bub .coin{vertical-align:middle}
+.sh-item{position:absolute;left:57cqw;top:19cqw;display:flex;align-items:flex-end;gap:1cqw}
+.sh-item img{height:9cqw;filter:drop-shadow(0 .5cqw .6cqw rgba(0,0,0,.25))}
+.sh-item .tag{position:absolute;right:-5cqw;top:-2cqw;background:#FFE07A;border:.25cqw solid #D9A62E;border-radius:.8cqw;padding:.3cqw 1cqw;font:600 2cqw Fredoka;color:#3A2A55;transform:rotate(8deg);white-space:nowrap}
+.sh-tray{position:absolute;left:28cqw;top:29cqw;width:44cqw;min-height:10cqw;padding:.8cqw 1.2cqw;background:rgba(255,253,247,.94);border:.35cqw dashed #FFB347;border-radius:1.6cqw}
+.sh-tray .lab{font:600 1.3cqw Fredoka;color:#8A6A40}
+.sh-tray .in{display:flex;flex-wrap:wrap;gap:.5cqw;align-items:center;min-height:7.6cqw}
+.sh-tray .tc{cursor:pointer;animation:drop .3s cubic-bezier(.2,1.6,.4,1)}
+@keyframes drop{0%{transform:translateY(-4cqw) scale(.6);opacity:0}100%{transform:none;opacity:1}}
+.sh-tray .tot{position:absolute;right:1.2cqw;top:.6cqw;font:600 1.4cqw Fredoka;color:#5A4A70}.sh-tray .tot b{font-size:2.2cqw;color:#2E9E5B}
+.sh-tray.fly .in{animation:fly .8s forwards}@keyframes fly{100%{transform:translateY(-12cqw);opacity:0}}
+.sh-bank{position:absolute;left:27cqw;right:19cqw;bottom:1.4cqw;display:flex;gap:1.2cqw;justify-content:center;align-items:flex-end;padding:1cqw;background:rgba(58,42,85,.82);border-radius:2cqw}
+.sh-bank .bk{display:flex;flex-direction:column;align-items:center;gap:.4cqw;background:none;border:none;cursor:pointer;padding:.4cqw .8cqw;border-radius:1.2cqw}
+.sh-bank .bk:hover{background:rgba(255,255,255,.12)}.sh-bank .bk:active{transform:scale(.92)}
+.sh-bank small{font:600 1.2cqw Fredoka;color:#fff}
+.coin{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;font:600 1.6cqw Fredoka;box-shadow:inset 0 -.4cqw 0 rgba(0,0,0,.18),0 .3cqw .5cqw rgba(0,0,0,.25)}
+.coin.cu{background:radial-gradient(circle at 35% 30%,#F0A877,#B8683A 70%);color:#5A2A10;border:.25cqw solid #9A522A}
+.coin.ag{background:radial-gradient(circle at 35% 30%,#FFFFFF,#B9BEC6 70%);color:#3A4048;border:.25cqw solid #8E949C}
+.coin.bill{width:12cqw;height:5.4cqw;border-radius:.6cqw;background:linear-gradient(135deg,#D6EFC9,#9DCB8A);border:.3cqw solid #5E8F4E;color:#2E5A22;font-size:2.4cqw}
+.coin.mini{transform:scale(.55);transform-origin:left center;margin-right:-4.5cqw}
+.sh-done{position:absolute;right:3cqw;bottom:3cqw;width:13cqw;height:13cqw;border-radius:50%;border:.5cqw solid #fff;background:#2E9E5B;color:#fff;font:600 2.4cqw Fredoka;cursor:pointer;box-shadow:0 .6cqw 0 rgba(0,0,0,.25)}
+.sh-done:active{transform:translateY(.4cqw)}
+</style>
+</helmet>
+<div class="g-root"><div class="g-wrap" ref="{{rootRef}}"></div><div class="g-sun"><dc-import name="PlaytimeSun"></dc-import></div><div class="g-rot"><span>↻ Turn your tablet sideways · Поверни планшет</span></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+// Shared shell for the Hometown games (two age modes: 4-5 and 6-9): HUD, level menu, mentor Mila with voice, lives, progress, win/lose cards, audio helpers.
+class ArcBase {
+  constructor(root, host, cfg) {
+    this.root = root; this.host = host; this.D = window.__G; this.L = () => host.L(); this.cfg = cfg;
+    this.img = {}; (cfg.imgs || []).forEach((k) => { const i = new Image(); i.src = this.src(k); this.img[k] = i; });
+    try { this.best = JSON.parse(localStorage.getItem(cfg.key) || '{}') || {}; } catch (e) { this.best = {}; }
+    this.buildBase(); if (this.init) this.init(); this.menu(); window.__arc = this;
+    this.raf = (t) => { if (this.dead) return; const now = t / 1000, dt = Math.min(0.05, now - (this.lastT || now)); this.lastT = now; if (this.S && !this.S.over && this.step) this.step(dt, now); if (this.draw) this.draw(now); requestAnimationFrame(this.raf); };
+    requestAnimationFrame(this.raf);
+  }
+  src(k) { const f = this.D.spr[k]; return f ? './assets/' + f : ''; }
+  T(k) { const p = this.D.text[k]; return p ? p[this.L() === 'uk' ? 1 : 0] : k; }
+  line(k) { const p = this.D.lines[k]; return p ? p[this.L() === 'uk' ? 1 : 0] : ''; }
+  say(k, then) { const s = this.line(k); this.lastLine = k; this.host.say(s, then); this.sub.textContent = s; this.subWrap.style.opacity = '1'; clearTimeout(this.subT); this.subT = setTimeout(() => { this.subWrap.style.opacity = '0'; }, 7000); }
+  buildBase() {
+    const c = this.cfg;
+    this.root.innerHTML = `
+<div class="ar-stage ${c.cls || ''}">
+  ${c.bg ? `<img class="ar-bg" alt="" src="${this.src(c.bg)}">` : ''}
+  ${c.canvas ? '<canvas class="ar-cv" width="1600" height="900"></canvas>' : ''}
+  <div class="ar-play"></div>
+  <div class="ar-hud">
+    <div class="ar-row">
+      <a class="ar-btn" href="HometownTown.dc.html">‹ <span data-t="back"></span></a>
+      <button class="ar-btn" data-a="menu" data-t="levels"></button>
+      <span class="ar-lvl"></span>
+      <span class="ar-lives"></span>
+      <span class="ar-extra"></span>
+      <span class="ar-prog"></span>
+    </div>
+  </div>
+  <div class="ar-mila"><img alt="Vincent" src="${this.src('vincent')}"><div class="ar-sub"><span></span></div></div>
+  <div class="ar-pop"></div>
+  <div class="ar-over"></div>
+</div>`;
+    const q = (s) => this.root.querySelector(s);
+    this.stage = q('.ar-stage'); this.cv = q('.ar-cv'); this.ctx = this.cv ? this.cv.getContext('2d') : null; this.play = q('.ar-play');
+    this.hud = q('.ar-hud'); this.lv = q('.ar-lvl'); this.livesEl = q('.ar-lives'); this.extraEl = q('.ar-extra'); this.progEl = q('.ar-prog');
+    this.sub = q('.ar-sub span'); this.subWrap = q('.ar-sub'); this.pop = q('.ar-pop'); this.over = q('.ar-over');
+    q('[data-a="menu"]').onclick = () => this.menu();
+    this.keys = {}; this.kd = (e) => { this.keys[e.key] = true; if (this.onKey) this.onKey(e, true); }; this.ku = (e) => { this.keys[e.key] = false; if (this.onKey) this.onKey(e, false); };
+    window.addEventListener('keydown', this.kd); window.addEventListener('keyup', this.ku);
+    this.retext();
+  }
+  retext() { this.root.querySelectorAll('[data-t]').forEach((el) => { el.textContent = this.T(el.getAttribute('data-t')); }); if (this.S) this.hudUpdate(); if (this.overKind) this.showOver(this.overKind, this.overStars); }
+  destroy() { this.dead = true; this.stopLevel(); window.removeEventListener('keydown', this.kd); window.removeEventListener('keyup', this.ku); }
+  stopLevel() { (this.timers || []).forEach((x) => clearTimeout(x)); this.timers = []; if (this.cleanup) this.cleanup(); }
+  later(fn, ms) { const S = this.S; const id = setTimeout(() => { if (this.S === S && !this.dead) fn(); }, ms); (this.timers = this.timers || []).push(id); return id; }
+  // ---------- screens ----------
+  menu() { this.stopLevel(); this.S = null; this.play.innerHTML = ''; this.hud.style.visibility = 'hidden'; this.showOver('menu'); if (!this.introDone) { this.introDone = true; setTimeout(() => this.say('intro'), 600); } }
+  showOver(kind, stars) {
+    this.overKind = kind; this.overStars = stars; const o = this.over; o.style.display = 'flex'; const S = this.S;
+    const st = (n) => '★'.repeat(n) + '<i>' + '★'.repeat(3 - n) + '</i>';
+    if (kind === 'menu') {
+      o.innerHTML = `<div class="ar-card wide"><h1>${this.T('title')}</h1><p>${this.T('how')}</p><div class="ar-lvls">${this.cfg.levels.map((_, i) => `<button data-l="${i}" class="age${i}"><span class="n">${this.T('age' + i)}</span><b>${this.T('lv' + i)}</b><small>${this.T('lvd' + i)}</small><span class="st">${st(this.best[i] | 0)}</span></button>`).join('')}</div>${this.menuExtra ? this.menuExtra() : ''}</div>`;
+      o.querySelectorAll('[data-l]').forEach((b) => { b.onclick = () => { this.host.sfx('pick'); this.start(+b.dataset.l); }; });
+      if (this.menuWire) this.menuWire(o);
+    } else {
+      const won = kind === 'win', li = S ? S.li : 0;
+      o.innerHTML = `<div class="ar-card"><h1>${this.T(won ? 'won' : 'lost')}</h1>${won ? `<div class="ar-stars">${st(stars | 0)}</div>` : ''}<p>${this.T(won ? 'wonp' + li : 'lostp')}</p><div class="ar-acts"><button data-a="again">${this.T('again')}</button>${won && li < this.cfg.levels.length - 1 ? `<button class="go" data-a="next">${this.T('next')}</button>` : ''}<button data-a="levels">${this.T('levels')}</button></div></div>`;
+      o.querySelector('[data-a="again"]').onclick = () => this.start(li); const nx = o.querySelector('[data-a="next"]'); if (nx) nx.onclick = () => this.start(li + 1); o.querySelector('[data-a="levels"]').onclick = () => this.menu();
+    }
+  }
+  start(li) {
+    this.stopLevel(); this.panel = null; this.overKind = null; this.over.style.display = 'none'; this.hud.style.visibility = 'visible'; this.play.innerHTML = '';
+    const lv = this.cfg.levels[li]; this.S = { li, lv, lives: lv.lives == null ? 3 : lv.lives, done: 0, goal: lv.goal, over: false, t: 0, score: 0, shots: 0 };
+    this.lv.textContent = this.T('lv' + li); this.hudUpdate(); this.say('l' + (li + 1)); this.begin(li);
+  }
+  hudUpdate() { const S = this.S; if (!S) return; this.livesEl.innerHTML = S.lv.lives === 0 ? '' : '❤'.repeat(Math.max(0, S.lives)) + '<i>' + '❤'.repeat(Math.max(0, 3 - S.lives)) + '</i>';
+    this.progEl.innerHTML = S.goal ? Array.from({ length: S.goal }, (_, i) => `<span class="${i < S.done ? 'on' : ''}"></span>`).join('') : ''; if (this.hudExtra) this.extraEl.innerHTML = this.hudExtra(); }
+  toast(txt, good) { this.pop.textContent = txt; this.pop.className = 'ar-pop show ' + (good ? 'good' : 'bad'); clearTimeout(this.popT); this.popT = setTimeout(() => { this.pop.className = 'ar-pop'; }, 1300); }
+  good(txt, line) { const S = this.S; if (!S || S.over) return; S.done++; this.host.sfx('good'); if (txt) this.toast(txt, true); if (line) this.say(line); this.hudUpdate(); if (S.goal && S.done >= S.goal) this.finish(true); }
+  bad(txt, line) { const S = this.S; if (!S || S.over) return; S.lives--; this.host.sfx('bad'); this.stage.classList.remove('shake'); void this.stage.offsetWidth; this.stage.classList.add('shake'); if (txt) this.toast(txt, false); if (line) this.say(line); this.hudUpdate(); if (S.lives <= 0) this.finish(false); }
+  finish(won, stars) {
+    const S = this.S; if (!S || S.over) return; S.over = true; if (stars == null) stars = won ? Math.max(1, S.lives) : 0; if (this.cleanup) this.cleanup();
+    if (won) { this.best[S.li] = Math.max(this.best[S.li] | 0, stars); try { localStorage.setItem(this.cfg.key, JSON.stringify(this.best)); } catch (e) {} this.host.setState({ screen: 'win' }); }
+    setTimeout(() => { if (this.S !== S) return; this.showOver(won ? 'win' : 'lose', stars); this.say(won ? (S.li === this.cfg.levels.length - 1 ? 'champ' : 'win') : 'over'); }, 900);
+  }
+
+  // big picture-choice panel: opts [{t: textKey, ic: emoji, ok: bool, why: lineKey}]; a wrong pick costs a heart, is explained, and stays crossed out
+  ask(q, opts, onOK, onBad) {
+    const d = document.createElement('div'); d.className = 'ar-ask'; const o = opts.slice();
+    for (let i = o.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; }
+    d.innerHTML = `<b class="q">${this.T(q)}</b><div class="opts">${o.map((x, i) => `<button data-i="${i}" data-ok="${x.ok ? 1 : 0}"><span class="ic">${x.ic || ''}</span><span class="tx">${this.T(x.t)}</span></button>`).join('')}</div>`;
+    this.play.appendChild(d); this.panel = d;
+    d.querySelectorAll('button').forEach((b) => { b.onclick = () => { const x = o[+b.dataset.i]; if (!this.S || this.S.over) return;
+      if (x.ok) { b.classList.add('yes'); d.querySelectorAll('button').forEach((y) => { y.disabled = true; }); setTimeout(() => { d.remove(); if (this.panel === d) this.panel = null; onOK && onOK(x); }, 450); }
+      else { b.classList.add('no'); b.disabled = true; if (onBad) onBad(x); else this.bad(this.T('wrong'), x.why); } }; });
+    return d;
+  }
+  // ---------- audio ----------
+  audio() { if (!this.ac) { try { const C = window.AudioContext || window.webkitAudioContext; this.ac = new C(); this.master = this.ac.createGain(); this.master.gain.value = 0.8; this.master.connect(this.ac.destination); } catch (e) { return null; } } if (this.ac.state === 'suspended') { try { this.ac.resume(); } catch (e) {} } return this.ac; }
+  hz(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+  tone(m, dur, type, vol, at, glideTo) { const a = this.audio(); if (!a) return; const t = a.currentTime + (at || 0), o = a.createOscillator(), g = a.createGain(); o.type = type || 'triangle'; o.frequency.setValueAtTime(this.hz(m), t); if (glideTo) o.frequency.exponentialRampToValueAtTime(this.hz(glideTo), t + dur);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol || 0.2, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); o.connect(g); g.connect(this.master); o.start(t); o.stop(t + dur + 0.05); }
+  noise(dur, vol, at, fType, freq, q) { const a = this.audio(); if (!a) return; const t = a.currentTime + (at || 0), n = a.createBufferSource(), b = a.createBuffer(1, Math.ceil(a.sampleRate * dur), a.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    const f = a.createBiquadFilter(); f.type = fType || 'highpass'; f.frequency.value = freq || 6000; if (q) f.Q.value = q; const g = a.createGain(); g.gain.setValueAtTime(vol || 0.2, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); n.buffer = b; n.connect(f); f.connect(g); g.connect(this.master); n.start(t); n.stop(t + dur + 0.02); }
+  kick(at, v) { const a = this.audio(); if (!a) return; const t = a.currentTime + (at || 0), o = a.createOscillator(), g = a.createGain(); o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(45, t + 0.18); g.gain.setValueAtTime(v || 0.8, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.3); o.connect(g); g.connect(this.master); o.start(t); o.stop(t + 0.32); }
+  snare(at, v) { this.noise(0.18, (v || 0.5) * 0.6, at, 'bandpass', 1800, 0.8); this.tone(52, 0.1, 'triangle', (v || 0.5) * 0.4, at); }
+  hat(at, v) { this.noise(0.05, (v || 0.3) * 0.5, at, 'highpass', 8000); }
+}
+
+// Shopkeeper — real US coins. Ages 4-5: count out the exact price with pennies, nickels and dimes.
+// Ages 6-9: the customer pays with a dollar; give back the right change (quarters too), then add two items.
+const COINS = { 1: { n: 'penny', d: 19.05, c: 'cu' }, 5: { n: 'nickel', d: 21.21, c: 'ag' }, 10: { n: 'dime', d: 17.91, c: 'ag' }, 25: { n: 'quarter', d: 24.26, c: 'ag' }, 100: { n: 'dollar', bill: true } };
+class Game extends ArcBase {
+  constructor(root, host) {
+    super(root, host, { key: 'ht_shop', bg: 'bg_shop', cls: 'sh', imgs: [],
+      levels: [{ goal: 6, coins: [1, 5, 10] }, { goal: 6, coins: [1, 5, 10, 25] }] });
+  }
+  hudExtra() { return ''; }
+  cents(v) { return v >= 100 ? '$' + (v / 100).toFixed(2) : v + '¢'; }
+  coinHTML(v, extra) { const k = COINS[v]; if (k.bill) return `<span class="coin bill ${extra || ''}" data-v="100"><b>$1</b></span>`; const sz = (k.d / 24.26 * 8.2).toFixed(2);
+    return `<span class="coin ${k.c} ${extra || ''}" data-v="${v}" style="width:${sz}cqw;height:${sz}cqw"><b>${v}¢</b></span>`; }
+  begin(li) { const S = this.S; S.round = 0;
+    this.play.innerHTML = `<div class="sh-cust"><img alt=""><div class="bub"></div></div><div class="sh-item"><img alt=""><span class="tag"></span></div>
+      <div class="sh-tray"><div class="lab"></div><div class="in"></div><div class="tot"></div></div>
+      <div class="sh-bank"></div><button class="sh-done">✓ <span></span></button>`;
+    const q = (s) => this.play.querySelector(s); this.el = { cust: q('.sh-cust img'), bub: q('.sh-cust .bub'), item: q('.sh-item img'), tag: q('.sh-item .tag'), tray: q('.sh-tray .in'), lab: q('.sh-tray .lab'), tot: q('.sh-tray .tot'), bank: q('.sh-bank'), done: q('.sh-done') };
+    this.el.bank.innerHTML = S.lv.coins.map((v) => `<button class="bk" data-v="${v}">${this.coinHTML(v)}<small>${this.T('c_' + COINS[v].n)}</small></button>`).join('');
+    this.el.bank.querySelectorAll('.bk').forEach((b) => { b.onclick = () => this.addCoin(+b.dataset.v); });
+    this.el.done.onclick = () => this.check(); this.retextShop();
+    this.later(() => this.next(), 2400);
+  }
+  retextShop() { if (this.el) this.el.done.querySelector('span').textContent = this.T('done'); }
+  retext() { super.retext(); this.retextShop(); if (this.S && this.S.r) this.paintRound(); }
+  next() { const S = this.S; if (!S || S.over) return; S.round++; const li = S.li, rnd = (a) => a[Math.floor(Math.random() * a.length)];
+    const items = this.shuffle([...Array(16).keys()]); const cust = 'cust' + Math.floor(Math.random() * 6);
+    if (li === 0) { const prices = [3, 5, 7, 10, 6, 12, 15, 11, 8, 20]; S.r = { kind: 'pay', price: prices[(S.round - 1) % prices.length] + (S.round > 6 ? 0 : 0), items: [items[0]], cust, want: 0 }; S.r.want = S.r.price; }
+    else { const two = S.round >= 4; const p1 = rnd([15, 20, 25, 30, 35, 40, 45, 55, 60, 65, 70, 75]), p2 = two ? rnd([10, 15, 20, 25]) : 0; const price = Math.min(95, p1 + p2);
+      S.r = { kind: 'change', price, parts: two ? [p1, Math.min(95 - p1, p2)] : [p1], items: two ? [items[0], items[1]] : [items[0]], cust, paid: 100, want: 100 - price }; }
+    S.tray = []; this.paintRound(); this.host.sfx('pop');
+    this.say(li === 0 ? (S.round === 1 ? 'pay1' : 'payN') : (S.round === 1 ? 'chg1' : S.round === 4 ? 'two' : 'chgN')); }
+  paintRound() { const S = this.S, r = S.r, e = this.el; if (!e) return;
+    e.cust.src = this.src(r.cust); e.item.src = this.src('groc' + r.items[0]);
+    e.tag.textContent = r.kind === 'change' && r.parts.length > 1 ? r.parts.map((p) => this.cents(p)).join(' + ') : this.cents(r.price);
+    this.play.querySelector('.sh-item').classList.toggle('two', r.items.length > 1);
+    if (r.items.length > 1) { let i2 = this.play.querySelector('.sh-item img.b'); if (!i2) { i2 = document.createElement('img'); i2.className = 'b'; this.play.querySelector('.sh-item').appendChild(i2); } i2.src = this.src('groc' + r.items[1]); } else { const i2 = this.play.querySelector('.sh-item img.b'); if (i2) i2.remove(); }
+    if (r.kind === 'pay') { e.bub.innerHTML = `${this.T('b_pay')} <b>${this.cents(r.price)}</b>`; e.lab.textContent = this.T('t_pay'); }
+    else { e.bub.innerHTML = `${this.T('b_paid')} ${this.coinHTML(100, 'mini')} <br>${this.T('b_price')} <b>${this.cents(r.price)}</b>`; e.lab.textContent = this.T('t_change'); }
+    this.paintTray(); }
+  paintTray() { const S = this.S, e = this.el; e.tray.innerHTML = S.tray.map((v, i) => `<span class="tc" data-i="${i}">${this.coinHTML(v)}</span>`).join('');
+    e.tray.querySelectorAll('.tc').forEach((t) => { t.onclick = () => { S.tray.splice(+t.dataset.i, 1); this.host.sfx('pick'); this.paintTray(); }; });
+    const sum = S.tray.reduce((a, b) => a + b, 0); e.tot.innerHTML = `${this.T('total')} <b>${this.cents(sum)}</b>`; }
+  addCoin(v) { const S = this.S; if (!S || S.over || !S.r || S.busy) return; if (S.tray.length >= 14) return; S.tray.push(v); this.tone(v >= 25 ? 96 : v >= 10 ? 93 : v >= 5 ? 89 : 84, 0.09, 'triangle', 0.1); this.tone(v >= 25 ? 100 : 96, 0.12, 'sine', 0.05, 0.05); this.paintTray(); }
+  check() { const S = this.S; if (!S || S.over || !S.r || S.busy) return; const sum = S.tray.reduce((a, b) => a + b, 0), want = S.r.want;
+    if (sum === want) { S.busy = true; this.tone(84, 0.1, 'square', 0.06); this.tone(91, 0.1, 'square', 0.06, 0.08); this.tone(96, 0.3, 'square', 0.06, 0.16); // ka-ching
+      this.el.tray.classList.add('fly'); this.el.bub.innerHTML = this.T('thanks') + ' 😊';
+      this.good(this.T('right'), S.li === 0 ? 'y_pay' : 'y_chg'); this.later(() => { this.el.tray.classList.remove('fly'); S.busy = false; this.next(); }, 2600); }
+    else if (sum < want) this.bad(this.T('more'), S.li === 0 ? 'w_less' : 'w_lessc');
+    else this.bad(this.T('less'), S.li === 0 ? 'w_more' : 'w_morec'); }
+  shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+}
+
+
+class Component extends DCLogic {
+  L() { try { return window.localStorage.getItem('lai_lang') === 'uk' ? 'uk' : 'en'; } catch (e) { return 'en'; } }
+  constructor(props) { super(props); this.state = { tick: 0 }; this.rootRef = (el) => { if (el && !this.game) this.game = new Game(el, this); }; }
+  componentDidMount() { this.onSt = (e) => { if (!e || e.key === 'lai_lang') { this.stopVO(); if (this.game) this.game.retext(); } }; try { window.addEventListener('storage', this.onSt); } catch (e) {} }
+  componentWillUnmount() { this.dead = true; this.stopVO(); try { window.removeEventListener('storage', this.onSt); } catch (e) {} if (this.game && this.game.destroy) this.game.destroy(); }
+  say(txt, then) {
+    const L = this.L(); this.stopVO(); const V = (window.__G.vo || {})[L]; const seg = V && V[1][txt];
+    const done = () => { if (!this.dead && then) then(); };
+    if (window.__detFast || !seg) { this.voT = setTimeout(done, window.__detFast ? 50 : 1500); return; }
+    try {
+      if (!this.au || this.auL !== L) { this.au = new Audio('./assets/' + V[0]); this.auL = L; }
+      const a = this.au; a.currentTime = seg[0]; const p = a.play(); if (p && p.catch) p.catch(() => {});
+      const my = (this.voTok = (this.voTok || 0) + 1);
+      this.voT = setTimeout(() => { if (this.voTok === my) { try { a.pause(); } catch (e) {} done(); } }, (seg[1] - seg[0]) * 1000);
+    } catch (e) { this.voT = setTimeout(done, 1500); }
+  }
+  stopVO() { clearTimeout(this.voT); this.voTok = (this.voTok || 0) + 1; try { this.au && this.au.pause(); } catch (e) {} }
+  sfx(kind) {
+    try {
+      const C = window.AudioContext || window.webkitAudioContext; if (!C) return; this.ac = this.ac || new C(); const ac = this.ac, t = ac.currentTime;
+      const tone = (f, d, w, v, at, f2) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = w || 'sine'; o.frequency.setValueAtTime(f, t + (at || 0)); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + (at || 0) + d); g.gain.setValueAtTime(0.0001, t + (at || 0)); g.gain.exponentialRampToValueAtTime(v || 0.15, t + (at || 0) + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, t + (at || 0) + d); o.connect(g); g.connect(ac.destination); o.start(t + (at || 0)); o.stop(t + (at || 0) + d + 0.05); };
+      if (kind === 'beat') { tone(70, .12, 'sine', .22, 0, 45); tone(62, .14, 'sine', .16, .16, 40); }
+      if (kind === 'pop') tone(700, .1, 'triangle', .12, 0, 1200);
+      if (kind === 'good') [523, 659, 784, 1047].forEach((f, i) => tone(f, .22, 'square', .05, i * .07));
+      if (kind === 'bad') tone(160, .3, 'sawtooth', .07, 0, 90);
+      if (kind === 'hit') { tone(120, .35, 'sawtooth', .12, 0, 50); }
+      if (kind === 'pick') tone(420, .06, 'triangle', .08);
+      if (kind === 'snap') { tone(880, .08, 'square', .06); tone(1320, .12, 'square', .05, .05); }
+    } catch (e) {}
+  }
+  renderVals() { return { rootRef: this.rootRef }; }
+}
+
+</script>
+</body>
+</html>

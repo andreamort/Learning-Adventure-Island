@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sort It Out</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<script src="./_runtime/lai-knowledge.js"></script>
+<script>window.__G = {"id": "SortItOut", "spr": {"vincent": "dbee13f4f0237a6df5ff423e84817abc.webp", "bg_sort": "cf00f30d1bef54c9d115c33e1960f9c2.webp", "bins0": "c0f41033ba2ace7aa55163acdba77941.webp", "bins1": "2fb34ed5d362ee4c5fa7302666a21b31.webp", "bins2": "a763ca5b3cf40f23e194ed24c54620de.webp", "bins3": "3efca2d82730dd212d57dae5ff4078e1.webp", "waste0": "b374e31f5f4d7804cf99f84761e65617.webp", "waste1": "12dcb63e8d9073e1956d6f648691509d.webp", "waste2": "d7bea9d228b3cba1408e38b8c8309d7b.webp", "waste3": "d04c6136cb1ec20162fd17b20189a354.webp", "waste4": "cc9f310132fcc58a56bea0072f7e57d2.webp", "waste5": "01793120b631cfd709f3694254da5d74.webp", "waste6": "b8ba43f97fc7a29240225a8060df946a.webp", "waste7": "047f5437285740f77b1c66315b4a0f4a.webp", "waste8": "8e5604af3aa5506bc688db6c43de2dea.webp", "waste9": "45906554037ae7537b2ff5f4ef050a4f.webp", "waste10": "72812a09e0afbcbaadf36c914483d620.webp", "waste11": "4c55f71912fd3573c357452f754d44f1.webp", "waste12": "0784628d8ada8356ef55143df24736dd.webp", "waste13": "01c2a690321df9fa4edcf8f30440b201.webp", "waste14": "4fae6beebf5d173ebdd8bf57aec036e6.webp", "waste15": "2e46292a8cd823fa89ce41ea326e8b16.webp", "waste16": "0555f50e76651da3c9d5b1543a5ac816.webp", "waste17": "91acc246383453b7e696c439c062dc4a.webp", "waste18": "4a7083a6241eb76dc485b7aa3179a74f.webp", "waste19": "b2d9a6905cbae3b33c7df5127ce25f81.webp"}, "ar": {"vincent": 1.0, "bg_sort": 1.7505, "bins0": 0.7156, "bins1": 0.7344, "bins2": 0.7688, "bins3": 0.7312, "waste0": 1.3252, "waste1": 0.6908, "waste2": 1.8611, "waste3": 0.4125, "waste4": 1.3388, "waste5": 0.8243, "waste6": 1.2407, "waste7": 0.9787, "waste8": 1.2595, "waste9": 0.9557, "waste10": 1.8148, "waste11": 1.2069, "waste12": 0.4085, "waste13": 0.6424, "waste14": 0.8966, "waste15": 0.6645, "waste16": 1.3884, "waste17": 1.5932, "waste18": 1.453, "waste19": 1.4141}, "text": {"back": ["Hometown", "Містечко"], "levels": ["Ages", "Вік"], "again": ["Play again", "Ще раз"], "next": ["Big kid mode", "Для старших"], "won": ["You did it!", "Молодець!"], "lost": ["Try again", "Спробуй ще"], "lostp": ["Three oopsies and we start over. You can do it!", "Три помилки — і починаємо знову. У тебе вийде!"], "right": ["Right!", "Правильно!"], "wrong": ["Not quite", "Не зовсім"], "done": ["Done", "Готово"], "age0": ["Ages 4–5", "4–5 років"], "age1": ["Ages 6–9", "6–9 років"], "title": ["Sort It Out", "Розсортуй"], "how": ["The Sort-o-Matic needs you! Things ride the belt. Tap the right bin before they fall off the end. Keys 1-4 work too.", "Сортоботу потрібна допомога! Речі їдуть стрічкою. Натискай правильний смітник, поки вони не впали з краю. Можна й клавішами 1-4."], "lv0": ["Sorting helper", "Помічник сортування"], "lv1": ["Sorting boss", "Головний сортувальник"], "lvd0": ["Compost, recycling or trash", "Компост, переробка чи сміття"], "lvd1": ["Faster belt + special drop-off for batteries and paint", "Швидша стрічка + спецпункт для батарейок і фарби"], "bin_compost": ["Compost", "Компост"], "bin_recycle": ["Recycle", "Переробка"], "bin_trash": ["Trash", "Сміття"], "bin_special": ["Special drop-off", "Спецпункт"], "missed": ["Missed it!", "Проґавив!"], "wonp0": ["Food scraps make compost — new soil for gardens. Paper, cans, bottles and jars get recycled into new things.", "Залишки їжі стають компостом — новою землею для городу. Папір, банки, пляшки й слоїки переробляють на нові речі."], "wonp1": ["Batteries and paint are dangerous in the trash. Take them to a special drop-off. Less trash means a cleaner hometown!", "Батарейки й фарба небезпечні у смітті. Їх здають у спеціальні пункти. Менше сміття — чистіше містечко!"]}, "lines": {"win": ["You did it! I am so proud of you.", "Ти впорався! Я так тобою пишаюся."], "over": ["Oops! That's okay. Let's try again together.", "Ой! Нічого страшного. Спробуймо ще раз разом."], "champ": ["Wow, big kid mode done! You are a real hometown hero.", "Ого, рівень для старших пройдено! Ти справжній герой містечка."], "yay0": ["Yes! Great job.", "Так! Чудова робота."], "yay1": ["You got it!", "Правильно!"], "yay2": ["Super! Keep going.", "Супер! Далі."], "intro": ["Hi, I'm Vincent! This is the Sort-o-Matic. Everything we throw away goes somewhere. Let's sort it the right way!", "Привіт, я Вінсент! Це Сортобот. Усе, що ми викидаємо, кудись потрапляє. Сортуймо правильно!"], "l1": ["Watch the belt! When a thing reaches the front, tap the bin it belongs in.", "Стеж за стрічкою! Коли річ попереду, натисни на її смітник."], "l2": ["Sorting boss! The belt is faster, and there is a new orange bin for dangerous things.", "Головний сортувальнику! Стрічка швидша, і є новий помаранчевий бак для небезпечних речей."], "how1": ["Green is compost, blue is recycling, gray is trash.", "Зелений — компост, синій — переробка, сірий — сміття."], "how2": ["Orange is the special drop-off, for batteries and paint.", "Помаранчевий — спецпункт, для батарейок і фарби."], "y_compost": ["Food scraps go to compost. Worms turn them into new soil!", "Залишки їжі — у компост. Черв’ячки перетворять їх на нову землю!"], "y_recycle": ["Paper, cans, bottles and jars get recycled into new things!", "Папір, банки, пляшки й слоїки переробляють на нові речі!"], "y_trash": ["Wrappers, tissues and broken crayons go in the trash.", "Обгортки, серветки й зламані олівці — у сміття."], "y_special": ["Batteries and paint need a special drop-off. They are bad for the earth in the trash.", "Батарейки й фарбу здають у спецпункт. У смітті вони шкодять землі."], "w_compost": ["That was food. Food scraps go in the green compost bin.", "Це була їжа. Залишки їжі — у зелений компост."], "w_recycle": ["That can be recycled! It goes in the blue bin.", "Це можна переробити! У синій бак."], "w_trash": ["That one cannot be recycled. It goes in the gray trash.", "Це не переробляється. У сірий смітник."], "w_special": ["Careful! That is dangerous. It goes to the orange special drop-off.", "Обережно! Це небезпечне. У помаранчевий спецпункт."]}, "vo": {}};</script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;family=Nunito:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#07080F}
+.g-root{position:fixed;inset:0;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#3A2A55,#1A1028);font-family:Nunito,system-ui,sans-serif;color:#EAF6FF}
+.g-wrap{position:absolute;left:50%;top:50%;width:min(100vw,177.78vh);aspect-ratio:16/9;transform:translate(-50%,-50%)}
+.g-sun{position:fixed;right:14px;top:12px;width:84px;height:110px;z-index:40;pointer-events:none}
+.g-rot{display:none}
+@media (orientation:portrait) and (max-width:700px){.g-rot{display:flex;position:fixed;left:0;right:0;bottom:4vh;justify-content:center;z-index:50;pointer-events:none}.g-rot span{padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.92);font:700 15px Nunito,sans-serif;color:#111}}
+.HUDF{font-family:'Chakra Petch',Nunito,sans-serif}
+
+.ar-stage{position:absolute;inset:0;container-type:inline-size;overflow:hidden;border-radius:min(1.4vw,14px);box-shadow:0 20px 60px rgba(0,0,0,.6);user-select:none;-webkit-user-select:none}
+.ar-cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:ns-resize}
+.ar-hud{position:absolute;left:0;right:0;top:0;padding:1.1cqw 1.3cqw;pointer-events:none;z-index:5}
+.ar-row{display:flex;align-items:center;gap:1.2cqw;margin-right:7cqw}
+.ar-row>*{pointer-events:auto}
+.ar-btn{font:700 1.3cqw 'Chakra Petch',sans-serif;color:#EAF6FF;background:rgba(10,12,24,.7);border:.15cqw solid rgba(120,220,255,.5);border-radius:.6cqw;padding:.6cqw 1.1cqw;cursor:pointer;text-decoration:none;letter-spacing:.05cqw}
+.ar-lvl{font:700 1.5cqw 'Chakra Petch',sans-serif;letter-spacing:.1cqw;color:#7FE3FF;text-transform:uppercase}
+.ar-lives{font-size:2cqw;color:#FF5FD2;letter-spacing:.2cqw;text-shadow:0 0 .8cqw rgba(255,60,90,.8)}.ar-lives i{color:rgba(255,255,255,.18);font-style:normal;text-shadow:none}
+.ar-cargo{display:flex;gap:.4cqw}.ar-cargo .b{font:700 .9cqw 'Chakra Petch';width:2.4cqw;height:2.4cqw;border-radius:50%;display:flex;align-items:center;justify-content:center;border:.15cqw solid rgba(95,224,255,.45);color:rgba(95,224,255,.45)}.ar-cargo .b.on{background:#5FE0FF;color:#02303D;box-shadow:0 0 1cqw #5FE0FF}
+.ar-cargo .co2{font:700 1.1cqw 'Chakra Petch';padding:.5cqw 1cqw;border-radius:2cqw;background:#9AA6B2;color:#1A1F25}
+.ar-prog{display:flex;gap:.4cqw;margin-left:auto}.ar-prog span{width:1.6cqw;height:1.6cqw;transform:rotate(45deg);border:.15cqw solid #FFD54A;opacity:.5}.ar-prog span.on{background:#FFD54A;opacity:1;box-shadow:0 0 .8cqw #FFD54A}
+.ar-heart{font-size:2.4cqw;color:#B45CFF;text-shadow:0 0 1cqw #B45CFF}.ar-heart.beat{animation:arb .3s ease-out}@keyframes arb{0%{transform:scale(1.5)}100%{transform:scale(1)}}
+.ar-mission{display:none;position:absolute;right:1.3cqw;top:5.2cqw;align-items:center;gap:1cqw;padding:.8cqw 1.4cqw .8cqw .8cqw;background:rgba(10,12,24,.78);border:.15cqw solid #FFD54A;border-radius:.8cqw;box-shadow:0 0 2cqw rgba(255,213,74,.3);animation:arm .5s}
+@keyframes arm{0%{transform:translateX(30%);opacity:0}100%{transform:none;opacity:1}}
+.ar-mission img{width:5cqw;height:5cqw;object-fit:contain}.ar-mission small{display:block;font:700 .9cqw 'Chakra Petch';color:#FFD54A;letter-spacing:.15cqw;text-transform:uppercase}.ar-mission b{font:700 1.5cqw 'Chakra Petch';color:#fff}
+.ar-mila{position:absolute;left:1cqw;bottom:1cqw;display:flex;align-items:flex-end;gap:.6cqw;pointer-events:none;z-index:6}
+.ar-mila img{width:9cqw;height:9cqw;object-fit:cover;object-position:50% 20%;border-radius:50%;border:.25cqw solid #5FE0FF;background:#0B1530;box-shadow:0 0 1.4cqw rgba(95,224,255,.6)}
+.ar-sub{max-width:40cqw;padding:.8cqw 1.2cqw;background:rgba(10,12,24,.85);border-left:.3cqw solid #5FE0FF;border-radius:.4cqw;font:700 1.35cqw/1.3 Nunito,sans-serif;transition:opacity .4s;margin-bottom:1cqw}
+.ar-pop{position:absolute;left:50%;top:18%;transform:translate(-50%,-50%) scale(.6);opacity:0;font:700 3.4cqw 'Chakra Petch';letter-spacing:.2cqw;text-transform:uppercase;pointer-events:none;transition:all .25s;z-index:6}
+.ar-pop.show{opacity:1;transform:translate(-50%,-50%) scale(1)}.ar-pop.good{color:#FFD54A;text-shadow:0 0 2cqw rgba(255,213,74,.8)}.ar-pop.bad{color:#FF5A6E;text-shadow:0 0 2cqw rgba(255,60,90,.8)}
+.ar-over{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(5,5,15,.62);backdrop-filter:blur(.4cqw);z-index:8}
+.ar-card{min-width:36cqw;max-width:64cqw;padding:2.4cqw 3cqw;background:linear-gradient(160deg,rgba(25,20,50,.95),rgba(10,10,25,.95));border:.2cqw solid rgba(127,227,255,.6);border-radius:1.2cqw;text-align:center;box-shadow:0 0 4cqw rgba(127,227,255,.25)}
+.ar-card.wide{max-width:80cqw}
+.ar-card h1{margin:0 0 .8cqw;font:700 3.6cqw 'Chakra Petch';letter-spacing:.3cqw;text-transform:uppercase;background:linear-gradient(90deg,#FF5FD2,#FFD54A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ar-card p{font:700 1.4cqw/1.4 Nunito;color:#C9D9EA;margin:0 0 1.6cqw}
+.ar-lvls{display:flex;gap:1.4cqw;justify-content:center}
+.ar-lvls button{position:relative;width:19cqw;padding:1.4cqw 1.2cqw;background:rgba(127,227,255,.06);border:.15cqw solid rgba(127,227,255,.5);border-radius:.8cqw;color:#EAF6FF;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:.4cqw;transition:transform .15s,background .15s}
+.ar-lvls button:hover{transform:translateY(-.4cqw);background:rgba(127,227,255,.14)}
+.ar-lvls .n{font:700 3cqw 'Chakra Petch';color:#FF5FD2}.ar-lvls b{font:700 1.6cqw 'Chakra Petch';text-transform:uppercase}.ar-lvls small{font:700 1.05cqw/1.35 Nunito;color:#A9BCD0}
+.ar-lvls .st,.ar-stars{color:#FFD54A;font-size:1.6cqw;letter-spacing:.2cqw}.ar-lvls .st i,.ar-stars i{color:rgba(255,255,255,.18);font-style:normal}.ar-stars{font-size:4cqw;margin:.4cqw 0 1cqw}
+.ar-acts{display:flex;gap:1cqw;justify-content:center}.ar-acts button{font:700 1.5cqw 'Chakra Petch';text-transform:uppercase;letter-spacing:.1cqw;padding:1cqw 2cqw;border-radius:.6cqw;border:.15cqw solid rgba(127,227,255,.6);background:transparent;color:#EAF6FF;cursor:pointer}.ar-acts .go{background:#B45CFF;border-color:#B45CFF;box-shadow:0 0 2cqw rgba(180,92,255,.5)}
+
+.ar-stage{position:absolute;inset:0;container-type:inline-size;overflow:hidden;border-radius:min(1.4vw,14px);box-shadow:0 20px 60px rgba(0,0,0,.45);user-select:none;-webkit-user-select:none;background:#FFF3E2;font-family:Fredoka,Nunito,sans-serif}
+.ar-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ar-cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.ar-play{position:absolute;inset:0;z-index:3;pointer-events:none}.ar-play>*{pointer-events:auto}
+.ar-hud{z-index:7}.ar-btn{font:600 1.4cqw Fredoka,Nunito;color:#3A2A55;background:rgba(255,255,255,.92);border:.2cqw solid #FFB347;border-radius:2cqw;padding:.6cqw 1.4cqw}
+.ar-lvl{font:600 1.5cqw Fredoka;color:#fff;background:#FF7A59;padding:.4cqw 1.2cqw;border-radius:2cqw;text-transform:none;letter-spacing:0}
+.ar-lives{color:#FF4F6D;text-shadow:0 .2cqw 0 rgba(0,0,0,.15)}.ar-lives i{color:rgba(0,0,0,.15)}
+.ar-prog span{border-color:#FFB347;background:rgba(255,255,255,.6);opacity:1}.ar-prog span.on{background:#FFB347;box-shadow:0 0 .8cqw #FFB347}
+.ar-extra{display:flex;gap:1cqw;font:600 1.5cqw Fredoka;color:#3A2A55}.ar-extra>span{background:rgba(255,255,255,.9);padding:.3cqw 1cqw;border-radius:2cqw}
+.ar-stage.shake{animation:arsh .35s}@keyframes arsh{25%{transform:translateX(-.6cqw)}75%{transform:translateX(.6cqw)}}
+.ar-mila img{object-position:50% 40%;border:.3cqw solid #FFB347;background:#fff;box-shadow:0 .4cqw 1.2cqw rgba(0,0,0,.25)}
+.ar-sub{background:rgba(255,255,255,.95);color:#3A2A55;border-left:.4cqw solid #FFB347;font:600 1.45cqw/1.3 Fredoka,Nunito;box-shadow:0 .3cqw 1cqw rgba(0,0,0,.15)}
+.ar-pop{font:600 3.6cqw Fredoka;text-transform:none;letter-spacing:0}.ar-pop.good{color:#fff;-webkit-text-stroke:.15cqw #2E9E5B;text-shadow:0 .3cqw 0 #2E9E5B}.ar-pop.bad{color:#fff;-webkit-text-stroke:.15cqw #E0455E;text-shadow:0 .3cqw 0 #E0455E}
+.ar-over{background:rgba(40,25,60,.45);backdrop-filter:blur(.3cqw)}
+.ar-card{background:#FFFDF7;border:.35cqw solid #FFB347;border-radius:2.4cqw;box-shadow:0 1cqw 3cqw rgba(0,0,0,.3);color:#3A2A55}
+.ar-card h1{font:600 3.8cqw Fredoka;letter-spacing:0;text-transform:none;background:none;color:#FF7A59;-webkit-text-fill-color:#FF7A59}
+.ar-card p{color:#5A4A70;font:500 1.5cqw/1.45 Nunito}
+.ar-lvls button{width:26cqw;background:#FFF3E2;border:.3cqw solid #FFB347;border-radius:1.6cqw;color:#3A2A55;align-items:center;text-align:center;padding:1.6cqw}
+.ar-lvls button.age1{background:#E8F1FF;border-color:#6FA8FF}
+.ar-lvls button:hover{background:#FFE7C7;transform:translateY(-.5cqw) scale(1.02)}
+.ar-lvls .n{font:600 2.6cqw Fredoka;color:#FF7A59}.ar-lvls .age1 .n{color:#3F7FE0}.ar-lvls b{font:600 1.7cqw Fredoka;text-transform:none}.ar-lvls small{color:#6A5A80;font:600 1.15cqw/1.35 Nunito}
+.ar-lvls .st i,.ar-stars i{color:rgba(0,0,0,.12)}.ar-lvls .st,.ar-stars{color:#FFB347}
+.ar-acts button{font:600 1.6cqw Fredoka;text-transform:none;letter-spacing:0;border-radius:2cqw;border:.25cqw solid #FFB347;color:#3A2A55;background:#fff}.ar-acts .go{background:#FF7A59;border-color:#FF7A59;color:#fff;box-shadow:none}
+.ar-ask{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);padding:2cqw 2.4cqw;background:#FFFDF7;border:.35cqw solid #FFB347;border-radius:2.2cqw;text-align:center;box-shadow:0 1cqw 3cqw rgba(0,0,0,.3);z-index:6;animation:askin .35s cubic-bezier(.2,1.6,.4,1);max-width:80cqw}
+@keyframes askin{0%{transform:translate(-50%,-50%) scale(.6);opacity:0}100%{transform:translate(-50%,-50%) scale(1);opacity:1}}
+.ar-ask .q{display:block;font:600 2.2cqw Fredoka;color:#3A2A55;margin-bottom:1.4cqw}
+.ar-ask .opts{display:flex;gap:1.2cqw;justify-content:center;flex-wrap:nowrap}.ar-ask{width:max-content}
+.ar-ask button{width:17cqw;min-height:13cqw;padding:1cqw;border-radius:1.6cqw;border:.3cqw solid #D9C9F0;background:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6cqw;transition:transform .12s}
+.ar-ask button:hover{transform:translateY(-.4cqw)}.ar-ask .ic{font-size:4.4cqw;line-height:1}.ar-ask .tx{font:600 1.35cqw/1.25 Fredoka,Nunito;color:#3A2A55}
+.ar-ask button.yes{background:#D9F7E4;border-color:#2E9E5B;transform:scale(1.08)}.ar-ask button.no{background:#FFE1E6;border-color:#E0455E;opacity:.55;text-decoration:line-through}
+
+.ar-bg{filter:saturate(1.05)}
+.so-belt{position:absolute;left:-2cqw;right:4cqw;top:22cqw;height:9cqw;background:#3A3346;border-radius:1cqw;box-shadow:0 1cqw 0 #2A2436,0 1.6cqw 2cqw rgba(0,0,0,.35);overflow:hidden;border-top:.6cqw solid #FF7A59}
+.so-belt .stripes{position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 4cqw,rgba(255,255,255,.08) 4cqw 4.5cqw);animation:belt 1s linear infinite}
+@keyframes belt{to{background-position:4.5cqw 0}}
+.so-chute{position:absolute;right:0;top:20cqw;width:5cqw;height:14cqw;background:#2A2436;border-radius:1cqw 0 0 1cqw}
+.so-items{position:absolute;left:0;right:0;top:14cqw;height:16cqw;pointer-events:none}
+.so-it{position:absolute;top:0;width:10cqw;height:12cqw;display:flex;align-items:flex-end;justify-content:center;transition:transform .2s}
+.so-it img{max-width:9cqw;max-height:10cqw;filter:drop-shadow(0 .5cqw .4cqw rgba(0,0,0,.35))}
+.so-it.front{transform:scale(1.15)}.so-it.front::after{content:'';position:absolute;bottom:-1.8cqw;left:50%;width:2.4cqw;height:2.4cqw;margin-left:-1.2cqw;background:#FFD54A;clip-path:polygon(50% 0,100% 100%,0 100%);animation:bop .6s infinite}
+@keyframes bop{50%{transform:translateY(.5cqw)}}
+.so-it.in{transition:all .45s cubic-bezier(.5,-.3,.7,1);transform:translate(var(--tx),24cqw) scale(.4);opacity:0}
+.so-it.fall{transition:all .6s ease-in;transform:translate(3cqw,30cqw) rotate(120deg);opacity:0}
+.so-bins{position:absolute;left:12cqw;right:12cqw;bottom:1.4cqw;display:flex;justify-content:center;gap:2cqw}
+.so-bins button{display:flex;flex-direction:column;align-items:center;gap:.3cqw;background:rgba(255,253,247,.9);border:.35cqw solid #fff;border-radius:2cqw;padding:.8cqw 1.4cqw;cursor:pointer;box-shadow:0 .6cqw 0 rgba(0,0,0,.2)}
+.so-bins button:active{transform:translateY(.4cqw)}
+.so-bins img{height:13cqw}.so-bins span{font:600 1.5cqw Fredoka;color:#3A2A55}
+.so-bins button.gulp img{animation:gulp .4s}@keyframes gulp{40%{transform:scale(1.15,.88)}}
+.so-bins button.nope{animation:arsh .35s;border-color:#E0455E}
+.so-cnt{color:#2E9E5B}
+</style>
+</helmet>
+<div class="g-root"><div class="g-wrap" ref="{{rootRef}}"></div><div class="g-sun"><dc-import name="PlaytimeSun"></dc-import></div><div class="g-rot"><span>↻ Turn your tablet sideways · Поверни планшет</span></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+// Shared shell for the Hometown games (two age modes: 4-5 and 6-9): HUD, level menu, mentor Mila with voice, lives, progress, win/lose cards, audio helpers.
+class ArcBase {
+  constructor(root, host, cfg) {
+    this.root = root; this.host = host; this.D = window.__G; this.L = () => host.L(); this.cfg = cfg;
+    this.img = {}; (cfg.imgs || []).forEach((k) => { const i = new Image(); i.src = this.src(k); this.img[k] = i; });
+    try { this.best = JSON.parse(localStorage.getItem(cfg.key) || '{}') || {}; } catch (e) { this.best = {}; }
+    this.buildBase(); if (this.init) this.init(); this.menu(); window.__arc = this;
+    this.raf = (t) => { if (this.dead) return; const now = t / 1000, dt = Math.min(0.05, now - (this.lastT || now)); this.lastT = now; if (this.S && !this.S.over && this.step) this.step(dt, now); if (this.draw) this.draw(now); requestAnimationFrame(this.raf); };
+    requestAnimationFrame(this.raf);
+  }
+  src(k) { const f = this.D.spr[k]; return f ? './assets/' + f : ''; }
+  T(k) { const p = this.D.text[k]; return p ? p[this.L() === 'uk' ? 1 : 0] : k; }
+  line(k) { const p = this.D.lines[k]; return p ? p[this.L() === 'uk' ? 1 : 0] : ''; }
+  say(k, then) { const s = this.line(k); this.lastLine = k; this.host.say(s, then); this.sub.textContent = s; this.subWrap.style.opacity = '1'; clearTimeout(this.subT); this.subT = setTimeout(() => { this.subWrap.style.opacity = '0'; }, 7000); }
+  buildBase() {
+    const c = this.cfg;
+    this.root.innerHTML = `
+<div class="ar-stage ${c.cls || ''}">
+  ${c.bg ? `<img class="ar-bg" alt="" src="${this.src(c.bg)}">` : ''}
+  ${c.canvas ? '<canvas class="ar-cv" width="1600" height="900"></canvas>' : ''}
+  <div class="ar-play"></div>
+  <div class="ar-hud">
+    <div class="ar-row">
+      <a class="ar-btn" href="HometownTown.dc.html">‹ <span data-t="back"></span></a>
+      <button class="ar-btn" data-a="menu" data-t="levels"></button>
+      <span class="ar-lvl"></span>
+      <span class="ar-lives"></span>
+      <span class="ar-extra"></span>
+      <span class="ar-prog"></span>
+    </div>
+  </div>
+  <div class="ar-mila"><img alt="Vincent" src="${this.src('vincent')}"><div class="ar-sub"><span></span></div></div>
+  <div class="ar-pop"></div>
+  <div class="ar-over"></div>
+</div>`;
+    const q = (s) => this.root.querySelector(s);
+    this.stage = q('.ar-stage'); this.cv = q('.ar-cv'); this.ctx = this.cv ? this.cv.getContext('2d') : null; this.play = q('.ar-play');
+    this.hud = q('.ar-hud'); this.lv = q('.ar-lvl'); this.livesEl = q('.ar-lives'); this.extraEl = q('.ar-extra'); this.progEl = q('.ar-prog');
+    this.sub = q('.ar-sub span'); this.subWrap = q('.ar-sub'); this.pop = q('.ar-pop'); this.over = q('.ar-over');
+    q('[data-a="menu"]').onclick = () => this.menu();
+    this.keys = {}; this.kd = (e) => { this.keys[e.key] = true; if (this.onKey) this.onKey(e, true); }; this.ku = (e) => { this.keys[e.key] = false; if (this.onKey) this.onKey(e, false); };
+    window.addEventListener('keydown', this.kd); window.addEventListener('keyup', this.ku);
+    this.retext();
+  }
+  retext() { this.root.querySelectorAll('[data-t]').forEach((el) => { el.textContent = this.T(el.getAttribute('data-t')); }); if (this.S) this.hudUpdate(); if (this.overKind) this.showOver(this.overKind, this.overStars); }
+  destroy() { this.dead = true; this.stopLevel(); window.removeEventListener('keydown', this.kd); window.removeEventListener('keyup', this.ku); }
+  stopLevel() { (this.timers || []).forEach((x) => clearTimeout(x)); this.timers = []; if (this.cleanup) this.cleanup(); }
+  later(fn, ms) { const S = this.S; const id = setTimeout(() => { if (this.S === S && !this.dead) fn(); }, ms); (this.timers = this.timers || []).push(id); return id; }
+  // ---------- screens ----------
+  menu() { this.stopLevel(); this.S = null; this.play.innerHTML = ''; this.hud.style.visibility = 'hidden'; this.showOver('menu'); if (!this.introDone) { this.introDone = true; setTimeout(() => this.say('intro'), 600); } }
+  showOver(kind, stars) {
+    this.overKind = kind; this.overStars = stars; const o = this.over; o.style.display = 'flex'; const S = this.S;
+    const st = (n) => '★'.repeat(n) + '<i>' + '★'.repeat(3 - n) + '</i>';
+    if (kind === 'menu') {
+      o.innerHTML = `<div class="ar-card wide"><h1>${this.T('title')}</h1><p>${this.T('how')}</p><div class="ar-lvls">${this.cfg.levels.map((_, i) => `<button data-l="${i}" class="age${i}"><span class="n">${this.T('age' + i)}</span><b>${this.T('lv' + i)}</b><small>${this.T('lvd' + i)}</small><span class="st">${st(this.best[i] | 0)}</span></button>`).join('')}</div>${this.menuExtra ? this.menuExtra() : ''}</div>`;
+      o.querySelectorAll('[data-l]').forEach((b) => { b.onclick = () => { this.host.sfx('pick'); this.start(+b.dataset.l); }; });
+      if (this.menuWire) this.menuWire(o);
+    } else {
+      const won = kind === 'win', li = S ? S.li : 0;
+      o.innerHTML = `<div class="ar-card"><h1>${this.T(won ? 'won' : 'lost')}</h1>${won ? `<div class="ar-stars">${st(stars | 0)}</div>` : ''}<p>${this.T(won ? 'wonp' + li : 'lostp')}</p><div class="ar-acts"><button data-a="again">${this.T('again')}</button>${won && li < this.cfg.levels.length - 1 ? `<button class="go" data-a="next">${this.T('next')}</button>` : ''}<button data-a="levels">${this.T('levels')}</button></div></div>`;
+      o.querySelector('[data-a="again"]').onclick = () => this.start(li); const nx = o.querySelector('[data-a="next"]'); if (nx) nx.onclick = () => this.start(li + 1); o.querySelector('[data-a="levels"]').onclick = () => this.menu();
+    }
+  }
+  start(li) {
+    this.stopLevel(); this.panel = null; this.overKind = null; this.over.style.display = 'none'; this.hud.style.visibility = 'visible'; this.play.innerHTML = '';
+    const lv = this.cfg.levels[li]; this.S = { li, lv, lives: lv.lives == null ? 3 : lv.lives, done: 0, goal: lv.goal, over: false, t: 0, score: 0, shots: 0 };
+    this.lv.textContent = this.T('lv' + li); this.hudUpdate(); this.say('l' + (li + 1)); this.begin(li);
+  }
+  hudUpdate() { const S = this.S; if (!S) return; this.livesEl.innerHTML = S.lv.lives === 0 ? '' : '❤'.repeat(Math.max(0, S.lives)) + '<i>' + '❤'.repeat(Math.max(0, 3 - S.lives)) + '</i>';
+    this.progEl.innerHTML = S.goal ? Array.from({ length: S.goal }, (_, i) => `<span class="${i < S.done ? 'on' : ''}"></span>`).join('') : ''; if (this.hudExtra) this.extraEl.innerHTML = this.hudExtra(); }
+  toast(txt, good) { this.pop.textContent = txt; this.pop.className = 'ar-pop show ' + (good ? 'good' : 'bad'); clearTimeout(this.popT); this.popT = setTimeout(() => { this.pop.className = 'ar-pop'; }, 1300); }
+  good(txt, line) { const S = this.S; if (!S || S.over) return; S.done++; this.host.sfx('good'); if (txt) this.toast(txt, true); if (line) this.say(line); this.hudUpdate(); if (S.goal && S.done >= S.goal) this.finish(true); }
+  bad(txt, line) { const S = this.S; if (!S || S.over) return; S.lives--; this.host.sfx('bad'); this.stage.classList.remove('shake'); void this.stage.offsetWidth; this.stage.classList.add('shake'); if (txt) this.toast(txt, false); if (line) this.say(line); this.hudUpdate(); if (S.lives <= 0) this.finish(false); }
+  finish(won, stars) {
+    const S = this.S; if (!S || S.over) return; S.over = true; if (stars == null) stars = won ? Math.max(1, S.lives) : 0; if (this.cleanup) this.cleanup();
+    if (won) { this.best[S.li] = Math.max(this.best[S.li] | 0, stars); try { localStorage.setItem(this.cfg.key, JSON.stringify(this.best)); } catch (e) {} this.host.setState({ screen: 'win' }); }
+    setTimeout(() => { if (this.S !== S) return; this.showOver(won ? 'win' : 'lose', stars); this.say(won ? (S.li === this.cfg.levels.length - 1 ? 'champ' : 'win') : 'over'); }, 900);
+  }
+
+  // big picture-choice panel: opts [{t: textKey, ic: emoji, ok: bool, why: lineKey}]; a wrong pick costs a heart, is explained, and stays crossed out
+  ask(q, opts, onOK, onBad) {
+    const d = document.createElement('div'); d.className = 'ar-ask'; const o = opts.slice();
+    for (let i = o.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; }
+    d.innerHTML = `<b class="q">${this.T(q)}</b><div class="opts">${o.map((x, i) => `<button data-i="${i}" data-ok="${x.ok ? 1 : 0}"><span class="ic">${x.ic || ''}</span><span class="tx">${this.T(x.t)}</span></button>`).join('')}</div>`;
+    this.play.appendChild(d); this.panel = d;
+    d.querySelectorAll('button').forEach((b) => { b.onclick = () => { const x = o[+b.dataset.i]; if (!this.S || this.S.over) return;
+      if (x.ok) { b.classList.add('yes'); d.querySelectorAll('button').forEach((y) => { y.disabled = true; }); setTimeout(() => { d.remove(); if (this.panel === d) this.panel = null; onOK && onOK(x); }, 450); }
+      else { b.classList.add('no'); b.disabled = true; if (onBad) onBad(x); else this.bad(this.T('wrong'), x.why); } }; });
+    return d;
+  }
+  // ---------- audio ----------
+  audio() { if (!this.ac) { try { const C = window.AudioContext || window.webkitAudioContext; this.ac = new C(); this.master = this.ac.createGain(); this.master.gain.value = 0.8; this.master.connect(this.ac.destination); } catch (e) { return null; } } if (this.ac.state === 'suspended') { try { this.ac.resume(); } catch (e) {} } return this.ac; }
+  hz(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+  tone(m, dur, type, vol, at, glideTo) { const a = this.audio(); if (!a) return; const t = a.currentTime + (at || 0), o = a.createOscillator(), g = a.createGain(); o.type = type || 'triangle'; o.frequency.setValueAtTime(this.hz(m), t); if (glideTo) o.frequency.exponentialRampToValueAtTime(this.hz(glideTo), t + dur);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol || 0.2, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); o.connect(g); g.connect(this.master); o.start(t); o.stop(t + dur + 0.05); }
+  noise(dur, vol, at, fType, freq, q) { const a = this.audio(); if (!a) return; const t = a.currentTime + (at || 0), n = a.createBufferSource(), b = a.createBuffer(1, Math.ceil(a.sampleRate * dur), a.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    const f = a.createBiquadFilter(); f.type = fType || 'highpass'; f.frequency.value = freq || 6000; if (q) f.Q.value = q; const g = a.createGain(); g.gain.setValueAtTime(vol || 0.2, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); n.buffer = b; n.connect(f); f.connect(g); g.connect(this.master); n.start(t); n.stop(t + dur + 0.02); }
+  kick(at, v) { const a = this.audio(); if (!a) return; const t = a.currentTime + (at || 0), o = a.createOscillator(), g = a.createGain(); o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(45, t + 0.18); g.gain.setValueAtTime(v || 0.8, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.3); o.connect(g); g.connect(this.master); o.start(t); o.stop(t + 0.32); }
+  snare(at, v) { this.noise(0.18, (v || 0.5) * 0.6, at, 'bandpass', 1800, 0.8); this.tone(52, 0.1, 'triangle', (v || 0.5) * 0.4, at); }
+  hat(at, v) { this.noise(0.05, (v || 0.3) * 0.5, at, 'highpass', 8000); }
+}
+
+// Sort-o-Matic — real household sorting. Things ride the belt; tap the right bin before they fall off.
+// Compost (food scraps) · Recycling (paper, cans, bottles, jars, cardboard) · Trash (wrappers, tissues, crayons) · Special drop-off (batteries, paint).
+const WASTE = [['compost', 0], ['compost', 1], ['recycle', 2], ['recycle', 3], ['recycle', 4], ['recycle', 5], ['recycle', 6], ['compost', 7], ['compost', 8], ['trash', 9], ['trash', 10], ['trash', 11], ['special', 12], [null, 13], ['special', 14], ['recycle', 15], ['compost', 16], ['trash', 17], ['recycle', 18], ['compost', 19]];
+const BINS = ['compost', 'recycle', 'trash', 'special'];
+class Game extends ArcBase {
+  constructor(root, host) {
+    super(root, host, { key: 'ht_sort', bg: 'bg_sort', cls: 'so', imgs: [],
+      levels: [{ goal: 10, bins: 3, speed: 9, gap: 3.4 }, { goal: 14, bins: 4, speed: 13, gap: 2.2 }] });
+  }
+  hudExtra() { const S = this.S; return S ? `<span class="so-cnt">♻ ${S.sorted || 0}</span>` : ''; }
+  begin(li) { this.W = WASTE; const S = this.S; S.items = []; S.spawn = 2.5; S.sorted = 0; S.seen = {}; S.bag = [];
+    const bins = BINS.slice(0, S.lv.bins);
+    this.play.innerHTML = `<div class="so-belt"><i class="stripes"></i></div><div class="so-chute"></div><div class="so-items"></div>
+      <div class="so-bins n${bins.length}">${bins.map((b, i) => `<button data-b="${b}"><img alt="" src="${this.src('bins' + i)}"><span>${this.T('bin_' + b)}</span></button>`).join('')}</div>`;
+    this.box = this.play.querySelector('.so-items');
+    this.play.querySelectorAll('.so-bins button').forEach((b) => { b.onclick = () => this.drop(b.dataset.b, b); });
+    this.later(() => this.say(li ? 'how2' : 'how1'), 4200); }
+  onKey(e, down) { if (!down || !this.S || this.S.over) return; const i = '1234'.indexOf(e.key); const b = this.play.querySelectorAll('.so-bins button')[i]; if (b) this.drop(b.dataset.b, b); }
+  pick() { const S = this.S; if (!S.bag.length) { S.bag = WASTE.map((w, i) => i).filter((i) => WASTE[i][0] && (S.li || WASTE[i][0] !== 'special')); for (let i = S.bag.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [S.bag[i], S.bag[j]] = [S.bag[j], S.bag[i]]; } } return S.bag.pop(); }
+  step(dt) { const S = this.S; S.spawn -= dt;
+    if (S.spawn <= 0) { S.spawn = S.lv.gap; const id = this.pick(); const el = document.createElement('div'); el.className = 'so-it'; el.innerHTML = `<img alt="" src="${this.src('waste' + id)}">`; this.box.appendChild(el); S.items.push({ id, x: -8, el }); this.host.sfx('pop'); }
+    S.items.forEach((it) => { it.x += S.lv.speed * dt * (it.slow ? 0.25 : 1); it.el.style.left = it.x + '%'; it.el.classList.toggle('front', it === S.items[0]); });
+    const first = S.items[0];
+    if (first && first.x > 92) { S.items.shift(); first.el.classList.add('fall'); setTimeout(() => first.el.remove(), 600); this.bad(this.T('missed'), 'w_' + WASTE[first.id][0]); } }
+  drop(bin, btn) { const S = this.S; if (!S || S.over) return; const it = S.items[0]; if (!it) return; const want = WASTE[it.id][0];
+    if (bin === want) { S.items.shift(); S.sorted++; it.el.style.setProperty('--tx', (btn.getBoundingClientRect().left + btn.offsetWidth / 2 - it.el.getBoundingClientRect().left) + 'px'); it.el.classList.add('in'); setTimeout(() => it.el.remove(), 500);
+      btn.classList.remove('gulp'); void btn.offsetWidth; btn.classList.add('gulp'); this.tone(bin === 'compost' ? 60 : bin === 'recycle' ? 84 : bin === 'special' ? 72 : 48, 0.15, 'triangle', 0.12); this.tone(91, 0.12, 'sine', 0.06, 0.08);
+      const first = !S.seen[bin]; S.seen[bin] = 1; this.good(this.T('bin_' + bin), first ? 'y_' + bin : null); }
+    else { it.slow = true; setTimeout(() => { it.slow = false; }, 1500); btn.classList.add('nope'); setTimeout(() => btn.classList.remove('nope'), 500); this.bad(this.T('bin_' + want) + '!', 'w_' + want); } }
+  cleanup() { if (this.S) (this.S.items || []).forEach((it) => it.el.remove()); }
+}
+
+
+class Component extends DCLogic {
+  L() { try { return window.localStorage.getItem('lai_lang') === 'uk' ? 'uk' : 'en'; } catch (e) { return 'en'; } }
+  constructor(props) { super(props); this.state = { tick: 0 }; this.rootRef = (el) => { if (el && !this.game) this.game = new Game(el, this); }; }
+  componentDidMount() { this.onSt = (e) => { if (!e || e.key === 'lai_lang') { this.stopVO(); if (this.game) this.game.retext(); } }; try { window.addEventListener('storage', this.onSt); } catch (e) {} }
+  componentWillUnmount() { this.dead = true; this.stopVO(); try { window.removeEventListener('storage', this.onSt); } catch (e) {} if (this.game && this.game.destroy) this.game.destroy(); }
+  say(txt, then) {
+    const L = this.L(); this.stopVO(); const V = (window.__G.vo || {})[L]; const seg = V && V[1][txt];
+    const done = () => { if (!this.dead && then) then(); };
+    if (window.__detFast || !seg) { this.voT = setTimeout(done, window.__detFast ? 50 : 1500); return; }
+    try {
+      if (!this.au || this.auL !== L) { this.au = new Audio('./assets/' + V[0]); this.auL = L; }
+      const a = this.au; a.currentTime = seg[0]; const p = a.play(); if (p && p.catch) p.catch(() => {});
+      const my = (this.voTok = (this.voTok || 0) + 1);
+      this.voT = setTimeout(() => { if (this.voTok === my) { try { a.pause(); } catch (e) {} done(); } }, (seg[1] - seg[0]) * 1000);
+    } catch (e) { this.voT = setTimeout(done, 1500); }
+  }
+  stopVO() { clearTimeout(this.voT); this.voTok = (this.voTok || 0) + 1; try { this.au && this.au.pause(); } catch (e) {} }
+  sfx(kind) {
+    try {
+      const C = window.AudioContext || window.webkitAudioContext; if (!C) return; this.ac = this.ac || new C(); const ac = this.ac, t = ac.currentTime;
+      const tone = (f, d, w, v, at, f2) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = w || 'sine'; o.frequency.setValueAtTime(f, t + (at || 0)); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + (at || 0) + d); g.gain.setValueAtTime(0.0001, t + (at || 0)); g.gain.exponentialRampToValueAtTime(v || 0.15, t + (at || 0) + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, t + (at || 0) + d); o.connect(g); g.connect(ac.destination); o.start(t + (at || 0)); o.stop(t + (at || 0) + d + 0.05); };
+      if (kind === 'beat') { tone(70, .12, 'sine', .22, 0, 45); tone(62, .14, 'sine', .16, .16, 40); }
+      if (kind === 'pop') tone(700, .1, 'triangle', .12, 0, 1200);
+      if (kind === 'good') [523, 659, 784, 1047].forEach((f, i) => tone(f, .22, 'square', .05, i * .07));
+      if (kind === 'bad') tone(160, .3, 'sawtooth', .07, 0, 90);
+      if (kind === 'hit') { tone(120, .35, 'sawtooth', .12, 0, 50); }
+      if (kind === 'pick') tone(420, .06, 'triangle', .08);
+      if (kind === 'snap') { tone(880, .08, 'square', .06); tone(1320, .12, 'square', .05, .05); }
+    } catch (e) {}
+  }
+  renderVals() { return { rootRef: this.rootRef }; }
+}
+
+</script>
+</body>
+</html>

@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Firehouse Rescue</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<script src="./_runtime/lai-knowledge.js"></script>
+<script>window.__G = {"id": "FirehouseRescue", "spr": {"vincent": "dbee13f4f0237a6df5ff423e84817abc.webp", "bg_fire": "30754a6c28a4d96d4d95cfa3e8be17bf.webp", "bg_yard": "25785db465c622db1d9e9133a3ddd575.webp", "kids0": "26981cf7ed865c97daeb1449bc6dfd83.webp", "kids1": "512d6bb5479de6a95a804eb68b44cd01.webp", "kids2": "1faf26a89dc0956247f85ba19edb2e71.webp", "truck": "38cb0232da8b3df79b38bd3051dc12f9.webp", "groc13": "b9fe580b2da9fac0ba078c26282ffc18.webp"}, "ar": {"vincent": 1.0, "bg_fire": 1.7505, "bg_yard": 1.7505, "kids0": 0.4558, "kids1": 1.3279, "kids2": 1.8118, "truck": 1.4286, "groc13": 0.9767}, "text": {"back": ["Hometown", "Містечко"], "levels": ["Ages", "Вік"], "again": ["Play again", "Ще раз"], "next": ["Big kid mode", "Для старших"], "won": ["You did it!", "Молодець!"], "lost": ["Try again", "Спробуй ще"], "lostp": ["Three oopsies and we start over. You can do it!", "Три помилки — і починаємо знову. У тебе вийде!"], "right": ["Right!", "Правильно!"], "wrong": ["Not quite", "Не зовсім"], "done": ["Done", "Готово"], "age0": ["Ages 4–5", "4–5 років"], "age1": ["Ages 6–9", "6–9 років"], "title": ["Firehouse Rescue", "Пожежні навчання"], "how": ["A real fire drill! Learn what firefighters want every kid to know: get out fast, stay low under smoke, and call for help.", "Справжні пожежні навчання! Дізнайся, що пожежники хочуть, аби знала кожна дитина: швидко виходь, пригинайся під димом і клич допомогу."], "lv0": ["Little firefighter", "Маленький пожежник"], "lv1": ["Fire captain", "Капітан пожежників"], "lvd0": ["Alarm · crawl low · stop, drop & roll · call 911", "Сигнал · повзи низько · стій, лягай, котися · дзвони"], "lvd1": ["Hot doors · second way out · tell your address", "Гарячі двері · другий вихід · назви свою адресу"], "go": ["Go", "Вперед"], "crawl": ["Crawl", "Повзти"], "cough": ["Cough! Get low!", "Кахи! Пригнись!"], "door": ["The door!", "Двері!"], "ph_alarm": ["🔔 Alarm", "🔔 Сигнал"], "ph_crawl": ["🐾 Crawl", "🐾 Повзи"], "ph_door": ["🚪 Door", "🚪 Двері"], "ph_sdr": ["🔥 Stop drop roll", "🔥 Стій, лягай"], "ph_sdr_done": ["🔥", "🔥"], "ph_meet": ["🌳 Meet", "🌳 Місце зустрічі"], "ph_walk": ["🌳", "🌳"], "ph_call": ["📞 Call", "📞 Дзвінок"], "ph_truck": ["🚒 Help!", "🚒 Допомога!"], "q_alarm": ["Beep beep! The smoke alarm! What do you do?", "Пі-пі! Пожежна сигналізація! Що ти робиш?"], "o_out": ["Get out fast!", "Швидко виходжу!"], "o_hide": ["Hide under the bed", "Ховаюся під ліжко"], "o_toys": ["Pack my toys", "Збираю іграшки"], "o_yell": ["Yell \"Fire!\" and get out", "Кричу «Пожежа!» і виходжу"], "o_closet": ["Hide in the closet", "Ховаюся в шафу"], "o_find": ["Go find the fire", "Шукаю, де горить"], "o_callin": ["Call 911 from my room first", "Спершу дзвоню з кімнати"], "q_toy": ["Your teddy is on the floor. Stop to grab it?", "Твій ведмедик на підлозі. Зупинитися й узяти його?"], "o_leave": ["Leave it, keep going", "Залишаю, іду далі"], "o_grab": ["Grab my teddy", "Беру ведмедика"], "hotdoor": ["HOT! Do not open it!", "ГАРЯЧІ! Не відчиняй!"], "cooldoor": ["Cool. Open it slowly and go!", "Холодні. Відчини повільно й виходь!"], "q_hot": ["The door is hot. What now?", "Двері гарячі. Що тепер?"], "o_window": ["Use my second way out: the window", "Другий вихід — вікно"], "o_open": ["Open the door anyway", "Все одно відчинити"], "s_stop": ["Stop", "Стій"], "s_drop": ["Drop", "Лягай"], "s_roll": ["Roll", "Котися"], "s_run": ["Run!", "Біжи!"], "cover": ["Cover your face with your hands!", "Закрий обличчя руками!"], "fireout": ["Fire out!", "Вогонь згас!"], "meetok": ["Meeting spot!", "Місце зустрічі!"], "noback": ["Never go back in!", "Ніколи не повертайся!"], "dial": ["Dial for help", "Набери номер допомоги"], "calling": ["Calling 911…", "Дзвоню 911…"], "q_emerg": ["\"911, what is your emergency?\"", "«911, що у вас сталося?»"], "o_fire": ["There is a fire at my house!", "У мене вдома пожежа!"], "o_hello": ["Hi! How are you?", "Привіт! Як справи?"], "q_addr": ["\"What is your address?\" Look at the mailbox and the street sign!", "«Яка ваша адреса?» Подивись на поштову скриньку й табличку вулиці!"], "a_ok": ["27 Maple Street", "вул. Кленова, 27"], "a_flip": ["72 Maple Street", "вул. Кленова, 72"], "a_street": ["27 Oak Street", "вул. Дубова, 27"], "street": ["Maple St", "Кленова"], "badge": ["Fire safety hero!", "Герой пожежної безпеки!"], "wonp0": ["Get out, stay out. Crawl under smoke. Stop, drop and roll. Call 911 from outside. (In Ukraine: 101 or 112.)", "Вийди й не повертайся. Повзи під димом. Стій, лягай, котися. Дзвони зі двору: у США 911, в Україні 101 або 112."], "wonp1": ["Feel doors first. Hot door? Use your second way out. Tell the dispatcher your address. Practice your escape plan at home!", "Спершу торкнись дверей. Гарячі? Скористайся другим виходом. Назви диспетчеру адресу. Потренуй план евакуації вдома!"]}, "lines": {"win": ["You did it! I am so proud of you.", "Ти впорався! Я так тобою пишаюся."], "over": ["Oops! That's okay. Let's try again together.", "Ой! Нічого страшного. Спробуймо ще раз разом."], "champ": ["Wow, big kid mode done! You are a real hometown hero.", "Ого, рівень для старших пройдено! Ти справжній герой містечка."], "yay0": ["Yes! Great job.", "Так! Чудова робота."], "yay1": ["You got it!", "Правильно!"], "yay2": ["Super! Keep going.", "Супер! Далі."], "intro": ["Hi! I'm Vincent, the hometown cat. Today we do a real fire drill, just like firefighters teach. Ready, little hero?", "Привіт! Я Вінсент, кіт із нашого містечка. Сьогодні в нас справжні пожежні навчання, як у пожежників. Готовий, маленький герою?"], "l1": ["It's nighttime. Everyone is cozy at home. Listen carefully!", "Ніч. Усі затишно сидять удома. Слухай уважно!"], "l2": ["Fire captain mode! This time there are tricky choices. Think like a firefighter.", "Режим капітана! Цього разу будуть хитрі вибори. Думай, як пожежник."], "alarm1": ["Beep beep beep! That is the smoke alarm. What do we do?", "Пі-пі-пі! Це пожежна сигналізація. Що робимо?"], "alarm2": ["The smoke alarm! Quick, what is the best thing to do?", "Сигналізація! Швидко, що найкраще зробити?"], "y_alarm": ["Yes! When the alarm beeps, we get out right away. Never hide.", "Так! Коли пищить сигналізація, одразу виходимо. Ніколи не ховаємось."], "w_hide": ["Never hide! Firefighters cannot find you. Get out fast.", "Ніколи не ховайся! Пожежники тебе не знайдуть. Швидко виходь."], "w_toys": ["Toys can wait. Just get out!", "Іграшки зачекають. Просто виходь!"], "w_find": ["Never look for the fire. Leave it to the firefighters.", "Ніколи не шукай вогонь. Це робота пожежників."], "w_callin": ["Get out first, then call 911 from outside.", "Спершу вийди, а тоді дзвони з вулиці."], "crawl1": ["Look, smoke is up high! Press crawl to get low, then hold go to reach the door.", "Дивись, дим угорі! Натисни «повзти», щоб пригнутися, і тримай «вперед» до дверей."], "crawl2": ["Thick smoke, and it is coming down fast! Stay low and go.", "Густий дим, і він швидко опускається! Тримайся низько й рухайся."], "w_smoke": ["Cough cough! Smoke goes up, so clean air is down low. Crawl!", "Кахи-кахи! Дим іде вгору, а чисте повітря внизу. Повзи!"], "toy": ["Oh, your teddy bear!", "Ой, твій ведмедик!"], "y_toy": ["Good choice. Things can be replaced, you cannot.", "Правильно. Речі можна купити нові, а тебе — ні."], "w_grab": ["No stopping for toys or pets. Get out, and tell a firefighter.", "Не зупиняйся ні за іграшками, ні за тваринками. Виходь і скажи пожежнику."], "y_crawl": ["You made it to the door!", "Ти дістався дверей!"], "door": ["Before you open a door, touch it with the back of your hand. Tap the hand!", "Перш ніж відчинити двері, торкнись їх тильним боком долоні. Натисни на руку!"], "y_cool": ["It is cool. Open it slowly and get out!", "Холодні. Відчини повільно й виходь!"], "hot": ["Ouch, the door is hot! There is fire on the other side.", "Ой, двері гарячі! За ними вогонь."], "w_open": ["Never open a hot door! Use your second way out.", "Ніколи не відчиняй гарячих дверей! Скористайся другим виходом."], "y_window": ["Smart! Every room should have two ways out.", "Розумно! У кожній кімнаті мають бути два виходи."], "sdr1": ["Uh oh, a spark landed on your sleeve! Stop, drop and roll!", "Ой, іскра на рукаві! Стій, лягай і котися!"], "sdr2": ["Your sleeve caught fire! Do it in the right order, fast!", "Рукав загорівся! Швидко, у правильному порядку!"], "w_run": ["Running makes the fire bigger! Stop, drop and roll.", "Біг роздмухує вогонь! Стій, лягай і котися."], "w_order": ["First stop, then drop, then roll.", "Спершу стій, потім лягай, потім котися."], "morerolls": ["Keep rolling!", "Котися ще!"], "y_sdr": ["Fire out! Rolling smothers the flames.", "Вогонь згас! Коли котишся, полум’я гасне."], "meet": ["You are outside! Now go to the family meeting spot. Tap it!", "Ти надворі! Тепер іди до сімейного місця зустрічі. Натисни на нього!"], "y_meet": ["Yes, the big tree is our meeting spot. Now everyone knows you are safe.", "Так, велике дерево — наше місце зустрічі. Тепер усі знають, що ти в безпеці."], "w_back": ["Never, ever go back inside a burning house.", "Ніколи-ніколи не повертайся в будинок, що горить."], "w_mailbox": ["Go to the meeting spot, the big tree.", "Іди до місця зустрічі, великого дерева."], "call1": ["Now call for help. Press nine, one, one, then the green button.", "Тепер клич допомогу. Натисни дев’ять, один, один і зелену кнопку."], "call2": ["Call nine one one, and be ready to tell your address.", "Набирай дев’ять-один-один і будь готовий назвати адресу."], "w_dial": ["Nine, one, one. Try again!", "Дев’ять, один, один. Ще раз!"], "y_call": ["Great! The firefighters are on their way.", "Чудово! Пожежники вже їдуть."], "disp1": ["Nine one one. What is your emergency?", "Дев’ять-один-один. Що у вас сталося?"], "w_hello": ["Tell them about the fire first.", "Спершу скажи про пожежу."], "disp2": ["What is your address?", "Яка ваша адреса?"], "w_addr": ["Check the number on the mailbox and the street sign.", "Подивись на номер на скриньці й табличку вулиці."], "y_addr": ["Perfect! Knowing your address helps the firefighters find you.", "Чудово! Твоя адреса допомагає пожежникам тебе знайти."], "truck": ["Here they come! Nee-naw, nee-naw!", "Ось вони! Ві-ву, ві-ву!"]}, "vo": {}};</script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;family=Nunito:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#07080F}
+.g-root{position:fixed;inset:0;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#3A2A55,#1A1028);font-family:Nunito,system-ui,sans-serif;color:#EAF6FF}
+.g-wrap{position:absolute;left:50%;top:50%;width:min(100vw,177.78vh);aspect-ratio:16/9;transform:translate(-50%,-50%)}
+.g-sun{position:fixed;right:14px;top:12px;width:84px;height:110px;z-index:40;pointer-events:none}
+.g-rot{display:none}
+@media (orientation:portrait) and (max-width:700px){.g-rot{display:flex;position:fixed;left:0;right:0;bottom:4vh;justify-content:center;z-index:50;pointer-events:none}.g-rot span{padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.92);font:700 15px Nunito,sans-serif;color:#111}}
+.HUDF{font-family:'Chakra Petch',Nunito,sans-serif}
+
+.ar-stage{position:absolute;inset:0;container-type:inline-size;overflow:hidden;border-radius:min(1.4vw,14px);box-shadow:0 20px 60px rgba(0,0,0,.6);user-select:none;-webkit-user-select:none}
+.ar-cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:ns-resize}
+.ar-hud{position:absolute;left:0;right:0;top:0;padding:1.1cqw 1.3cqw;pointer-events:none;z-index:5}
+.ar-row{display:flex;align-items:center;gap:1.2cqw;margin-right:7cqw}
+.ar-row>*{pointer-events:auto}
+.ar-btn{font:700 1.3cqw 'Chakra Petch',sans-serif;color:#EAF6FF;background:rgba(10,12,24,.7);border:.15cqw solid rgba(120,220,255,.5);border-radius:.6cqw;padding:.6cqw 1.1cqw;cursor:pointer;text-decoration:none;letter-spacing:.05cqw}
+.ar-lvl{font:700 1.5cqw 'Chakra Petch',sans-serif;letter-spacing:.1cqw;color:#7FE3FF;text-transform:uppercase}
+.ar-lives{font-size:2cqw;color:#FF5FD2;letter-spacing:.2cqw;text-shadow:0 0 .8cqw rgba(255,60,90,.8)}.ar-lives i{color:rgba(255,255,255,.18);font-style:normal;text-shadow:none}
+.ar-cargo{display:flex;gap:.4cqw}.ar-cargo .b{font:700 .9cqw 'Chakra Petch';width:2.4cqw;height:2.4cqw;border-radius:50%;display:flex;align-items:center;justify-content:center;border:.15cqw solid rgba(95,224,255,.45);color:rgba(95,224,255,.45)}.ar-cargo .b.on{background:#5FE0FF;color:#02303D;box-shadow:0 0 1cqw #5FE0FF}
+.ar-cargo .co2{font:700 1.1cqw 'Chakra Petch';padding:.5cqw 1cqw;border-radius:2cqw;background:#9AA6B2;color:#1A1F25}
+.ar-prog{display:flex;gap:.4cqw;margin-left:auto}.ar-prog span{width:1.6cqw;height:1.6cqw;transform:rotate(45deg);border:.15cqw solid #FFD54A;opacity:.5}.ar-prog span.on{background:#FFD54A;opacity:1;box-shadow:0 0 .8cqw #FFD54A}
+.ar-heart{font-size:2.4cqw;color:#B45CFF;text-shadow:0 0 1cqw #B45CFF}.ar-heart.beat{animation:arb .3s ease-out}@keyframes arb{0%{transform:scale(1.5)}100%{transform:scale(1)}}
+.ar-mission{display:none;position:absolute;right:1.3cqw;top:5.2cqw;align-items:center;gap:1cqw;padding:.8cqw 1.4cqw .8cqw .8cqw;background:rgba(10,12,24,.78);border:.15cqw solid #FFD54A;border-radius:.8cqw;box-shadow:0 0 2cqw rgba(255,213,74,.3);animation:arm .5s}
+@keyframes arm{0%{transform:translateX(30%);opacity:0}100%{transform:none;opacity:1}}
+.ar-mission img{width:5cqw;height:5cqw;object-fit:contain}.ar-mission small{display:block;font:700 .9cqw 'Chakra Petch';color:#FFD54A;letter-spacing:.15cqw;text-transform:uppercase}.ar-mission b{font:700 1.5cqw 'Chakra Petch';color:#fff}
+.ar-mila{position:absolute;left:1cqw;bottom:1cqw;display:flex;align-items:flex-end;gap:.6cqw;pointer-events:none;z-index:6}
+.ar-mila img{width:9cqw;height:9cqw;object-fit:cover;object-position:50% 20%;border-radius:50%;border:.25cqw solid #5FE0FF;background:#0B1530;box-shadow:0 0 1.4cqw rgba(95,224,255,.6)}
+.ar-sub{max-width:40cqw;padding:.8cqw 1.2cqw;background:rgba(10,12,24,.85);border-left:.3cqw solid #5FE0FF;border-radius:.4cqw;font:700 1.35cqw/1.3 Nunito,sans-serif;transition:opacity .4s;margin-bottom:1cqw}
+.ar-pop{position:absolute;left:50%;top:18%;transform:translate(-50%,-50%) scale(.6);opacity:0;font:700 3.4cqw 'Chakra Petch';letter-spacing:.2cqw;text-transform:uppercase;pointer-events:none;transition:all .25s;z-index:6}
+.ar-pop.show{opacity:1;transform:translate(-50%,-50%) scale(1)}.ar-pop.good{color:#FFD54A;text-shadow:0 0 2cqw rgba(255,213,74,.8)}.ar-pop.bad{color:#FF5A6E;text-shadow:0 0 2cqw rgba(255,60,90,.8)}
+.ar-over{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(5,5,15,.62);backdrop-filter:blur(.4cqw);z-index:8}
+.ar-card{min-width:36cqw;max-width:64cqw;padding:2.4cqw 3cqw;background:linear-gradient(160deg,rgba(25,20,50,.95),rgba(10,10,25,.95));border:.2cqw solid rgba(127,227,255,.6);border-radius:1.2cqw;text-align:center;box-shadow:0 0 4cqw rgba(127,227,255,.25)}
+.ar-card.wide{max-width:80cqw}
+.ar-card h1{margin:0 0 .8cqw;font:700 3.6cqw 'Chakra Petch';letter-spacing:.3cqw;text-transform:uppercase;background:linear-gradient(90deg,#FF5FD2,#FFD54A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ar-card p{font:700 1.4cqw/1.4 Nunito;color:#C9D9EA;margin:0 0 1.6cqw}
+.ar-lvls{display:flex;gap:1.4cqw;justify-content:center}
+.ar-lvls button{position:relative;width:19cqw;padding:1.4cqw 1.2cqw;background:rgba(127,227,255,.06);border:.15cqw solid rgba(127,227,255,.5);border-radius:.8cqw;color:#EAF6FF;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:.4cqw;transition:transform .15s,background .15s}
+.ar-lvls button:hover{transform:translateY(-.4cqw);background:rgba(127,227,255,.14)}
+.ar-lvls .n{font:700 3cqw 'Chakra Petch';color:#FF5FD2}.ar-lvls b{font:700 1.6cqw 'Chakra Petch';text-transform:uppercase}.ar-lvls small{font:700 1.05cqw/1.35 Nunito;color:#A9BCD0}
+.ar-lvls .st,.ar-stars{color:#FFD54A;font-size:1.6cqw;letter-spacing:.2cqw}.ar-lvls .st i,.ar-stars i{color:rgba(255,255,255,.18);font-style:normal}.ar-stars{font-size:4cqw;margin:.4cqw 0 1cqw}
+.ar-acts{display:flex;gap:1cqw;justify-content:center}.ar-acts button{font:700 1.5cqw 'Chakra Petch';text-transform:uppercase;letter-spacing:.1cqw;padding:1cqw 2cqw;border-radius:.6cqw;border:.15cqw solid rgba(127,227,255,.6);background:transparent;color:#EAF6FF;cursor:pointer}.ar-acts .go{background:#B45CFF;border-color:#B45CFF;box-shadow:0 0 2cqw rgba(180,92,255,.5)}
+
+.ar-stage{position:absolute;inset:0;container-type:inline-size;overflow:hidden;border-radius:min(1.4vw,14px);box-shadow:0 20px 60px rgba(0,0,0,.45);user-select:none;-webkit-user-select:none;background:#FFF3E2;font-family:Fredoka,Nunito,sans-serif}
+.ar-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ar-cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.ar-play{position:absolute;inset:0;z-index:3;pointer-events:none}.ar-play>*{pointer-events:auto}
+.ar-hud{z-index:7}.ar-btn{font:600 1.4cqw Fredoka,Nunito;color:#3A2A55;background:rgba(255,255,255,.92);border:.2cqw solid #FFB347;border-radius:2cqw;padding:.6cqw 1.4cqw}
+.ar-lvl{font:600 1.5cqw Fredoka;color:#fff;background:#FF7A59;padding:.4cqw 1.2cqw;border-radius:2cqw;text-transform:none;letter-spacing:0}
+.ar-lives{color:#FF4F6D;text-shadow:0 .2cqw 0 rgba(0,0,0,.15)}.ar-lives i{color:rgba(0,0,0,.15)}
+.ar-prog span{border-color:#FFB347;background:rgba(255,255,255,.6);opacity:1}.ar-prog span.on{background:#FFB347;box-shadow:0 0 .8cqw #FFB347}
+.ar-extra{display:flex;gap:1cqw;font:600 1.5cqw Fredoka;color:#3A2A55}.ar-extra>span{background:rgba(255,255,255,.9);padding:.3cqw 1cqw;border-radius:2cqw}
+.ar-stage.shake{animation:arsh .35s}@keyframes arsh{25%{transform:translateX(-.6cqw)}75%{transform:translateX(.6cqw)}}
+.ar-mila img{object-position:50% 40%;border:.3cqw solid #FFB347;background:#fff;box-shadow:0 .4cqw 1.2cqw rgba(0,0,0,.25)}
+.ar-sub{background:rgba(255,255,255,.95);color:#3A2A55;border-left:.4cqw solid #FFB347;font:600 1.45cqw/1.3 Fredoka,Nunito;box-shadow:0 .3cqw 1cqw rgba(0,0,0,.15)}
+.ar-pop{font:600 3.6cqw Fredoka;text-transform:none;letter-spacing:0}.ar-pop.good{color:#fff;-webkit-text-stroke:.15cqw #2E9E5B;text-shadow:0 .3cqw 0 #2E9E5B}.ar-pop.bad{color:#fff;-webkit-text-stroke:.15cqw #E0455E;text-shadow:0 .3cqw 0 #E0455E}
+.ar-over{background:rgba(40,25,60,.45);backdrop-filter:blur(.3cqw)}
+.ar-card{background:#FFFDF7;border:.35cqw solid #FFB347;border-radius:2.4cqw;box-shadow:0 1cqw 3cqw rgba(0,0,0,.3);color:#3A2A55}
+.ar-card h1{font:600 3.8cqw Fredoka;letter-spacing:0;text-transform:none;background:none;color:#FF7A59;-webkit-text-fill-color:#FF7A59}
+.ar-card p{color:#5A4A70;font:500 1.5cqw/1.45 Nunito}
+.ar-lvls button{width:26cqw;background:#FFF3E2;border:.3cqw solid #FFB347;border-radius:1.6cqw;color:#3A2A55;align-items:center;text-align:center;padding:1.6cqw}
+.ar-lvls button.age1{background:#E8F1FF;border-color:#6FA8FF}
+.ar-lvls button:hover{background:#FFE7C7;transform:translateY(-.5cqw) scale(1.02)}
+.ar-lvls .n{font:600 2.6cqw Fredoka;color:#FF7A59}.ar-lvls .age1 .n{color:#3F7FE0}.ar-lvls b{font:600 1.7cqw Fredoka;text-transform:none}.ar-lvls small{color:#6A5A80;font:600 1.15cqw/1.35 Nunito}
+.ar-lvls .st i,.ar-stars i{color:rgba(0,0,0,.12)}.ar-lvls .st,.ar-stars{color:#FFB347}
+.ar-acts button{font:600 1.6cqw Fredoka;text-transform:none;letter-spacing:0;border-radius:2cqw;border:.25cqw solid #FFB347;color:#3A2A55;background:#fff}.ar-acts .go{background:#FF7A59;border-color:#FF7A59;color:#fff;box-shadow:none}
+.ar-ask{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);padding:2cqw 2.4cqw;background:#FFFDF7;border:.35cqw solid #FFB347;border-radius:2.2cqw;text-align:center;box-shadow:0 1cqw 3cqw rgba(0,0,0,.3);z-index:6;animation:askin .35s cubic-bezier(.2,1.6,.4,1);max-width:80cqw}
+@keyframes askin{0%{transform:translate(-50%,-50%) scale(.6);opacity:0}100%{transform:translate(-50%,-50%) scale(1);opacity:1}}
+.ar-ask .q{display:block;font:600 2.2cqw Fredoka;color:#3A2A55;margin-bottom:1.4cqw}
+.ar-ask .opts{display:flex;gap:1.2cqw;justify-content:center;flex-wrap:nowrap}.ar-ask{width:max-content}
+.ar-ask button{width:17cqw;min-height:13cqw;padding:1cqw;border-radius:1.6cqw;border:.3cqw solid #D9C9F0;background:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6cqw;transition:transform .12s}
+.ar-ask button:hover{transform:translateY(-.4cqw)}.ar-ask .ic{font-size:4.4cqw;line-height:1}.ar-ask .tx{font:600 1.35cqw/1.25 Fredoka,Nunito;color:#3A2A55}
+.ar-ask button.yes{background:#D9F7E4;border-color:#2E9E5B;transform:scale(1.08)}.ar-ask button.no{background:#FFE1E6;border-color:#E0455E;opacity:.55;text-decoration:line-through}
+
+.fr-ctl{position:absolute;right:2cqw;bottom:2cqw;display:flex;gap:1.4cqw;z-index:6}
+.fr-ctl button{width:12cqw;height:12cqw;border-radius:50%;border:.4cqw solid #fff;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 .6cqw 0 rgba(0,0,0,.25);touch-action:none;font-family:Fredoka}
+.fr-ctl b{font-size:4cqw;line-height:1}.fr-ctl span{font:600 1.3cqw Fredoka}
+.fr-go{background:#2E9E5B}.fr-low{background:#6A5ACD}.fr-ctl button.on{transform:translateY(.4cqw);box-shadow:0 .2cqw 0 rgba(0,0,0,.25);filter:brightness(1.15)}
+.fr-step{background:#FF4F3A!important;color:#fff}
+.fr-door{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);width:34cqw;padding:1.6cqw;background:#FFFDF7;border:.35cqw solid #FFB347;border-radius:2cqw;text-align:center;box-shadow:0 1cqw 3cqw rgba(0,0,0,.35)}
+.fr-door .dr{position:relative;margin:0 auto;width:16cqw;height:24cqw;background:linear-gradient(#D98B6A,#B86A4E);border-radius:1cqw .9cqw 0 0;border:.4cqw solid #8A4A34;overflow:hidden}
+.fr-door .knob{position:absolute;right:1.4cqw;top:12cqw;width:1.6cqw;height:1.6cqw;border-radius:50%;background:#F2C14E}
+.fr-door .heat{position:absolute;inset:0;opacity:0;transition:opacity .6s}
+.fr-door.hot .heat{opacity:1;background:radial-gradient(circle at 50% 70%,rgba(255,80,30,.85),rgba(255,160,40,.3) 60%,transparent);animation:shim .4s infinite alternate}
+.fr-door.cool .heat{opacity:1;background:linear-gradient(rgba(120,200,255,.0),rgba(120,200,255,.45))}
+@keyframes shim{0%{filter:blur(0)}100%{filter:blur(.3cqw)}}
+.fr-door .hand{position:absolute;left:50%;top:40%;font-size:7cqw;cursor:pointer;transform:translate(10%,0) rotate(-10deg);animation:wig 1s infinite;filter:drop-shadow(0 .3cqw .3cqw rgba(0,0,0,.3))}
+.fr-door .hand.touch{animation:none;transform:translate(-30%,-10%) rotate(0)}
+@keyframes wig{50%{transform:translate(10%,-.6cqw) rotate(-16deg)}}
+.fr-door p{font:600 1.8cqw Fredoka;color:#3A2A55;min-height:2.4cqw;margin:1cqw 0 0}
+.fr-door.hot p{color:#E0455E}.fr-door.cool p{color:#2E7FC9}
+.fr-sdr{position:absolute;left:50%;top:6.5cqw;transform:translateX(-50%);display:flex;gap:1.2cqw;align-items:center;flex-wrap:wrap;justify-content:center;max-width:70cqw}
+.fr-sdr button{width:13cqw;height:12cqw;border-radius:1.6cqw;border:.35cqw solid #fff;background:#FF7A59;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 .5cqw 0 rgba(0,0,0,.25)}
+.fr-sdr button[data-k=run]{background:#8A8AA0}.fr-sdr button.done{background:#2E9E5B}
+.fr-sdr b{font-size:4.4cqw;line-height:1}.fr-sdr span{font:600 1.7cqw Fredoka}
+.fr-sdr .cover{flex-basis:100%;text-align:center;font:600 1.4cqw Fredoka;color:#fff;background:rgba(58,42,85,.8);border-radius:2cqw;padding:.4cqw 1cqw}
+.fr-phone{position:absolute;right:6cqw;top:50%;transform:translateY(-50%);width:24cqw;padding:1.4cqw;background:#2A2440;border-radius:2.6cqw;box-shadow:0 1cqw 3cqw rgba(0,0,0,.45);display:flex;flex-direction:column;gap:1cqw;align-items:center;border:.4cqw solid #4A4070}
+.fr-phone .scr{width:100%;height:6.4cqw;background:#CFF3E0;border-radius:1cqw;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.fr-phone .scr small{font:600 1cqw Fredoka;color:#2E6B4E}.fr-phone .scr b{font:600 3.4cqw Fredoka;color:#1A3A2A;letter-spacing:.6cqw;min-height:4cqw}
+.fr-phone .pad{display:grid;grid-template-columns:repeat(3,1fr);gap:.8cqw;width:100%}
+.fr-phone .pad button{height:4.6cqw;border-radius:2.3cqw;border:none;background:#4A4070;color:#fff;font:600 2.2cqw Fredoka;cursor:pointer}
+.fr-phone .pad button:active{background:#7A6AC0}
+.fr-phone .call{width:7cqw;height:7cqw;border-radius:50%;border:none;background:#2E9E5B;font-size:3.4cqw;cursor:pointer;animation:pul 1s infinite}
+@keyframes pul{50%{transform:scale(1.08);box-shadow:0 0 2cqw #2E9E5B}}
+.fr-badge{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);text-align:center;animation:badge .7s cubic-bezier(.2,1.6,.4,1)}
+.fr-badge .star{width:16cqw;height:16cqw;margin:0 auto;border-radius:50%;background:radial-gradient(circle,#FFE27A,#F2A93B);border:.6cqw solid #D9302F;display:flex;align-items:center;justify-content:center;font-size:11cqw;color:#D9302F;box-shadow:0 0 4cqw rgba(255,200,80,.8)}
+.fr-badge b{display:inline-block;margin-top:1cqw;padding:.6cqw 2cqw;background:#D9302F;color:#fff;font:600 2.4cqw Fredoka;border-radius:2cqw}
+@keyframes badge{0%{transform:translate(-50%,-50%) scale(0) rotate(-40deg)}100%{transform:translate(-50%,-50%) scale(1)}}
+</style>
+</helmet>
+<div class="g-root"><div class="g-wrap" ref="{{rootRef}}"></div><div class="g-sun"><dc-import name="PlaytimeSun"></dc-import></div><div class="g-rot"><span>↻ Turn your tablet sideways · Поверни планшет</span></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+// Shared shell for the Hometown games (two age modes: 4-5 and 6-9): HUD, level menu, mentor Mila with voice, lives, progress, win/lose cards, audio helpers.
+class ArcBase {
+  constructor(root, host, cfg) {
+    this.root = root; this.host = host; this.D = window.__G; this.L = () => host.L(); this.cfg = cfg;
+    this.img = {}; (cfg.imgs || []).forEach((k) => { const i = new Image(); i.src = this.src(k); this.img[k] = i; });
+    try { this.best = JSON.parse(localStorage.getItem(cfg.key) || '{}') || {}; } catch (e) { this.best = {}; }
+    this.buildBase(); if (this.init) this.init(); this.menu(); window.__arc = this;
+    this.raf = (t) => { if (this.dead) return; const now = t / 1000, dt = Math.min(0.05, now - (this.lastT || now)); this.lastT = now; if (this.S && !this.S.over && this.step) this.step(dt, now); if (this.draw) this.draw(now); requestAnimationFrame(this.raf); };
+    requestAnimationFrame(this.raf);
+  }
+  src(k) { const f = this.D.spr[k]; return f ? './assets/' + f : ''; }
+  T(k) { const p = this.D.text[k]; return p ? p[this.L() === 'uk' ? 1 : 0] : k; }
+  line(k) { const p = this.D.lines[k]; return p ? p[this.L() === 'uk' ? 1 : 0] : ''; }
+  say(k, then) { const s = this.line(k); this.lastLine = k; this.host.say(s, then); this.sub.textContent = s; this.subWrap.style.opacity = '1'; clearTimeout(this.subT); this.subT = setTimeout(() => { this.subWrap.style.opacity = '0'; }, 7000); }
+  buildBase() {
+    const c = this.cfg;
+    this.root.innerHTML = `
+<div class="ar-stage ${c.cls || ''}">
+  ${c.bg ? `<img class="ar-bg" alt="" src="${this.src(c.bg)}">` : ''}
+  ${c.canvas ? '<canvas class="ar-cv" width="1600" height="900"></canvas>' : ''}
+  <div class="ar-play"></div>
+  <div class="ar-hud">
+    <div class="ar-row">
+      <a class="ar-btn" href="HometownTown.dc.html">‹ <span data-t="back"></span></a>
+      <button class="ar-btn" data-a="menu" data-t="levels"></button>
+      <span class="ar-lvl"></span>
+      <span class="ar-lives"></span>
+      <span class="ar-extra"></span>
+      <span class="ar-prog"></span>
+    </div>
+  </div>
+  <div class="ar-mila"><img alt="Vincent" src="${this.src('vincent')}"><div class="ar-sub"><span></span></div></div>
+  <div class="ar-pop"></div>
+  <div class="ar-over"></div>
+</div>`;
+    const q = (s) => this.root.querySelector(s);
+    this.stage = q('.ar-stage'); this.cv = q('.ar-cv'); this.ctx = this.cv ? this.cv.getContext('2d') : null; this.play = q('.ar-play');
+    this.hud = q('.ar-hud'); this.lv = q('.ar-lvl'); this.livesEl = q('.ar-lives'); this.extraEl = q('.ar-extra'); this.progEl = q('.ar-prog');
+    this.sub = q('.ar-sub span'); this.subWrap = q('.ar-sub'); this.pop = q('.ar-pop'); this.over = q('.ar-over');
+    q('[data-a="menu"]').onclick = () => this.menu();
+    this.keys = {}; this.kd = (e) => { this.keys[e.key] = true; if (this.onKey) this.onKey(e, true); }; this.ku = (e) => { this.keys[e.key] = false; if (this.onKey) this.onKey(e, false); };
+    window.addEventListener('keydown', this.kd); window.addEventListener('keyup', this.ku);
+    this.retext();
+  }
+  retext() { this.root.querySelectorAll('[data-t]').forEach((el) => { el.textContent = this.T(el.getAttribute('data-t')); }); if (this.S) this.hudUpdate(); if (this.overKind) this.showOver(this.overKind, this.overStars); }
+  destroy() { this.dead = true; this.stopLevel(); window.removeEventListener('keydown', this.kd); window.removeEventListener('keyup', this.ku); }
+  stopLevel() { (this.timers || []).forEach((x) => clearTimeout(x)); this.timers = []; if (this.cleanup) this.cleanup(); }
+  later(fn, ms) { const S = this.S; const id = setTimeout(() => { if (this.S === S && !this.dead) fn(); }, ms); (this.timers = this.timers || []).push(id); return id; }
+  // ---------- screens ----------
+  menu() { this.stopLevel(); this.S = null; this.play.innerHTML = ''; this.hud.style.visibility = 'hidden'; this.showOver('menu'); if (!this.introDone) { this.introDone = true; setTimeout(() => this.say('intro'), 600); } }
+  showOver(kind, stars) {
+    this.overKind = kind; this.overStars = stars; const o = this.over; o.style.display = 'flex'; const S = this.S;
+    const st = (n) => '★'.repeat(n) + '<i>' + '★'.repeat(3 - n) + '</i>';
+    if (kind === 'menu') {
+      o.innerHTML = `<div class="ar-card wide"><h1>${this.T('title')}</h1><p>${this.T('how')}</p><div class="ar-lvls">${this.cfg.levels.map((_, i) => `<button data-l="${i}" class="age${i}"><span class="n">${this.T('age' + i)}</span><b>${this.T('lv' + i)}</b><small>${this.T('lvd' + i)}</small><span class="st">${st(this.best[i] | 0)}</span></button>`).join('')}</div>${this.menuExtra ? this.menuExtra() : ''}</div>`;
+      o.querySelectorAll('[data-l]').forEach((b) => { b.onclick = () => { this.host.sfx('pick'); this.start(+b.dataset.l); }; });
+      if (this.menuWire) this.menuWire(o);
+    } else {
+      const won = kind === 'win', li = S ? S.li : 0;
+      o.innerHTML = `<div class="ar-card"><h1>${this.T(won ? 'won' : 'lost')}</h1>${won ? `<div class="ar-stars">${st(stars | 0)}</div>` : ''}<p>${this.T(won ? 'wonp' + li : 'lostp')}</p><div class="ar-acts"><button data-a="again">${this.T('again')}</button>${won && li < this.cfg.levels.length - 1 ? `<button class="go" data-a="next">${this.T('next')}</button>` : ''}<button data-a="levels">${this.T('levels')}</button></div></div>`;
+      o.querySelector('[data-a="again"]').onclick = () => this.start(li); const nx = o.querySelector('[data-a="next"]'); if (nx) nx.onclick = () => this.start(li + 1); o.querySelector('[data-a="levels"]').onclick = () => this.menu();
+    }
+  }
+  start(li) {
+    this.stopLevel(); this.panel = null; this.overKind = null; this.over.style.display = 'none'; this.hud.style.visibility = 'visible'; this.play.innerHTML = '';
+    const lv = this.cfg.levels[li]; this.S = { li, lv, lives: lv.lives == null ? 3 : lv.lives, done: 0, goal: lv.goal, over: false, t: 0, score: 0, shots: 0 };
+    this.lv.textContent = this.T('lv' + li); this.hudUpdate(); this.say('l' + (li + 1)); this.begin(li);
+  }
+  hudUpdate() { const S = this.S; if (!S) return; this.livesEl.innerHTML = S.lv.lives === 0 ? '' : '❤'.repeat(Math.max(0, S.lives)) + '<i>' + '❤'.repeat(Math.max(0, 3 - S.lives)) + '</i>';
+    this.progEl.innerHTML = S.goal ? Array.from({ length: S.goal }, (_, i) => `<span class="${i < S.done ? 'on' : ''}"></span>`).join('') : ''; if (this.hudExtra) this.extraEl.innerHTML = this.hudExtra(); }
+  toast(txt, good) { this.pop.textContent = txt; this.pop.className = 'ar-pop show ' + (good ? 'good' : 'bad'); clearTimeout(this.popT); this.popT = setTimeout(() => { this.pop.className = 'ar-pop'; }, 1300); }
+  good(txt, line) { const S = this.S; if (!S || S.over) return; S.done++; this.host.sfx('good'); if (txt) this.toast(txt, true); if (line) this.say(line); this.hudUpdate(); if (S.goal && S.done >= S.goal) this.finish(true); }
+  bad(txt, line) { const S = this.S; if (!S || S.over) return; S.lives--; this.host.sfx('bad'); this.stage.classList.remove('shake'); void this.stage.offsetWidth; this.stage.classList.add('shake'); if (txt) this.toast(txt, false); if (line) this.say(line); this.hudUpdate(); if (S.lives <= 0) this.finish(false); }
+  finish(won, stars) {
+    const S = this.S; if (!S || S.over) return; S.over = true; if (stars == null) stars = won ? Math.max(1, S.lives) : 0; if (this.cleanup) this.cleanup();
+    if (won) { this.best[S.li] = Math.max(this.best[S.li] | 0, stars); try { localStorage.setItem(this.cfg.key, JSON.stringify(this.best)); } catch (e) {} this.host.setState({ screen: 'win' }); }
+    setTimeout(() => { if (this.S !== S) return; this.showOver(won ? 'win' : 'lose', stars); this.say(won ? (S.li === this.cfg.levels.length - 1 ? 'champ' : 'win') : 'over'); }, 900);
+  }
+
+  // big picture-choice panel: opts [{t: textKey, ic: emoji, ok: bool, why: lineKey}]; a wrong pick costs a heart, is explained, and stays crossed out
+  ask(q, opts, onOK, onBad) {
+    const d = document.createElement('div'); d.className = 'ar-ask'; const o = opts.slice();
+    for (let i = o.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; }
+    d.innerHTML = `<b class="q">${this.T(q)}</b><div class="opts">${o.map((x, i) => `<button data-i="${i}" data-ok="${x.ok ? 1 : 0}"><span class="ic">${x.ic || ''}</span><span class="tx">${this.T(x.t)}</span></button>`).join('')}</div>`;
+    this.play.appendChild(d); this.panel = d;
+    d.querySelectorAll('button').forEach((b) => { b.onclick = () => { const x = o[+b.dataset.i]; if (!this.S || this.S.over) return;
+      if (x.ok) { b.classList.add('yes'); d.querySelectorAll('button').forEach((y) => { y.disabled = true; }); setTimeout(() => { d.remove(); if (this.panel === d) this.panel = null; onOK && onOK(x); }, 450); }
+      else { b.classList.add('no'); b.disabled = true; if (onBad) onBad(x); else this.bad(this.T('wrong'), x.why); } }; });
+    return d;
+  }
+  // ---------- audio ----------
+  audio() { if (!this.ac) { try { const C = window.AudioContext || window.webkitAudioContext; this.ac = new C(); this.master = this.ac.createGain(); this.master.gain.value = 0.8; this.master.connect(this.ac.destination); } catch (e) { return null; } } if (this.ac.state === 'suspended') { try { this.ac.resume(); } catch (e) {} } return this.ac; }
+  hz(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+  tone(m, dur, type, vol, at, glideTo) { const a = this.audio(); if (!a) return; const t = a.currentTime + (at || 0), o = a.createOscillator(), g = a.createGain(); o.type = type || 'triangle'; o.frequency.setValueAtTime(this.hz(m), t); if (glideTo) o.frequency.exponentialRampToValueAtTime(this.hz(glideTo), t + dur);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol || 0.2, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); o.connect(g); g.connect(this.master); o.start(t); o.stop(t + dur + 0.05); }
+  noise(dur, vol, at, fType, freq, q) { const a = this.audio(); if (!a) return; const t = a.currentTime + (at || 0), n = a.createBufferSource(), b = a.createBuffer(1, Math.ceil(a.sampleRate * dur), a.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    const f = a.createBiquadFilter(); f.type = fType || 'highpass'; f.frequency.value = freq || 6000; if (q) f.Q.value = q; const g = a.createGain(); g.gain.setValueAtTime(vol || 0.2, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); n.buffer = b; n.connect(f); f.connect(g); g.connect(this.master); n.start(t); n.stop(t + dur + 0.02); }
+  kick(at, v) { const a = this.audio(); if (!a) return; const t = a.currentTime + (at || 0), o = a.createOscillator(), g = a.createGain(); o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(45, t + 0.18); g.gain.setValueAtTime(v || 0.8, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.3); o.connect(g); g.connect(this.master); o.start(t); o.stop(t + 0.32); }
+  snare(at, v) { this.noise(0.18, (v || 0.5) * 0.6, at, 'bandpass', 1800, 0.8); this.tone(52, 0.1, 'triangle', (v || 0.5) * 0.4, at); }
+  hat(at, v) { this.noise(0.05, (v || 0.3) * 0.5, at, 'highpass', 8000); }
+}
+
+// Firehouse Rescue — real home fire safety as a cinematic mission.
+// Smoke alarm → get out (not hide) → crawl low under smoke → feel the door (hot? use the second way out) → stop, drop & roll →
+// family meeting spot → call 911 → the fire truck arrives. Ages 4-5: guided. Ages 6-9: hot door, toy temptation, address on the call.
+class Game extends ArcBase {
+  constructor(root, host) {
+    super(root, host, { key: 'ht_fire', canvas: true, cls: 'fr', imgs: ['bg_fire', 'bg_yard', 'kids0', 'kids1', 'kids2', 'truck', 'groc13'],
+      levels: [{ goal: 6, smoke: 560, speed: 210 }, { goal: 8, smoke: 610, speed: 250 }] });
+  }
+  init() {
+    const ctl = document.createElement('div'); ctl.className = 'fr-ctl';
+    ctl.innerHTML = `<button class="fr-low" data-k="low"><b>⬇</b><span data-t="crawl"></span></button><button class="fr-go" data-k="go"><b>▶</b><span data-t="go"></span></button>`;
+    this.stage.appendChild(ctl); this.ctl = ctl;
+    const go = ctl.querySelector('.fr-go'), low = ctl.querySelector('.fr-low');
+    const on = (e) => { e.preventDefault(); this.goHeld = true; go.classList.add('on'); this.audio(); }, off = () => { this.goHeld = false; go.classList.remove('on'); };
+    go.addEventListener('pointerdown', on); go.addEventListener('pointerup', off); go.addEventListener('pointerleave', off); go.addEventListener('pointercancel', off);
+    low.addEventListener('pointerdown', (e) => { e.preventDefault(); this.toggleLow(); });
+    this.cv.addEventListener('pointerdown', (e) => this.tap(e));
+    this.retext();
+  }
+  menu() { super.menu(); if (this.ctl) this.ctl.style.display = 'none'; }
+  onKey(e, down) { const S = this.S; if (!S || S.over) return; if (e.key === 'ArrowRight') { this.goHeld = down; } if (down && (e.key === 'ArrowDown' || e.key === 'ArrowUp' || e.key === 'c')) this.toggleLow(); }
+  toggleLow() { const S = this.S; if (!S || S.phase !== 'crawl') return; S.low = !S.low; this.host.sfx('pick'); this.ctl.querySelector('.fr-low').classList.toggle('on', S.low); }
+  hudExtra() { const S = this.S; return S && S.phase ? `<span class="fr-step">${this.T('ph_' + S.phase)}</span>` : ''; }
+  cleanup() { this.stopAlarm(); this.stopSiren(); if (this.ctl) this.ctl.style.display = 'none'; this.play.innerHTML = ''; }
+  begin(li) {
+    const S = this.S; S.kx = 150; S.low = false; S.smokeY = -60; S.inv = 0; S.cough = 0; S.flame = 0; S.roll = 0; S.puffs = []; S.sparks = []; S.scene = 'house'; S.truckX = 1900; S.walk = 0;
+    S.toyX = li === 1 ? 640 : null; S.toyAsked = false; S.addr = 27;
+    this.ctl.style.display = 'none'; this.ctl.querySelector('.fr-low').classList.remove('on');
+    this.later(() => this.alarm(), 2600);
+  }
+  /* ---------- 1. alarm ---------- */
+  alarm() { const S = this.S; S.phase = 'alarm'; S.alarmOn = true; this.startAlarm(); this.hudUpdate();
+    this.later(() => this.say(S.li ? 'alarm2' : 'alarm1'), 700);
+    const opts = S.li === 0
+      ? [{ t: 'o_out', ic: '🏃', ok: true }, { t: 'o_hide', ic: '🛏️', why: 'w_hide' }, { t: 'o_toys', ic: '🧸', why: 'w_toys' }]
+      : [{ t: 'o_yell', ic: '📣', ok: true }, { t: 'o_closet', ic: '🚪', why: 'w_hide' }, { t: 'o_find', ic: '🔍', why: 'w_find' }, { t: 'o_callin', ic: '☎️', why: 'w_callin' }];
+    this.later(() => this.ask('q_alarm', opts, () => { this.good(this.T('right'), 'y_alarm'); this.later(() => this.crawlStart(), 2600); }), 1600); }
+  startAlarm() { this.stopAlarm(); const beep = () => { [0, 0.22, 0.44].forEach((t) => this.tone(100, 0.14, 'square', 0.07, t)); }; beep(); this.alarmIv = setInterval(beep, 1400); }
+  stopAlarm() { clearInterval(this.alarmIv); this.alarmIv = null; if (this.S) this.S.alarmOn = false; }
+  /* ---------- 2. crawl under the smoke ---------- */
+  crawlStart() { const S = this.S; S.phase = 'crawl'; S.smokeTarget = S.lv.smoke; this.ctl.style.display = ''; this.hudUpdate(); this.say(S.li ? 'crawl2' : 'crawl1'); }
+  kidTop() { const S = this.S; return 820 - (S.low ? 190 : 330); }
+  stepCrawl(dt) { const S = this.S;
+    if (S.smokeY < S.smokeTarget) S.smokeY = Math.min(S.smokeTarget, S.smokeY + dt * (S.li ? 140 : 90));
+    const moving = this.goHeld && !this.panel; if (moving) { S.kx += S.lv.speed * (S.low ? 0.8 : 1) * dt; S.walk += dt; }
+    // the smoke: standing up in it makes you cough
+    if (!S.low && this.kidTop() < S.smokeY - 20) { S.cough += dt; if (S.cough > (S.li ? 0.5 : 0.9) && S.inv <= 0) { S.inv = 2; S.cough = 0; this.tone(45, 0.25, 'sawtooth', 0.1); this.bad(this.T('cough'), 'w_smoke'); S.low = true; this.ctl.querySelector('.fr-low').classList.add('on'); } } else S.cough = 0;
+    if (S.toyX != null && !S.toyAsked && S.kx > S.toyX - 120) { S.toyAsked = true; this.goHeld = false;
+      this.say('toy'); this.ask('q_toy', [{ t: 'o_leave', ic: '➡️', ok: true }, { t: 'o_grab', ic: '🧸', why: 'w_grab' }], () => { S.toyX = null; this.good(this.T('right'), 'y_toy'); }); }
+    if (S.kx >= 1190) { S.kx = 1190; this.goHeld = false; this.ctl.style.display = 'none'; this.good(this.T('door'), 'y_crawl'); this.later(() => this.doorStart(), 2200); S.phase = 'door'; }
+  }
+  /* ---------- 3. feel the door ---------- */
+  doorStart() { const S = this.S; this.hudUpdate(); const hot = S.li === 1; this.say('door');
+    const d = document.createElement('div'); d.className = 'fr-door'; d.innerHTML = `<div class="dr"><i class="heat"></i><span class="knob"></span></div><div class="hand">✋</div><p></p>`; this.play.appendChild(d); this.panel = d;
+    const hand = d.querySelector('.hand'), p = d.querySelector('p');
+    hand.onclick = () => { if (d.dataset.felt) return; d.dataset.felt = 1; hand.classList.add('touch'); this.host.sfx('pick');
+      this.later(() => { d.classList.add(hot ? 'hot' : 'cool'); p.textContent = this.T(hot ? 'hotdoor' : 'cooldoor');
+        if (!hot) { this.say('y_cool'); this.later(() => { d.remove(); this.panel = null; this.good(this.T('right')); this.later(() => this.sdrStart(), 1400); }, 2600); }
+        else { this.tone(40, 0.5, 'sawtooth', 0.06); this.say('hot'); this.later(() => this.ask('q_hot', [{ t: 'o_window', ic: '🪟', ok: true }, { t: 'o_open', ic: '🚪', why: 'w_open' }], () => { d.remove(); this.panel = null; this.good(this.T('right'), 'y_window'); this.later(() => this.sdrStart(), 2600); }), 1800); }
+      }, 700); };
+  }
+  /* ---------- 4. stop, drop and roll ---------- */
+  sdrStart() { const S = this.S; S.phase = 'sdr'; S.flame = 1; S.sdr = 0; S.rolls = 0; this.hudUpdate(); this.say(S.li ? 'sdr2' : 'sdr1'); this.noise(0.6, 0.12, 0, 'bandpass', 900, 0.6);
+    const steps = [{ k: 'stop', ic: '✋' }, { k: 'drop', ic: '⬇️' }, { k: 'roll', ic: '🔄' }, { k: 'run', ic: '🏃', bad: true }];
+    const order = S.li ? this.shuffle(steps.slice()) : steps;
+    const d = document.createElement('div'); d.className = 'fr-sdr'; d.innerHTML = order.map((o) => `<button data-k="${o.k}"><b>${o.ic}</b><span>${this.T('s_' + o.k)}</span></button>`).join('') + (S.li ? `<div class="cover">${this.T('cover')}</div>` : ''); this.play.appendChild(d); this.panel = d;
+    d.querySelectorAll('button').forEach((b) => { b.onclick = () => { const k = b.dataset.k, want = ['stop', 'drop', 'roll'][S.sdr];
+      if (k === 'run') { S.flame = Math.min(1.6, S.flame + 0.4); this.bad(this.T('s_run'), 'w_run'); return; }
+      if (S.sdr === 3 && k === 'roll') { this.rollOnce(); return; }
+      if (k !== want) { this.bad(this.T('wrong'), 'w_order'); return; }
+      S.sdr++; this.host.sfx('snap'); b.classList.add('done'); this.toast(this.T('s_' + k), true);
+      if (k === 'roll') this.rollOnce();
+    }; });
+  }
+  rollOnce() { const S = this.S; S.rolls++; S.roll += Math.PI; this.noise(0.25, 0.15, 0, 'lowpass', 500); const need = S.li ? 4 : 2; S.flame = Math.max(0, 1 - S.rolls / need);
+    if (S.rolls >= need && S.phase === 'sdr') { S.phase = 'sdr_done'; S.flame = 0; this.later(() => { this.panel && this.panel.remove(); this.panel = null; this.good(this.T('fireout'), 'y_sdr'); this.later(() => this.yardStart(), 2600); }, 600); }
+    else if (S.rolls === 1 && S.li) this.say('morerolls'); }
+  /* ---------- 5. outside: meeting spot ---------- */
+  yardStart() { const S = this.S; this.stopAlarm(); S.scene = 'yard'; S.phase = 'meet'; S.kx = 800; S.low = false; S.smokeY = -100; this.hudUpdate(); this.say('meet'); }
+  tap(e) { const S = this.S; if (!S || S.over || this.panel) return; const r = this.cv.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 1600, y = (e.clientY - r.top) / r.height * 900;
+    if (S.phase === 'meet') {
+      if (Math.hypot(x - 360, y - 420) < 230) { S.phase = 'walk'; S.walkTo = 380; this.good(this.T('meetok'), 'y_meet'); this.later(() => this.callStart(), 2800); }
+      else if (Math.hypot(x - 760, y - 400) < 200) this.bad(this.T('noback'), 'w_back');
+      else if (Math.hypot(x - 1360, y - 560) < 150) this.bad(this.T('wrong'), 'w_mailbox');
+    } }
+  /* ---------- 6. call 911 ---------- */
+  callStart() { const S = this.S; S.phase = 'call'; this.hudUpdate(); this.say(S.li ? 'call2' : 'call1'); S.dial = '';
+    const d = document.createElement('div'); d.className = 'fr-phone'; const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '*', '0', '#'];
+    d.innerHTML = `<div class="scr"><small>${this.T('dial')}</small><b></b></div><div class="pad">${keys.map((k) => `<button data-d="${k}">${k}</button>`).join('')}</div><button class="call" data-call="1">📞</button>`;
+    this.play.appendChild(d); this.panel = d; const scr = d.querySelector('.scr b');
+    d.querySelectorAll('[data-d]').forEach((b) => { b.onclick = () => { if (S.dial.length >= 3) return; S.dial += b.dataset.d; scr.textContent = S.dial; this.tone({ 1: 77, 9: 84 }[b.dataset.d] || 80, 0.12, 'sine', 0.1);
+      if (!'911'.startsWith(S.dial)) { this.later(() => { S.dial = ''; scr.textContent = ''; }, 500); this.bad(this.T('wrong'), 'w_dial'); } }; });
+    d.querySelector('[data-call]').onclick = () => { if (S.dial !== '911') { this.say('w_dial'); return; }
+      [0, 0.5, 1].forEach((t) => this.tone(74, 0.35, 'sine', 0.08, t)); d.remove(); this.panel = null;
+      if (S.li === 0) { this.good(this.T('calling'), 'y_call'); this.later(() => this.truck(), 2600); }
+      else this.later(() => this.dispatcher(), 1500); };
+  }
+  dispatcher() { const S = this.S; this.say('disp1');
+    this.ask('q_emerg', [{ t: 'o_fire', ic: '🔥', ok: true }, { t: 'o_hello', ic: '👋', why: 'w_hello' }], () => { this.good(this.T('right'));
+      this.later(() => { this.say('disp2'); S.showAddr = true;
+        this.ask('q_addr', [{ t: 'a_ok', ic: '🏠', ok: true }, { t: 'a_flip', ic: '🏠', why: 'w_addr' }, { t: 'a_street', ic: '🏠', why: 'w_addr' }], () => { this.good(this.T('right'), 'y_addr'); this.later(() => this.truck(), 2600); });
+      }, 1600); }, null, true); }
+  /* ---------- 7. the truck arrives ---------- */
+  truck() { const S = this.S; S.phase = 'truck'; S.truckX = 1900; this.hudUpdate(); this.startSiren(); this.say('truck');
+    this.later(() => { this.stopSiren(); const b = document.createElement('div'); b.className = 'fr-badge'; b.innerHTML = `<div class="star">★</div><b>${this.T('badge')}</b>`; this.play.appendChild(b); this.host.sfx('good'); }, 4200);
+    this.later(() => { this.good(this.T('badge')); }, 5600); }
+  startSiren() { this.stopSiren(); let up = true; const w = () => { this.tone(up ? 76 : 83, 0.55, 'sawtooth', 0.035, 0, up ? 83 : 76); up = !up; }; w(); this.sirIv = setInterval(w, 560); }
+  stopSiren() { clearInterval(this.sirIv); this.sirIv = null; }
+  /* ---------- shared bits ---------- */
+  shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  step(dt, now) { const S = this.S; S.t += dt; S.inv = Math.max(0, S.inv - dt);
+    if (S.phase === 'crawl') this.stepCrawl(dt);
+    if (S.phase === 'walk' && S.kx > S.walkTo) { S.kx = Math.max(S.walkTo, S.kx - 300 * dt); S.walk += dt; }
+    if (S.phase === 'truck') S.truckX = Math.max(1050, S.truckX - 520 * dt);
+    if (S.scene === 'house' && Math.random() < dt * 30) S.puffs.push({ x: Math.random() * 1600, y: Math.max(20, S.smokeY - 80 - Math.random() * 200), r: 80 + Math.random() * 120, vx: 20 + Math.random() * 40, a: 0 });
+    S.puffs.forEach((p) => { p.x += p.vx * dt; p.a = Math.min(1, p.a + dt); }); S.puffs = S.puffs.filter((p) => p.x < 1800).slice(-90);
+    if (S.flame > 0 && Math.random() < dt * 25) S.sparks.push({ x: S.kx + 40 + Math.random() * 60, y: 600 + Math.random() * 80, vy: -60 - Math.random() * 80, t: 0.8 });
+    S.sparks.forEach((p) => { p.y += p.vy * dt; p.t -= dt; }); S.sparks = S.sparks.filter((p) => p.t > 0);
+  }
+  cover(img, ctx) { if (!img.complete || !img.naturalWidth) return; const r = Math.max(1600 / img.naturalWidth, 900 / img.naturalHeight), w = img.naturalWidth * r, h = img.naturalHeight * r; ctx.drawImage(img, (1600 - w) / 2, (900 - h) / 2, w, h); }
+  sprite(k, x, yBottom, h, flip, rot) { const im = this.img[k]; if (!im || !im.complete || !im.naturalWidth) return; const w = h * im.naturalWidth / im.naturalHeight, c = this.ctx; c.save(); c.translate(x, yBottom - h / 2); if (rot) c.rotate(rot); if (flip) c.scale(-1, 1); c.drawImage(im, -w / 2, -h / 2, w, h); c.restore(); }
+  draw(now) { const c = this.ctx; if (!c) return; const S = this.S; c.clearRect(0, 0, 1600, 900);
+    if (!S || S.scene !== 'yard') {
+      this.cover(this.img.bg_fire, c);
+      if (S) { // fire glow from the kitchen
+        const f = 0.75 + 0.25 * Math.sin(now * 13) * Math.sin(now * 7.3); const g = c.createRadialGradient(0, 700, 30, 0, 700, 520); g.addColorStop(0, `rgba(255,140,30,${0.75 * f})`); g.addColorStop(0.5, `rgba(255,70,20,${0.32 * f})`); g.addColorStop(1, 'rgba(255,60,0,0)'); c.fillStyle = g; c.fillRect(0, 0, 900, 900);
+        for (let i = 0; i < 7; i++) this.flameAt(30 + i * 30, 860, 130 + 70 * Math.sin(now * 9 + i * 1.7), now + i); }
+      if (S && S.alarmOn && Math.sin(now * 14) > 0) { c.fillStyle = 'rgba(255,40,40,.9)'; c.beginPath(); c.arc(773, 160, 14, 0, 7); c.fill(); c.fillStyle = 'rgba(255,40,40,.18)'; c.beginPath(); c.arc(773, 160, 70, 0, 7); c.fill(); }
+      if (S && S.toyX != null) this.sprite('groc13', S.toyX, 830, 80);
+      if (S) this.drawKid(now);
+      if (S && S.smokeY > -60) { // smoke layer: thick at the ceiling, thinning at its bottom edge
+        const g = c.createLinearGradient(0, 0, 0, S.smokeY + 40); g.addColorStop(0, 'rgba(60,58,66,.95)'); g.addColorStop(0.7, 'rgba(85,82,92,.86)'); g.addColorStop(1, 'rgba(95,92,100,0)'); c.fillStyle = g; c.fillRect(0, 0, 1600, S.smokeY + 40);
+        S.puffs.forEach((p) => { const pg = c.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r); pg.addColorStop(0, `rgba(70,68,76,${0.5 * p.a})`); pg.addColorStop(1, 'rgba(70,68,76,0)'); c.fillStyle = pg; c.beginPath(); c.arc(p.x, p.y, p.r, 0, 7); c.fill(); });
+        if (S.phase === 'crawl') { c.setLineDash([18, 14]); c.strokeStyle = 'rgba(255,220,120,.7)'; c.lineWidth = 4; c.beginPath(); c.moveTo(0, S.smokeY); c.lineTo(1600, S.smokeY); c.stroke(); c.setLineDash([]); }
+      }
+      if (S && S.cough > 0) { c.fillStyle = `rgba(120,110,120,${Math.min(0.5, S.cough)})`; c.fillRect(0, 0, 1600, 900); }
+    } else {
+      this.cover(this.img.bg_yard, c);
+      // the house behind is glowing: fire inside, never go back in
+      const f = 0.7 + 0.3 * Math.sin(now * 11); const g = c.createRadialGradient(760, 380, 10, 760, 380, 260); g.addColorStop(0, `rgba(255,120,30,${0.55 * f})`); g.addColorStop(1, 'rgba(255,90,20,0)'); c.fillStyle = g; c.fillRect(400, 100, 760, 500);
+      c.fillStyle = 'rgba(70,66,80,.35)'; for (let i = 0; i < 5; i++) { c.beginPath(); c.arc(1020 + Math.sin(now + i) * 30, 120 - i * 40 - (now * 30 % 40), 60 + i * 12, 0, 7); c.fill(); }
+      if (S.li === 1) { c.font = '700 54px Fredoka, Nunito'; c.textAlign = 'center'; c.fillStyle = '#3A2A20'; c.fillText(String(S.addr), 1365, 512);
+        c.fillStyle = '#2F8A4E'; c.fillRect(1440, 260, 150, 54); c.fillStyle = '#fff'; c.font = '700 30px Fredoka, Nunito'; c.fillText(this.T('street'), 1515, 298); c.fillStyle = '#888'; c.fillRect(1508, 314, 12, 200); }
+      if (S.phase === 'meet') { const p = 1 + 0.08 * Math.sin(now * 5); c.strokeStyle = 'rgba(255,230,120,.9)'; c.lineWidth = 6; c.setLineDash([16, 12]); c.beginPath(); c.arc(360, 420, 210 * p, 0, 7); c.stroke(); c.setLineDash([]); }
+      if (S.phase === 'truck' || S.truckX < 1900) { this.sprite('truck', S.truckX, 880, 300);
+        const on = Math.sin(now * 16) > 0; c.fillStyle = on ? 'rgba(255,40,60,.35)' : 'rgba(60,120,255,.35)'; c.beginPath(); c.arc(S.truckX + 30, 620, 220, 0, 7); c.fill(); }
+      this.drawKid(now);
+    }
+  }
+  flameAt(x, y, h, t) { const c = this.ctx; const g = c.createLinearGradient(x, y, x, y - h); g.addColorStop(0, 'rgba(255,90,20,.95)'); g.addColorStop(0.6, 'rgba(255,170,40,.85)'); g.addColorStop(1, 'rgba(255,240,150,0)'); c.fillStyle = g;
+    c.beginPath(); c.moveTo(x - 34, y); c.quadraticCurveTo(x - 30 + 10 * Math.sin(t * 8), y - h * 0.6, x + 6 * Math.sin(t * 6), y - h); c.quadraticCurveTo(x + 30 + 10 * Math.sin(t * 7), y - h * 0.5, x + 34, y); c.fill(); }
+  drawKid(now) { const S = this.S; const bob = (this.goHeld || S.phase === 'walk') ? Math.abs(Math.sin(S.walk * 9)) * 8 : 0; const x = S.kx, flip = S.phase === 'walk';
+    if (S.phase === 'sdr' || S.phase === 'sdr_done') { if (S.sdr >= 2) this.sprite('kids2', x, 830, 170, false, S.roll); else this.sprite('kids0', x, 830 - (S.sdr === 1 ? 0 : bob), 330); }
+    else if (S.low && S.scene === 'house') this.sprite('kids1', x, 830 - bob * 0.4, 190);
+    else this.sprite('kids0', x, 830 - bob, 330, flip);
+    if (S.flame > 0) { const fy = S.sdr >= 2 ? 760 : 640; for (let i = 0; i < 3; i++) this.flameAt(x + 30 + i * 22, fy, 70 * S.flame * (0.8 + 0.3 * Math.sin(now * 12 + i)), now + i); S.sparks.forEach((p) => { this.ctx.fillStyle = `rgba(255,200,80,${p.t})`; this.ctx.fillRect(p.x, p.y, 5, 5); }); }
+  }
+}
+
+
+class Component extends DCLogic {
+  L() { try { return window.localStorage.getItem('lai_lang') === 'uk' ? 'uk' : 'en'; } catch (e) { return 'en'; } }
+  constructor(props) { super(props); this.state = { tick: 0 }; this.rootRef = (el) => { if (el && !this.game) this.game = new Game(el, this); }; }
+  componentDidMount() { this.onSt = (e) => { if (!e || e.key === 'lai_lang') { this.stopVO(); if (this.game) this.game.retext(); } }; try { window.addEventListener('storage', this.onSt); } catch (e) {} }
+  componentWillUnmount() { this.dead = true; this.stopVO(); try { window.removeEventListener('storage', this.onSt); } catch (e) {} if (this.game && this.game.destroy) this.game.destroy(); }
+  say(txt, then) {
+    const L = this.L(); this.stopVO(); const V = (window.__G.vo || {})[L]; const seg = V && V[1][txt];
+    const done = () => { if (!this.dead && then) then(); };
+    if (window.__detFast || !seg) { this.voT = setTimeout(done, window.__detFast ? 50 : 1500); return; }
+    try {
+      if (!this.au || this.auL !== L) { this.au = new Audio('./assets/' + V[0]); this.auL = L; }
+      const a = this.au; a.currentTime = seg[0]; const p = a.play(); if (p && p.catch) p.catch(() => {});
+      const my = (this.voTok = (this.voTok || 0) + 1);
+      this.voT = setTimeout(() => { if (this.voTok === my) { try { a.pause(); } catch (e) {} done(); } }, (seg[1] - seg[0]) * 1000);
+    } catch (e) { this.voT = setTimeout(done, 1500); }
+  }
+  stopVO() { clearTimeout(this.voT); this.voTok = (this.voTok || 0) + 1; try { this.au && this.au.pause(); } catch (e) {} }
+  sfx(kind) {
+    try {
+      const C = window.AudioContext || window.webkitAudioContext; if (!C) return; this.ac = this.ac || new C(); const ac = this.ac, t = ac.currentTime;
+      const tone = (f, d, w, v, at, f2) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = w || 'sine'; o.frequency.setValueAtTime(f, t + (at || 0)); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + (at || 0) + d); g.gain.setValueAtTime(0.0001, t + (at || 0)); g.gain.exponentialRampToValueAtTime(v || 0.15, t + (at || 0) + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, t + (at || 0) + d); o.connect(g); g.connect(ac.destination); o.start(t + (at || 0)); o.stop(t + (at || 0) + d + 0.05); };
+      if (kind === 'beat') { tone(70, .12, 'sine', .22, 0, 45); tone(62, .14, 'sine', .16, .16, 40); }
+      if (kind === 'pop') tone(700, .1, 'triangle', .12, 0, 1200);
+      if (kind === 'good') [523, 659, 784, 1047].forEach((f, i) => tone(f, .22, 'square', .05, i * .07));
+      if (kind === 'bad') tone(160, .3, 'sawtooth', .07, 0, 90);
+      if (kind === 'hit') { tone(120, .35, 'sawtooth', .12, 0, 50); }
+      if (kind === 'pick') tone(420, .06, 'triangle', .08);
+      if (kind === 'snap') { tone(880, .08, 'square', .06); tone(1320, .12, 'square', .05, .05); }
+    } catch (e) {}
+  }
+  renderVals() { return { rootRef: this.rootRef }; }
+}
+
+</script>
+</body>
+</html>

@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bike Safety</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<script src="./_runtime/lai-knowledge.js"></script>
+<script>window.__G = {"id": "BikeSafety", "spr": {"vincent": "dbee13f4f0237a6df5ff423e84817abc.webp", "bg_street": "affdf6dfac3f4a9f8f488cf426e1c914.webp", "bike": "f2bf79db0c204a06da78c708879bbbb2.webp"}, "ar": {"vincent": 1.0, "bg_street": 2.0, "bike": 0.9414}, "text": {"back": ["Hometown", "Містечко"], "levels": ["Ages", "Вік"], "again": ["Play again", "Ще раз"], "next": ["Big kid mode", "Для старших"], "won": ["You did it!", "Молодець!"], "lost": ["Try again", "Спробуй ще"], "lostp": ["Three oopsies and we start over. You can do it!", "Три помилки — і починаємо знову. У тебе вийде!"], "right": ["Right!", "Правильно!"], "wrong": ["Not quite", "Не зовсім"], "done": ["Done", "Готово"], "age0": ["Ages 4–5", "4–5 років"], "age1": ["Ages 6–9", "6–9 років"], "title": ["Bike Safety", "Безпечний велосипед"], "how": ["Ride around the Bike Loop like a pro! Hold the red BRAKE button (or the space bar) to stop. Helmet first, always!", "Катайся Велоколом, як профі! Тримай червону кнопку ГАЛЬМО (або пробіл), щоб зупинитися. Шолом — завжди першим!"], "lv0": ["Training wheels", "Перші поїздки"], "lv1": ["Road ready", "Готовий до дороги"], "lvd0": ["Helmet · stop signs · red lights · let others cross", "Шолом · знак «стоп» · червоне світло · пропускай"], "lvd1": ["Helmet fit · hand signals · lights at dusk", "Як сидить шолом · сигнали руками · світло ввечері"], "brake": ["Brake", "Гальмо"], "stopword": ["STOP", "СТОП"], "left": ["Left", "Ліво"], "right_": ["Right", "Право"], "home": ["Home safe!", "Вдома, цілий!"], "ranstop": ["Ran the stop sign!", "Проїхав «стоп»!"], "ranred": ["Red light!", "Червоне світло!"], "randucks": ["Watch out!", "Обережно!"], "q_helmet": ["Before we ride, what do you put on?", "Що вдягаємо перед поїздкою?"], "o_helmet": ["Bike helmet", "Велошолом"], "o_cap": ["Baseball cap", "Кепку"], "o_shades": ["Sunglasses", "Сонцезахисні окуляри"], "q_fit": ["How should your helmet sit?", "Як має сидіти шолом?"], "o_fitok": ["Level, two fingers above my eyebrows, strap snug", "Рівно, на два пальці над бровами, ремінець тугий"], "o_tilt": ["Tipped back, forehead showing", "Відкинутий назад, лоб відкритий"], "o_loose": ["Strap loose and dangling", "Ремінець вільно звисає"], "q_left": ["Turning left! Which hand signal?", "Поворот ліворуч! Який сигнал рукою?"], "q_right": ["Turning right! Which hand signal?", "Поворот праворуч! Який сигнал рукою?"], "s_left": ["Left arm straight out", "Ліва рука в бік"], "s_right": ["Right arm straight out", "Права рука в бік"], "s_stop": ["Arm down, palm back", "Рука вниз, долоня назад"], "q_dusk": ["It is getting dark! What do you need?", "Темніє! Що потрібно?"], "o_lights": ["Bike lights and bright clothes", "Ліхтарики й яскравий одяг"], "o_dark": ["Dark clothes, no lights", "Темний одяг, без світла"], "o_faster": ["Just ride faster", "Просто їхати швидше"], "wonp0": ["Helmet on every ride. Stop all the way at stop signs and red lights. Look left, right, left. Let people cross first.", "Шолом — на кожну поїздку. Повністю зупиняйся на «стоп» і червоне. Дивись ліворуч, праворуч, ліворуч. Пропускай пішоходів."], "wonp1": ["Use hand signals so drivers know where you are going, and lights at dusk so they can see you. Ride with a grown-up near streets.", "Показуй рукою, куди повертаєш, і вмикай світло ввечері, щоб тебе бачили. Біля дороги катайся з дорослим."]}, "lines": {"win": ["You did it! I am so proud of you.", "Ти впорався! Я так тобою пишаюся."], "over": ["Oops! That's okay. Let's try again together.", "Ой! Нічого страшного. Спробуймо ще раз разом."], "champ": ["Wow, big kid mode done! You are a real hometown hero.", "Ого, рівень для старших пройдено! Ти справжній герой містечка."], "yay0": ["Yes! Great job.", "Так! Чудова робота."], "yay1": ["You got it!", "Правильно!"], "yay2": ["Super! Keep going.", "Супер! Далі."], "intro": ["Hi, I'm Vincent! Let's ride the Bike Loop. Real riders follow the rules of the road. Hold the red button to brake!", "Привіт, я Вінсент! Поїхали Велоколом. Справжні велосипедисти дотримуються правил. Тримай червону кнопку, щоб гальмувати!"], "l1": ["Training wheels mode. Let's get ready to ride!", "Перші поїздки. Готуймося кататися!"], "l2": ["Road ready mode! You will need hand signals and lights.", "Режим «готовий до дороги»! Знадобляться сигнали рукою і світло."], "helmet": ["First things first. What goes on before every ride?", "Найперше. Що вдягаємо перед кожною поїздкою?"], "y_helmet": ["Yes! A helmet protects your brain. Click the strap!", "Так! Шолом захищає голову. Застебни ремінець!"], "w_helmet": ["That will not protect your head. Wear a bike helmet.", "Це не захистить голову. Вдягни велошолом."], "fit": ["Now, how should the helmet fit?", "А як має сидіти шолом?"], "y_fit": ["Perfect fit! Level, two fingers above your eyebrows, strap snug.", "Ідеально! Рівно, на два пальці над бровами, ремінець тугий."], "w_fit": ["A helmet only works if it fits. Level on your forehead, strap snug.", "Шолом допомагає, лише якщо добре сидить. Рівно на лобі, ремінець тугий."], "go1": ["Let's ride! Watch the road for signs.", "Поїхали! Стеж за знаками."], "go2": ["Off we go! Ride on the right, with the traffic.", "Рушаймо! Їдь правим боком, як машини."], "stopsign": ["A stop sign! Hold the brake and stop before the white line.", "Знак «стоп»! Тримай гальмо й зупинись перед білою лінією."], "look1": ["Now look both ways. Tap left, then right.", "Тепер подивись в обидва боки. Ліворуч, потім праворуч."], "look2": ["Look left, right, and left again.", "Подивись ліворуч, праворуч і знову ліворуч."], "y_look": ["All clear! Off you go.", "Усе чисто! Їдь."], "w_look": ["Look left first.", "Спершу подивись ліворуч."], "w_stop": ["Stop signs mean a full stop, every time.", "Знак «стоп» — це повна зупинка, щоразу."], "redlight": ["Traffic light ahead. It is red! Stop and wait for green.", "Попереду світлофор. Червоний! Зупинись і чекай на зелений."], "green": ["Green means go!", "Зелений — можна їхати!"], "w_light": ["Red means stop! Always wait for green.", "Червоний — стій! Завжди чекай на зелений."], "ducks": ["Look, a duck family at the crosswalk! Stop and let them cross.", "Дивись, родина качок на переході! Зупинись і пропусти їх."], "y_ducks": ["Kind and safe! Anyone in the crosswalk goes first.", "Чемно й безпечно! Хто на переході — іде першим."], "w_ducks": ["Always stop for anyone crossing.", "Завжди зупиняйся, коли хтось переходить."], "turnL": ["We turn left soon. Brake and get ready to signal.", "Скоро поворот ліворуч. Пригальмуй і готуйся показати."], "turnR": ["We turn right soon. Show the drivers!", "Скоро поворот праворуч. Покажи водіям!"], "y_left": ["Left arm straight out means left turn.", "Ліва рука в бік — поворот ліворуч."], "y_right": ["Right arm straight out means right turn.", "Права рука в бік — поворот праворуч."], "w_signal": ["Point your arm the way you are turning.", "Вкажи рукою туди, куди повертаєш."], "dusk": ["The sun is going down.", "Сонце сідає."], "y_dusk": ["Lights on! Now drivers can see you.", "Світло ввімкнено! Тепер водії тебе бачать."], "w_dusk": ["Drivers cannot see you in the dark. Use lights and bright clothes.", "У темряві водії тебе не бачать. Потрібні ліхтарики і яскравий одяг."], "arrive": ["We made it home safe!", "Ми безпечно доїхали додому!"]}, "vo": {}};</script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;family=Nunito:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#07080F}
+.g-root{position:fixed;inset:0;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#3A2A55,#1A1028);font-family:Nunito,system-ui,sans-serif;color:#EAF6FF}
+.g-wrap{position:absolute;left:50%;top:50%;width:min(100vw,177.78vh);aspect-ratio:16/9;transform:translate(-50%,-50%)}
+.g-sun{position:fixed;right:14px;top:12px;width:84px;height:110px;z-index:40;pointer-events:none}
+.g-rot{display:none}
+@media (orientation:portrait) and (max-width:700px){.g-rot{display:flex;position:fixed;left:0;right:0;bottom:4vh;justify-content:center;z-index:50;pointer-events:none}.g-rot span{padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.92);font:700 15px Nunito,sans-serif;color:#111}}
+.HUDF{font-family:'Chakra Petch',Nunito,sans-serif}
+
+.ar-stage{position:absolute;inset:0;container-type:inline-size;overflow:hidden;border-radius:min(1.4vw,14px);box-shadow:0 20px 60px rgba(0,0,0,.6);user-select:none;-webkit-user-select:none}
+.ar-cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:ns-resize}
+.ar-hud{position:absolute;left:0;right:0;top:0;padding:1.1cqw 1.3cqw;pointer-events:none;z-index:5}
+.ar-row{display:flex;align-items:center;gap:1.2cqw;margin-right:7cqw}
+.ar-row>*{pointer-events:auto}
+.ar-btn{font:700 1.3cqw 'Chakra Petch',sans-serif;color:#EAF6FF;background:rgba(10,12,24,.7);border:.15cqw solid rgba(120,220,255,.5);border-radius:.6cqw;padding:.6cqw 1.1cqw;cursor:pointer;text-decoration:none;letter-spacing:.05cqw}
+.ar-lvl{font:700 1.5cqw 'Chakra Petch',sans-serif;letter-spacing:.1cqw;color:#7FE3FF;text-transform:uppercase}
+.ar-lives{font-size:2cqw;color:#FF5FD2;letter-spacing:.2cqw;text-shadow:0 0 .8cqw rgba(255,60,90,.8)}.ar-lives i{color:rgba(255,255,255,.18);font-style:normal;text-shadow:none}
+.ar-cargo{display:flex;gap:.4cqw}.ar-cargo .b{font:700 .9cqw 'Chakra Petch';width:2.4cqw;height:2.4cqw;border-radius:50%;display:flex;align-items:center;justify-content:center;border:.15cqw solid rgba(95,224,255,.45);color:rgba(95,224,255,.45)}.ar-cargo .b.on{background:#5FE0FF;color:#02303D;box-shadow:0 0 1cqw #5FE0FF}
+.ar-cargo .co2{font:700 1.1cqw 'Chakra Petch';padding:.5cqw 1cqw;border-radius:2cqw;background:#9AA6B2;color:#1A1F25}
+.ar-prog{display:flex;gap:.4cqw;margin-left:auto}.ar-prog span{width:1.6cqw;height:1.6cqw;transform:rotate(45deg);border:.15cqw solid #FFD54A;opacity:.5}.ar-prog span.on{background:#FFD54A;opacity:1;box-shadow:0 0 .8cqw #FFD54A}
+.ar-heart{font-size:2.4cqw;color:#B45CFF;text-shadow:0 0 1cqw #B45CFF}.ar-heart.beat{animation:arb .3s ease-out}@keyframes arb{0%{transform:scale(1.5)}100%{transform:scale(1)}}
+.ar-mission{display:none;position:absolute;right:1.3cqw;top:5.2cqw;align-items:center;gap:1cqw;padding:.8cqw 1.4cqw .8cqw .8cqw;background:rgba(10,12,24,.78);border:.15cqw solid #FFD54A;border-radius:.8cqw;box-shadow:0 0 2cqw rgba(255,213,74,.3);animation:arm .5s}
+@keyframes arm{0%{transform:translateX(30%);opacity:0}100%{transform:none;opacity:1}}
+.ar-mission img{width:5cqw;height:5cqw;object-fit:contain}.ar-mission small{display:block;font:700 .9cqw 'Chakra Petch';color:#FFD54A;letter-spacing:.15cqw;text-transform:uppercase}.ar-mission b{font:700 1.5cqw 'Chakra Petch';color:#fff}
+.ar-mila{position:absolute;left:1cqw;bottom:1cqw;display:flex;align-items:flex-end;gap:.6cqw;pointer-events:none;z-index:6}
+.ar-mila img{width:9cqw;height:9cqw;object-fit:cover;object-position:50% 20%;border-radius:50%;border:.25cqw solid #5FE0FF;background:#0B1530;box-shadow:0 0 1.4cqw rgba(95,224,255,.6)}
+.ar-sub{max-width:40cqw;padding:.8cqw 1.2cqw;background:rgba(10,12,24,.85);border-left:.3cqw solid #5FE0FF;border-radius:.4cqw;font:700 1.35cqw/1.3 Nunito,sans-serif;transition:opacity .4s;margin-bottom:1cqw}
+.ar-pop{position:absolute;left:50%;top:18%;transform:translate(-50%,-50%) scale(.6);opacity:0;font:700 3.4cqw 'Chakra Petch';letter-spacing:.2cqw;text-transform:uppercase;pointer-events:none;transition:all .25s;z-index:6}
+.ar-pop.show{opacity:1;transform:translate(-50%,-50%) scale(1)}.ar-pop.good{color:#FFD54A;text-shadow:0 0 2cqw rgba(255,213,74,.8)}.ar-pop.bad{color:#FF5A6E;text-shadow:0 0 2cqw rgba(255,60,90,.8)}
+.ar-over{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(5,5,15,.62);backdrop-filter:blur(.4cqw);z-index:8}
+.ar-card{min-width:36cqw;max-width:64cqw;padding:2.4cqw 3cqw;background:linear-gradient(160deg,rgba(25,20,50,.95),rgba(10,10,25,.95));border:.2cqw solid rgba(127,227,255,.6);border-radius:1.2cqw;text-align:center;box-shadow:0 0 4cqw rgba(127,227,255,.25)}
+.ar-card.wide{max-width:80cqw}
+.ar-card h1{margin:0 0 .8cqw;font:700 3.6cqw 'Chakra Petch';letter-spacing:.3cqw;text-transform:uppercase;background:linear-gradient(90deg,#FF5FD2,#FFD54A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ar-card p{font:700 1.4cqw/1.4 Nunito;color:#C9D9EA;margin:0 0 1.6cqw}
+.ar-lvls{display:flex;gap:1.4cqw;justify-content:center}
+.ar-lvls button{position:relative;width:19cqw;padding:1.4cqw 1.2cqw;background:rgba(127,227,255,.06);border:.15cqw solid rgba(127,227,255,.5);border-radius:.8cqw;color:#EAF6FF;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:.4cqw;transition:transform .15s,background .15s}
+.ar-lvls button:hover{transform:translateY(-.4cqw);background:rgba(127,227,255,.14)}
+.ar-lvls .n{font:700 3cqw 'Chakra Petch';color:#FF5FD2}.ar-lvls b{font:700 1.6cqw 'Chakra Petch';text-transform:uppercase}.ar-lvls small{font:700 1.05cqw/1.35 Nunito;color:#A9BCD0}
+.ar-lvls .st,.ar-stars{color:#FFD54A;font-size:1.6cqw;letter-spacing:.2cqw}.ar-lvls .st i,.ar-stars i{color:rgba(255,255,255,.18);font-style:normal}.ar-stars{font-size:4cqw;margin:.4cqw 0 1cqw}
+.ar-acts{display:flex;gap:1cqw;justify-content:center}.ar-acts button{font:700 1.5cqw 'Chakra Petch';text-transform:uppercase;letter-spacing:.1cqw;padding:1cqw 2cqw;border-radius:.6cqw;border:.15cqw solid rgba(127,227,255,.6);background:transparent;color:#EAF6FF;cursor:pointer}.ar-acts .go{background:#B45CFF;border-color:#B45CFF;box-shadow:0 0 2cqw rgba(180,92,255,.5)}
+
+.ar-stage{position:absolute;inset:0;container-type:inline-size;overflow:hidden;border-radius:min(1.4vw,14px);box-shadow:0 20px 60px rgba(0,0,0,.45);user-select:none;-webkit-user-select:none;background:#FFF3E2;font-family:Fredoka,Nunito,sans-serif}
+.ar-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ar-cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.ar-play{position:absolute;inset:0;z-index:3;pointer-events:none}.ar-play>*{pointer-events:auto}
+.ar-hud{z-index:7}.ar-btn{font:600 1.4cqw Fredoka,Nunito;color:#3A2A55;background:rgba(255,255,255,.92);border:.2cqw solid #FFB347;border-radius:2cqw;padding:.6cqw 1.4cqw}
+.ar-lvl{font:600 1.5cqw Fredoka;color:#fff;background:#FF7A59;padding:.4cqw 1.2cqw;border-radius:2cqw;text-transform:none;letter-spacing:0}
+.ar-lives{color:#FF4F6D;text-shadow:0 .2cqw 0 rgba(0,0,0,.15)}.ar-lives i{color:rgba(0,0,0,.15)}
+.ar-prog span{border-color:#FFB347;background:rgba(255,255,255,.6);opacity:1}.ar-prog span.on{background:#FFB347;box-shadow:0 0 .8cqw #FFB347}
+.ar-extra{display:flex;gap:1cqw;font:600 1.5cqw Fredoka;color:#3A2A55}.ar-extra>span{background:rgba(255,255,255,.9);padding:.3cqw 1cqw;border-radius:2cqw}
+.ar-stage.shake{animation:arsh .35s}@keyframes arsh{25%{transform:translateX(-.6cqw)}75%{transform:translateX(.6cqw)}}
+.ar-mila img{object-position:50% 40%;border:.3cqw solid #FFB347;background:#fff;box-shadow:0 .4cqw 1.2cqw rgba(0,0,0,.25)}
+.ar-sub{background:rgba(255,255,255,.95);color:#3A2A55;border-left:.4cqw solid #FFB347;font:600 1.45cqw/1.3 Fredoka,Nunito;box-shadow:0 .3cqw 1cqw rgba(0,0,0,.15)}
+.ar-pop{font:600 3.6cqw Fredoka;text-transform:none;letter-spacing:0}.ar-pop.good{color:#fff;-webkit-text-stroke:.15cqw #2E9E5B;text-shadow:0 .3cqw 0 #2E9E5B}.ar-pop.bad{color:#fff;-webkit-text-stroke:.15cqw #E0455E;text-shadow:0 .3cqw 0 #E0455E}
+.ar-over{background:rgba(40,25,60,.45);backdrop-filter:blur(.3cqw)}
+.ar-card{background:#FFFDF7;border:.35cqw solid #FFB347;border-radius:2.4cqw;box-shadow:0 1cqw 3cqw rgba(0,0,0,.3);color:#3A2A55}
+.ar-card h1{font:600 3.8cqw Fredoka;letter-spacing:0;text-transform:none;background:none;color:#FF7A59;-webkit-text-fill-color:#FF7A59}
+.ar-card p{color:#5A4A70;font:500 1.5cqw/1.45 Nunito}
+.ar-lvls button{width:26cqw;background:#FFF3E2;border:.3cqw solid #FFB347;border-radius:1.6cqw;color:#3A2A55;align-items:center;text-align:center;padding:1.6cqw}
+.ar-lvls button.age1{background:#E8F1FF;border-color:#6FA8FF}
+.ar-lvls button:hover{background:#FFE7C7;transform:translateY(-.5cqw) scale(1.02)}
+.ar-lvls .n{font:600 2.6cqw Fredoka;color:#FF7A59}.ar-lvls .age1 .n{color:#3F7FE0}.ar-lvls b{font:600 1.7cqw Fredoka;text-transform:none}.ar-lvls small{color:#6A5A80;font:600 1.15cqw/1.35 Nunito}
+.ar-lvls .st i,.ar-stars i{color:rgba(0,0,0,.12)}.ar-lvls .st,.ar-stars{color:#FFB347}
+.ar-acts button{font:600 1.6cqw Fredoka;text-transform:none;letter-spacing:0;border-radius:2cqw;border:.25cqw solid #FFB347;color:#3A2A55;background:#fff}.ar-acts .go{background:#FF7A59;border-color:#FF7A59;color:#fff;box-shadow:none}
+.ar-ask{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);padding:2cqw 2.4cqw;background:#FFFDF7;border:.35cqw solid #FFB347;border-radius:2.2cqw;text-align:center;box-shadow:0 1cqw 3cqw rgba(0,0,0,.3);z-index:6;animation:askin .35s cubic-bezier(.2,1.6,.4,1);max-width:80cqw}
+@keyframes askin{0%{transform:translate(-50%,-50%) scale(.6);opacity:0}100%{transform:translate(-50%,-50%) scale(1);opacity:1}}
+.ar-ask .q{display:block;font:600 2.2cqw Fredoka;color:#3A2A55;margin-bottom:1.4cqw}
+.ar-ask .opts{display:flex;gap:1.2cqw;justify-content:center;flex-wrap:nowrap}.ar-ask{width:max-content}
+.ar-ask button{width:17cqw;min-height:13cqw;padding:1cqw;border-radius:1.6cqw;border:.3cqw solid #D9C9F0;background:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6cqw;transition:transform .12s}
+.ar-ask button:hover{transform:translateY(-.4cqw)}.ar-ask .ic{font-size:4.4cqw;line-height:1}.ar-ask .tx{font:600 1.35cqw/1.25 Fredoka,Nunito;color:#3A2A55}
+.ar-ask button.yes{background:#D9F7E4;border-color:#2E9E5B;transform:scale(1.08)}.ar-ask button.no{background:#FFE1E6;border-color:#E0455E;opacity:.55;text-decoration:line-through}
+
+.bk-ctl{position:absolute;right:2cqw;bottom:2cqw;display:flex;gap:1.4cqw;align-items:flex-end;z-index:6}
+.bk-brake{width:14cqw;height:14cqw;border-radius:50%;border:.5cqw solid #fff;background:#E0455E;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 .7cqw 0 rgba(0,0,0,.25);touch-action:none}
+.bk-brake b{font-size:5cqw;line-height:1}.bk-brake span{font:600 1.5cqw Fredoka}.bk-brake.on{transform:translateY(.5cqw);box-shadow:0 .2cqw 0 rgba(0,0,0,.25);filter:brightness(1.15)}
+.bk-bell{width:7cqw;height:7cqw;border-radius:50%;border:.4cqw solid #fff;background:#FFB347;font-size:3cqw;cursor:pointer;box-shadow:0 .5cqw 0 rgba(0,0,0,.2)}
+.bk-spd{color:#3F7FE0}
+.bk-look{position:absolute;left:50%;top:22cqw;transform:translateX(-50%);display:flex;gap:2cqw;align-items:center;flex-wrap:wrap;justify-content:center;width:50cqw}
+.bk-look button{width:20cqw;height:10cqw;border-radius:2cqw;border:.35cqw solid #fff;background:#3F7FE0;color:#fff;font:600 3cqw Fredoka;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:1cqw;box-shadow:0 .5cqw 0 rgba(0,0,0,.25)}
+.bk-look button span{font-size:1.8cqw}
+.bk-look .dots{flex-basis:100%;display:flex;gap:1cqw;justify-content:center}.bk-look .dots i{width:2cqw;height:2cqw;border-radius:50%;background:rgba(255,255,255,.6);border:.25cqw solid #3F7FE0}.bk-look .dots i.on{background:#2E9E5B;border-color:#2E9E5B}
+</style>
+</helmet>
+<div class="g-root"><div class="g-wrap" ref="{{rootRef}}"></div><div class="g-sun"><dc-import name="PlaytimeSun"></dc-import></div><div class="g-rot"><span>↻ Turn your tablet sideways · Поверни планшет</span></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+// Shared shell for the Hometown games (two age modes: 4-5 and 6-9): HUD, level menu, mentor Mila with voice, lives, progress, win/lose cards, audio helpers.
+class ArcBase {
+  constructor(root, host, cfg) {
+    this.root = root; this.host = host; this.D = window.__G; this.L = () => host.L(); this.cfg = cfg;
+    this.img = {}; (cfg.imgs || []).forEach((k) => { const i = new Image(); i.src = this.src(k); this.img[k] = i; });
+    try { this.best = JSON.parse(localStorage.getItem(cfg.key) || '{}') || {}; } catch (e) { this.best = {}; }
+    this.buildBase(); if (this.init) this.init(); this.menu(); window.__arc = this;
+    this.raf = (t) => { if (this.dead) return; const now = t / 1000, dt = Math.min(0.05, now - (this.lastT || now)); this.lastT = now; if (this.S && !this.S.over && this.step) this.step(dt, now); if (this.draw) this.draw(now); requestAnimationFrame(this.raf); };
+    requestAnimationFrame(this.raf);
+  }
+  src(k) { const f = this.D.spr[k]; return f ? './assets/' + f : ''; }
+  T(k) { const p = this.D.text[k]; return p ? p[this.L() === 'uk' ? 1 : 0] : k; }
+  line(k) { const p = this.D.lines[k]; return p ? p[this.L() === 'uk' ? 1 : 0] : ''; }
+  say(k, then) { const s = this.line(k); this.lastLine = k; this.host.say(s, then); this.sub.textContent = s; this.subWrap.style.opacity = '1'; clearTimeout(this.subT); this.subT = setTimeout(() => { this.subWrap.style.opacity = '0'; }, 7000); }
+  buildBase() {
+    const c = this.cfg;
+    this.root.innerHTML = `
+<div class="ar-stage ${c.cls || ''}">
+  ${c.bg ? `<img class="ar-bg" alt="" src="${this.src(c.bg)}">` : ''}
+  ${c.canvas ? '<canvas class="ar-cv" width="1600" height="900"></canvas>' : ''}
+  <div class="ar-play"></div>
+  <div class="ar-hud">
+    <div class="ar-row">
+      <a class="ar-btn" href="HometownTown.dc.html">‹ <span data-t="back"></span></a>
+      <button class="ar-btn" data-a="menu" data-t="levels"></button>
+      <span class="ar-lvl"></span>
+      <span class="ar-lives"></span>
+      <span class="ar-extra"></span>
+      <span class="ar-prog"></span>
+    </div>
+  </div>
+  <div class="ar-mila"><img alt="Vincent" src="${this.src('vincent')}"><div class="ar-sub"><span></span></div></div>
+  <div class="ar-pop"></div>
+  <div class="ar-over"></div>
+</div>`;
+    const q = (s) => this.root.querySelector(s);
+    this.stage = q('.ar-stage'); this.cv = q('.ar-cv'); this.ctx = this.cv ? this.cv.getContext('2d') : null; this.play = q('.ar-play');
+    this.hud = q('.ar-hud'); this.lv = q('.ar-lvl'); this.livesEl = q('.ar-lives'); this.extraEl = q('.ar-extra'); this.progEl = q('.ar-prog');
+    this.sub = q('.ar-sub span'); this.subWrap = q('.ar-sub'); this.pop = q('.ar-pop'); this.over = q('.ar-over');
+    q('[data-a="menu"]').onclick = () => this.menu();
+    this.keys = {}; this.kd = (e) => { this.keys[e.key] = true; if (this.onKey) this.onKey(e, true); }; this.ku = (e) => { this.keys[e.key] = false; if (this.onKey) this.onKey(e, false); };
+    window.addEventListener('keydown', this.kd); window.addEventListener('keyup', this.ku);
+    this.retext();
+  }
+  retext() { this.root.querySelectorAll('[data-t]').forEach((el) => { el.textContent = this.T(el.getAttribute('data-t')); }); if (this.S) this.hudUpdate(); if (this.overKind) this.showOver(this.overKind, this.overStars); }
+  destroy() { this.dead = true; this.stopLevel(); window.removeEventListener('keydown', this.kd); window.removeEventListener('keyup', this.ku); }
+  stopLevel() { (this.timers || []).forEach((x) => clearTimeout(x)); this.timers = []; if (this.cleanup) this.cleanup(); }
+  later(fn, ms) { const S = this.S; const id = setTimeout(() => { if (this.S === S && !this.dead) fn(); }, ms); (this.timers = this.timers || []).push(id); return id; }
+  // ---------- screens ----------
+  menu() { this.stopLevel(); this.S = null; this.play.innerHTML = ''; this.hud.style.visibility = 'hidden'; this.showOver('menu'); if (!this.introDone) { this.introDone = true; setTimeout(() => this.say('intro'), 600); } }
+  showOver(kind, stars) {
+    this.overKind = kind; this.overStars = stars; const o = this.over; o.style.display = 'flex'; const S = this.S;
+    const st = (n) => '★'.repeat(n) + '<i>' + '★'.repeat(3 - n) + '</i>';
+    if (kind === 'menu') {
+      o.innerHTML = `<div class="ar-card wide"><h1>${this.T('title')}</h1><p>${this.T('how')}</p><div class="ar-lvls">${this.cfg.levels.map((_, i) => `<button data-l="${i}" class="age${i}"><span class="n">${this.T('age' + i)}</span><b>${this.T('lv' + i)}</b><small>${this.T('lvd' + i)}</small><span class="st">${st(this.best[i] | 0)}</span></button>`).join('')}</div>${this.menuExtra ? this.menuExtra() : ''}</div>`;
+      o.querySelectorAll('[data-l]').forEach((b) => { b.onclick = () => { this.host.sfx('pick'); this.start(+b.dataset.l); }; });
+      if (this.menuWire) this.menuWire(o);
+    } else {
+      const won = kind === 'win', li = S ? S.li : 0;
+      o.innerHTML = `<div class="ar-card"><h1>${this.T(won ? 'won' : 'lost')}</h1>${won ? `<div class="ar-stars">${st(stars | 0)}</div>` : ''}<p>${this.T(won ? 'wonp' + li : 'lostp')}</p><div class="ar-acts"><button data-a="again">${this.T('again')}</button>${won && li < this.cfg.levels.length - 1 ? `<button class="go" data-a="next">${this.T('next')}</button>` : ''}<button data-a="levels">${this.T('levels')}</button></div></div>`;
+      o.querySelector('[data-a="again"]').onclick = () => this.start(li); const nx = o.querySelector('[data-a="next"]'); if (nx) nx.onclick = () => this.start(li + 1); o.querySelector('[data-a="levels"]').onclick = () => this.menu();
+    }
+  }
+  start(li) {
+    this.stopLevel(); this.panel = null; this.overKind = null; this.over.style.display = 'none'; this.hud.style.visibility = 'visible'; this.play.innerHTML = '';
+    const lv = this.cfg.levels[li]; this.S = { li, lv, lives: lv.lives == null ? 3 : lv.lives, done: 0, goal: lv.goal, over: false, t: 0, score: 0, shots: 0 };
+    this.lv.textContent = this.T('lv' + li); this.hudUpdate(); this.say('l' + (li + 1)); this.begin(li);
+  }
+  hudUpdate() { const S = this.S; if (!S) return; this.livesEl.innerHTML = S.lv.lives === 0 ? '' : '❤'.repeat(Math.max(0, S.lives)) + '<i>' + '❤'.repeat(Math.max(0, 3 - S.lives)) + '</i>';
+    this.progEl.innerHTML = S.goal ? Array.from({ length: S.goal }, (_, i) => `<span class="${i < S.done ? 'on' : ''}"></span>`).join('') : ''; if (this.hudExtra) this.extraEl.innerHTML = this.hudExtra(); }
+  toast(txt, good) { this.pop.textContent = txt; this.pop.className = 'ar-pop show ' + (good ? 'good' : 'bad'); clearTimeout(this.popT); this.popT = setTimeout(() => { this.pop.className = 'ar-pop'; }, 1300); }
+  good(txt, line) { const S = this.S; if (!S || S.over) return; S.done++; this.host.sfx('good'); if (txt) this.toast(txt, true); if (line) this.say(line); this.hudUpdate(); if (S.goal && S.done >= S.goal) this.finish(true); }
+  bad(txt, line) { const S = this.S; if (!S || S.over) return; S.lives--; this.host.sfx('bad'); this.stage.classList.remove('shake'); void this.stage.offsetWidth; this.stage.classList.add('shake'); if (txt) this.toast(txt, false); if (line) this.say(line); this.hudUpdate(); if (S.lives <= 0) this.finish(false); }
+  finish(won, stars) {
+    const S = this.S; if (!S || S.over) return; S.over = true; if (stars == null) stars = won ? Math.max(1, S.lives) : 0; if (this.cleanup) this.cleanup();
+    if (won) { this.best[S.li] = Math.max(this.best[S.li] | 0, stars); try { localStorage.setItem(this.cfg.key, JSON.stringify(this.best)); } catch (e) {} this.host.setState({ screen: 'win' }); }
+    setTimeout(() => { if (this.S !== S) return; this.showOver(won ? 'win' : 'lose', stars); this.say(won ? (S.li === this.cfg.levels.length - 1 ? 'champ' : 'win') : 'over'); }, 900);
+  }
+
+  // big picture-choice panel: opts [{t: textKey, ic: emoji, ok: bool, why: lineKey}]; a wrong pick costs a heart, is explained, and stays crossed out
+  ask(q, opts, onOK, onBad) {
+    const d = document.createElement('div'); d.className = 'ar-ask'; const o = opts.slice();
+    for (let i = o.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; }
+    d.innerHTML = `<b class="q">${this.T(q)}</b><div class="opts">${o.map((x, i) => `<button data-i="${i}" data-ok="${x.ok ? 1 : 0}"><span class="ic">${x.ic || ''}</span><span class="tx">${this.T(x.t)}</span></button>`).join('')}</div>`;
+    this.play.appendChild(d); this.panel = d;
+    d.querySelectorAll('button').forEach((b) => { b.onclick = () => { const x = o[+b.dataset.i]; if (!this.S || this.S.over) return;
+      if (x.ok) { b.classList.add('yes'); d.querySelectorAll('button').forEach((y) => { y.disabled = true; }); setTimeout(() => { d.remove(); if (this.panel === d) this.panel = null; onOK && onOK(x); }, 450); }
+      else { b.classList.add('no'); b.disabled = true; if (onBad) onBad(x); else this.bad(this.T('wrong'), x.why); } }; });
+    return d;
+  }
+  // ---------- audio ----------
+  audio() { if (!this.ac) { try { const C = window.AudioContext || window.webkitAudioContext; this.ac = new C(); this.master = this.ac.createGain(); this.master.gain.value = 0.8; this.master.connect(this.ac.destination); } catch (e) { return null; } } if (this.ac.state === 'suspended') { try { this.ac.resume(); } catch (e) {} } return this.ac; }
+  hz(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+  tone(m, dur, type, vol, at, glideTo) { const a = this.audio(); if (!a) return; const t = a.currentTime + (at || 0), o = a.createOscillator(), g = a.createGain(); o.type = type || 'triangle'; o.frequency.setValueAtTime(this.hz(m), t); if (glideTo) o.frequency.exponentialRampToValueAtTime(this.hz(glideTo), t + dur);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol || 0.2, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); o.connect(g); g.connect(this.master); o.start(t); o.stop(t + dur + 0.05); }
+  noise(dur, vol, at, fType, freq, q) { const a = this.audio(); if (!a) return; const t = a.currentTime + (at || 0), n = a.createBufferSource(), b = a.createBuffer(1, Math.ceil(a.sampleRate * dur), a.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    const f = a.createBiquadFilter(); f.type = fType || 'highpass'; f.frequency.value = freq || 6000; if (q) f.Q.value = q; const g = a.createGain(); g.gain.setValueAtTime(vol || 0.2, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); n.buffer = b; n.connect(f); f.connect(g); g.connect(this.master); n.start(t); n.stop(t + dur + 0.02); }
+  kick(at, v) { const a = this.audio(); if (!a) return; const t = a.currentTime + (at || 0), o = a.createOscillator(), g = a.createGain(); o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(45, t + 0.18); g.gain.setValueAtTime(v || 0.8, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.3); o.connect(g); g.connect(this.master); o.start(t); o.stop(t + 0.32); }
+  snare(at, v) { this.noise(0.18, (v || 0.5) * 0.6, at, 'bandpass', 1800, 0.8); this.tone(52, 0.1, 'triangle', (v || 0.5) * 0.4, at); }
+  hat(at, v) { this.noise(0.05, (v || 0.3) * 0.5, at, 'highpass', 8000); }
+}
+
+// Bike Loop — real bike safety while riding. Helmet first, stop fully at STOP signs, look left-right(-left), red light stop,
+// let people (and ducks!) cross. Ages 6-9 adds helmet fit, hand signals for turns and lights for riding at dusk.
+class Game extends ArcBase {
+  constructor(root, host) {
+    super(root, host, { key: 'ht_bike', canvas: true, cls: 'bk', imgs: ['bg_street', 'bike'],
+      levels: [{ goal: 7, speed: 260, events: ['stop', 'light', 'ducks', 'stop', 'light'] }, { goal: 9, speed: 330, events: ['stop', 'turnL', 'light', 'ducks', 'turnR', 'dusk', 'stop'] }] });
+  }
+  init() { const ctl = document.createElement('div'); ctl.className = 'bk-ctl'; ctl.innerHTML = `<button class="bk-brake"><b>✋</b><span data-t="brake"></span></button><button class="bk-bell"><b>🔔</b></button>`; this.stage.appendChild(ctl); this.ctl = ctl;
+    const br = ctl.querySelector('.bk-brake'), on = (e) => { e.preventDefault(); this.braking = true; br.classList.add('on'); this.audio(); }, off = () => { this.braking = false; br.classList.remove('on'); };
+    br.addEventListener('pointerdown', on); br.addEventListener('pointerup', off); br.addEventListener('pointerleave', off); br.addEventListener('pointercancel', off);
+    ctl.querySelector('.bk-bell').onclick = () => { this.tone(100, 0.4, 'sine', 0.12); this.tone(105, 0.4, 'sine', 0.06, 0.02); };
+    this.retext(); }
+  menu() { super.menu(); if (this.ctl) this.ctl.style.display = 'none'; }
+  onKey(e, down) { if (e.key === ' ' || e.key === 'ArrowDown') { e.preventDefault && e.preventDefault(); this.braking = down; } }
+  cleanup() { this.braking = false; if (this.ctl) this.ctl.style.display = 'none'; }
+  hudExtra() { const S = this.S; return S && S.v != null ? `<span class="bk-spd">${Math.round(S.v / 20)} km/h</span>` : ''; }
+  begin(li) { const S = this.S; S.x = 0; S.v = 0; S.ride = false; S.evs = []; S.dusk = 0; S.lights = false; S.pedal = 0; this.ctl.style.display = 'none';
+    let wx = 1500; S.lv.events.forEach((k) => { S.evs.push({ k, wx, state: 'ahead' }); wx += k === 'dusk' ? 900 : 1700; }); S.endX = wx + 300;
+    this.later(() => { this.say('helmet'); this.ask('q_helmet', [{ t: 'o_helmet', ic: '⛑️', ok: true }, { t: 'o_cap', ic: '🧢', why: 'w_helmet' }, { t: 'o_shades', ic: '🕶️', why: 'w_helmet' }], () => {
+      if (li === 0) { this.good(this.T('right'), 'y_helmet'); this.later(() => this.go(), 2200); }
+      else this.later(() => { this.say('fit'); this.ask('q_fit', [{ t: 'o_fitok', ic: '✅', ok: true }, { t: 'o_tilt', ic: '↩️', why: 'w_fit' }, { t: 'o_loose', ic: '〰️', why: 'w_fit' }], () => { this.good(this.T('right'), 'y_fit'); this.later(() => this.go(), 2400); }); }, 500); }); }, 2400); }
+  go() { const S = this.S; S.ride = true; this.ctl.style.display = ''; this.say(S.li ? 'go2' : 'go1'); }
+  step(dt, now) { const S = this.S; if (!S.ride) return; const target = S.hold ? 0 : S.lv.speed;
+    if (this.braking || S.hold) S.v = Math.max(0, S.v - 700 * dt); else S.v = Math.min(target, S.v + 260 * dt);
+    S.x += S.v * dt; S.pedal += S.v * dt / 60;
+    S.evs.forEach((ev) => this.stepEvent(ev, dt));
+    if (S.x > S.endX && !S.ended) { S.ended = true; this.braking = false; this.good(this.T('home'), 'arrive'); }
+    if (Math.floor(S.t * 2) !== Math.floor((S.t + dt) * 2) && S.v > 50) this.tone(40, 0.05, 'triangle', 0.02);
+    S.t += dt; this.hudUpdate(); }
+  /* each road event: approach → judged at the line */
+  stepEvent(ev, dt) { const S = this.S, d = ev.wx - S.x - 420; // distance from the front wheel to the stop line
+    if (ev.state === 'ahead' && d < 1100) { ev.state = 'near'; this.say({ stop: 'stopsign', light: 'redlight', ducks: 'ducks', turnL: 'turnL', turnR: 'turnR', dusk: 'dusk' }[ev.k]); if (ev.k === 'light') { ev.red = true; } if (ev.k === 'ducks') { ev.dx = 0; } }
+    if (ev.state !== 'near') return;
+    if (ev.k === 'stop' || ev.k === 'light' || ev.k === 'ducks') {
+      if (S.v < 2 && d > -10 && d < 560 && !ev.stopped) { ev.stopped = true; ev.t0 = S.t; this.host.sfx('pick');
+        if (ev.k === 'stop') { S.hold = true; this.lookCheck(ev); }
+        if (ev.k === 'light') { S.hold = true; this.later(() => { ev.red = false; this.tone(91, 0.2, 'sine', 0.08); this.say('green'); this.later(() => { S.hold = false; ev.state = 'done'; this.good(this.T('right')); }, 1200); }, 2200); }
+        if (ev.k === 'ducks') { S.hold = true; this.later(() => { S.hold = false; ev.state = 'done'; this.good(this.T('right'), 'y_ducks'); }, 2600); } }
+      if (ev.k === 'light' && !ev.red && !ev.stopped && d < 0) { ev.state = 'done'; }
+      if (d < -40 && !ev.stopped) { ev.state = 'done'; S.v = 60; this.bad(this.T(ev.k === 'stop' ? 'ranstop' : ev.k === 'light' ? 'ranred' : 'randucks'), 'w_' + ev.k); }
+      if (ev.k === 'ducks') ev.dx = (ev.dx || 0) + dt * 0.35; }
+    if (ev.k === 'turnL' || ev.k === 'turnR') { if (d < 500 && !ev.asked) { ev.asked = true; S.hold = true;
+      this.ask(ev.k === 'turnL' ? 'q_left' : 'q_right', [{ t: 's_left', ic: '⬅️', ok: ev.k === 'turnL', why: 'w_signal' }, { t: 's_right', ic: '➡️', ok: ev.k === 'turnR', why: 'w_signal' }, { t: 's_stop', ic: '⬇️', why: 'w_signal' }], () => { S.hold = false; ev.state = 'done'; S.signal = ev.k; this.later(() => { S.signal = null; }, 1800); this.good(this.T('right'), ev.k === 'turnL' ? 'y_left' : 'y_right'); }); } }
+    if (ev.k === 'dusk') { if (d < 600 && !ev.asked) { ev.asked = true; S.hold = true; S.duskGo = true;
+      this.ask('q_dusk', [{ t: 'o_lights', ic: '🔦', ok: true }, { t: 'o_dark', ic: '🖤', why: 'w_dusk' }, { t: 'o_faster', ic: '💨', why: 'w_dusk' }], () => { S.lights = true; S.hold = false; ev.state = 'done'; this.good(this.T('right'), 'y_dusk'); }); } }
+  }
+  lookCheck(ev) { const S = this.S, seq = S.li ? ['L', 'R', 'L'] : ['L', 'R']; let i = 0; this.later(() => this.say(S.li ? 'look2' : 'look1'), 300);
+    const d = document.createElement('div'); d.className = 'bk-look'; d.innerHTML = `<button data-s="L">👀<span>⬅️ ${this.T('left')}</span></button><button data-s="R"><span>${this.T('right_')} ➡️</span>👀</button><div class="dots">${seq.map(() => '<i></i>').join('')}</div>`; this.play.appendChild(d); this.panel = d;
+    d.querySelectorAll('button').forEach((b) => { b.onclick = () => { if (b.dataset.s === seq[i]) { d.querySelectorAll('.dots i')[i].classList.add('on'); S.look = b.dataset.s; this.host.sfx('snap'); i++; if (i === seq.length) { d.remove(); this.panel = null; S.look = null; S.hold = false; ev.state = 'done'; this.good(this.T('right'), 'y_look'); } } else this.bad(this.T('wrong'), 'w_look'); }; }); }
+  draw(now) { const c = this.ctx; if (!c) return; const S = this.S; c.clearRect(0, 0, 1600, 900); const bg = this.img.bg_street, x = S ? S.x : now * 40;
+    if (bg.complete && bg.naturalWidth) { const h = 900, w = bg.naturalWidth * h / bg.naturalHeight, off = -((x * 0.6) % w); for (let k = -1; k < 3; k++) c.drawImage(bg, off + k * w, 0, w, h); }
+    // road
+    c.fillStyle = '#6B6E7A'; c.fillRect(0, 790, 1600, 110); c.fillStyle = '#F7E9C8'; const off2 = -(x % 160); for (let k = 0; k < 12; k++) c.fillRect(off2 + k * 160, 842, 80, 8);
+    c.fillStyle = '#4B7A3E'; c.fillRect(0, 778, 1600, 12);
+    if (S) S.evs.forEach((ev) => this.drawEvent(ev, now));
+    if (S) { // rider
+      const bob = S.v > 5 ? Math.sin(S.pedal * 3) * 3 : 0, im = this.img.bike; if (im.complete && im.naturalWidth) { const h = 300, w = h * im.naturalWidth / im.naturalHeight; c.drawImage(im, 420 - w / 2, 880 - h + bob, w, h); }
+      if (S.look) { c.font = '700 60px Nunito'; c.textAlign = 'center'; c.fillText(S.look === 'L' ? '👀⬅' : '➡👀', 470, 560); }
+      if (S.signal) { c.strokeStyle = '#F3C9A8'; c.lineWidth = 18; c.lineCap = 'round'; c.beginPath(); c.moveTo(430, 700); c.lineTo(S.signal === 'turnL' ? 300 : 560, 700); c.stroke(); }
+      if (S.lights) { const g = c.createRadialGradient(560, 760, 10, 700, 760, 260); g.addColorStop(0, 'rgba(255,250,200,.55)'); g.addColorStop(1, 'rgba(255,250,200,0)'); c.fillStyle = g; c.beginPath(); c.moveTo(540, 760); c.lineTo(900, 690); c.lineTo(900, 860); c.fill(); c.fillStyle = Math.sin(now * 8) > 0 ? '#FF3344' : '#7A1520'; c.beginPath(); c.arc(300, 770, 10, 0, 7); c.fill(); }
+      const ev = S.evs.find((e) => e.k === 'dusk'); if (ev && S.duskGo) { S.dusk = Math.min(0.5, S.dusk + 0.004); } if (S.dusk) { c.fillStyle = `rgba(30,20,70,${S.dusk})`; c.fillRect(0, 0, 1600, 900); if (S.lights) { const g = c.createRadialGradient(720, 770, 10, 720, 770, 300); g.addColorStop(0, 'rgba(255,250,200,.45)'); g.addColorStop(1, 'rgba(255,250,200,0)'); c.fillStyle = g; c.fillRect(400, 500, 700, 400); } }
+    }
+  }
+  drawEvent(ev, now) { const S = this.S, c = this.ctx, sx = ev.wx - S.x; if (sx < -300 || sx > 1900) return;
+    if (ev.k === 'stop' || ev.k === 'light' || ev.k === 'ducks') { c.fillStyle = '#fff'; c.fillRect(sx - 6, 790, 12, 110); }
+    if (ev.k === 'stop') { c.fillStyle = '#777'; c.fillRect(sx + 40, 540, 12, 250); c.save(); c.translate(sx + 46, 520); c.fillStyle = '#D9302F'; c.beginPath(); for (let i = 0; i < 8; i++) { const a = Math.PI / 8 + i * Math.PI / 4; c.lineTo(Math.cos(a) * 62, Math.sin(a) * 62); } c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 5; c.stroke(); c.fillStyle = '#fff'; c.font = '700 34px Fredoka, Nunito'; c.textAlign = 'center'; c.fillText(this.T('stopword'), 0, 12); c.restore(); }
+    if (ev.k === 'light') { c.fillStyle = '#555'; c.fillRect(sx + 40, 470, 14, 320); c.fillStyle = '#2A2A32'; c.fillRect(sx + 14, 330, 66, 170); const red = ev.state !== 'ahead' && ev.red; c.fillStyle = red ? '#FF3B3B' : '#4A1A1A'; c.beginPath(); c.arc(sx + 47, 370, 22, 0, 7); c.fill(); c.fillStyle = '#4A3A10'; c.beginPath(); c.arc(sx + 47, 415, 22, 0, 7); c.fill(); c.fillStyle = !red ? '#3BE36B' : '#123A1A'; c.beginPath(); c.arc(sx + 47, 460, 22, 0, 7); c.fill(); if (red) { c.fillStyle = 'rgba(255,60,60,.25)'; c.beginPath(); c.arc(sx + 47, 370, 50, 0, 7); c.fill(); } }
+    if (ev.k === 'ducks') { for (let i = 0; i < 8; i++) c.fillRect(sx + 60 + i * 26, 792, 16, 106); c.fillStyle = '#fff'; c.fillRect(sx + 60, 792, 0, 0);
+      if (ev.state !== 'done') { const p = Math.min(1, ev.dx || 0); for (let i = 0; i < 4; i++) { const dy = 900 - p * 150 - i * 34 + Math.sin(now * 10 + i) * 3, dx = sx + 140 + (i % 2) * 18; const r = i ? 16 : 26; c.fillStyle = i ? '#FFD84A' : '#F4F1EA'; c.beginPath(); c.ellipse(dx, dy, r * 1.3, r, 0, 0, 7); c.fill(); c.beginPath(); c.arc(dx + r, dy - r * 0.9, r * 0.6, 0, 7); c.fill(); c.fillStyle = '#F28C28'; c.beginPath(); c.moveTo(dx + r * 1.5, dy - r * 0.9); c.lineTo(dx + r * 2.1, dy - r * 0.75); c.lineTo(dx + r * 1.5, dy - r * 0.6); c.fill(); c.fillStyle = '#222'; c.beginPath(); c.arc(dx + r * 1.15, dy - r, 3, 0, 7); c.fill(); } } }
+    if (ev.k === 'turnL' || ev.k === 'turnR') { c.fillStyle = '#777'; c.fillRect(sx + 40, 560, 12, 230); c.fillStyle = '#F2C230'; c.save(); c.translate(sx + 46, 540); c.rotate(Math.PI / 4); c.fillRect(-48, -48, 96, 96); c.restore(); c.fillStyle = '#222'; c.font = '700 64px Nunito'; c.textAlign = 'center'; c.fillText(ev.k === 'turnL' ? '↰' : '↱', sx + 46, 562); }
+    if (ev.k === 'dusk') { c.font = '700 80px Nunito'; c.textAlign = 'center'; c.fillText('🌆', sx, 520); }
+  }
+}
+
+
+class Component extends DCLogic {
+  L() { try { return window.localStorage.getItem('lai_lang') === 'uk' ? 'uk' : 'en'; } catch (e) { return 'en'; } }
+  constructor(props) { super(props); this.state = { tick: 0 }; this.rootRef = (el) => { if (el && !this.game) this.game = new Game(el, this); }; }
+  componentDidMount() { this.onSt = (e) => { if (!e || e.key === 'lai_lang') { this.stopVO(); if (this.game) this.game.retext(); } }; try { window.addEventListener('storage', this.onSt); } catch (e) {} }
+  componentWillUnmount() { this.dead = true; this.stopVO(); try { window.removeEventListener('storage', this.onSt); } catch (e) {} if (this.game && this.game.destroy) this.game.destroy(); }
+  say(txt, then) {
+    const L = this.L(); this.stopVO(); const V = (window.__G.vo || {})[L]; const seg = V && V[1][txt];
+    const done = () => { if (!this.dead && then) then(); };
+    if (window.__detFast || !seg) { this.voT = setTimeout(done, window.__detFast ? 50 : 1500); return; }
+    try {
+      if (!this.au || this.auL !== L) { this.au = new Audio('./assets/' + V[0]); this.auL = L; }
+      const a = this.au; a.currentTime = seg[0]; const p = a.play(); if (p && p.catch) p.catch(() => {});
+      const my = (this.voTok = (this.voTok || 0) + 1);
+      this.voT = setTimeout(() => { if (this.voTok === my) { try { a.pause(); } catch (e) {} done(); } }, (seg[1] - seg[0]) * 1000);
+    } catch (e) { this.voT = setTimeout(done, 1500); }
+  }
+  stopVO() { clearTimeout(this.voT); this.voTok = (this.voTok || 0) + 1; try { this.au && this.au.pause(); } catch (e) {} }
+  sfx(kind) {
+    try {
+      const C = window.AudioContext || window.webkitAudioContext; if (!C) return; this.ac = this.ac || new C(); const ac = this.ac, t = ac.currentTime;
+      const tone = (f, d, w, v, at, f2) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = w || 'sine'; o.frequency.setValueAtTime(f, t + (at || 0)); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + (at || 0) + d); g.gain.setValueAtTime(0.0001, t + (at || 0)); g.gain.exponentialRampToValueAtTime(v || 0.15, t + (at || 0) + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, t + (at || 0) + d); o.connect(g); g.connect(ac.destination); o.start(t + (at || 0)); o.stop(t + (at || 0) + d + 0.05); };
+      if (kind === 'beat') { tone(70, .12, 'sine', .22, 0, 45); tone(62, .14, 'sine', .16, .16, 40); }
+      if (kind === 'pop') tone(700, .1, 'triangle', .12, 0, 1200);
+      if (kind === 'good') [523, 659, 784, 1047].forEach((f, i) => tone(f, .22, 'square', .05, i * .07));
+      if (kind === 'bad') tone(160, .3, 'sawtooth', .07, 0, 90);
+      if (kind === 'hit') { tone(120, .35, 'sawtooth', .12, 0, 50); }
+      if (kind === 'pick') tone(420, .06, 'triangle', .08);
+      if (kind === 'snap') { tone(880, .08, 'square', .06); tone(1320, .12, 'square', .05, .05); }
+    } catch (e) {}
+  }
+  renderVals() { return { rootRef: this.rootRef }; }
+}
+
+</script>
+</body>
+</html>
