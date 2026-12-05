@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Water Cycle</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<script src="./_runtime/lai-knowledge.js"></script>
+<script>window.__G = {"id": "WaterCycle", "spr": {"pip": "52d2f7742eae1ce0c5b79964ff0fdee1.webp", "bg_field": "5e6bb0c6b3382074d3ae6cf7342cd53b.webp", "corn0": "88583033734be311fc18a166e2e909b9.webp", "corn1": "e5d2d2ae359f9056fef46ea37110aa7d.webp", "corn2": "7ec975e011d8cf7e74f9af09e334e214.webp", "corn3": "f298cdb4a76eef0d1e66448884a3473b.webp", "corn4": "e9e440f35b2697d2fc07a8e1565be20a.webp", "corn5": "6d8fd7eadebe390b497abab9aa5ffa5b.webp", "corn6": "36ea17a1dfa67ee84376b890b6f8450b.webp", "corn7": "2ad393169155a5aa8399d549a72612f5.webp"}, "ar": {"pip": 1.0, "bg_field": 1.7505, "corn0": 0.8651, "corn1": 0.9954, "corn2": 0.6767, "corn3": 0.67, "corn4": 0.551, "corn5": 1.5213, "corn6": 1.4706, "corn7": 1.0183}, "text": {"back": ["Sprout", "Паросток"], "levels": ["Ages", "Вік"], "again": ["Play again", "Ще раз"], "next": ["Big kid mode", "Для старших"], "won": ["You did it!", "Молодець!"], "lost": ["Try again", "Спробуй ще"], "lostp": ["Three oopsies and we start over. You can do it!", "Три помилки — і починаємо знову. У тебе вийде!"], "right": ["Right!", "Правильно!"], "wrong": ["Not quite", "Не зовсім"], "done": ["Done", "Готово"], "age0": ["Ages 4–5", "4–5 років"], "age1": ["Ages 6–9", "6–9 років"], "title": ["Water Cycle", "Кругообіг води"], "how": ["The corn is thirsty! Make the real water cycle happen: tap the sun, catch the rising water vapour into a cloud, then drag the heavy cloud over the field.", "Кукурудза хоче пити! Запусти справжній кругообіг води: торкнись сонця, збери пару в хмару й перетягни важку хмару над полем."], "lv0": ["Rain maker", "Творець дощу"], "lv1": ["Water-wise farmer", "Ощадливий фермер"], "lvd0": ["Sun → cloud → rain → corn grows", "Сонце → хмара → дощ → росте кукурудза"], "lvd1": ["Name the stages · rain barrel · drip lines", "Назви етапи · бочка для дощу · крапельний полив"], "st_evap": ["Evaporation", "Випаровування"], "st_cond": ["Condensation", "Конденсація"], "st_prec": ["Precipitation", "Опади"], "st_coll": ["Collection", "Збирання"], "harvest": ["Harvest!", "Урожай!"], "q_collect": ["Where does the rain go after it falls?", "Куди дівається дощ, коли впав?"], "o_soak": ["Into the soil, rivers and ponds", "У ґрунт, річки й ставки"], "o_vanish": ["It just disappears", "Просто зникає"], "o_sun": ["Back up to the sun", "Назад до сонця"], "q_storm": ["A storm is coming! How can the farmer save rain for later?", "Іде гроза! Як фермеру зберегти дощ на потім?"], "o_barrel": ["Catch it in a rain barrel", "Зібрати в бочку"], "o_nothing": ["Do nothing", "Нічого не робити"], "q_drip": ["A dry week! The corn is wilting. Best way to water?", "Посушливий тиждень! Кукурудза в’яне. Як найкраще полити?"], "o_drip": ["Drip line right at the roots", "Крапельний полив біля коренів"], "o_sprink": ["Big sprinkler at noon", "Великий розбризкувач опівдні"], "o_hose": ["Spray the leaves with a hose", "Полити листя зі шланга"], "q_when": ["When is the best time to water?", "Коли найкраще поливати?"], "o_morning": ["Early morning", "Рано-вранці"], "o_noon": ["Hot noon", "У спеку опівдні"], "o_any": ["It does not matter", "Неважливо"], "wonp0": ["The sun warms water into vapour, vapour cools into clouds, clouds rain, and the water flows back. It goes round and round!", "Сонце перетворює воду на пару, пара охолоджується в хмари, з хмар іде дощ, і вода повертається. І так по колу!"], "wonp1": ["Evaporation, condensation, precipitation, collection. Farmers save water with rain barrels, drip lines and morning watering.", "Випаровування, конденсація, опади, збирання. Фермери заощаджують воду бочками, крапельним поливом і ранковим поливом."]}, "lines": {"win": ["You did it! I am so proud of you.", "Ти впорався! Я так тобою пишаюся."], "over": ["Oops! That's okay. Let's try again together.", "Ой! Нічого страшного. Спробуймо ще раз разом."], "champ": ["Wow, big kid mode done! You are a real young farmer.", "Ого, рівень для старших пройдено! Ти справжній юний фермер."], "yay0": ["Yes! Great job.", "Так! Чудова робота."], "yay1": ["You got it!", "Правильно!"], "yay2": ["Super! Keep going.", "Супер! Далі."], "intro": ["Hi! I'm Pip. The corn field is so thirsty. Let's make it rain the real way, with the water cycle!", "Привіт! Я Піп. Кукурудзяне поле дуже хоче пити. Зробімо дощ по-справжньому — кругообігом води!"], "l1": ["Rain maker! Water from the pond can become rain.", "Творче дощу! Вода зі ставка може стати дощем."], "l2": ["Water-wise farmer! Make the cycle, then save every drop.", "Ощадливий фермере! Запусти кругообіг, а потім бережи кожну краплю."], "sun1": ["Tap the sun to warm up the pond!", "Торкнись сонця, щоб нагріти ставок!"], "sun2": ["Start the cycle. Tap the sun!", "Почни кругообіг. Торкнись сонця!"], "y_evap": ["The sun warms the water, and it rises up as invisible vapor. That is evaporation!", "Сонце гріє воду, і вона піднімається невидимою парою. Це випаровування!"], "y_evap2": ["Evaporation: liquid water turns into water vapor.", "Випаровування: рідка вода стає парою."], "catch": ["Tap the rising vapor to gather it into a cloud!", "Торкайся пари, щоб зібрати її в хмару!"], "y_cond": ["High up it is cold, so the vapor turns into tiny drops. That makes a cloud! Condensation!", "Угорі холодно, і пара стає крихітними краплями. Так з’являється хмара! Конденсація!"], "y_cond2": ["Condensation: vapor cools into droplets and forms a cloud.", "Конденсація: пара охолоджується в краплі й утворює хмару."], "drag": ["The cloud is heavy now. Drag it over the thirsty corn!", "Хмара вже важка. Перетягни її над спраглою кукурудзою!"], "y_prec": ["Rain! When drops get heavy they fall. That is precipitation, and the corn grows!", "Дощ! Коли краплі важчають, вони падають. Це опади, і кукурудза росте!"], "y_prec2": ["Precipitation: rain, snow or hail falling from clouds.", "Опади: дощ, сніг чи град, що падають із хмар."], "again": ["The rain flows back into the pond. Let's go round again!", "Дощ стікає назад у ставок. Ще одне коло!"], "l_collect": ["The rain landed. Where does it go now?", "Дощ упав. Куди він тепер іде?"], "y_collect": ["Collection! It soaks into the soil and flows into rivers and ponds, ready to go round again.", "Збирання! Вода вбирається в ґрунт і стікає в річки й ставки, щоб знову почати коло."], "w_collect": ["Water never disappears. It soaks in and flows to rivers and ponds.", "Вода не зникає. Вона вбирається і стікає в річки й ставки."], "l_storm": ["Here comes a storm!", "Насувається гроза!"], "y_storm": ["Smart! A rain barrel catches water from the roof for dry days.", "Розумно! Бочка збирає воду з даху на посушливі дні."], "w_storm": ["Save it! A rain barrel catches free water.", "Збережи! Бочка збирає безкоштовну воду."], "l_drip": ["Oh no, a dry week. The corn is wilting!", "Ой, посушливий тиждень. Кукурудза в’яне!"], "y_drip": ["Yes! Drip lines put water right at the roots, so almost nothing is wasted.", "Так! Крапельний полив дає воду прямо до коренів, і майже нічого не губиться."], "w_drip": ["Lots of that water evaporates or misses the roots. Water the roots directly.", "Багато води випарується або не дійде до коренів. Поливай просто корені."], "l_when": ["One more farmer secret.", "Ще один секрет фермера."], "y_when": ["Early morning! It is cool, so the water soaks in before the sun can evaporate it.", "Рано-вранці! Прохолодно, тож вода вбирається раніше, ніж сонце її випарує."], "w_when": ["At noon the hot sun steals the water. Try the cool morning.", "Опівдні гаряче сонце краде воду. Спробуй прохолодний ранок."], "y_harvest": ["Look at that corn! You saved water and grew a great harvest.", "Яка кукурудза! Ти зберіг воду і виростив чудовий урожай."]}, "vo": {}};</script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;family=Nunito:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#07080F}
+.g-root{position:fixed;inset:0;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#3A2A55,#1A1028);font-family:Nunito,system-ui,sans-serif;color:#EAF6FF}
+.g-wrap{position:absolute;left:50%;top:50%;width:min(100vw,177.78vh);aspect-ratio:16/9;transform:translate(-50%,-50%)}
+.g-sun{position:fixed;right:14px;top:12px;width:84px;height:110px;z-index:40;pointer-events:none}
+.g-rot{display:none}
+@media (orientation:portrait) and (max-width:700px){.g-rot{display:flex;position:fixed;left:0;right:0;bottom:4vh;justify-content:center;z-index:50;pointer-events:none}.g-rot span{padding:10px 16px;border-radius:999px;background:rgba(255,255,255,.92);font:700 15px Nunito,sans-serif;color:#111}}
+.HUDF{font-family:'Chakra Petch',Nunito,sans-serif}
+
+.ar-stage{position:absolute;inset:0;container-type:inline-size;overflow:hidden;border-radius:min(1.4vw,14px);box-shadow:0 20px 60px rgba(0,0,0,.6);user-select:none;-webkit-user-select:none}
+.ar-cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:ns-resize}
+.ar-hud{position:absolute;left:0;right:0;top:0;padding:1.1cqw 1.3cqw;pointer-events:none;z-index:5}
+.ar-row{display:flex;align-items:center;gap:1.2cqw;margin-right:7cqw}
+.ar-row>*{pointer-events:auto}
+.ar-btn{font:700 1.3cqw 'Chakra Petch',sans-serif;color:#EAF6FF;background:rgba(10,12,24,.7);border:.15cqw solid rgba(120,220,255,.5);border-radius:.6cqw;padding:.6cqw 1.1cqw;cursor:pointer;text-decoration:none;letter-spacing:.05cqw}
+.ar-lvl{font:700 1.5cqw 'Chakra Petch',sans-serif;letter-spacing:.1cqw;color:#7FE3FF;text-transform:uppercase}
+.ar-lives{font-size:2cqw;color:#FF5FD2;letter-spacing:.2cqw;text-shadow:0 0 .8cqw rgba(255,60,90,.8)}.ar-lives i{color:rgba(255,255,255,.18);font-style:normal;text-shadow:none}
+.ar-cargo{display:flex;gap:.4cqw}.ar-cargo .b{font:700 .9cqw 'Chakra Petch';width:2.4cqw;height:2.4cqw;border-radius:50%;display:flex;align-items:center;justify-content:center;border:.15cqw solid rgba(95,224,255,.45);color:rgba(95,224,255,.45)}.ar-cargo .b.on{background:#5FE0FF;color:#02303D;box-shadow:0 0 1cqw #5FE0FF}
+.ar-cargo .co2{font:700 1.1cqw 'Chakra Petch';padding:.5cqw 1cqw;border-radius:2cqw;background:#9AA6B2;color:#1A1F25}
+.ar-prog{display:flex;gap:.4cqw;margin-left:auto}.ar-prog span{width:1.6cqw;height:1.6cqw;transform:rotate(45deg);border:.15cqw solid #FFD54A;opacity:.5}.ar-prog span.on{background:#FFD54A;opacity:1;box-shadow:0 0 .8cqw #FFD54A}
+.ar-heart{font-size:2.4cqw;color:#B45CFF;text-shadow:0 0 1cqw #B45CFF}.ar-heart.beat{animation:arb .3s ease-out}@keyframes arb{0%{transform:scale(1.5)}100%{transform:scale(1)}}
+.ar-mission{display:none;position:absolute;right:1.3cqw;top:5.2cqw;align-items:center;gap:1cqw;padding:.8cqw 1.4cqw .8cqw .8cqw;background:rgba(10,12,24,.78);border:.15cqw solid #FFD54A;border-radius:.8cqw;box-shadow:0 0 2cqw rgba(255,213,74,.3);animation:arm .5s}
+@keyframes arm{0%{transform:translateX(30%);opacity:0}100%{transform:none;opacity:1}}
+.ar-mission img{width:5cqw;height:5cqw;object-fit:contain}.ar-mission small{display:block;font:700 .9cqw 'Chakra Petch';color:#FFD54A;letter-spacing:.15cqw;text-transform:uppercase}.ar-mission b{font:700 1.5cqw 'Chakra Petch';color:#fff}
+.ar-mila{position:absolute;left:1cqw;bottom:1cqw;display:flex;align-items:flex-end;gap:.6cqw;pointer-events:none;z-index:6}
+.ar-mila img{width:9cqw;height:9cqw;object-fit:cover;object-position:50% 20%;border-radius:50%;border:.25cqw solid #5FE0FF;background:#0B1530;box-shadow:0 0 1.4cqw rgba(95,224,255,.6)}
+.ar-sub{max-width:40cqw;padding:.8cqw 1.2cqw;background:rgba(10,12,24,.85);border-left:.3cqw solid #5FE0FF;border-radius:.4cqw;font:700 1.35cqw/1.3 Nunito,sans-serif;transition:opacity .4s;margin-bottom:1cqw}
+.ar-pop{position:absolute;left:50%;top:18%;transform:translate(-50%,-50%) scale(.6);opacity:0;font:700 3.4cqw 'Chakra Petch';letter-spacing:.2cqw;text-transform:uppercase;pointer-events:none;transition:all .25s;z-index:6}
+.ar-pop.show{opacity:1;transform:translate(-50%,-50%) scale(1)}.ar-pop.good{color:#FFD54A;text-shadow:0 0 2cqw rgba(255,213,74,.8)}.ar-pop.bad{color:#FF5A6E;text-shadow:0 0 2cqw rgba(255,60,90,.8)}
+.ar-over{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(5,5,15,.62);backdrop-filter:blur(.4cqw);z-index:8}
+.ar-card{min-width:36cqw;max-width:64cqw;padding:2.4cqw 3cqw;background:linear-gradient(160deg,rgba(25,20,50,.95),rgba(10,10,25,.95));border:.2cqw solid rgba(127,227,255,.6);border-radius:1.2cqw;text-align:center;box-shadow:0 0 4cqw rgba(127,227,255,.25)}
+.ar-card.wide{max-width:80cqw}
+.ar-card h1{margin:0 0 .8cqw;font:700 3.6cqw 'Chakra Petch';letter-spacing:.3cqw;text-transform:uppercase;background:linear-gradient(90deg,#FF5FD2,#FFD54A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ar-card p{font:700 1.4cqw/1.4 Nunito;color:#C9D9EA;margin:0 0 1.6cqw}
+.ar-lvls{display:flex;gap:1.4cqw;justify-content:center}
+.ar-lvls button{position:relative;width:19cqw;padding:1.4cqw 1.2cqw;background:rgba(127,227,255,.06);border:.15cqw solid rgba(127,227,255,.5);border-radius:.8cqw;color:#EAF6FF;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:.4cqw;transition:transform .15s,background .15s}
+.ar-lvls button:hover{transform:translateY(-.4cqw);background:rgba(127,227,255,.14)}
+.ar-lvls .n{font:700 3cqw 'Chakra Petch';color:#FF5FD2}.ar-lvls b{font:700 1.6cqw 'Chakra Petch';text-transform:uppercase}.ar-lvls small{font:700 1.05cqw/1.35 Nunito;color:#A9BCD0}
+.ar-lvls .st,.ar-stars{color:#FFD54A;font-size:1.6cqw;letter-spacing:.2cqw}.ar-lvls .st i,.ar-stars i{color:rgba(255,255,255,.18);font-style:normal}.ar-stars{font-size:4cqw;margin:.4cqw 0 1cqw}
+.ar-acts{display:flex;gap:1cqw;justify-content:center}.ar-acts button{font:700 1.5cqw 'Chakra Petch';text-transform:uppercase;letter-spacing:.1cqw;padding:1cqw 2cqw;border-radius:.6cqw;border:.15cqw solid rgba(127,227,255,.6);background:transparent;color:#EAF6FF;cursor:pointer}.ar-acts .go{background:#B45CFF;border-color:#B45CFF;box-shadow:0 0 2cqw rgba(180,92,255,.5)}
+
+.ar-stage{position:absolute;inset:0;container-type:inline-size;overflow:hidden;border-radius:min(1.4vw,14px);box-shadow:0 20px 60px rgba(0,0,0,.45);user-select:none;-webkit-user-select:none;background:#FFF3E2;font-family:Fredoka,Nunito,sans-serif}
+.ar-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ar-cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.ar-play{position:absolute;inset:0;z-index:3;pointer-events:none}.ar-play>*{pointer-events:auto}
+.ar-hud{z-index:7}.ar-btn{font:600 1.4cqw Fredoka,Nunito;color:#3A2A55;background:rgba(255,255,255,.92);border:.2cqw solid #7BC96F;border-radius:2cqw;padding:.6cqw 1.4cqw}
+.ar-lvl{font:600 1.5cqw Fredoka;color:#fff;background:#E8643C;padding:.4cqw 1.2cqw;border-radius:2cqw;text-transform:none;letter-spacing:0}
+.ar-lives{color:#FF4F6D;text-shadow:0 .2cqw 0 rgba(0,0,0,.15)}.ar-lives i{color:rgba(0,0,0,.15)}
+.ar-prog span{border-color:#7BC96F;background:rgba(255,255,255,.6);opacity:1}.ar-prog span.on{background:#7BC96F;box-shadow:0 0 .8cqw #7BC96F}
+.ar-extra{display:flex;gap:1cqw;font:600 1.5cqw Fredoka;color:#3A2A55}.ar-extra>span{background:rgba(255,255,255,.9);padding:.3cqw 1cqw;border-radius:2cqw}
+.ar-stage.shake{animation:arsh .35s}@keyframes arsh{25%{transform:translateX(-.6cqw)}75%{transform:translateX(.6cqw)}}
+.ar-mila img{object-position:50% 40%;border:.3cqw solid #7BC96F;background:#fff;box-shadow:0 .4cqw 1.2cqw rgba(0,0,0,.25)}
+.ar-sub{background:rgba(255,255,255,.95);color:#3A2A55;border-left:.4cqw solid #7BC96F;font:600 1.45cqw/1.3 Fredoka,Nunito;box-shadow:0 .3cqw 1cqw rgba(0,0,0,.15)}
+.ar-pop{font:600 3.6cqw Fredoka;text-transform:none;letter-spacing:0}.ar-pop.good{color:#fff;-webkit-text-stroke:.15cqw #2E9E5B;text-shadow:0 .3cqw 0 #2E9E5B}.ar-pop.bad{color:#fff;-webkit-text-stroke:.15cqw #E0455E;text-shadow:0 .3cqw 0 #E0455E}
+.ar-over{background:rgba(40,25,60,.45);backdrop-filter:blur(.3cqw)}
+.ar-card{background:#FFFDF7;border:.35cqw solid #7BC96F;border-radius:2.4cqw;box-shadow:0 1cqw 3cqw rgba(0,0,0,.3);color:#3A2A55}
+.ar-card h1{font:600 3.8cqw Fredoka;letter-spacing:0;text-transform:none;background:none;color:#E8643C;-webkit-text-fill-color:#E8643C}
+.ar-card p{color:#5A4A70;font:500 1.5cqw/1.45 Nunito}
+.ar-lvls button{width:26cqw;background:#FFF3E2;border:.3cqw solid #7BC96F;border-radius:1.6cqw;color:#3A2A55;align-items:center;text-align:center;padding:1.6cqw}
+.ar-lvls button.age1{background:#E8F1FF;border-color:#6FA8FF}
+.ar-lvls button:hover{background:#FFE7C7;transform:translateY(-.5cqw) scale(1.02)}
+.ar-lvls .n{font:600 2.6cqw Fredoka;color:#E8643C}.ar-lvls .age1 .n{color:#3F7FE0}.ar-lvls b{font:600 1.7cqw Fredoka;text-transform:none}.ar-lvls small{color:#6A5A80;font:600 1.15cqw/1.35 Nunito}
+.ar-lvls .st i,.ar-stars i{color:rgba(0,0,0,.12)}.ar-lvls .st,.ar-stars{color:#7BC96F}
+.ar-acts button{font:600 1.6cqw Fredoka;text-transform:none;letter-spacing:0;border-radius:2cqw;border:.25cqw solid #7BC96F;color:#3A2A55;background:#fff}.ar-acts .go{background:#E8643C;border-color:#E8643C;color:#fff;box-shadow:none}
+.ar-ask{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);padding:2cqw 2.4cqw;background:#FFFDF7;border:.35cqw solid #7BC96F;border-radius:2.2cqw;text-align:center;box-shadow:0 1cqw 3cqw rgba(0,0,0,.3);z-index:6;animation:askin .35s cubic-bezier(.2,1.6,.4,1);max-width:80cqw}
+@keyframes askin{0%{transform:translate(-50%,-50%) scale(.6);opacity:0}100%{transform:translate(-50%,-50%) scale(1);opacity:1}}
+.ar-ask .q{display:block;font:600 2.2cqw Fredoka;color:#3A2A55;margin-bottom:1.4cqw}
+.ar-ask .opts{display:flex;gap:1.2cqw;justify-content:center;flex-wrap:nowrap}.ar-ask{width:max-content}
+.ar-ask button{width:17cqw;min-height:13cqw;padding:1cqw;border-radius:1.6cqw;border:.3cqw solid #D9C9F0;background:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6cqw;transition:transform .12s}
+.ar-ask button:hover{transform:translateY(-.4cqw)}.ar-ask .ic{font-size:4.4cqw;line-height:1}.ar-ask .tx{font:600 1.35cqw/1.25 Fredoka,Nunito;color:#3A2A55}
+.ar-ask button.yes{background:#D9F7E4;border-color:#2E9E5B;transform:scale(1.08)}.ar-ask button.no{background:#FFE1E6;border-color:#E0455E;opacity:.55;text-decoration:line-through}
+.ar-row{flex-wrap:nowrap;white-space:nowrap}.ar-lives{white-space:nowrap}.ar-extra>span{font-size:1.3cqw}
+.ar-card h1{color:#3E9B4F;-webkit-text-fill-color:#3E9B4F}
+.ar-ask .ic img{height:7cqw;max-width:12cqw;object-fit:contain}
+.wc-stage{color:#3F7FE0}.ar-cv{touch-action:none}</style>
+</helmet>
+<div class="g-root"><div class="g-wrap" ref="{{rootRef}}"></div><div class="g-sun"><dc-import name="PlaytimeSun"></dc-import></div><div class="g-rot"><span>↻ Turn your tablet sideways · Поверни планшет</span></div></div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+// Shared shell for the Sprout games (two age modes: 4-5 and 6-9): HUD, level menu, mentor Mila with voice, lives, progress, win/lose cards, audio helpers.
+class ArcBase {
+  constructor(root, host, cfg) {
+    this.root = root; this.host = host; this.D = window.__G; this.L = () => host.L(); this.cfg = cfg;
+    this.img = {}; (cfg.imgs || []).forEach((k) => { const i = new Image(); i.src = this.src(k); this.img[k] = i; });
+    try { this.best = JSON.parse(localStorage.getItem(cfg.key) || '{}') || {}; } catch (e) { this.best = {}; }
+    this.buildBase(); if (this.init) this.init(); this.menu(); window.__arc = this;
+    this.raf = (t) => { if (this.dead) return; const now = t / 1000, dt = Math.min(0.05, now - (this.lastT || now)); this.lastT = now; if (this.S && !this.S.over && this.step) this.step(dt, now); if (this.draw) this.draw(now); requestAnimationFrame(this.raf); };
+    requestAnimationFrame(this.raf);
+  }
+  src(k) { const f = this.D.spr[k]; return f ? './assets/' + f : ''; }
+  T(k) { const p = this.D.text[k]; return p ? p[this.L() === 'uk' ? 1 : 0] : k; }
+  line(k) { const p = this.D.lines[k]; return p ? p[this.L() === 'uk' ? 1 : 0] : ''; }
+  say(k, then) { const s = this.line(k); this.lastLine = k; this.host.say(s, then); this.sub.textContent = s; this.subWrap.style.opacity = '1'; clearTimeout(this.subT); this.subT = setTimeout(() => { this.subWrap.style.opacity = '0'; }, 7000); }
+  buildBase() {
+    const c = this.cfg;
+    this.root.innerHTML = `
+<div class="ar-stage ${c.cls || ''}">
+  ${c.bg ? `<img class="ar-bg" alt="" src="${this.src(c.bg)}">` : ''}
+  ${c.canvas ? '<canvas class="ar-cv" width="1600" height="900"></canvas>' : ''}
+  <div class="ar-play"></div>
+  <div class="ar-hud">
+    <div class="ar-row">
+      <a class="ar-btn" href="SproutTown.dc.html">‹ <span data-t="back"></span></a>
+      <button class="ar-btn" data-a="menu" data-t="levels"></button>
+      <span class="ar-lvl"></span>
+      <span class="ar-lives"></span>
+      <span class="ar-extra"></span>
+      <span class="ar-prog"></span>
+    </div>
+  </div>
+  <div class="ar-mila"><img alt="Pip" src="${this.src('pip')}"><div class="ar-sub"><span></span></div></div>
+  <div class="ar-pop"></div>
+  <div class="ar-over"></div>
+</div>`;
+    const q = (s) => this.root.querySelector(s);
+    this.stage = q('.ar-stage'); this.cv = q('.ar-cv'); this.ctx = this.cv ? this.cv.getContext('2d') : null; this.play = q('.ar-play');
+    this.hud = q('.ar-hud'); this.lv = q('.ar-lvl'); this.livesEl = q('.ar-lives'); this.extraEl = q('.ar-extra'); this.progEl = q('.ar-prog');
+    this.sub = q('.ar-sub span'); this.subWrap = q('.ar-sub'); this.pop = q('.ar-pop'); this.over = q('.ar-over');
+    q('[data-a="menu"]').onclick = () => this.menu();
+    this.keys = {}; this.kd = (e) => { this.keys[e.key] = true; if (this.onKey) this.onKey(e, true); }; this.ku = (e) => { this.keys[e.key] = false; if (this.onKey) this.onKey(e, false); };
+    window.addEventListener('keydown', this.kd); window.addEventListener('keyup', this.ku);
+    this.retext();
+  }
+  retext() { this.root.querySelectorAll('[data-t]').forEach((el) => { el.textContent = this.T(el.getAttribute('data-t')); }); if (this.S) this.hudUpdate(); if (this.overKind) this.showOver(this.overKind, this.overStars); }
+  destroy() { this.dead = true; this.stopLevel(); window.removeEventListener('keydown', this.kd); window.removeEventListener('keyup', this.ku); }
+  stopLevel() { (this.timers || []).forEach((x) => clearTimeout(x)); this.timers = []; if (this.cleanup) this.cleanup(); }
+  later(fn, ms) { const S = this.S; const id = setTimeout(() => { if (this.S === S && !this.dead) fn(); }, ms); (this.timers = this.timers || []).push(id); return id; }
+  // ---------- screens ----------
+  menu() { this.stopLevel(); this.S = null; this.play.innerHTML = ''; this.hud.style.visibility = 'hidden'; this.showOver('menu'); if (!this.introDone) { this.introDone = true; setTimeout(() => this.say('intro'), 600); } }
+  showOver(kind, stars) {
+    this.overKind = kind; this.overStars = stars; const o = this.over; o.style.display = 'flex'; const S = this.S;
+    const st = (n) => '★'.repeat(n) + '<i>' + '★'.repeat(3 - n) + '</i>';
+    if (kind === 'menu') {
+      o.innerHTML = `<div class="ar-card wide"><h1>${this.T('title')}</h1><p>${this.T('how')}</p><div class="ar-lvls">${this.cfg.levels.map((_, i) => `<button data-l="${i}" class="age${i}"><span class="n">${this.T('age' + i)}</span><b>${this.T('lv' + i)}</b><small>${this.T('lvd' + i)}</small><span class="st">${st(this.best[i] | 0)}</span></button>`).join('')}</div>${this.menuExtra ? this.menuExtra() : ''}</div>`;
+      o.querySelectorAll('[data-l]').forEach((b) => { b.onclick = () => { this.host.sfx('pick'); this.start(+b.dataset.l); }; });
+      if (this.menuWire) this.menuWire(o);
+    } else {
+      const won = kind === 'win', li = S ? S.li : 0;
+      o.innerHTML = `<div class="ar-card"><h1>${this.T(won ? 'won' : 'lost')}</h1>${won ? `<div class="ar-stars">${st(stars | 0)}</div>` : ''}<p>${this.T(won ? 'wonp' + li : 'lostp')}</p><div class="ar-acts"><button data-a="again">${this.T('again')}</button>${won && li < this.cfg.levels.length - 1 ? `<button class="go" data-a="next">${this.T('next')}</button>` : ''}<button data-a="levels">${this.T('levels')}</button></div></div>`;
+      o.querySelector('[data-a="again"]').onclick = () => this.start(li); const nx = o.querySelector('[data-a="next"]'); if (nx) nx.onclick = () => this.start(li + 1); o.querySelector('[data-a="levels"]').onclick = () => this.menu();
+    }
+  }
+  start(li) {
+    this.stopLevel(); this.panel = null; this.overKind = null; this.over.style.display = 'none'; this.hud.style.visibility = 'visible'; this.play.innerHTML = '';
+    const lv = this.cfg.levels[li]; this.S = { li, lv, lives: lv.lives == null ? 3 : lv.lives, done: 0, goal: lv.goal, over: false, t: 0, score: 0, shots: 0 };
+    this.lv.textContent = this.T('lv' + li); this.hudUpdate(); this.say('l' + (li + 1)); this.begin(li);
+  }
+  hudUpdate() { const S = this.S; if (!S) return; this.livesEl.innerHTML = S.lv.lives === 0 ? '' : '❤'.repeat(Math.max(0, S.lives)) + '<i>' + '❤'.repeat(Math.max(0, 3 - S.lives)) + '</i>';
+    this.progEl.innerHTML = S.goal ? Array.from({ length: S.goal }, (_, i) => `<span class="${i < S.done ? 'on' : ''}"></span>`).join('') : ''; if (this.hudExtra) this.extraEl.innerHTML = this.hudExtra(); }
+  toast(txt, good) { this.pop.textContent = txt; this.pop.className = 'ar-pop show ' + (good ? 'good' : 'bad'); clearTimeout(this.popT); this.popT = setTimeout(() => { this.pop.className = 'ar-pop'; }, 1300); }
+  good(txt, line) { const S = this.S; if (!S || S.over) return; S.done++; this.host.sfx('good'); if (txt) this.toast(txt, true); if (line) this.say(line); this.hudUpdate(); if (S.goal && S.done >= S.goal) this.finish(true); }
+  bad(txt, line) { const S = this.S; if (!S || S.over) return; S.lives--; this.host.sfx('bad'); this.stage.classList.remove('shake'); void this.stage.offsetWidth; this.stage.classList.add('shake'); if (txt) this.toast(txt, false); if (line) this.say(line); this.hudUpdate(); if (S.lives <= 0) this.finish(false); }
+  finish(won, stars) {
+    const S = this.S; if (!S || S.over) return; S.over = true; if (stars == null) stars = won ? Math.max(1, S.lives) : 0; if (this.cleanup) this.cleanup();
+    if (won) { this.best[S.li] = Math.max(this.best[S.li] | 0, stars); try { localStorage.setItem(this.cfg.key, JSON.stringify(this.best)); } catch (e) {} this.host.setState({ screen: 'win' }); }
+    setTimeout(() => { if (this.S !== S) return; this.showOver(won ? 'win' : 'lose', stars); this.say(won ? (S.li === this.cfg.levels.length - 1 ? 'champ' : 'win') : 'over'); }, 900);
+  }
+
+  // big picture-choice panel: opts [{t: textKey, ic: emoji, ok: bool, why: lineKey}]; a wrong pick costs a heart, is explained, and stays crossed out
+  ask(q, opts, onOK, onBad) {
+    const d = document.createElement('div'); d.className = 'ar-ask'; const o = opts.slice();
+    for (let i = o.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [o[i], o[j]] = [o[j], o[i]]; }
+    d.innerHTML = `<b class="q">${this.T(q)}</b><div class="opts">${o.map((x, i) => `<button data-i="${i}" data-ok="${x.ok ? 1 : 0}"><span class="ic">${x.ic || ''}</span><span class="tx">${this.T(x.t)}</span></button>`).join('')}</div>`;
+    this.play.appendChild(d); this.panel = d;
+    d.querySelectorAll('button').forEach((b) => { b.onclick = () => { const x = o[+b.dataset.i]; if (!this.S || this.S.over) return;
+      if (x.ok) { b.classList.add('yes'); d.querySelectorAll('button').forEach((y) => { y.disabled = true; }); setTimeout(() => { d.remove(); if (this.panel === d) this.panel = null; onOK && onOK(x); }, 450); }
+      else { b.classList.add('no'); b.disabled = true; if (onBad) onBad(x); else this.bad(this.T('wrong'), x.why); } }; });
+    return d;
+  }
+  // ---------- audio ----------
+  audio() { if (!this.ac) { try { const C = window.AudioContext || window.webkitAudioContext; this.ac = new C(); this.master = this.ac.createGain(); this.master.gain.value = 0.8; this.master.connect(this.ac.destination); } catch (e) { return null; } } if (this.ac.state === 'suspended') { try { this.ac.resume(); } catch (e) {} } return this.ac; }
+  hz(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+  tone(m, dur, type, vol, at, glideTo) { const a = this.audio(); if (!a) return; const t = a.currentTime + (at || 0), o = a.createOscillator(), g = a.createGain(); o.type = type || 'triangle'; o.frequency.setValueAtTime(this.hz(m), t); if (glideTo) o.frequency.exponentialRampToValueAtTime(this.hz(glideTo), t + dur);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol || 0.2, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); o.connect(g); g.connect(this.master); o.start(t); o.stop(t + dur + 0.05); }
+  noise(dur, vol, at, fType, freq, q) { const a = this.audio(); if (!a) return; const t = a.currentTime + (at || 0), n = a.createBufferSource(), b = a.createBuffer(1, Math.ceil(a.sampleRate * dur), a.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    const f = a.createBiquadFilter(); f.type = fType || 'highpass'; f.frequency.value = freq || 6000; if (q) f.Q.value = q; const g = a.createGain(); g.gain.setValueAtTime(vol || 0.2, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); n.buffer = b; n.connect(f); f.connect(g); g.connect(this.master); n.start(t); n.stop(t + dur + 0.02); }
+  kick(at, v) { const a = this.audio(); if (!a) return; const t = a.currentTime + (at || 0), o = a.createOscillator(), g = a.createGain(); o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(45, t + 0.18); g.gain.setValueAtTime(v || 0.8, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.3); o.connect(g); g.connect(this.master); o.start(t); o.stop(t + 0.32); }
+  snare(at, v) { this.noise(0.18, (v || 0.5) * 0.6, at, 'bandpass', 1800, 0.8); this.tone(52, 0.1, 'triangle', (v || 0.5) * 0.4, at); }
+  hat(at, v) { this.noise(0.05, (v || 0.3) * 0.5, at, 'highpass', 8000); }
+}
+
+// Water Cycle at the Rain Well — make the real water cycle happen for a thirsty corn field.
+// Tap the sun (evaporation) → catch the rising vapour into a cloud (condensation) → drag the heavy cloud over the field (precipitation) → it runs into the pond (collection).
+// Ages 4-5: two full cycles grow the corn. Ages 6-9: name each stage, then save water like a farmer: rain barrel, drip lines, water in the morning.
+class Game extends ArcBase {
+  constructor(root, host) {
+    super(root, host, { key: 'sp_water', canvas: true, cls: 'wc', imgs: ['bg_field', 'corn0', 'corn1', 'corn2', 'corn3', 'corn4', 'corn5', 'corn6', 'corn7'],
+      levels: [{ goal: 6, cycles: 2 }, { goal: 8, cycles: 1 }] });
+  }
+  init() {
+    const pt = (e) => { const r = this.cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * 1600, (e.clientY - r.top) / r.height * 900]; };
+    this.cv.addEventListener('pointerdown', (e) => { this.audio(); const [x, y] = pt(e); this.down(x, y); try { this.cv.setPointerCapture(e.pointerId); } catch (z) {} });
+    this.cv.addEventListener('pointermove', (e) => { if (this.drag) { const [x, y] = pt(e); this.drag.x = x; this.drag.y = Math.min(380, y); } });
+    this.cv.addEventListener('pointerup', () => this.up());
+  }
+  hudExtra() { const S = this.S; return S && S.stageName ? `<span class="wc-stage">💧 ${this.T(S.stageName)}</span>` : ''; }
+  begin(li) { const S = this.S; S.phase = 'sun'; S.cycle = 0; S.crop = 0; S.vap = []; S.cloud = { x: 520, y: 170, size: 0, heavy: false }; S.rain = []; S.pond = 0.4; S.sunGlow = 0; S.barrel = 0; S.wilt = false; S.drops = [];
+    this.later(() => this.say(li ? 'sun2' : 'sun1'), 4200); }
+  down(x, y) { const S = this.S; if (!S || S.over || this.panel) return;
+    if (S.phase === 'sun' && Math.hypot(x - 170, y - 150) < 120) { S.phase = 'evap'; S.sunGlow = 1; this.tone(72, 0.8, 'sine', 0.08, 0, 84);
+      for (let i = 0; i < 5; i++) this.later(() => S.vap.push({ x: 320 + Math.random() * 220, y: 800, t: 0, caught: false }), 300 + i * 450);
+      this.later(() => { S.stageName = 'st_evap'; this.good(this.T('st_evap'), S.li ? 'y_evap2' : 'y_evap'); this.later(() => { S.phase = 'catch'; this.say('catch'); }, 2400); }, 1200); return; }
+    if (S.phase === 'catch') { const v = S.vap.find((p) => !p.caught && Math.hypot(p.x - x, p.y - y) < 80); if (v) { v.caught = true; S.cloud.size++; this.tone(84 + S.cloud.size, 0.15, 'sine', 0.08); this.hudUpdate();
+      if (S.cloud.size >= 5) { S.cloud.heavy = true; S.phase = 'drag'; S.stageName = 'st_cond'; this.good(this.T('st_cond'), S.li ? 'y_cond2' : 'y_cond'); this.later(() => this.say('drag'), 2600); } } return; }
+    if (S.phase === 'drag' && Math.hypot(x - S.cloud.x, y - S.cloud.y) < 160) { this.drag = S.cloud; } }
+  up() { const S = this.S; if (!this.drag || !S) return; const cl = this.drag; this.drag = null;
+    if (S.phase === 'drag' && cl.x > 560) { S.phase = 'raining'; this.noise(2.5, 0.08, 0, 'lowpass', 1800); this.later(() => { S.crop = Math.min(3, S.crop + (S.li ? 2 : 1)); S.pond = Math.min(1, S.pond + 0.3); S.stageName = 'st_prec'; this.good(this.T('st_prec'), S.li ? 'y_prec2' : 'y_prec');
+      this.later(() => this.afterCycle(), 2800); }, 2400); } }
+  afterCycle() { const S = this.S; S.cycle++; S.cloud.size = 0; S.cloud.heavy = false; S.cloud.x = 520; S.vap = [];
+    if (S.cycle < S.lv.cycles) { S.phase = 'sun'; this.say('again'); return; }
+    if (S.li === 0) return; // goal reached after two cycles
+    this.farmer(0); }
+  /* ages 6-9: water-wise farming decisions */
+  farmer(n) { const S = this.S; S.phase = 'farm'; const Q = [
+      ['q_collect', [{ t: 'o_soak', ic: '🏞️', ok: true }, { t: 'o_vanish', ic: '✨', why: 'w_collect' }, { t: 'o_sun', ic: '☀️', why: 'w_collect' }], 'y_collect', () => { S.stageName = 'st_coll'; }],
+      ['q_storm', [{ t: 'o_barrel', ic: '🛢️', ok: true }, { t: 'o_nothing', ic: '🤷', why: 'w_storm' }], 'y_storm', () => { S.storm = 1; this.later(() => { S.storm = 0; }, 3000); }],
+      ['q_drip', [{ t: 'o_drip', ic: '💧', ok: true }, { t: 'o_sprink', ic: '🌫️', why: 'w_drip' }, { t: 'o_hose', ic: '🚿', why: 'w_drip' }], 'y_drip', () => { S.wilt = true; }],
+      ['q_when', [{ t: 'o_morning', ic: '🌅', ok: true }, { t: 'o_noon', ic: '☀️', why: 'w_when' }, { t: 'o_any', ic: '🕐', why: 'w_when' }], 'y_when', null]];
+    if (n >= Q.length) { S.phase = 'harvest'; S.wilt = false; S.crop = 3; this.later(() => this.good(this.T('harvest'), 'y_harvest'), 1500); return; }
+    const [q, opts, yes, pre] = Q[n]; if (pre) pre(); this.say(q.replace('q_', 'l_'));
+    this.later(() => this.ask(q, opts, () => { if (q === 'q_storm') S.barrel = 1; if (q === 'q_drip') S.wilt = false; this.good(this.T('right'), yes); this.later(() => this.farmer(n + 1), 2800); }), 900); }
+  img2(k, x, y, h) { const im = this.img[k]; if (!im || !im.complete || !im.naturalWidth) return; const w = h * im.naturalWidth / im.naturalHeight; this.ctx.drawImage(im, x - w / 2, y - h, w, h); }
+  step(dt) { const S = this.S; S.sunGlow = Math.max(0, S.sunGlow - dt * 0.3);
+    S.vap.forEach((v) => { if (v.caught) { v.x += (S.cloud.x - v.x) * dt * 4; v.y += (S.cloud.y - v.y) * dt * 4; } else { v.t += dt; v.y = Math.max(260, v.y - 70 * dt); v.x += Math.sin(v.t * 2) * 30 * dt; } });
+    if (S.phase === 'raining' || S.storm) { for (let i = 0; i < 6; i++) S.rain.push({ x: (S.storm ? 300 + Math.random() * 1200 : S.cloud.x - 150 + Math.random() * 300), y: S.cloud.y + 40, vy: 900 }); }
+    S.rain.forEach((r) => { r.y += r.vy * dt; }); S.rain = S.rain.filter((r) => r.y < 880);
+    if (S.storm && S.barrel) S.barrel = Math.min(1, S.barrel + dt * 0.3); }
+  draw(now) { const c = this.ctx; if (!c) return; const S = this.S; c.clearRect(0, 0, 1600, 900); const bg = this.img.bg_field;
+    if (bg.complete && bg.naturalWidth) { const r = Math.max(1600 / bg.naturalWidth, 900 / bg.naturalHeight); c.drawImage(bg, 0, 0, bg.naturalWidth * r, bg.naturalHeight * r); }
+    if (!S) return;
+    if (S.storm) { c.fillStyle = 'rgba(40,50,80,.35)'; c.fillRect(0, 0, 1600, 900); }
+    // pond
+    c.fillStyle = '#5FA8E8'; c.beginPath(); c.ellipse(430, 830, 200, 50 + S.pond * 30, 0, 0, 7); c.fill(); c.fillStyle = 'rgba(255,255,255,.35)'; c.beginPath(); c.ellipse(390, 815, 80, 10, 0, 0, 7); c.fill();
+    // sun
+    const sg = S.sunGlow + (S.phase === 'sun' ? 0.3 + 0.3 * Math.sin(now * 4) : 0); if (sg > 0) { const g = c.createRadialGradient(170, 150, 40, 170, 150, 200); g.addColorStop(0, `rgba(255,200,60,${0.6 * Math.min(1, sg)})`); g.addColorStop(1, 'rgba(255,200,60,0)'); c.fillStyle = g; c.fillRect(0, 0, 400, 380); }
+    this.img2('corn7', 170, 230, 160);
+    // vapour
+    S.vap.forEach((v) => { c.strokeStyle = 'rgba(255,255,255,.9)'; c.lineWidth = 6; c.beginPath(); for (let k = 0; k < 4; k++) { c.moveTo(v.x - 20, v.y + k * 14); c.quadraticCurveTo(v.x, v.y - 10 + k * 14, v.x + 20, v.y + k * 14); } c.stroke();
+      if (!v.caught && S.phase === 'catch') { c.strokeStyle = 'rgba(255,230,120,.8)'; c.lineWidth = 4; c.beginPath(); c.arc(v.x, v.y + 20, 55 + Math.sin(now * 6) * 4, 0, 7); c.stroke(); } });
+    // cloud
+    if (S.cloud.size > 0 || S.phase === 'catch' || S.storm) { const sz = S.storm ? 380 : 120 + S.cloud.size * 40; this.img2(S.cloud.heavy || S.storm ? 'corn6' : 'corn5', S.storm ? 800 : S.cloud.x, (S.storm ? 300 : S.cloud.y) + sz * 0.35, sz * 0.65);
+      if (S.phase === 'drag' && !this.drag) { c.fillStyle = '#fff'; c.font = '700 54px Nunito'; c.textAlign = 'center'; c.fillText('👉', S.cloud.x + 160 + Math.sin(now * 5) * 12, S.cloud.y + 30); } }
+    c.strokeStyle = 'rgba(120,170,255,.8)'; c.lineWidth = 3; S.rain.forEach((r) => { c.beginPath(); c.moveTo(r.x, r.y); c.lineTo(r.x - 4, r.y + 18); c.stroke(); });
+    // corn rows
+    [680, 900, 1120, 1340].forEach((x, i) => { const k = S.wilt ? 'corn4' : 'corn' + S.crop; this.img2(k, x, 860, [90, 170, 300, 320][S.wilt ? 2 : S.crop]); });
+    if (S.phase === 'drag') { c.strokeStyle = 'rgba(255,255,255,.7)'; c.setLineDash([16, 12]); c.lineWidth = 5; c.strokeRect(580, 420, 900, 440); c.setLineDash([]); }
+    // rain barrel level
+    if (S.li === 1 && S.barrel > 0) { c.fillStyle = 'rgba(30,90,160,.8)'; c.fillRect(1540, 760 - S.barrel * 60, 44, S.barrel * 60); }
+  }
+}
+
+
+class Component extends DCLogic {
+  L() { try { return window.localStorage.getItem('lai_lang') === 'uk' ? 'uk' : 'en'; } catch (e) { return 'en'; } }
+  constructor(props) { super(props); this.state = { tick: 0 }; this.rootRef = (el) => { if (el && !this.game) this.game = new Game(el, this); }; }
+  componentDidMount() { this.onSt = (e) => { if (!e || e.key === 'lai_lang') { this.stopVO(); if (this.game) this.game.retext(); } }; try { window.addEventListener('storage', this.onSt); } catch (e) {} }
+  componentWillUnmount() { this.dead = true; this.stopVO(); try { window.removeEventListener('storage', this.onSt); } catch (e) {} if (this.game && this.game.destroy) this.game.destroy(); }
+  say(txt, then) {
+    const L = this.L(); this.stopVO(); const V = (window.__G.vo || {})[L]; const seg = V && V[1][txt];
+    const done = () => { if (!this.dead && then) then(); };
+    if (window.__detFast || !seg) { this.voT = setTimeout(done, window.__detFast ? 50 : 1500); return; }
+    try {
+      if (!this.au || this.auL !== L) { this.au = new Audio('./assets/' + V[0]); this.auL = L; }
+      const a = this.au; a.currentTime = seg[0]; const p = a.play(); if (p && p.catch) p.catch(() => {});
+      const my = (this.voTok = (this.voTok || 0) + 1);
+      this.voT = setTimeout(() => { if (this.voTok === my) { try { a.pause(); } catch (e) {} done(); } }, (seg[1] - seg[0]) * 1000);
+    } catch (e) { this.voT = setTimeout(done, 1500); }
+  }
+  stopVO() { clearTimeout(this.voT); this.voTok = (this.voTok || 0) + 1; try { this.au && this.au.pause(); } catch (e) {} }
+  sfx(kind) {
+    try {
+      const C = window.AudioContext || window.webkitAudioContext; if (!C) return; this.ac = this.ac || new C(); const ac = this.ac, t = ac.currentTime;
+      const tone = (f, d, w, v, at, f2) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = w || 'sine'; o.frequency.setValueAtTime(f, t + (at || 0)); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + (at || 0) + d); g.gain.setValueAtTime(0.0001, t + (at || 0)); g.gain.exponentialRampToValueAtTime(v || 0.15, t + (at || 0) + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, t + (at || 0) + d); o.connect(g); g.connect(ac.destination); o.start(t + (at || 0)); o.stop(t + (at || 0) + d + 0.05); };
+      if (kind === 'beat') { tone(70, .12, 'sine', .22, 0, 45); tone(62, .14, 'sine', .16, .16, 40); }
+      if (kind === 'pop') tone(700, .1, 'triangle', .12, 0, 1200);
+      if (kind === 'good') [523, 659, 784, 1047].forEach((f, i) => tone(f, .22, 'square', .05, i * .07));
+      if (kind === 'bad') tone(160, .3, 'sawtooth', .07, 0, 90);
+      if (kind === 'hit') { tone(120, .35, 'sawtooth', .12, 0, 50); }
+      if (kind === 'pick') tone(420, .06, 'triangle', .08);
+      if (kind === 'snap') { tone(880, .08, 'square', .06); tone(1320, .12, 'square', .05, .05); }
+    } catch (e) {}
+  }
+  renderVals() { return { rootRef: this.rootRef }; }
+}
+
+</script>
+</body>
+</html>

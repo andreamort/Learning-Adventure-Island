@@ -86,7 +86,7 @@ a{color:#1E3A5F}a:hover{color:#E8665A}
 <div style="font-size: 18px; font-family: Fredoka, sans-serif; font-weight: 600; margin-bottom: 8px">{{sel.game}}</div>
 <div style="font-size: 13px; font-weight: 800; color: #6A7FA0; margin-bottom: 2px">{{t.learn}}</div>
 <div style="font-size: 16px">{{sel.learn}}</div>
-<sc-if value="{{selPlay}}" hint-placeholder-val="{{ false }}"><a href="SeedToFlower.dc.html" style="display: inline-block; margin-top: 12px; padding: 12px 22px; border-radius: 999px; background: #FF8A7A; color: #FFFFFF; text-decoration: none; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 19px; box-shadow: 0 5px 0 #D9675A">{{playLabel}}</a></sc-if>
+<sc-if value="{{selPlay}}" hint-placeholder-val="{{ false }}"><a href="{{playHref}}" style="display: inline-block; margin-top: 12px; padding: 12px 22px; border-radius: 999px; background: #FF8A7A; color: #FFFFFF; text-decoration: none; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 19px; box-shadow: 0 5px 0 #D9675A">{{playLabel}}</a></sc-if>
 <div style="display: flex; gap: 8px; margin-top: 14px">
 <button onClick="{{prev}}" style="flex: 1; min-height: 44px; border: 0; border-radius: 14px; background: #FBF1E2; cursor: pointer; font: inherit; font-weight: 700; color: #1E3A5F">{{t.prev}}</button>
 <button onClick="{{next}}" style="flex: 1; min-height: 44px; border: 0; border-radius: 14px; background: #FBF1E2; cursor: pointer; font: inherit; font-weight: 700; color: #1E3A5F">{{t.next}}</button>
@@ -129,7 +129,7 @@ class Component extends DCLogic {
   }; }
   // id, node names in the model, EN name, UK name, EN kind, UK kind, EN game, UK game, EN learn, UK learn, colour
   P() { return [
-    ['tree', ['HF_GiantTree'], 'Giant Tree', 'Велетенське дерево', 'Landmark', 'Пам’ятка', 'Treehouse Lookout', 'Будиночок на дереві', 'How one tree is a home for birds, bugs and squirrels from roots to leaves.', 'Як одне дерево стає домом для птахів, комах і білок від коріння до листя.', '#6BAE5A'],
+    ['tree', ['HF_GiantTree'], 'Giant Tree', 'Велетенське дерево', 'Landmark', 'Пам’ятка', 'Roots to Fruits', 'Від коренів до плодів', 'Plant parts, and which part of each vegetable we eat.', 'Як одне дерево стає домом для птахів, комах і білок від коріння до листя.', '#6BAE5A'],
     ['green', ['HF_Greenhouse'], 'Seed Greenhouse', 'Теплиця насінин', 'Building', 'Будинок', 'Seed to Flower', 'Від насінини до квітки', 'Plants need light, water and soil to grow from a seed into a flower.', 'Рослинам потрібні світло, вода й ґрунт, щоб із насінини вирости у квітку.', '#7CC36A'],
     ['bees', ['HF_Beehive'], 'Beehive & Bug Hotel', 'Вулик і будиночок для комах', 'Building', 'Будинок', 'Busy Bees', 'Працьовиті бджілки', 'Bees carry pollen from flower to flower so new fruit and seeds can grow.', 'Бджоли переносять пилок із квітки на квітку, щоб виросли нові плоди й насіння.', '#E7B54C'],
     ['tower', ['HF_BirdTower'], 'Birdwatching Tower', 'Вежа для спостереження за птахами', 'Building', 'Будинок', 'Bird Spotter', 'Шукач птахів', 'Spot birds by their shape, colour and song.', 'Впізнавай птахів за формою, кольором і співом.', '#B5582E'],
@@ -138,7 +138,7 @@ class Component extends DCLogic {
     ['snow', ['SnowBlock0', 'SnowBlock1', 'SnowBlock2', 'SnowBlock3', 'SnowBlock4', 'SnowBlock5', 'SnowBlock6', 'SnowBlock7'], 'Snowy Tundra', 'Сніжна тундра', 'Biome', 'Природна зона', 'Who Lives in the Cold?', 'Хто живе в холоді?', 'How animals stay warm with fur, fat and snowy hideouts.', 'Як тварини зігріваються хутром, жиром і сніговими сховками.', '#8EB8E0'],
     ['desert', ['Cactus0', 'Cactus1', 'Cactus2', 'Cactus3', 'Cactus4', 'Cactus5'], 'Desert', 'Пустеля', 'Biome', 'Природна зона', 'Cactus Camp', 'Кактусовий табір', 'How cacti and desert animals live with very little water.', 'Як кактуси й тварини пустелі живуть майже без води.', '#D9A35B'],
     ['well', ['Water_Well'], 'Rain Well', 'Дощова криниця', 'Place', 'Місце', 'Water Cycle', 'Кругообіг води', 'Water rises as vapour, makes clouds, falls as rain and flows back again.', 'Вода піднімається парою, утворює хмари, падає дощем і знову стікає назад.', '#5FA0D8'],
-    ['seasons', ['Seasons_Garden'], 'Four Seasons Garden', 'Сад чотирьох пір року', 'Place', 'Місце', 'Season Spinner', 'Колесо пір року', 'What happens to plants in spring, summer, fall and winter.', 'Що відбувається з рослинами навесні, влітку, восени та взимку.', '#F08A4B'],
+    ['seasons', ['Seasons_Garden'], 'Four Seasons Garden', 'Сад чотирьох пір року', 'Place', 'Місце', 'Farmer\'s Year', 'Рік фермера', 'What farmers plant and harvest in spring, summer, fall and winter.', 'Що відбувається з рослинами навесні, влітку, восени та взимку.', '#F08A4B'],
     ['worms', ['Worm_Tunnels'], 'Worm Tunnels', 'Тунелі черв’яків', 'Place', 'Місце', 'Compost Crew', 'Команда компосту', 'Worms turn old leaves into rich soil that helps plants grow.', 'Черв’яки перетворюють старе листя на поживний ґрунт для рослин.', '#E27C7C']
   ]; }
   CHIPS() { return ['tree', 'green', 'bees', 'tower', 'pond']; }
@@ -382,7 +382,7 @@ class Component extends DCLogic {
     const sel = s ? { name: uk ? s[3] : s[2], kind: uk ? s[5] : s[4], game: uk ? s[7] : s[6], learn: uk ? s[9] : s[8], color: s[10] }
       : { name: '', kind: '', game: '', learn: '', color: '#E8643C' };
     return {
-      t, places, chips, sel, hasSel: !!s, canvasRef: this.canvasRef, selPlay: !!s && s[0] === 'green', notPlay: !(s && s[0] === 'green'), playOpen: (this.L() === 'uk') ? 'Можна грати' : 'Play now', playLabel: ((this.L() === 'uk') ? 'Грати: ' : 'Play: ') + sel.game,
+      t, places, chips, sel, hasSel: !!s, canvasRef: this.canvasRef, selPlay: !!s && !!{ green: 'SeedToFlower.dc.html', bees: 'BusyBees.dc.html', worms: 'CompostCrew.dc.html', well: 'WaterCycle.dc.html', seasons: 'FarmersYear.dc.html', tree: 'RootsToFruits.dc.html' }[s[0]], notPlay: !(s && { green: 'SeedToFlower.dc.html', bees: 'BusyBees.dc.html', worms: 'CompostCrew.dc.html', well: 'WaterCycle.dc.html', seasons: 'FarmersYear.dc.html', tree: 'RootsToFruits.dc.html' }[s[0]]), playHref: (s && { green: 'SeedToFlower.dc.html', bees: 'BusyBees.dc.html', worms: 'CompostCrew.dc.html', well: 'WaterCycle.dc.html', seasons: 'FarmersYear.dc.html', tree: 'RootsToFruits.dc.html' }[s[0]]) || 'Main.dc.html', playOpen: (this.L() === 'uk') ? 'Можна грати' : 'Play now', playLabel: ((this.L() === 'uk') ? 'Грати: ' : 'Play: ') + sel.game,
       loading: S.loading, failed: S.failed, pct: S.pct ? S.pct + '%' : '',
       showHint: !S.loading && !S.failed && !S.touched && !s,
       soundOn: S.sound ? 'true' : 'false', soundLabel: S.sound ? t.sOn : t.sOff, soundWaves: S.sound ? '1' : '0.25',

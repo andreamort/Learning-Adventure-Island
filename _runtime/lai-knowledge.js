@@ -14,7 +14,7 @@
     { id: 'compass', en: 'Compass', uk: 'Компас', town: 'CompassTown', games: ['CompassSail'], house: 1, w: ['w_globe', 'w_everest', 'w_compass'] },
     { id: 'melody', en: 'Melody', uk: 'Мелодія', town: 'MelodyTown', games: ['ComposerLab', 'MelodyGames', 'PianoHall', 'SopilkaLighthouse', 'FluteTower', 'DrumStage', 'ViolinHouse', 'XylophoneStairs', 'GuitarHouse', 'TrumpetTower', 'EchoCave', 'DancePlaza', 'RecordingStudio', 'SingCafe', 'InstrumentWorkshop'], house: 1, w: ['w_drum', 'w_piano', 'w_whale'] },
     { id: 'longago', en: 'Long Ago', uk: 'Давнина', town: 'LongAgoTown', games: ['FossilDig'], house: 1, w: ['w_trex', 'w_pyramid', 'w_amber'] },
-    { id: 'sprout', en: 'Sprout', uk: 'Паросток', town: 'SproutTown', games: ['SeedToFlower'], house: 1, w: ['w_bee', 'w_sunflower', 'w_rings'] },
+    { id: 'sprout', en: 'Sprout', uk: 'Паросток', town: 'SproutTown', games: ['SeedToFlower', 'BusyBees', 'CompostCrew', 'WaterCycle', 'FarmersYear', 'RootsToFruits'], house: 1, w: ['w_bee', 'w_sunflower', 'w_rings'] },
     { id: 'numbers', en: 'Numbers', uk: 'Числа', games: ['CountBot'] },
     { id: 'gearworks', en: 'Gearworks', uk: 'Механіка', games: ['GearUp'] },
     { id: 'fizzle', en: 'Fizzle', uk: 'Шипучка', games: ['SinkFloat'] }
