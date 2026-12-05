@@ -182,6 +182,7 @@ body{margin:0;background:#2a1450;overflow:hidden}
 .pn-hubwrap{position:absolute;left:0;right:0;top:0;bottom:calc(min(44vh,330px) + 10px);z-index:12}
 .pn-hubwrap .mg-hub{position:absolute;inset:0;padding-left:min(32vw,360px)}
 .pn-hubwrap .mg-card{width:clamp(130px,14vw,180px)}
+@media (orientation:landscape){.pn-hubwrap .mg-hub{padding-top:56px;padding-right:16px}.pn-hubwrap .mg-cards{flex-wrap:nowrap;gap:10px}.pn-hubwrap .mg-card{width:auto;flex:1 1 0;min-width:0;max-width:170px}}
 .pk-burst{z-index:7}
 @media (max-height:640px){.pn2-piano{height:min(40vh,300px)!important}.pn-hubwrap{bottom:calc(min(40vh,300px) + 8px)}}
 @media (orientation:portrait){.pn2-stand{margin:6px 8px 8px!important}.pn-hubwrap .mg-hub{padding-left:20px}}
