@@ -473,6 +473,7 @@ class Component extends DCLogic {
   micHeard(n) {
     // octaves don't matter for little hands: the right letter counts, shown on the key the song wants
     const want = this.micWant; if (want != null && (n - want) % 12 === 0) n = want;
+    else if (this.micOk) for (const d of [0, 12, -12, 24, -24]) { if (this.micOk(n + d)) { n += d; break; } }
     while (n < 48) n += 12; while (n > 83) n -= 12; if (this.narrow) while (n < 60) n += 12;
     if (this.heardEl) { this.heardEl.textContent = '🎤 ' + this.pnName(n); }
     this.press(n, true, true);
@@ -501,10 +502,10 @@ class Component extends DCLogic {
     if (o.finger) add('text', { x, y: 46, class: 'fing' }, o.finger);
     svg.appendChild(g); return g;
   }
-  waitKey(ok, miss) { const r = this.run; return new Promise((res) => { this.onKey = (n) => { if (this.run !== r) return; if (ok(n)) { this.onKey = null; res(n); } else if (miss) miss(n); }; }); }
+  waitKey(ok, miss) { const r = this.run; this.micOk = ok; return new Promise((res) => { this.onKey = (n) => { if (this.run !== r) return; if (ok(n)) { this.onKey = null; this.micOk = null; res(n); } else if (miss) miss(n); }; }); }
   /* ---- hub ---- */
   showHub(first) {
-    this.micWant = null;
+    this.micWant = null; this.micOk = null;
     this.run++; this.voStop(); this.onKey = null; this.clearGlow(); this.setLabels(true); this.staff(); this.cap.textContent = '';
     if (this.hubWrap) this.hubWrap.remove(); const wrap = this.mk('div', 'pn-hubwrap', this.main); this.hubWrap = wrap;
     const t = this.T(), save = this.main; this.main = wrap;
