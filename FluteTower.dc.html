@@ -532,7 +532,7 @@ class Component extends DCLogic {
     catch (e) { this.talk(t.micNo, 'think'); return; }
     const src = a.createMediaStreamSource(this.micStream), an = a.createAnalyser(); an.fftSize = 2048; src.connect(an); this.micAn = an; this.micSrc = src;
     this.micOn = true; this.micBtn && this.micBtn.classList.add('on'); this.micBuf = new Float32Array(an.fftSize); this.micEnv = 0; this.micFloor = 1; this.micArm = 0; this.micLast = { n: null, t: 0 };
-    this.micCal = this.tuneLoad(); this.tuneBtn && this.tuneBtn.classList.add('show'); this.tuneDone = () => this.talk(t.micOnTalk, 'cheer'); this.tuneUp(); const loop = () => { if (!this.micOn) return; this.micTick(); this.micRaf = requestAnimationFrame(loop); }; loop();
+    this.micCal = this.tuneLoad(); this.tuneBtn && this.tuneBtn.classList.add('show'); const les = this.curLesson; if (les) { this.run++; this.voStop(); this.onBlow = null; this.onNote = null; } this.tuneDone = () => { if (les && les === this.curLesson) this.startLesson(les); else this.talk(t.micOnTalk, 'cheer'); }; this.tuneUp(); const loop = () => { if (!this.micOn) return; this.micTick(); this.micRaf = requestAnimationFrame(loop); }; loop();
   }
   TUNECFG() { const t = this.T(), N = this.FN(), bf = this.big; const m = bf ? 70 : (N.B ? N.B.m : 71); return { key: bf ? 'lai_cal_flute_big' : 'lai_cal_flute', expect: m, name: this.tuneNames()[((m % 12) + 12) % 12], line: bf ? t.ft2_bf2 : t.ft_note.B, ref: () => { this.voiceOn(m, 1); setTimeout(() => this.voiceOff(), 1200); } }; }
 
@@ -607,8 +607,11 @@ class Component extends DCLogic {
     let m = null; if (rms > 0.005) { const p = this.micPitch(buf, this.ac.sampleRate); if (p && p.clarity > 0.8) m = Math.round(69 + 12 * Math.log2(p.hz / 440) - (this.micCal || 0)); }
     if (m == null) { if (this.micPlay && ++this.micLost > 7) this.micEnd(); this.micCand = null; return; }
     this.micLost = 0;
+    // a tongued repeat of the same note: the sound dips a little, then comes back
+    if (this.micPlay) { this.micPk = Math.max((this.micPk || 0) * 0.985, rms); if (rms < this.micPk * 0.68) { if (++this.micDip >= 1) { this.micEnd(); this.micDip = 0; this.micCand = null; return; } } else this.micDip = 0; }
     if (this.micCand && this.micCand.m === m) this.micCand.c++; else this.micCand = { m, c: 1 };
-    if (!this.micPlay && this.micCand.c >= 3) this.micStart(m);
+    const need = this.mode === 'play' && this.target && this.micId(m) !== this.target ? 14 : 3;
+    if (!this.micPlay && this.micCand.c >= need) { this.micPk = rms; this.micDip = 0; this.micStart(m); }
     else if (this.micPlay && m !== this.micPlay.m && this.micCand.c >= 4) { this.micEnd(); this.micStart(m); }
   }
   micStart(m) {
@@ -636,6 +639,7 @@ class Component extends DCLogic {
       const held = this.aimOkT ? (performance.now() - this.aimOkT) / 1000 : 0; this.meter.style.width = Math.min(100, held / 1.6 * 100) + '%'; if (held > 1.6 && this.onAimOk) { const f = this.onAimOk; this.onAimOk = null; f(); } this.mraf = requestAnimationFrame(step); }; this.aimOkT = this.aimQ() === 1 ? performance.now() : null; step(); }
   checkPlay(got) { if (this.mode !== 'play' || !this.target || !this.onNote) return; if (got === this.target) { const f = this.onNote; this.onNote = null; f(); return; }
     this.blowBtn.classList.remove('no'); void this.blowBtn.offsetWidth; this.blowBtn.classList.add('no');
+    if (this.micOn) return; // real flute: no talking over the child, the mic would stop listening
     if (!this.wkT || Date.now() - this.wkT > 4000) { this.wkT = Date.now(); const t = this.T(), N = this.FN(), tg = N[this.target];
       // right fingers, wrong air speed?
       if (this.big && this.match(this.keysOn, !this.fast) === this.target) this.talk(tg.fast ? t.ft2_needFast : t.ft2_needSlow, 'think'); else this.talk(t.ft_wrongKeys, 'think'); } }
@@ -644,7 +648,7 @@ class Component extends DCLogic {
   cards() { const t = this.T(); return this.big ? t.ft2Cards : t.ftCards; }
   showHub(first) {
     if (this.buddyEl) this.buddyEl.classList.add('nobub');
-    this.run++; this.voStop(); this.voiceOff(true); this.mode = null; this.setMode(null); this.target = null; this.onNote = null; this.onRelease = null; this.onAimOk = null; this.onPart = null; this.lock = true;
+    this.curLesson = null; this.run++; this.voStop(); this.voiceOff(true); this.mode = null; this.setMode(null); this.target = null; this.onNote = null; this.onRelease = null; this.onAimOk = null; this.onPart = null; this.lock = true;
     this.keysOn = new Array(this.NK).fill(0); this.panel.innerHTML = ''; this.setFast(false); this.paint(); this.partGlow(null);
     if (this.hubWrap) this.hubWrap.remove(); const wrap = this.mk('div', 'ft-hubwrap', this.main); this.hubWrap = wrap; const t = this.T(), save = this.main; this.main = wrap;
     const h = this.hub(t.ftHub, this.cards().map((c) => ({ id: c[0], icon: c[3], title: c[1], sub: c[2], done: !!this.done[c[0]] })), (id) => this.startLesson(id)); this.main = save;
@@ -655,7 +659,7 @@ class Component extends DCLogic {
     this.talk(first ? (this.big ? t.ft2_hi : t.ft_hi) : t.ft_pick, first ? 'talk' : 'think');
   }
   hideHub() { if (this.buddyEl) this.buddyEl.classList.remove('nobub'); if (this.hubWrap) { this.hubWrap.remove(); this.hubWrap = null; } }
-  startLesson(id) { this.hideHub(); const r = ++this.run;
+  startLesson(id) { this.curLesson = id; this.hideHub(); const r = ++this.run;
     ({ aim: () => this.lAim(r), kite: () => this.lKite(r), first: () => this.lFirst(r), song: () => this.lSong(r), free: () => this.lFree(r),
        tour: () => this.lTour(r), xmas: () => this.xmasPick(), bflat: () => this.lBflat(r), left: () => this.lNotes(r, 'left'), right: () => this.lNotes(r, 'right'), sharp: () => this.lNotes(r, 'sharp'), high: () => this.lNotes(r, 'high') })[id](); }
   lessonDone(id, text) {
@@ -758,7 +762,7 @@ class Component extends DCLogic {
     const t = this.T(), S = this.SONG(), D = this.SONGD(), N = this.FN(); this.setMode('play'); this.lock = true; this.setFast(false); this.drawSong(); await this.talk(this.big ? t.ft2_song1 : t.ft_song1); if (this.run !== r) return;
     for (let k = 0; k < S.length; k++) { this.drawSong(k); this.target = S[k]; this.keysOn = N[S[k]].k.slice(); this.paint(); this.note(S[k], D[k] * 0.42); if (!(await this.wait(D[k] * 480))) return; }
     this.target = null; this.keysOn = new Array(this.NK).fill(0); this.paint(); this.talk(t.ft_song2); this.lock = false;
-    for (let k = 0; k < S.length; k++) { this.target = S[k]; this.drawSong(-1, k); this.paint(); await this.waitNote(); if (this.run !== r) return; if (k === 7) { this.star(); this.talk(t.ft_half, 'cheer'); } }
+    for (let k = 0; k < S.length; k++) { this.target = S[k]; this.drawSong(-1, k); this.paint(); await this.waitNote(); if (this.run !== r) return; if (k === 7) { this.star(); if (!this.micOn) this.talk(t.ft_half, 'cheer'); } }
     this.target = null; this.lock = true; this.drawSong(-1, S.length); this.paint(); if (!(await this.wait(500))) return;
     for (let k = 0; k < S.length; k++) { this.drawSong(k, S.length); this.note(S[k], D[k] * 0.42); if (!(await this.wait(D[k] * 470))) return; }
     this.lessonDone('song', this.big ? t.ft2_songDone : t.ft_songDone);
@@ -776,7 +780,7 @@ class Component extends DCLogic {
     const t = this.T(), S = sg.n, D = sg.d, B = sg.beat, N = this.FN(); this.setMode('play'); this.lock = true; this.setFast(false); this.drawXmas(sg); await this.talk(t.xmListen); if (this.run !== r) return;
     for (let k = 0; k < S.length; k++) { this.drawXmas(sg, k); this.target = S[k]; this.keysOn = N[S[k]].k.slice(); this.setFast(!!N[S[k]].fast); this.paint(); this.note(S[k], D[k] * B / 1000 * 0.9); if (!(await this.wait(D[k] * B))) return; }
     this.target = null; this.keysOn = new Array(this.NK).fill(0); this.setFast(false); this.paint(); this.talk(t.ft_song2); this.lock = false; const half = Math.floor(S.length / 2);
-    for (let k = 0; k < S.length; k++) { this.target = S[k]; this.setFast(!!N[S[k]].fast); this.drawXmas(sg, -1, k); this.paint(); await this.waitNote(); if (this.run !== r) return; if (k === half) { this.star(); this.talk(t.ft_half, 'cheer'); } }
+    for (let k = 0; k < S.length; k++) { this.target = S[k]; this.setFast(!!N[S[k]].fast); this.drawXmas(sg, -1, k); this.paint(); await this.waitNote(); if (this.run !== r) return; if (k === half) { this.star(); if (!this.micOn) this.talk(t.ft_half, 'cheer'); } }
     this.target = null; this.lock = true; this.setFast(false); this.drawXmas(sg, -1, S.length); this.paint(); if (!(await this.wait(500))) return;
     for (let k = 0; k < S.length; k++) { this.drawXmas(sg, k, S.length); this.note(S[k], D[k] * B / 1000 * 0.9); if (!(await this.wait(D[k] * B))) return; }
     this.xdone[sg.id] = 1; this.lessonDone('xmas', t.xmDone);
