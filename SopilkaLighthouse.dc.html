@@ -119,6 +119,29 @@ body{margin:0;background:#2a1450;overflow:hidden}
 .sp-meter i{width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,.25)}
 .sp-meter i.on{background:radial-gradient(circle,#fff6c0,#ffc24a);box-shadow:0 0 10px #ffd66b}
 .sp-tools{position:absolute;right:118px;top:6px;z-index:6}
+.lai-tune{position:fixed;inset:0;z-index:300;display:flex;align-items:center;justify-content:center;background:rgba(20,24,60,.55);font-family:Fredoka,Nunito,system-ui,sans-serif}
+.lai-tune .tu-card{width:min(440px,calc(100% - 28px));background:#fff;border-radius:30px;padding:20px 22px 18px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.35);color:#2b2350}
+.lai-tune h3{margin:0 0 4px;font-size:26px;font-weight:600}
+.lai-tune .tu-say{font-size:17px;line-height:1.3;margin:0 0 10px;color:#4b4370}
+.lai-tune .tu-gauge{position:relative;width:250px;height:140px;margin:0 auto}
+.lai-tune .tu-gauge svg{position:absolute;inset:0}
+.lai-tune .tu-needle{position:absolute;left:50%;bottom:14px;width:4px;height:104px;margin-left:-2px;background:#2b2350;border-radius:3px;transform-origin:50% 100%;transform:rotate(-80deg);transition:transform .12s ease-out,background .2s}
+.lai-tune .tu-needle.ok{background:#22b35e}
+.lai-tune .tu-hub{position:absolute;left:50%;bottom:6px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:#2b2350}
+.lai-tune .tu-note{font-size:44px;font-weight:600;line-height:1;margin:2px 0 2px;min-height:46px}
+.lai-tune .tu-note.ok{color:#22b35e}
+.lai-tune .tu-bar{height:14px;border-radius:9px;background:#eee9ff;overflow:hidden;margin:8px 4px 6px}
+.lai-tune .tu-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7b6cff,#22b35e);transition:width .1s}
+.lai-tune .tu-lv{height:6px;border-radius:4px;background:#f1eefc;overflow:hidden;margin:0 40px 10px}
+.lai-tune .tu-lv i{display:block;height:100%;width:0;background:#ff8a3d}
+.lai-tune .tu-msg{font-size:16px;min-height:22px;margin-bottom:12px;color:#4b4370}
+.lai-tune .tu-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.lai-tune button{min-height:50px;padding:0 22px;border:0;border-radius:999px;font:inherit;font-weight:600;font-size:18px;cursor:pointer}
+.lai-tune .tu-go{background:#22b35e;color:#fff;box-shadow:0 5px 0 #178a45}
+.lai-tune .tu-skip{background:#efeaff;color:#4b4370}
+.lai-tune .tu-again{background:#efeaff;color:#4b4370}
+.pn2-tool.tune{display:none}.pn2-tool.tune.show{display:inline-flex}
+@media (prefers-reduced-motion:reduce){.lai-tune .tu-needle{transition:none}}
 .pn2-tool.mic{position:relative;overflow:hidden}.pn2-tool.mic.on{background:#ff5a6e!important;color:#fff!important;border-color:#fff;animation:micPulse 1.6s ease-in-out infinite}.pn2-tool.mic i{position:absolute;left:0;bottom:0;height:3px;width:var(--lv,0%);background:#fff;transition:width .08s}
 @keyframes micPulse{50%{box-shadow:0 0 0 6px rgba(255,90,110,.35)}}
 .sp-tools{display:flex;gap:6px}
@@ -359,7 +382,7 @@ class Component extends DCLogic {
     this.dots = this.mk('div', 'sp-dots', card);
     this.songEl = this.mk('div', 'sp-song', top);
     this.lampMeter = this.mk('div', 'sp-meter', top);
-    const tools = this.mk('div', 'sp-tools', root); const micBtn = this.mk('button', 'pn2-tool mic' + (this.micOn ? ' on' : ''), tools, t.micBtn); this.mk('i', '', micBtn); this.micBtn = micBtn; micBtn.onclick = () => this.micToggle(); this.heardEl = this.mk('div', 'sp-heard', root);
+    const tools = this.mk('div', 'sp-tools', root); const micBtn = this.mk('button', 'pn2-tool mic' + (this.micOn ? ' on' : ''), tools, t.micBtn); this.mk('i', '', micBtn); this.micBtn = micBtn; micBtn.onclick = () => this.micToggle(); const tuneBtn = this.mk('button', 'pn2-tool tune' + (this.micOn ? ' show' : ''), tools, '🎵'); tuneBtn.setAttribute('aria-label', this.TUNETXT().title); tuneBtn.onclick = () => { if (this.micOn) this.tuneUp(); }; this.tuneBtn = tuneBtn; this.heardEl = this.mk('div', 'sp-heard', root);
     const lb = this.mk('button', 'pn2-tool', tools, t.lessons); lb.onclick = () => this.showHub();
     const stage = this.mk('div', 'sp-stage', root);
     const blow = this.mk('button', 'sp-blow', stage); this.blowBtn = blow; this.mk('span', 'ic', blow, '💨'); this.mk('b', '', blow, t.blow);
@@ -413,12 +436,58 @@ class Component extends DCLogic {
     catch (e) { this.talk(t.micNo, 'think'); return; }
     const src = a.createMediaStreamSource(this.micStream), an = a.createAnalyser(); an.fftSize = 2048; src.connect(an); this.micAn = an; this.micSrc = src;
     this.micOn = true; this.micBtn && this.micBtn.classList.add('on'); this.micBuf = new Float32Array(an.fftSize); this.micEnv = 0; this.micFloor = 1; this.micArm = 0; this.micLast = { n: null, t: 0 };
-    this.talk(t.micOnTalk, 'cheer'); const loop = () => { if (!this.micOn) return; this.micTick(); this.micRaf = requestAnimationFrame(loop); }; loop();
+    this.micCal = this.tuneLoad(); this.tuneBtn && this.tuneBtn.classList.add('show'); this.tuneDone = () => this.talk(t.micOnTalk, 'cheer'); this.tuneUp(); const loop = () => { if (!this.micOn) return; this.micTick(); this.micRaf = requestAnimationFrame(loop); }; loop();
   }
-  micStop() { this.micOn = false; cancelAnimationFrame(this.micRaf); try { this.micSrc && this.micSrc.disconnect(); } catch (e) {} try { this.micStream && this.micStream.getTracks().forEach((k) => k.stop()); } catch (e) {} this.micStream = null; if (this.micBtn) { this.micBtn.classList.remove('on'); this.micBtn.style.setProperty('--lv', '0%'); } }
+  TUNECFG() { const t = this.T(); return { key: 'lai_cal_sopilka', expect: 83, name: this.nName('B'), line: t.sp_listen.B, ref: () => this.play('B', 1.2) }; }
+
+  /* ---- tune-up: hear the child's real instrument once, then follow it ---- */
+  TUNETXT() { return this.L() === 'uk' ? { title: 'Налаштуймося!', play: (n) => 'Заграй ' + n + ' і тримай рівно', hold: 'Тримай рівно…', none: 'Я ще тебе не чую. Подми сильніше!', ok: 'Налаштовано! ✓', shift: (n) => 'Твій інструмент звучить трохи інакше (' + n + ') — я підлаштуюся!', go: 'Граймо!', skip: 'Пропустити', again: 'Ще раз' } : { title: 'Tune up!', play: (n) => 'Play ' + n + ' and hold it steady', hold: 'Hold it steady…', none: "I can't hear you yet. Blow a little stronger!", ok: 'In tune! ✓', shift: (n) => 'Your instrument sounds a little different (' + n + ') — I will follow it!', go: "Let's play!", skip: 'Skip', again: 'Again' }; }
+  tuneNames() { return this.L() === 'uk' ? ['До', 'До♯', 'Ре', 'Мі♭', 'Мі', 'Фа', 'Фа♯', 'Соль', 'Соль♯', 'Ля', 'Сі♭', 'Сі'] : ['C', 'C♯', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'B♭', 'B']; }
+  tuneLoad() { try { const v = parseFloat(localStorage.getItem(this.TUNECFG().key)); return isFinite(v) ? v : 0; } catch (e) { return 0; } }
+  tuneUp() {
+    const C = this.TUNECFG(), T = this.TUNETXT(); this.tuneClose(true);
+    const o = this.mk('div', 'lai-tune', document.body); o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', T.title);
+    const c = this.mk('div', 'tu-card', o); this.mk('h3', '', c, '🎵 ' + T.title); this.mk('p', 'tu-say', c, T.play(C.name));
+    const g = this.mk('div', 'tu-gauge', c);
+    g.innerHTML = '<svg viewBox="0 0 250 140" aria-hidden="true"><path d="M25 125 A100 100 0 0 1 225 125" fill="none" stroke="#efeaff" stroke-width="22" stroke-linecap="round"/><path d="M100 30 A100 100 0 0 1 150 30" fill="none" stroke="#bdf0d0" stroke-width="22"/><line x1="125" y1="18" x2="125" y2="40" stroke="#22b35e" stroke-width="4" stroke-linecap="round"/><text x="22" y="138" font-size="14" fill="#8b83b0">♭</text><text x="220" y="138" font-size="14" fill="#8b83b0">♯</text></svg>';
+    const nd = this.mk('div', 'tu-needle', g); this.mk('div', 'tu-hub', g);
+    const note = this.mk('div', 'tu-note', c, '…'); const lv = this.mk('div', 'tu-lv', c); const lvI = this.mk('i', '', lv);
+    const bar = this.mk('div', 'tu-bar', c); const barI = this.mk('i', '', bar); const msg = this.mk('div', 'tu-msg', c, '');
+    const btns = this.mk('div', 'tu-btns', c); const skip = this.mk('button', 'tu-skip', btns, T.skip);
+    skip.onclick = () => { this.micCal = this.tuneLoad(); this.tuneClose(); };
+    this.tuneUI = { o, nd, note, lvI, barI, msg, btns, skip }; this.tuneVals = []; this.tuneQuiet = 0; this.tuning = 'wait';
+    // the guide says the recorded line, plays the note once, then we listen
+    Promise.resolve(this.talk(C.line, 'cheer')).then(() => { if (this.tuning !== 'wait') return; C.ref(); setTimeout(() => { if (this.tuning === 'wait') this.tuning = 'listen'; }, 1500); });
+  }
+  tuneClose(silent) { if (this.tuneUI) { try { this.tuneUI.o.remove(); } catch (e) {} } this.tuneUI = null; this.tuning = null; this.micCand = null; if (!silent && this.tuneDone) { const f = this.tuneDone; this.tuneDone = null; f(); } }
+  tuneTick(buf, rms) {
+    const U = this.tuneUI; if (!U) { this.tuning = null; return; }
+    U.lvI.style.width = Math.min(100, rms * 900) + '%';
+    if (this.tuning !== 'listen') return;
+    if (this.busyOwn(performance.now())) return;
+    let mf = null; if (rms > 0.005) { const p = this.micPitch(buf, this.ac.sampleRate); if (p && p.clarity > 0.82) mf = 69 + 12 * Math.log2(p.hz / 440); }
+    if (mf == null) { if (++this.tuneQuiet > 90) { U.msg.textContent = this.TUNETXT().none; this.tuneQuiet = 0; } if (this.tuneVals.length) this.tuneVals.length = Math.max(0, this.tuneVals.length - 2); U.barI.style.width = (this.tuneVals.length / 45 * 100) + '%'; return; }
+    this.tuneQuiet = 0; const near = Math.round(mf), cents = (mf - near) * 100;
+    U.nd.style.transform = 'rotate(' + Math.max(-80, Math.min(80, cents * 1.6)) + 'deg)'; U.nd.classList.toggle('ok', Math.abs(cents) < 15);
+    U.note.textContent = this.tuneNames()[((near % 12) + 12) % 12]; U.msg.textContent = this.TUNETXT().hold;
+    const V = this.tuneVals; if (V.length && Math.abs(mf - V[V.length - 1]) > 0.6 && Math.abs(Math.abs(mf - V[V.length - 1]) - 12) > 0.6) V.length = 0;
+    V.push(mf); U.barI.style.width = Math.min(100, V.length / 45 * 100) + '%';
+    if (V.length >= 45) this.tuneFinish(V.slice().sort((a, b) => a - b)[V.length >> 1]);
+  }
+  tuneFinish(med) {
+    const C = this.TUNECFG(), T = this.TUNETXT(), U = this.tuneUI; this.tuning = 'done';
+    let d = med - C.expect; d = ((d % 12) + 12) % 12; if (d > 6) d -= 12;
+    this.micCal = d; try { localStorage.setItem(C.key, String(d.toFixed(3))); } catch (e) {}
+    U.note.classList.add('ok'); U.nd.classList.add('ok'); U.barI.style.width = '100%';
+    U.msg.textContent = Math.abs(d) < 0.5 ? T.ok : T.shift(this.tuneNames()[((Math.round(C.expect + d) % 12) + 12) % 12]);
+    try { this.tone(84, 0.12, 'triangle', 0.08); setTimeout(() => this.tone(88, 0.18, 'triangle', 0.08), 120); } catch (e) {}
+    U.btns.innerHTML = ''; const again = this.mk('button', 'tu-again', U.btns, T.again); again.onclick = () => this.tuneUp();
+    const go = this.mk('button', 'tu-go', U.btns, T.go); go.onclick = () => this.tuneClose(); setTimeout(() => { try { go.focus(); } catch (e) {} }, 50);
+  }
+  micStop() { this.micOn = false; this.tuneDone = null; this.tuneClose(true); this.tuneBtn && this.tuneBtn.classList.remove('show'); cancelAnimationFrame(this.micRaf); try { this.micSrc && this.micSrc.disconnect(); } catch (e) {} try { this.micStream && this.micStream.getTracks().forEach((k) => k.stop()); } catch (e) {} this.micStream = null; if (this.micBtn) { this.micBtn.classList.remove('on'); this.micBtn.style.setProperty('--lv', '0%'); } }
   micPitch(buf, sr) {
-    // YIN: difference function + cumulative mean normalisation, 70 Hz to 1700 Hz
-    const W = buf.length >> 1, minT = Math.floor(sr / 1700), maxT = Math.min(W - 1, Math.floor(sr / 70)), d = this.micD || (this.micD = new Float32Array(W));
+    // YIN: difference function + cumulative mean normalisation, 70 Hz to 2600 Hz
+    const W = buf.length >> 1, minT = Math.floor(sr / 2600), maxT = Math.min(W - 1, Math.floor(sr / 70)), d = this.micD || (this.micD = new Float32Array(W));
     for (let tau = 1; tau <= maxT; tau++) { let sum = 0; for (let i = 0; i < W; i++) { const x = buf[i] - buf[i + tau]; sum += x * x; } d[tau] = sum; }
     let run = 0; d[0] = 1; for (let tau = 1; tau <= maxT; tau++) { run += d[tau]; d[tau] = d[tau] * tau / (run || 1); }
     let tau = -1; for (let k = minT; k <= maxT; k++) { if (d[k] < 0.15) { while (k + 1 <= maxT && d[k + 1] < d[k]) k++; tau = k; break; } }
@@ -428,6 +497,20 @@ class Component extends DCLogic {
   }
   busyOwn(now) { const v = (!!this.voSrc && this.ac && this.ac.currentTime < (this.voEnd || 0)) || !!(window.speechSynthesis && window.speechSynthesis.speaking); if (v) this.ownUntil = now + 450; return (this.ownUntil || 0) > now; }
   micTick() {
+    const an = this.micAn, buf = this.micBuf; an.getFloatTimeDomainData(buf); let rms = 0; for (let i = 0; i < buf.length; i++) rms += buf[i] * buf[i]; rms = Math.sqrt(rms / buf.length);
+    if (this.micBtn) this.micBtn.style.setProperty('--lv', Math.min(100, rms * 900) + '%');
+    if (this.tuning) { this.tuneTick(buf, rms); return; }
+    // a sopilka note is a held tone: take a note once its pitch has been steady for a few frames,
+    // a new note when the pitch changes, and the same note again after the air stops or dips (tonguing)
+    const now = performance.now(); if (this.busyOwn(now)) { this.micCur = null; this.micCand = null; return; }
+    let m = null; if (rms > 0.005) { const p = this.micPitch(buf, this.ac.sampleRate); if (p && p.clarity > 0.8) m = Math.round(69 + 12 * Math.log2(p.hz / 440) - (this.micCal || 0)); }
+    if (this.micCur != null) { this.micPk = Math.max((this.micPk || 0) * 0.99, rms); if (rms < this.micPk * 0.35) { if (++this.micDip >= 2) { this.micCur = null; this.micDip = 0; } } else this.micDip = 0; }
+    if (m == null) { if (this.micCur != null && ++this.micLost > 5) this.micCur = null; this.micCand = null; return; }
+    this.micLost = 0;
+    if (this.micCand && this.micCand.m === m) this.micCand.c++; else this.micCand = { m, c: 1 };
+    if (this.micCand.c >= 3 && this.micCur !== m) { this.micCur = m; this.micPk = rms; this.micDip = 0; this.micHeard(m); }
+  }
+  micTickOld() {
     const an = this.micAn, buf = this.micBuf; an.getFloatTimeDomainData(buf); let rms = 0; for (let i = 0; i < buf.length; i++) rms += buf[i] * buf[i]; rms = Math.sqrt(rms / buf.length);
     if (this.micBtn) this.micBtn.style.setProperty('--lv', Math.min(100, rms * 900) + '%');
     const now = performance.now(), prev = this.micEnv; this.micEnv = rms; this.micFloor = Math.min(this.micFloor * 1.002 + 0.00001, rms);
