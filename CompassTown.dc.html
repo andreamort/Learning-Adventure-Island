@@ -117,13 +117,13 @@ class Component extends DCLogic {
     prev: '← Назад', next: 'Далі →', close: 'Закрити', pause: 'Зупинити рух', play: 'Увімкнути рух', loading: 'Розгортаємо мапу...',
     fail: 'Цей пристрій не зміг завантажити 3D-острів', hint: 'Тягни, щоб крутити · Зводь пальці, щоб наблизити · Торкнися будинку',
     soon: 'Скоро',
-    canvas: '3D-острів Компас: майдан-троянда вітрів із фонтаном-глобусом і чотири куточки світу — Європа з маяком і вітряком, Азія з пагодою, Африка з баобабом, Америка з пірамідою майя, а на півдні — пінгвіни.'
+    canvas: '3D-острів Компас: майдан-троянда вітрів із фонтаном-глобусом і чотири куточки світу — Європа з маяком, вітряком і золотими банями Києва з Батьківщиною-матір’ю, Азія з пагодою, Африка з баобабом, Америка з пірамідою майя, а на півдні — пінгвіни.'
   } : {
     title: 'Compass', back: 'All islands', hero: 'My hero', whole: 'Whole island', game: 'Game', learn: "What you'll learn",
     prev: '← Back', next: 'Next →', close: 'Close', pause: 'Pause motion', play: 'Play motion', loading: 'Unfolding the map...',
     fail: "The 3D island couldn't load on this device", hint: 'Drag to spin · Pinch to zoom · Tap a building',
     soon: 'Coming soon',
-    canvas: 'The Compass island in 3D: a compass-rose plaza with a globe fountain and four corners of the world: Europe with a lighthouse and windmill, Asia with a pagoda, Africa with a baobab tree, the Americas with a Maya pyramid, and penguins in the south. Drag to spin, pinch or scroll to zoom, tap a building.'
+    canvas: 'The Compass island in 3D: a compass-rose plaza with a globe fountain and four corners of the world: Europe with a lighthouse, a windmill and Kyiv’s golden domes with the Motherland statue, Asia with a pagoda, Africa with a baobab tree, the Americas with a Maya pyramid, and penguins in the south. Drag to spin, pinch or scroll to zoom, tap a building.'
   }; }
   // id, node names in the model, EN name, UK name, EN kind, UK kind, EN game, UK game, EN learn, UK learn, colour
   P() { return [
@@ -139,9 +139,10 @@ class Component extends DCLogic {
     ['city', ['AM_tower', 'AM_spire'], 'Big City', 'Велике місто', 'Building', 'Будинок', 'Map Maker', 'Творець мап', 'Draw a map of your room or street and add a key with symbols.', 'Намалюй мапу своєї кімнати чи вулиці й додай умовні знаки.', '#8FA6C4'],
     ['ice', ['AN_'], 'Penguin Ice', 'Пінгвінячий лід', 'Place', 'Місце', 'Home Would You Rather', 'Де б ти жив?', 'Igloo or treehouse? Stilt house or houseboat? Visit homes around the world.', 'Іглу чи будиночок на дереві? Хата на палях чи плавучий дім? Завітай до домівок світу.', '#4FA3C7'],
     ['egypt', ['SA_pyramid'], 'Pyramids of Giza', 'Піраміди Гізи', 'Landmark', 'Пам’ятка', 'Weather Wardrobe', 'Шафа для погоди', 'Dress the traveler for snow, desert or rainforest.', 'Одягни мандрівника для снігу, пустелі чи тропічного лісу.', '#E8C27A'],
-    ['ship', ['SH_'], 'Explorer Ship', 'Корабель дослідника', 'Place', 'Місце', 'Five Oceans Explorer', 'Дослідник п’яти океанів', 'Sail all five oceans and find a sea creature in each.', 'Пропливи всі п’ять океанів і знайди морську тварину в кожному.', '#A9673F']
+    ['ship', ['SH_'], 'Explorer Ship', 'Корабель дослідника', 'Place', 'Місце', 'Five Oceans Explorer', 'Дослідник п’яти океанів', 'Sail all five oceans and find a sea creature in each.', 'Пропливи всі п’ять океанів і знайди морську тварину в кожному.', '#A9673F'],
+    ['ukraine', [], 'Kyiv, Ukraine', 'Київ, Україна', 'Landmark', 'Пам’ятка', 'Hello, Ukraine!', 'Привіт, Україно!', 'Golden domes of St. Michael’s Monastery and the Motherland statue with the Ukrainian trident on her shield.', 'Золоті бані Михайлівського монастиря й Батьківщина-мати з тризубом на щиті.', '#2F6FD6']
   ]; }
-  CHIPS() { return ['lighthouse', 'globe', 'pagoda', 'baobab', 'pyramid']; }
+  CHIPS() { return ['lighthouse', 'ukraine', 'globe', 'pagoda', 'baobab', 'pyramid']; }
   componentDidMount() {
     this.i18nInit();
     try { if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) this.setState({ playing: false }); } catch (e) {}
@@ -296,7 +297,7 @@ class Component extends DCLogic {
   }
 
   /* ===== Compass upgrade: old-map sky, living ocean, Higgsfield landmarks, voyaging ships ===== */
-  CA() { return {"sky": "9a1e10c88eadcec248579765bc4a1376.webp", "lighthouse": "12d5cb3e996a4d9232832f46587c83ca.glb", "globe": "fb397be1a8700d7b1403870f880fdd51.glb", "pagoda": "344d726a30b8c51ccc19ea2cfb20411c.glb", "baobab": "47fc35cb724434c44dee33a2d55e581d.glb", "pyramid": "1949d9d9c4e46b01e4f26b0d998c51d4.glb", "ship": "6e6d9d96061d34c0b93d6cfdc6f848ed.glb"}; }
+  CA() { return {"sky": "9a1e10c88eadcec248579765bc4a1376.webp", "lighthouse": "12d5cb3e996a4d9232832f46587c83ca.glb", "globe": "fb397be1a8700d7b1403870f880fdd51.glb", "pagoda": "344d726a30b8c51ccc19ea2cfb20411c.glb", "baobab": "47fc35cb724434c44dee33a2d55e581d.glb", "pyramid": "1949d9d9c4e46b01e4f26b0d998c51d4.glb", "ship": "6e6d9d96061d34c0b93d6cfdc6f848ed.glb", "ukraine": "8566e1d00dec3e547f5b5cad1b086527.glb"}; }
   makeSky(T, scene) {
     const A = this.CA();
     const geo = new T.SphereGeometry(300, 72, 36, 0, Math.PI * 2, 0, Math.PI * 0.6);
@@ -375,6 +376,27 @@ class Component extends DCLogic {
         g.center = nc; g.topPos = new T.Vector3(nc.x, nb.max.y + 0.3, nc.z); g.size = Math.max(1.5, nb.getSize(new T.Vector3()).length());
       });
     });
+    // ---- Kyiv, Ukraine: a brand-new landmark in the Europe corner ----
+    if (A.ukraine) {
+      const UX = this.UKPOS()[0], UZ = this.UKPOS()[1], UW = this.UKPOS()[2];
+      let gy = 0; const rc = new T.Raycaster(new T.Vector3(UX, 50, UZ), new T.Vector3(0, -1, 0));
+      const grounds = []; root.traverse((o) => { if (o.isMesh && /^(Ground_|Rim|Plaza)/.test(o.name)) grounds.push(o); });
+      const hh = rc.intersectObjects(grounds, false)[0]; if (hh) gy = hh.point.y;
+      gl.load('./assets/' + A.ukraine, (gltf) => {
+        if (this.dead) return;
+        const m = gltf.scene; m.rotation.y = this.UKPOS()[3]; m.updateMatrixWorld(true);
+        const b = new T.Box3().setFromObject(m), sz = b.getSize(new T.Vector3());
+        const k = UW / (Math.max(sz.x, sz.z) || 1); m.scale.setScalar(k); m.updateMatrixWorld(true); b.setFromObject(m);
+        const bc = b.getCenter(new T.Vector3()); m.position.x += UX - bc.x; m.position.z += UZ - bc.z; m.position.y += gy - b.min.y - 0.02;
+        const meshes = [];
+        m.traverse((o) => { if (!o.isMesh) return; o.castShadow = true; o.receiveShadow = true; o.userData.gid = 'ukraine'; meshes.push(o);
+          const mt = o.material; if (mt) { mt.metalness = 0; mt.roughness = Math.max(0.5, mt.roughness || 0.7); if (mt.map) { try { mt.map.anisotropy = Math.min(8, this.renderer.capabilities.getMaxAnisotropy()); } catch (e) {} } mt.needsUpdate = true; } });
+        scene.add(m); this.newModels.ukraine = m; this.pickables = this.pickables.concat(meshes);
+        m.updateMatrixWorld(true); const nb = new T.Box3().setFromObject(m), nc = nb.getCenter(new T.Vector3());
+        this.groups.ukraine = { meshes, center: nc, topPos: new T.Vector3(nc.x, nb.max.y + 0.3, nc.z), size: Math.max(1.5, nb.getSize(new T.Vector3()).length()) };
+        try { this.makeLabels(); } catch (e) {}
+      });
+    }
     // ---- voyaging ships sailing around the island ----
     this.ships = []; this.wakes = [];
     gl.load('./assets/' + A.ship, (gltf) => {
@@ -405,6 +427,7 @@ class Component extends DCLogic {
     });
   }
   SHIPFLIP() { return Math.PI; }
+  UKPOS() { return [-4.8, -3.8, 4.6, 0.3]; } // x, z, footprint width, turn
   tickWorld(dt, cam) {
     this.wt = (this.wt || 0) + dt; const t = this.wt;
     if (this.sky) this.sky.rotation.y += dt * 0.006;
