@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Safari Island</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<script src="./_runtime/lai-knowledge.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;family=Nunito:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#E9B44C}
+a{color:#4A2E12}
+.sf-b{transition:transform .15s}.sf-b:hover{transform:translateY(-3px)}
+.sf-b:focus-visible{outline:4px solid #FFFFFF;outline-offset:3px}
+@keyframes sfbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.sf-bob{animation:sfbob 2.8s ease-in-out infinite}
+@keyframes sfin{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+.sf-in{animation:sfin .45s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes sfshake{0%,100%{transform:translateX(0)}20%{transform:translateX(-12px) rotate(-4deg)}40%{transform:translateX(10px) rotate(3deg)}60%{transform:translateX(-7px)}80%{transform:translateX(5px)}}
+.sf-shake{animation:sfshake .5s ease-in-out both}
+@keyframes sfjump{0%,100%{transform:translateY(0) scale(1)}30%{transform:translateY(-38px) scale(1.08)}55%{transform:translateY(0) scale(.96,1.04)}75%{transform:translateY(-14px)}}
+.sf-jump{animation:sfjump .9s ease-out both}
+@keyframes sfstar{0%{transform:scale(0) rotate(-30deg);opacity:0}60%{transform:scale(1.2) rotate(8deg);opacity:1}100%{transform:scale(1) rotate(0);opacity:1}}
+.sf-star{animation:sfstar .7s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes sffly{0%{transform:translate(0,0) scale(1)}60%{transform:translate(var(--fx),-60px) scale(.9)}100%{transform:translate(var(--fx),0) scale(.2);opacity:0}}
+.sf-fly{animation:sffly .9s ease-in both}
+.sf-card{transition:transform .2s, box-shadow .2s}.sf-card:hover{transform:translateY(-6px) rotate(-1deg);box-shadow:0 18px 30px rgba(74,46,18,.35)}
+.sf-dim{opacity:.35;filter:grayscale(.6)}
+@media (prefers-reduced-motion:reduce){.sf-bob,.sf-in,.sf-shake,.sf-jump,.sf-star,.sf-fly{animation:none}.sf-card,.sf-b{transition:none}}
+@media (max-width:760px){.sf-mika{display:none !important}.sf-stage{left:2% !important;right:2% !important}.sf-bubble{left:12px !important;right:12px !important;max-width:none !important}}
+@media (max-height:560px){.sf-sec{min-height:0 !important}.sf-mika{height:34% !important}.sf-bubble{top:60px !important;padding:8px 10px 8px 14px !important}.sf-bubble div{font-size:15px !important}.sf-bubble button{width:40px !important;height:40px !important}.sf-card{width:clamp(110px, min(20vw, 42vh), 280px) !important;margin:4px 0 10px !important}.sf-menu{top:34% !important;bottom:4% !important}}
+@media (max-width:760px){.sf-title{display:none}.sf-dots{display:none !important}.sf-bubble{top:66px !important}.sf-menu{top:24% !important;left:4% !important;right:4% !important}.sf-card{width:clamp(120px, 40vw, 200px) !important}}
+</style>
+</helmet>
+<div style="font-family: Nunito, system-ui, sans-serif; color: #4A2E12">
+<section class="sf-sec" aria-label="{{t.title}}" style="position: relative; height: 100vh; min-height: 520px; overflow: hidden; background: #E9B44C">
+<img src="{{bg}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%">
+<div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255,240,210,0) 55%, rgba(120,70,20,.18) 100%)"></div>
+
+<div style="position: absolute; top: 0; left: 0; right: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 14px 124px 14px max(2vw, 12px); z-index: 5">
+<a href="SproutTown.dc.html" style="display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 999px; background: rgba(255,255,255,.95); text-decoration: none; font-weight: 700; box-shadow: 0 4px 12px rgba(74,46,18,.25)">
+<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="#4A2E12" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>{{t.back}}</a>
+<sc-if value="{{inGame}}" hint-placeholder-val="{{ false }}">
+<button class="sf-b" onClick="{{toMenu}}" style="display: inline-flex; align-items: center; padding: 11px 18px; border-radius: 999px; border: 0; background: rgba(255,255,255,.95); cursor: pointer; font: inherit; font-weight: 700; color: #4A2E12; box-shadow: 0 4px 12px rgba(74,46,18,.25)">☰ {{t.games}}</button>
+</sc-if>
+<div style="flex: 1"></div>
+<div class="sf-title" style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(24px, 3vw, 40px); color: #FFFFFF; text-shadow: 0 3px 0 #C9772A, 0 8px 18px rgba(74,46,18,.4)">{{title}}</div>
+<div style="flex: 1"></div>
+<sc-if value="{{inGame}}" hint-placeholder-val="{{ false }}">
+<div class="sf-dots" aria-label="{{progressLabel}}" style="display: inline-flex; align-items: center; gap: 5px; min-height: 42px; padding: 0 14px; border-radius: 999px; background: rgba(255,255,255,.92)">
+<sc-for list="{{dots}}" as="d" hint-placeholder-count="6"><span style="width: 14px; height: 14px; border-radius: 50%; background: {{d}}; display: inline-block"></span></sc-for>
+</div>
+</sc-if>
+</div>
+
+<sc-if value="{{showMika}}" hint-placeholder-val="{{ true }}">
+<img class="sf-mika sf-bob" src="{{mikaImg}}" alt="{{t.mika}}" style="position: absolute; left: 1.5%; bottom: 2%; height: 42%; width: auto; filter: drop-shadow(0 10px 12px rgba(74,46,18,.35)); z-index: 3; pointer-events: none">
+</sc-if>
+
+<sc-if value="{{hasBubble}}" hint-placeholder-val="{{ true }}">
+<div class="sf-bubble" style="position: absolute; left: max(13%, 150px); top: 86px; max-width: min(560px, 60%); display: flex; align-items: center; gap: 12px; background: #FFFFFF; border-radius: 26px; padding: 14px 16px 14px 20px; box-shadow: 0 10px 26px rgba(74,46,18,.28); z-index: 4">
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(17px, 1.9vw, 23px); line-height: 1.3">{{bubble}}</div>
+<button class="sf-b" onClick="{{again}}" aria-label="{{t.again}}" style="flex: none; display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 50%; border: 0; background: #FFF1D6; cursor: pointer">
+<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#4A2E12"></path><path d="M16 8.5a4.5 4.5 0 010 7M18.5 6a8 8 0 010 12" stroke="#4A2E12" stroke-width="2" fill="none" stroke-linecap="round"></path></svg></button>
+</div>
+</sc-if>
+
+<sc-if value="{{isStart}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; z-index: 6">
+<img class="sf-bob" src="{{mikaWave}}" alt="{{t.mika}}" style="height: min(44vh, 380px); width: auto; filter: drop-shadow(0 12px 14px rgba(74,46,18,.35))">
+<button class="sf-b sf-in" onClick="{{begin}}" style="min-height: 72px; padding: 0 44px; border: 0; border-radius: 999px; background: #FF8A3D; color: #FFFFFF; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 30px; box-shadow: 0 7px 0 #C75F1C, 0 14px 24px rgba(74,46,18,.3)">{{t.start}}</button>
+</div>
+</sc-if>
+
+<sc-if value="{{isMenu}}" hint-placeholder-val="{{ false }}">
+<div class="sf-stage sf-menu" style="position: absolute; left: 22%; right: 4%; top: 30%; bottom: 6%; display: flex; align-items: center; justify-content: center; gap: 2.5%; flex-wrap: wrap; z-index: 2">
+<sc-for list="{{cards}}" as="c" hint-placeholder-count="3">
+<button class="sf-b sf-card sf-in" onClick="{{c.go}}" style="position: relative; width: clamp(170px, 22vw, 280px); aspect-ratio: 4 / 5; border: 0; border-radius: 32px; background: #FFFFFF; cursor: pointer; padding: 16px 14px; box-shadow: 0 10px 0 {{c.edge}}, 0 16px 26px rgba(74,46,18,.25); display: flex; flex-direction: column; align-items: center; justify-content: flex-end; font: inherit; color: #4A2E12; margin: 8px 0 18px">
+<div style="position: absolute; inset: 0 0 auto 0; height: 64%; border-radius: 32px 32px 50% 50% / 32px 32px 18% 18%; background: {{c.bgc}}"></div>
+<img src="{{c.img}}" alt="" style="position: absolute; left: 8%; right: 8%; top: 6%; height: 62%; width: 84%; object-fit: contain; filter: drop-shadow(0 8px 8px rgba(74,46,18,.25))">
+<div style="position: relative; font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(20px, 2.1vw, 27px); line-height: 1.1">{{c.name}}</div>
+<div style="position: relative; font-size: 14px; font-weight: 700; color: #8A6A44; margin-top: 4px">{{c.sub}}</div>
+<sc-if value="{{c.done}}" hint-placeholder-val="{{ false }}"><img src="{{star}}" alt="{{t.done}}" style="position: absolute; right: -10px; top: -14px; width: 58px; height: auto"></sc-if>
+</button>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{isPlay}}" hint-placeholder-val="{{ false }}">
+<div class="sf-stage" style="position: absolute; left: 20%; right: 3%; top: 26%; bottom: 3%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; z-index: 2">
+<sc-if value="{{hasHero}}" hint-placeholder-val="{{ false }}">
+<div style="position: relative; display: flex; align-items: flex-end; justify-content: center; height: 40%; margin-bottom: 1%">
+<img class="{{heroCls}}" src="{{heroImg}}" alt="{{heroAlt}}" style="height: 100%; width: auto; max-width: 60vw; object-fit: contain; filter: drop-shadow(0 10px 10px rgba(74,46,18,.35))">
+<sc-if value="{{hasBadge}}" hint-placeholder-val="{{ false }}"><div class="sf-star" style="position: absolute; right: -8px; top: 4%; transform-origin: center; padding: 10px 16px; border-radius: 18px; background: {{badgeBg}}; color: #FFFFFF; font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(16px, 1.8vw, 22px); box-shadow: 0 5px 0 rgba(0,0,0,.18); white-space: nowrap">{{badge}}</div></sc-if>
+</div>
+</sc-if>
+<div style="display: flex; align-items: flex-end; justify-content: center; gap: 3%; width: 100%; height: {{choiceH}}">
+<sc-for list="{{choices}}" as="c" hint-placeholder-count="3">
+<button class="sf-b {{c.cls}}" onClick="{{c.pick}}" aria-label="{{c.label}}" style="position: relative; flex: 0 1 30%; max-width: 300px; height: 100%; border: 0; border-radius: 30px; background: {{c.bgc}}; cursor: pointer; padding: 10px; display: flex; align-items: flex-end; justify-content: center; box-shadow: {{c.shadow}}; --fx: {{c.fx}}">
+<img src="{{c.img}}" alt="" style="max-height: 100%; max-width: 100%; object-fit: contain; filter: drop-shadow(0 8px 8px rgba(74,46,18,.3))">
+<sc-if value="{{c.ok}}" hint-placeholder-val="{{ false }}"><img class="sf-star" src="{{star}}" alt="" style="position: absolute; right: -6px; top: -10px; width: 54px; height: auto"></sc-if>
+</button>
+</sc-for>
+</div>
+</div>
+<sc-if value="{{canNext}}" hint-placeholder-val="{{ false }}">
+<button class="sf-b sf-in" onClick="{{next}}" style="position: absolute; right: 3%; bottom: 4%; min-height: 64px; padding: 0 30px; border: 0; border-radius: 999px; background: #3FAE5A; color: #FFFFFF; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 24px; box-shadow: 0 6px 0 #2B8442; z-index: 6">{{t.next}} ➜</button>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{isEnd}}" hint-placeholder-val="{{ false }}">
+<div class="sf-in" role="dialog" aria-label="{{t.endTitle}}" style="position: absolute; left: 50%; top: 52%; translate: -50% -50%; width: min(560px, calc(100% - 28px)); background: #FFFFFF; border-radius: 34px; padding: 24px; text-align: center; box-shadow: 0 24px 60px rgba(74,46,18,.45); box-sizing: border-box; border-top: 10px solid #FFC94A; z-index: 7">
+<div style="display: flex; justify-content: center; gap: 8px"><img class="sf-star" src="{{star}}" alt="" style="width: 70px"><img class="sf-star" src="{{star}}" alt="" style="width: 90px; animation-delay: .15s"><img class="sf-star" src="{{star}}" alt="" style="width: 70px; animation-delay: .3s"></div>
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(24px, 3vw, 32px); margin: 8px 0 4px">{{t.endTitle}}</div>
+<div style="font-size: 18px; margin-bottom: 18px">{{endText}}</div>
+<div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap">
+<button class="sf-b" onClick="{{replay}}" style="min-height: 58px; padding: 0 26px; border: 0; border-radius: 999px; background: #FF8A3D; color: #FFFFFF; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 21px; box-shadow: 0 5px 0 #C75F1C">{{t.replay}}</button>
+<button class="sf-b" onClick="{{toMenu}}" style="min-height: 58px; padding: 0 26px; border: 0; border-radius: 999px; background: #3FAE5A; color: #FFFFFF; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 21px; box-shadow: 0 5px 0 #2B8442">{{t.other}}</button>
+</div>
+</div>
+</sc-if>
+</section>
+<div style="position: fixed; right: 14px; top: 12px; width: 84px; height: 110px; z-index: 40; pointer-events: none"><dc-import name="PlaytimeSun"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  L() { try { return window.localStorage.getItem('lai_lang') === 'uk' ? 'uk' : 'en'; } catch (e) { return 'en'; } }
+  ASSETS() { return {"bg": "846c7879fb812a4e5433c03e704e973e.webp", "star": "9d20b0176c43e3a6dd580544bfadd146.webp", "a_elephant": "31c995e7239687a84b2e0be15ef301f7.webp", "b_elephant": "4051bc555c90e4580e4ebb265029af0e.webp", "a_giraffe": "2488c8825e3e809aaa91eb149e6175e0.webp", "b_giraffe": "1d496c9ba5bd19c0823ceeda1f06df76.webp", "a_lion": "19dbc8112d195f0de2ab95de620323be.webp", "b_lion": "87008b3283e8bbef0e7a3efb3db2e891.webp", "a_zebra": "04133b756ae4e5e177306658690897eb.webp", "b_zebra": "ca87f7032d08487317d6bd764050387e.webp", "a_hippo": "5a3b170c2af2e7e10f3224831f702724.webp", "b_hippo": "7eb2ac7925e5913e7ebd9a61c83d54cb.webp", "a_rhino": "c7947eb8d067e1109bfc3502a14e82c9.webp", "b_rhino": "50697821355750a445ee09a8869a6a38.webp", "a_cheetah": "216cd5092675e480d98d33087c62413a.webp", "b_cheetah": "22902c9e42d0d080de0c256ec93cf072.webp", "a_ostrich": "184071692c31e1873219b6af6ce7d0fe.webp", "b_ostrich": "9bf793c3f20b4150e07066f834a072d8.webp", "food_leaves": "9558f247099fa3534ab9faf2fae198c4.webp", "food_grass": "2cff4180b5b4501685e1b252339f5238.webp", "food_meat": "0901bbef05b8d66b7bfbff2158d97f23.webp", "food_bugs": "25b68e8f5fd56d29084f812173f34af7.webp", "food_fruit": "be16c84dd3fd1c4b8086e66e6ae7b2e5.webp", "mika_wave": "fcf314e58723dd71aa8b43d11b587b8d.webp", "mika_point": "37dc70f73d85c2beb257ae04a19747d7.webp", "mika_cheer": "67c3c96bd6e51806e32fc8e3b0429bf7.webp"}; }
+  VO() { return {"en": {"intro": ["7da4b3535729a6b947972613022ce882.mp3", 0, 5.407], "g1_intro": ["7da4b3535729a6b947972613022ce882.mp3", 7.436, 10.514], "g2_intro": ["7da4b3535729a6b947972613022ce882.mp3", 12.396, 17.601], "g3_intro": ["7da4b3535729a6b947972613022ce882.mp3", 19.336, 24.383], "right": ["7da4b3535729a6b947972613022ce882.mp3", 26.03, 27.384], "wrong": ["7da4b3535729a6b947972613022ce882.mp3", 28.822, 30.668], "end": ["7da4b3535729a6b947972613022ce882.mp3", 31.197, 34.869], "r_giraffe": ["7da4b3535729a6b947972613022ce882.mp3", 36.589, 42.874], "r_elephant": ["7da4b3535729a6b947972613022ce882.mp3", 44.381, 51.098], "r_lion": ["7da4b3535729a6b947972613022ce882.mp3", 52.731, 58.064], "r_zebra": ["7da4b3535729a6b947972613022ce882.mp3", 59.804, 64.348], "r_hippo": ["7da4b3535729a6b947972613022ce882.mp3", 66.128, 72.365], "r_rhino": ["7da4b3535729a6b947972613022ce882.mp3", 74.227, 78.749], "r_cheetah": ["7da4b3535729a6b947972613022ce882.mp3", 80.669, 86.017], "r_ostrich": ["7da4b3535729a6b947972613022ce882.mp3", 87.595, 94.977], "f_giraffe": ["7da4b3535729a6b947972613022ce882.mp3", 95.863, 99.349], "f_elephant": ["7da4b3535729a6b947972613022ce882.mp3", 100.395, 104.513], "f_lion": ["7da4b3535729a6b947972613022ce882.mp3", 105.561, 110.248], "f_zebra": ["7da4b3535729a6b947972613022ce882.mp3", 111.438, 116.66], "f_hippo": ["7da4b3535729a6b947972613022ce882.mp3", 117.956, 121.072], "f_rhino": ["7da4b3535729a6b947972613022ce882.mp3", 122.264, 126.639], "f_cheetah": ["7da4b3535729a6b947972613022ce882.mp3", 127.876, 131.861], "f_ostrich": ["7da4b3535729a6b947972613022ce882.mp3", 133.227, 137.37], "q_giraffe": ["a67511c8a14bd9faf0f51b3e4a21e74f.mp3", 0, 1.412], "q_zebra": ["a67511c8a14bd9faf0f51b3e4a21e74f.mp3", 4.372, 6.12], "q_lion": ["a67511c8a14bd9faf0f51b3e4a21e74f.mp3", 7.184, 8.918], "q_elephant": ["a67511c8a14bd9faf0f51b3e4a21e74f.mp3", 10.026, 11.808], "q_hippo": ["a67511c8a14bd9faf0f51b3e4a21e74f.mp3", 12.815, 14.272], "q_cheetah": ["a67511c8a14bd9faf0f51b3e4a21e74f.mp3", 15.704, 17.295], "q_rhino": ["a67511c8a14bd9faf0f51b3e4a21e74f.mp3", 18.404, 20.09], "e_giraffe": ["a67511c8a14bd9faf0f51b3e4a21e74f.mp3", 21.202, 26.083], "e_zebra": ["a67511c8a14bd9faf0f51b3e4a21e74f.mp3", 26.706, 31.074], "e_lion": ["a67511c8a14bd9faf0f51b3e4a21e74f.mp3", 31.775, 36.934], "e_elephant": ["a67511c8a14bd9faf0f51b3e4a21e74f.mp3", 37.852, 44.68], "e_hippo": ["a67511c8a14bd9faf0f51b3e4a21e74f.mp3", 45.496, 49.55], "e_cheetah": ["a67511c8a14bd9faf0f51b3e4a21e74f.mp3", 50.281, 55.002], "e_rhino": ["a67511c8a14bd9faf0f51b3e4a21e74f.mp3", 55.757, 61.489], "b_ask": ["a67511c8a14bd9faf0f51b3e4a21e74f.mp3", 62.283, 64.843], "b_elephant": ["a67511c8a14bd9faf0f51b3e4a21e74f.mp3", 65.392, 68.033], "b_giraffe": ["a67511c8a14bd9faf0f51b3e4a21e74f.mp3", 68.864, 71.25], "b_lion": ["a67511c8a14bd9faf0f51b3e4a21e74f.mp3", 72.109, 74.783], "b_zebra": ["a67511c8a14bd9faf0f51b3e4a21e74f.mp3", 75.709, 78.555], "b_hippo": ["a67511c8a14bd9faf0f51b3e4a21e74f.mp3", 79.51, 82.08], "b_rhino": ["a67511c8a14bd9faf0f51b3e4a21e74f.mp3", 82.99, 85.684], "b_cheetah": ["a67511c8a14bd9faf0f51b3e4a21e74f.mp3", 86.62, 91.789], "b_ostrich": ["a67511c8a14bd9faf0f51b3e4a21e74f.mp3", 92.687, 95.475]}, "uk": {"intro": ["4eb2857356f393cbc6c81077cffd165e.mp3", 0, 7.4], "g1_intro": ["4eb2857356f393cbc6c81077cffd165e.mp3", 12.6, 17.0], "g2_intro": ["4eb2857356f393cbc6c81077cffd165e.mp3", 22.628, 29.22], "g3_intro": ["4eb2857356f393cbc6c81077cffd165e.mp3", 34.408, 39.619], "right": ["4eb2857356f393cbc6c81077cffd165e.mp3", 43.902, 44.931], "wrong": ["4eb2857356f393cbc6c81077cffd165e.mp3", 48.698, 50.693], "end": ["4eb2857356f393cbc6c81077cffd165e.mp3", 54.664, 58.609], "r_giraffe": ["4eb2857356f393cbc6c81077cffd165e.mp3", 61.835, 68.197], "r_elephant": ["4eb2857356f393cbc6c81077cffd165e.mp3", 73.45, 78.985], "r_lion": ["4eb2857356f393cbc6c81077cffd165e.mp3", 82.604, 87.326], "r_zebra": ["4eb2857356f393cbc6c81077cffd165e.mp3", 90.416, 95.022], "r_hippo": ["4eb2857356f393cbc6c81077cffd165e.mp3", 98.23, 104.83], "r_rhino": ["87f0d52f01ba35c314cde5a06eb58ae1.mp3", 0, 3.882], "r_cheetah": ["87f0d52f01ba35c314cde5a06eb58ae1.mp3", 6.922, 11.202], "r_ostrich": ["87f0d52f01ba35c314cde5a06eb58ae1.mp3", 13.539, 20.884], "f_giraffe": ["87f0d52f01ba35c314cde5a06eb58ae1.mp3", 22.949, 26.005], "f_elephant": ["87f0d52f01ba35c314cde5a06eb58ae1.mp3", 28.171, 32.13], "f_lion": ["87f0d52f01ba35c314cde5a06eb58ae1.mp3", 33.828, 37.998], "f_zebra": ["87f0d52f01ba35c314cde5a06eb58ae1.mp3", 39.807, 45.606], "f_hippo": ["87f0d52f01ba35c314cde5a06eb58ae1.mp3", 47.263, 52.916], "f_rhino": ["87f0d52f01ba35c314cde5a06eb58ae1.mp3", 54.702, 59.412], "f_cheetah": ["87f0d52f01ba35c314cde5a06eb58ae1.mp3", 61.264, 65.611], "f_ostrich": ["87f0d52f01ba35c314cde5a06eb58ae1.mp3", 67.287, 71.078], "q_giraffe": ["38151ffb9443b4b6dc176971df8640fd.mp3", 0, 1.557], "q_zebra": ["38151ffb9443b4b6dc176971df8640fd.mp3", 4.05, 5.518], "q_lion": ["38151ffb9443b4b6dc176971df8640fd.mp3", 7.472, 8.871], "q_elephant": ["38151ffb9443b4b6dc176971df8640fd.mp3", 10.815, 12.383], "q_hippo": ["38151ffb9443b4b6dc176971df8640fd.mp3", 14.27, 15.843], "q_cheetah": ["38151ffb9443b4b6dc176971df8640fd.mp3", 17.88, 19.522], "q_rhino": ["38151ffb9443b4b6dc176971df8640fd.mp3", 21.76, 23.4], "e_giraffe": ["38151ffb9443b4b6dc176971df8640fd.mp3", 24.91, 29.34], "e_zebra": ["38151ffb9443b4b6dc176971df8640fd.mp3", 31.029, 34.933], "e_lion": ["38151ffb9443b4b6dc176971df8640fd.mp3", 36.625, 41.654], "e_elephant": ["38151ffb9443b4b6dc176971df8640fd.mp3", 43.37, 49.745], "e_hippo": ["38151ffb9443b4b6dc176971df8640fd.mp3", 51.252, 56.19], "e_cheetah": ["38151ffb9443b4b6dc176971df8640fd.mp3", 57.91, 62.799], "e_rhino": ["38151ffb9443b4b6dc176971df8640fd.mp3", 64.578, 70.16], "b_ask": ["38151ffb9443b4b6dc176971df8640fd.mp3", 71.464, 74.492], "b_elephant": ["38151ffb9443b4b6dc176971df8640fd.mp3", 75.962, 78.131], "b_giraffe": ["38151ffb9443b4b6dc176971df8640fd.mp3", 79.996, 82.563], "b_lion": ["38151ffb9443b4b6dc176971df8640fd.mp3", 84.339, 86.479], "b_zebra": ["38151ffb9443b4b6dc176971df8640fd.mp3", 88.221, 90.62], "b_hippo": ["38151ffb9443b4b6dc176971df8640fd.mp3", 92.246, 94.951], "b_rhino": ["38151ffb9443b4b6dc176971df8640fd.mp3", 96.729, 99.432], "b_cheetah": ["38151ffb9443b4b6dc176971df8640fd.mp3", 101.174, 106.194], "b_ostrich": ["38151ffb9443b4b6dc176971df8640fd.mp3", 107.964, 110.924]}}; }
+  LINES() { return {"en": {"intro": "Hi! I'm Ranger Mika. Welcome to Safari Island! Pick a game, and let's meet the animals!", "g1_intro": "Listen to my riddle, then tap the animal I'm talking about!", "g2_intro": "It's lunch time! Help me feed the animals. Tap the food each animal likes to eat.", "g3_intro": "Oh no, the baby animals are lost! Help each baby find its mommy.", "right": "Yes, that's right!", "wrong": "Not quite. Try again!", "end": "Wow, you are a real safari ranger! Great job!", "r_giraffe": "I have the longest neck of any animal. I eat leaves from the tops of trees. Who am I?", "r_elephant": "I have big floppy ears and a long trunk. I use my trunk to drink water. Who am I?", "r_lion": "I have a big fluffy mane and a very loud roar. Who am I?", "r_zebra": "I look like a horse, but I have black and white stripes. Who am I?", "r_hippo": "I stay in the water all day to keep cool, and I have a huge mouth. Who am I?", "r_rhino": "I have thick grey skin and horns on my nose. Who am I?", "r_cheetah": "I have spots all over, and I am the fastest runner on land. Who am I?", "r_ostrich": "I am the biggest bird in the world, but I can't fly. I run on two long legs. Who am I?", "f_giraffe": "The giraffe! It is the tallest animal in the world.", "f_elephant": "The elephant! It is the biggest animal that lives on land.", "f_lion": "The lion! Lions live together in big families called prides.", "f_zebra": "The zebra! Every zebra has its very own stripe pattern, like a fingerprint.", "f_hippo": "The hippo! Its name means river horse.", "f_rhino": "The rhino! Its horn is made of the same stuff as your fingernails.", "f_cheetah": "The cheetah! It can run as fast as a car on the highway.", "f_ostrich": "The ostrich! It lays the biggest eggs in the world.", "q_giraffe": "What does the giraffe eat?", "q_zebra": "What does the zebra eat?", "q_lion": "What does the lion eat?", "q_elephant": "What does the elephant eat?", "q_hippo": "What does the hippo eat?", "q_cheetah": "What does the cheetah eat?", "q_rhino": "What does the rhino eat?", "e_giraffe": "Giraffes eat leaves from tall acacia trees. They are plant-eaters!", "e_zebra": "Zebras munch on grass all day long. They are plant-eaters!", "e_lion": "Lions eat meat. They are meat-eaters, and they hunt together as a team!", "e_elephant": "Elephants eat fruit, grass and leaves. They are plant-eaters, and they eat almost all day!", "e_hippo": "Hippos come out at night to eat grass. They are plant-eaters!", "e_cheetah": "Cheetahs eat meat. They are meat-eaters and super fast hunters!", "e_rhino": "Rhinos eat grass and leaves. Even with that big horn, they are plant-eaters!", "b_ask": "Who is this baby's mommy? Tap her!", "b_elephant": "A baby elephant is called a calf!", "b_giraffe": "A baby giraffe is called a calf too!", "b_lion": "A baby lion is called a cub!", "b_zebra": "A baby zebra is called a foal!", "b_hippo": "A baby hippo is called a calf!", "b_rhino": "A baby rhino is called a calf!", "b_cheetah": "A baby cheetah is called a cub! It has fluffy fur on its back.", "b_ostrich": "A baby ostrich is called a chick!"}, "uk": {"intro": "Привіт! Я рейнджерка Міка. Ласкаво просимо на острів Сафарі! Обери гру — і ходімо знайомитися з тваринами!", "g1_intro": "Послухай мою загадку й натисни на тварину, про яку я розповідаю!", "g2_intro": "Час обідати! Допоможи мені нагодувати тварин. Натисни на їжу, яку любить кожна тварина.", "g3_intro": "Ой, малюки загубилися! Допоможи кожному малюкові знайти свою маму.", "right": "Так, правильно!", "wrong": "Не зовсім. Спробуй ще раз!", "end": "Ого, ти справжній рейнджер сафарі! Чудова робота!", "r_giraffe": "У мене найдовша шия серед усіх тварин. Я їм листя з верхівок дерев. Хто я?", "r_elephant": "У мене великі вуха й довгий хобот. Хоботом я п’ю воду. Хто я?", "r_lion": "У мене велика пухнаста грива й дуже гучний рик. Хто я?", "r_zebra": "Я схожа на конячку, але в мене чорні й білі смужки. Хто я?", "r_hippo": "Я цілий день сиджу у воді, щоб не було спекотно, і в мене величезний рот. Хто я?", "r_rhino": "У мене товста сіра шкіра й роги на носі. Хто я?", "r_cheetah": "Я весь у плямках і бігаю найшвидше на суші. Хто я?", "r_ostrich": "Я найбільший птах у світі, але не вмію літати. Я бігаю на двох довгих ногах. Хто я?", "f_giraffe": "Жирафа! Це найвища тварина у світі.", "f_elephant": "Слон! Це найбільша тварина, яка живе на суші.", "f_lion": "Лев! Леви живуть разом великими родинами — прайдами.", "f_zebra": "Зебра! У кожної зебри свій власний візерунок смужок, як відбиток пальця.", "f_hippo": "Бегемот! Його ще називають гіпопотамом — це означає «річковий кінь».", "f_rhino": "Носоріг! Його ріг зроблений з того самого, що й твої нігті.", "f_cheetah": "Гепард! Він бігає так швидко, як машина на трасі.", "f_ostrich": "Страус! Він несе найбільші яйця у світі.", "q_giraffe": "Що їсть жирафа?", "q_zebra": "Що їсть зебра?", "q_lion": "Що їсть лев?", "q_elephant": "Що їсть слон?", "q_hippo": "Що їсть бегемот?", "q_cheetah": "Що їсть гепард?", "q_rhino": "Що їсть носоріг?", "e_giraffe": "Жирафи їдять листя з високих акацій. Вони рослиноїдні!", "e_zebra": "Зебри цілий день жують траву. Вони рослиноїдні!", "e_lion": "Леви їдять м’ясо. Вони хижаки й полюють разом, командою!", "e_elephant": "Слони їдять фрукти, траву й листя. Вони рослиноїдні й їдять майже цілий день!", "e_hippo": "Бегемоти виходять уночі, щоб поїсти трави. Вони рослиноїдні!", "e_cheetah": "Гепарди їдять м’ясо. Вони хижаки й дуже швидкі мисливці!", "e_rhino": "Носороги їдять траву й листя. Навіть із великим рогом вони рослиноїдні!", "b_ask": "Хто мама цього малюка? Натисни на неї!", "b_elephant": "Слоненя — це малюк слона!", "b_giraffe": "Жирафеня — це малюк жирафи!", "b_lion": "Левеня — це малюк лева!", "b_zebra": "Зебреня — це малюк зебри!", "b_hippo": "Бегемотик — це малюк бегемота!", "b_rhino": "Носорожик — це малюк носорога!", "b_cheetah": "Гепардик — це малюк гепарда! У нього пухнаста шерстка на спинці.", "b_ostrich": "Страусеня — це малюк страуса!"}}; }
+  TXT(uk) { return uk ? {
+    title: 'Острів Сафарі', back: 'Паросток', games: 'Ігри', mika: 'Рейнджерка Міка', again: 'Скажи ще раз', start: 'Вирушаймо!', done: 'Пройдено',
+    next: 'Далі', endTitle: 'Молодець, рейнджере!', replay: 'Ще раз', other: 'Інші ігри',
+    g1: 'Хто я?', g1s: 'Загадки про тварин', g2: 'Час обідати', g2s: 'Хто що їсть', g3: 'Малюки', g3s: 'Знайди маму',
+    plant: 'Рослиноїдні 🌿', meat: 'Хижаки 🍖', endG: (n) => 'Ти знайшов ' + n + ' тварин! Нові жетони знань для тебе!',
+    names: { elephant: 'слон', giraffe: 'жирафа', lion: 'лев', zebra: 'зебра', hippo: 'бегемот', rhino: 'носоріг', cheetah: 'гепард', ostrich: 'страус', leaves: 'листя', grass: 'трава', meat: 'м’ясо', bugs: 'жучки', fruit: 'фрукти' },
+    baby: { elephant: 'Слоненя', giraffe: 'Жирафеня', lion: 'Левеня', zebra: 'Зебреня', hippo: 'Бегемотик', rhino: 'Носорожик', cheetah: 'Гепардик', ostrich: 'Страусеня' }
+  } : {
+    title: 'Safari Island', back: 'Sprout', games: 'Games', mika: 'Ranger Mika', again: 'Say it again', start: "Let's go!", done: 'Done',
+    next: 'Next', endTitle: 'Great job, ranger!', replay: 'Play again', other: 'Other games',
+    g1: 'Who Am I?', g1s: 'Animal riddles', g2: 'Lunch Time', g2s: 'Who eats what', g3: 'Baby Animals', g3s: 'Find the mommy',
+    plant: 'Plant-eater 🌿', meat: 'Meat-eater 🍖', endG: (n) => 'You found ' + n + ' animals! Here come your knowledge tokens!',
+    names: { elephant: 'elephant', giraffe: 'giraffe', lion: 'lion', zebra: 'zebra', hippo: 'hippo', rhino: 'rhino', cheetah: 'cheetah', ostrich: 'ostrich', leaves: 'leaves', grass: 'grass', meat: 'meat', bugs: 'bugs', fruit: 'fruit' },
+    baby: { elephant: 'Calf', giraffe: 'Calf', lion: 'Cub', zebra: 'Foal', hippo: 'Calf', rhino: 'Calf', cheetah: 'Cub', ostrich: 'Chick' }
+  }; }
+  T() { return this.TXT(this.L() === 'uk'); }
+  line(k) { const L = this.LINES()[this.L() === 'uk' ? 'uk' : 'en'] || {}; return L[k] || ''; }
+  ANIMALS() { return ['elephant', 'giraffe', 'lion', 'zebra', 'hippo', 'rhino', 'cheetah', 'ostrich']; }
+  FOOD() { return { giraffe: ['leaves', 'plant'], zebra: ['grass', 'plant'], lion: ['meat', 'meat'], elephant: ['fruit', 'plant'], hippo: ['grass', 'plant'], cheetah: ['meat', 'meat'], rhino: ['grass', 'plant'] }; }
+  ROUNDS() { return 6; }
+  // ---- voice ----
+  voInit() { if (this.ac) return; try { const C = window.AudioContext || window.webkitAudioContext; if (C) this.ac = new C(); } catch (e) {} this.vb = {}; }
+  voBuf(f) { if (!this.ac) return Promise.resolve(null); if (!this.vb[f]) this.vb[f] = fetch('./assets/' + f).then((r) => r.arrayBuffer()).then((b) => new Promise((res, rej) => this.ac.decodeAudioData(b, res, rej))).catch(() => null); return this.vb[f]; }
+  voStop() { try { if (this.vs) { this.vs.onended = null; this.vs.stop(); } } catch (e) {} this.vs = null; try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {} }
+  say(key, cb) {
+    this.voInit(); this.voStop(); this.said = key; const my = this.vt = (this.vt || 0) + 1;
+    if (this.state.bubbleKey !== key) this.setState({ bubbleKey: key });
+    const lang = this.L() === 'uk' ? 'uk' : 'en', seg = (this.VO()[lang] || {})[key];
+    let fired = false; const done = () => { if (fired) return; fired = true; clearTimeout(this.sayT); if (my === this.vt && cb) cb(); };
+    if (seg) this.sayT = setTimeout(done, (seg[2] - seg[1] + 0.8) * 1000);
+    if (!seg || !this.ac) { const txt = this.line(key); try { const ss = window.speechSynthesis; if (ss && txt) { const u = new SpeechSynthesisUtterance(txt); u.lang = lang === 'uk' ? 'uk-UA' : 'en-US'; u.onend = done; ss.speak(u); return; } } catch (e) {} setTimeout(done, 1500); return; }
+    try { if (this.ac.state === 'suspended') this.ac.resume(); } catch (e) {}
+    this.voBuf(seg[0]).then((buf) => { if (my !== this.vt) return; if (!buf) { setTimeout(done, 1200); return; } try { const s = this.ac.createBufferSource(); s.buffer = buf; s.connect(this.ac.destination); s.onended = done; s.start(0, seg[1], Math.max(0.05, seg[2] - seg[1])); this.vs = s; } catch (e) { done(); } });
+  }
+  sfx(kind) {
+    if (!this.ac) return; try {
+      const a = this.ac, t = a.currentTime;
+      const tone = (f0, f1, d, type, v, at) => { const o = a.createOscillator(), g = a.createGain(); o.type = type; o.frequency.setValueAtTime(f0, t + at); o.frequency.exponentialRampToValueAtTime(f1, t + at + d); g.gain.setValueAtTime(v, t + at); g.gain.exponentialRampToValueAtTime(0.0001, t + at + d + 0.05); o.connect(g); g.connect(a.destination); o.start(t + at); o.stop(t + at + d + 0.1); };
+      if (kind === 'ok') { tone(660, 990, 0.12, 'triangle', 0.12, 0); tone(990, 1320, 0.18, 'triangle', 0.1, 0.1); }
+      else if (kind === 'munch') { for (let i = 0; i < 3; i++) tone(240, 120, 0.06, 'square', 0.05, i * 0.12); }
+      else if (kind === 'end') { [523, 659, 784, 1047].forEach((f, i) => tone(f, f * 1.01, 0.2, 'triangle', 0.1, i * 0.13)); }
+      else tone(200, 120, 0.22, 'sawtooth', 0.05, 0);
+    } catch (e) {}
+  }
+  constructor(props) {
+    super(props);
+    let done = {}; try { done = JSON.parse(localStorage.getItem('lai_safari') || '{}') || {}; } catch (e) {}
+    this.state = { screen: 'start', game: '', rounds: [], r: 0, picked: -1, wrong: {}, solved: false, score: 0, done, bubbleKey: '', tick: 0 };
+    const A = this.ASSETS(); Object.keys(A).forEach((k) => { try { const im = new Image(); im.decoding = 'async'; im.src = './assets/' + A[k]; } catch (e) {} });
+  }
+  a(k) { return './assets/' + this.ASSETS()[k]; }
+  componentDidMount() {
+    this.onSt = (e) => { if (!e || e.key === 'lai_lang') this.setState({ tick: this.state.tick + 1 }); };
+    try { window.addEventListener('storage', this.onSt); } catch (e) {}
+  }
+  componentWillUnmount() { this.voStop(); clearTimeout(this.sayT); clearTimeout(this.nextT); try { window.removeEventListener('storage', this.onSt); } catch (e) {} }
+  shuffle(x) { const a = x.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  begin() { this.voInit(); try { if (this.ac && this.ac.state === 'suspended') this.ac.resume(); } catch (e) {} this.menu(); }
+  menu() { this.voStop(); clearTimeout(this.nextT); this.setState({ screen: 'menu', game: '' }, () => this.say('intro')); }
+  build(g) {
+    const S = this.shuffle, N = this.ROUNDS(), AN = this.ANIMALS();
+    if (g === 'who') return S(AN).slice(0, N).map((x) => ({ ans: x, opts: S([x].concat(S(AN.filter((y) => y !== x)).slice(0, 2))) }));
+    if (g === 'lunch') { const F = this.FOOD(); return S(Object.keys(F)).slice(0, N).map((x) => { const f = F[x][0], wrongs = F[x][1] === 'meat' ? ['grass', 'fruit', 'leaves'] : ['meat', 'bugs']; return { ans: f, animal: x, kind: F[x][1], opts: S([f].concat(S(wrongs).slice(0, 2))) }; }); }
+    return S(AN).slice(0, N).map((x) => ({ ans: x, opts: S([x].concat(S(AN.filter((y) => y !== x)).slice(0, 2))) }));
+  }
+  start(g) { this.voStop(); clearTimeout(this.nextT); this.setState({ screen: 'play', game: g, rounds: this.build(g), r: 0, picked: -1, wrong: {}, solved: false, score: 0 }, () => this.say(g === 'who' ? 'g1_intro' : g === 'lunch' ? 'g2_intro' : 'g3_intro', () => this.ask())); }
+  ask() {
+    const S = this.state, q = S.rounds[S.r]; if (!q) return;
+    if (S.game === 'who') this.say('r_' + q.ans); else if (S.game === 'lunch') this.say('q_' + q.animal); else this.say('b_ask');
+  }
+  pick(i) {
+    const S = this.state; if (S.screen !== 'play' || S.solved) return;
+    const q = S.rounds[S.r], opt = q.opts[i];
+    if (opt !== q.ans) { this.sfx('no'); const w = Object.assign({}, S.wrong); w[i] = (w[i] || 0) + 1; this.setState({ wrong: w, shakeAt: Date.now() + '_' + i }); this.say('wrong', () => this.ask()); return; }
+    this.sfx(S.game === 'lunch' ? 'munch' : 'ok');
+    const first = !Object.keys(S.wrong).length;
+    this.setState({ picked: i, solved: true, score: S.score + (first ? 1 : 0) });
+    const key = S.game === 'who' ? 'f_' + q.ans : S.game === 'lunch' ? 'e_' + q.animal : 'b_' + q.ans;
+    this.say(key, () => { this.nextT = setTimeout(() => this.next(), 900); });
+  }
+  next() {
+    clearTimeout(this.nextT); const S = this.state; if (S.screen !== 'play' || !S.solved) return;
+    if (S.r + 1 >= S.rounds.length) { const d = Object.assign({}, S.done); d[S.game] = 1; try { localStorage.setItem('lai_safari', JSON.stringify(d)); } catch (e) {} this.sfx('end'); this.setState({ screen: 'end', done: d }, () => this.say('end')); return; }
+    this.setState({ r: S.r + 1, picked: -1, wrong: {}, solved: false }, () => this.ask());
+  }
+  renderVals() {
+    const S = this.state, t = this.T(), uk = this.L() === 'uk';
+    const q = S.screen === 'play' ? S.rounds[S.r] : null, g = S.game;
+    const bubbleKey = S.bubbleKey || (S.screen === 'start' ? '' : 'intro');
+    const imgOf = (k) => g === 'lunch' ? this.a('food_' + k) : this.a('a_' + k);
+    let heroImg = '', heroAlt = '', hasHero = false, heroCls = 'sf-bob', badge = '', badgeBg = '#3FAE5A';
+    if (q && g === 'lunch') { hasHero = true; heroImg = this.a('a_' + q.animal); heroAlt = t.names[q.animal]; if (S.solved) { badge = q.kind === 'meat' ? t.meat : t.plant; badgeBg = q.kind === 'meat' ? '#D9534F' : '#3FAE5A'; heroCls = 'sf-jump'; } }
+    if (q && g === 'babies') { hasHero = true; heroImg = this.a('b_' + q.ans); heroAlt = t.baby[q.ans]; if (S.solved) { badge = t.baby[q.ans]; badgeBg = '#F08A24'; heroCls = 'sf-jump'; } }
+    const choices = q ? q.opts.map((o, i) => {
+      const ok = S.solved && i === S.picked, dim = S.solved && i !== S.picked, shaking = S.shakeAt && S.shakeAt.split('_')[1] === String(i) && !S.solved;
+      const cls = ok ? (g === 'lunch' ? 'sf-fly' : 'sf-jump') : shaking ? 'sf-shake' : dim ? 'sf-dim' : 'sf-in';
+      return { img: imgOf(o), label: t.names[o] || o, pick: () => this.pick(i), ok, cls: cls + (shaking ? ' k' + S.shakeAt : ''), fx: ((1 - i) * 33) + '%',
+        bgc: ok ? 'rgba(255,248,220,.95)' : 'rgba(255,255,255,.72)', shadow: ok ? '0 0 0 5px #FFC94A, 0 10px 20px rgba(74,46,18,.3)' : '0 8px 0 rgba(201,119,42,.45), 0 12px 18px rgba(74,46,18,.18)' };
+    }) : [];
+    const dots = S.rounds.map((_, i) => i < S.r || (i === S.r && S.solved) ? '#3FAE5A' : i === S.r ? '#FFC94A' : '#E6D7BF');
+    const cards = [
+      { id: 'who', name: t.g1, sub: t.g1s, img: this.a('a_giraffe'), bgc: '#FFE3A8', edge: '#E9B44C' },
+      { id: 'lunch', name: t.g2, sub: t.g2s, img: this.a('food_fruit'), bgc: '#D8F0C2', edge: '#7DBB5A' },
+      { id: 'babies', name: t.g3, sub: t.g3s, img: this.a('b_elephant'), bgc: '#FFD9C7', edge: '#E9886A' }
+    ].map((c) => Object.assign(c, { done: !!S.done[c.id], go: () => this.start(c.id) }));
+    const mika = S.screen === 'end' || (S.solved && S.screen === 'play') ? 'mika_cheer' : S.screen === 'play' ? 'mika_point' : 'mika_wave';
+    return {
+      t, bg: this.a('bg'), star: this.a('star'), title: g === 'who' ? t.g1 : g === 'lunch' ? t.g2 : g === 'babies' ? t.g3 : t.title,
+      isStart: S.screen === 'start', isMenu: S.screen === 'menu', isPlay: S.screen === 'play', isEnd: S.screen === 'end', inGame: S.screen === 'play' || S.screen === 'end',
+      showMika: S.screen !== 'start', mikaImg: this.a(mika), mikaWave: this.a('mika_wave'),
+      hasBubble: S.screen !== 'start' && !!this.line(bubbleKey), bubble: this.line(bubbleKey), again: () => this.say(this.said || bubbleKey),
+      begin: () => this.begin(), toMenu: () => this.menu(), replay: () => this.start(S.game || 'who'), next: () => this.next(),
+      cards, choices, dots, progressLabel: (S.r + 1) + ' / ' + S.rounds.length,
+      hasHero, heroImg, heroAlt, heroCls, hasBadge: !!badge, badge, badgeBg, choiceH: hasHero ? '38%' : '62%',
+      canNext: S.screen === 'play' && S.solved, endText: t.endG(S.rounds.length)
+    };
+  }
+}
+</script>
+</body>
+</html>

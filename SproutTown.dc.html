@@ -139,9 +139,57 @@ class Component extends DCLogic {
     ['desert', ['HF_Desert'], 'Desert', 'Пустеля', 'Biome', 'Природна зона', 'Cactus Camp', 'Кактусовий табір', 'How cacti and desert animals live with very little water.', 'Як кактуси й тварини пустелі живуть майже без води.', '#D9A35B'],
     ['well', ['HF_Well'], 'Rain Well', 'Дощова криниця', 'Place', 'Місце', 'Water Cycle', 'Кругообіг води', 'Water rises as vapour, makes clouds, falls as rain and flows back again.', 'Вода піднімається парою, утворює хмари, падає дощем і знову стікає назад.', '#5FA0D8'],
     ['seasons', ['HF_SeasonsGarden', 'HF_Scarecrow'], 'Four Seasons Garden', 'Сад чотирьох пір року', 'Place', 'Місце', 'Farmer\'s Year', 'Рік фермера', 'What farmers plant and harvest in spring, summer, fall and winter.', 'Що відбувається з рослинами навесні, влітку, восени та взимку.', '#F08A4B'],
+    ['safari', [], 'Safari Island', 'Острів Сафарі', 'Floating island', 'Летючий острів', 'Safari Games', 'Ігри сафарі', 'Riddles, who eats what, and baby animals of the African savanna.', 'Загадки, хто що їсть і малюки тварин африканської савани.', '#E9A23B'],
     ['worms', ['HF_CompostBin'], 'Worm Tunnels', 'Тунелі черв’яків', 'Place', 'Місце', 'Compost Crew', 'Команда компосту', 'Worms turn old leaves into rich soil that helps plants grow.', 'Черв’яки перетворюють старе листя на поживний ґрунт для рослин.', '#E27C7C']
   ]; }
-  CHIPS() { return ['tree', 'green', 'bees', 'tower', 'pond']; }
+  SAFPOS() { return [34, 5, -36, 15]; } // x, y, z, width
+  SAFA() { return {"isle": "85268f3d0f242d9542e3f8bd31ea3a17.glb", "elephant": "c35e975f367324423195883013078048.glb", "giraffe": "23fdb787262f59e06dabdc11235d3fe9.glb", "lion": "ceb2a65f953e96e551be92d37a0709cd.glb", "zebra": "08b62916a320de343537884025103d63.glb"}; }
+  addSafari(T, scene, loader) {
+    loader = new T.GLTFLoader(); const A = this.SAFA(), P = this.SAFPOS(), grp = new T.Group(); grp.position.set(P[0], P[1], P[2]); scene.add(grp);
+    this.safari = { grp, y0: P[1], animals: [] };
+    loader.load('./assets/' + A.isle, (g) => { try {
+      if (this.dead) return;
+      const isle = g.scene; isle.updateMatrixWorld(true);
+      let b = new T.Box3().setFromObject(isle); const sz = b.getSize(new T.Vector3());
+      isle.scale.setScalar(P[3] / (Math.max(sz.x, sz.z) || 1)); isle.updateMatrixWorld(true); b.setFromObject(isle);
+      const c = b.getCenter(new T.Vector3()); isle.position.x -= c.x; isle.position.z -= c.z; isle.position.y -= b.max.y; isle.rotation.y = -0.5;
+      grp.add(isle); grp.updateMatrixWorld(true);
+      const meshes = [];
+      isle.traverse((o) => { if (!o.isMesh) return; o.castShadow = true; o.receiveShadow = true; o.userData.gid = 'safari'; meshes.push(o); if (o.material) { o.material.metalness = 0; o.material.roughness = Math.max(0.6, o.material.roughness || 0.7); } });
+      const wb = new T.Box3().setFromObject(isle), top = wb.max.y, rc = new T.Raycaster();
+      const groundAt = (x, z) => { rc.set(new T.Vector3(x, top + 6, z), new T.Vector3(0, -1, 0)); const hs = rc.intersectObjects(meshes, false).filter((h) => h.face && h.face.normal && h.face.normal.clone().transformDirection(h.object.matrixWorld).y > 0.5 && h.point.y > wb.min.y + (top - wb.min.y) * 0.45); if (!hs.length) return null; let lo = hs[0]; hs.forEach((h) => { if (h.point.y < lo.point.y) lo = h; }); return lo.point.y; };
+      const gc = wb.getCenter(new T.Vector3());
+      this.groups.safari = { meshes, center: gc, topPos: new T.Vector3(gc.x, top + 4.2, gc.z), size: P[3] * 1.2 };
+      this.pickables = this.pickables.concat(meshes);
+      // animals: [key, local x, local z (fraction of width), height, facing, walker]
+      const W = P[3];
+      [['giraffe', -0.16, 0.06, 3.4, 0.6, 0], ['elephant', 0.14, 0.12, 2.3, -0.4, 0], ['lion', -0.26, -0.12, 1.5, 0.9, 0], ['zebra', 0.24, -0.2, 1.6, 2.2, 1]].forEach((d) => {
+        loader.load('./assets/' + A[d[0]], (ga) => {
+          if (this.dead) return;
+          const m = ga.scene; m.updateMatrixWorld(true);
+          const bb = new T.Box3().setFromObject(m), s2 = bb.getSize(new T.Vector3()), k = d[3] / (s2.y || 1);
+          const inner = new T.Group(); m.position.set(-(bb.min.x + bb.max.x) / 2, -bb.min.y, -(bb.min.z + bb.max.z) / 2); inner.add(m); inner.scale.setScalar(k);
+          const holder = new T.Group(); holder.add(inner);
+          m.traverse((o) => { if (!o.isMesh) return; o.castShadow = true; o.userData.gid = 'safari'; meshes.push(o); this.pickables.push(o); if (o.material) { o.material.metalness = 0; o.material.roughness = Math.max(0.5, o.material.roughness || 0.7); } });
+          const wx = grp.position.x + d[1] * W, wz = grp.position.z + d[2] * W; const gy = groundAt(wx, wz);
+          holder.position.set(d[1] * W, (gy == null ? top : gy) - grp.position.y - 0.03, d[2] * W); holder.rotation.y = d[4];
+          grp.add(holder);
+          this.safari.animals.push({ holder, inner, walker: !!d[5], hx: d[1] * W, hz: d[2] * W, a: Math.random() * 6, ph: Math.random() * 6, groundAt, W });
+        });
+      });
+      try { this.makeLabels(); } catch (e) {}
+    } catch (err) { console.error('safari', err && err.stack); } });
+  }
+  tickSafari(t, dt) {
+    const S = this.safari; if (!S) return;
+    const bob = Math.sin(t * 0.6) * 0.45; S.grp.position.y = S.y0 + bob; S.grp.rotation.z = Math.sin(t * 0.4) * 0.015; S.grp.rotation.x = Math.cos(t * 0.33) * 0.012;
+    const g = this.groups.safari; if (g && g.topPos) { if (g.ty0 === undefined) g.ty0 = g.topPos.y - bob; g.topPos.y = g.ty0 + bob; }
+    S.animals.forEach((an) => {
+      if (an.walker && this.state.playing) { an.a += dt * 0.25; const r = an.W * 0.07, x = an.hx + Math.cos(an.a) * r, z = an.hz + Math.sin(an.a) * r; an.holder.position.x = x; an.holder.position.z = z; an.holder.rotation.y = -an.a + Math.PI; an.inner.position.y = Math.abs(Math.sin(t * 7)) * 0.04; }
+      else { an.inner.rotation.y = Math.sin(t * 0.5 + an.ph) * 0.12; an.inner.position.y = Math.sin(t * 1.3 + an.ph) * 0.01; }
+    });
+  }
+  CHIPS() { return ['safari', 'tree', 'green', 'bees', 'tower', 'pond']; }
   componentDidMount() {
     this.i18nInit();
     try { if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) this.setState({ playing: false }); } catch (e) {}
@@ -223,7 +271,7 @@ class Component extends DCLogic {
     const loader = new T.GLTFLoader();
     loader.load('./assets/1f5022fe925a03119b67ef6e5ef8ed29.bin', (gltf) => {
       if (this.dead) return;
-      const root = gltf.scene; scene.add(root); this.root = root;
+      const root = gltf.scene; scene.add(root); this.root = root; window.__laiTown = this; this.scene = scene; this.cam = cam; this.addSafari(T, scene, loader);
       const aniso = renderer.capabilities.getMaxAnisotropy ? Math.min(8, renderer.capabilities.getMaxAnisotropy()) : 1;
       if (!this.fogs) {
         const fc = document.createElement('canvas'); fc.width = 256; fc.height = 128; const fx = fc.getContext('2d');
@@ -310,6 +358,7 @@ class Component extends DCLogic {
       if (this.fogs) this.fogs.forEach((f) => { const a = f.ang + clock.elapsedTime * f.sp; f.s.position.set(1 + Math.cos(a) * f.rad, f.y + Math.sin(clock.elapsedTime * 0.3 + f.ph) * 0.8, -3.5 + Math.sin(a) * f.rad); });
       if (this.mists) this.mists.forEach((m, k) => { const q = 1 + 0.09 * Math.sin(clock.elapsedTime * 2.4 + k * 1.7); m.o.scale.set(m.s.x * q, m.s.y * (2 - q), m.s.z * q); m.o.position.y = m.y + 0.12 * Math.sin(clock.elapsedTime * 1.6 + k); });
       if (this.mixer && this.state.playing) this.mixer.update(dt);
+      this.tickSafari(clock.elapsedTime, dt);
       if (this.fly) {
         const f = this.fly, k = Math.min(1, (performance.now() - f.t0) / f.dur), e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
         cam.position.lerpVectors(f.p0, f.p1, e); ctr.target.lerpVectors(f.q0, f.q1, e); if (k >= 1) this.fly = null;
@@ -382,7 +431,7 @@ class Component extends DCLogic {
     const sel = s ? { name: uk ? s[3] : s[2], kind: uk ? s[5] : s[4], game: uk ? s[7] : s[6], learn: uk ? s[9] : s[8], color: s[10] }
       : { name: '', kind: '', game: '', learn: '', color: '#E8643C' };
     return {
-      t, places, chips, sel, hasSel: !!s, canvasRef: this.canvasRef, selPlay: !!s && !!{ green: 'SeedToFlower.dc.html', bees: 'BusyBees.dc.html', worms: 'CompostCrew.dc.html', well: 'WaterCycle.dc.html', seasons: 'FarmersYear.dc.html', tree: 'RootsToFruits.dc.html' }[s[0]], notPlay: !(s && { green: 'SeedToFlower.dc.html', bees: 'BusyBees.dc.html', worms: 'CompostCrew.dc.html', well: 'WaterCycle.dc.html', seasons: 'FarmersYear.dc.html', tree: 'RootsToFruits.dc.html' }[s[0]]), playHref: (s && { green: 'SeedToFlower.dc.html', bees: 'BusyBees.dc.html', worms: 'CompostCrew.dc.html', well: 'WaterCycle.dc.html', seasons: 'FarmersYear.dc.html', tree: 'RootsToFruits.dc.html' }[s[0]]) || 'Main.dc.html', playOpen: (this.L() === 'uk') ? 'Можна грати' : 'Play now', playLabel: ((this.L() === 'uk') ? 'Грати: ' : 'Play: ') + sel.game,
+      t, places, chips, sel, hasSel: !!s, canvasRef: this.canvasRef, selPlay: !!s && !!{ green: 'SeedToFlower.dc.html', bees: 'BusyBees.dc.html', worms: 'CompostCrew.dc.html', well: 'WaterCycle.dc.html', seasons: 'FarmersYear.dc.html', tree: 'RootsToFruits.dc.html', safari: 'SafariPark.dc.html' }[s[0]], notPlay: !(s && { green: 'SeedToFlower.dc.html', bees: 'BusyBees.dc.html', worms: 'CompostCrew.dc.html', well: 'WaterCycle.dc.html', seasons: 'FarmersYear.dc.html', tree: 'RootsToFruits.dc.html', safari: 'SafariPark.dc.html' }[s[0]]), playHref: (s && { green: 'SeedToFlower.dc.html', bees: 'BusyBees.dc.html', worms: 'CompostCrew.dc.html', well: 'WaterCycle.dc.html', seasons: 'FarmersYear.dc.html', tree: 'RootsToFruits.dc.html', safari: 'SafariPark.dc.html' }[s[0]]) || 'Main.dc.html', playOpen: (this.L() === 'uk') ? 'Можна грати' : 'Play now', playLabel: ((this.L() === 'uk') ? 'Грати: ' : 'Play: ') + sel.game,
       loading: S.loading, failed: S.failed, pct: S.pct ? S.pct + '%' : '',
       showHint: !S.loading && !S.failed && !S.touched && !s,
       soundOn: S.sound ? 'true' : 'false', soundLabel: S.sound ? t.sOn : t.sOff, soundWaves: S.sound ? '1' : '0.25',
