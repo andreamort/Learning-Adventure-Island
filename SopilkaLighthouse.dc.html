@@ -142,6 +142,10 @@ body{margin:0;background:#2a1450;overflow:hidden}
 .lai-tune .tu-again{background:#efeaff;color:#4b4370}
 .pn2-tool.tune{display:none}.pn2-tool.tune.show{display:inline-flex}
 @media (prefers-reduced-motion:reduce){.lai-tune .tu-needle{transition:none}}
+.pn2-tool.rec{display:none}.pn2-tool.rec.show{display:inline-flex}
+.pn2-tool.rec.recording{background:#ff4057!important;color:#fff!important;animation:micPulse 1.2s ease-in-out infinite}
+.pn2-tool.rec.playing{background:#22b35e!important;color:#fff!important}
+.pn2-tool.rec[disabled]{opacity:.45}
 .pn2-tool.mic{position:relative;overflow:hidden}.pn2-tool.mic.on{background:#ff5a6e!important;color:#fff!important;border-color:#fff;animation:micPulse 1.6s ease-in-out infinite}.pn2-tool.mic i{position:absolute;left:0;bottom:0;height:3px;width:var(--lv,0%);background:#fff;transition:width .08s}
 @keyframes micPulse{50%{box-shadow:0 0 0 6px rgba(255,90,110,.35)}}
 .sp-tools{display:flex;gap:6px}
@@ -382,7 +386,7 @@ class Component extends DCLogic {
     this.dots = this.mk('div', 'sp-dots', card);
     this.songEl = this.mk('div', 'sp-song', top);
     this.lampMeter = this.mk('div', 'sp-meter', top);
-    const tools = this.mk('div', 'sp-tools', root); const micBtn = this.mk('button', 'pn2-tool mic' + (this.micOn ? ' on' : ''), tools, t.micBtn); this.mk('i', '', micBtn); this.micBtn = micBtn; micBtn.onclick = () => this.micToggle(); const tuneBtn = this.mk('button', 'pn2-tool tune' + (this.micOn ? ' show' : ''), tools, '🎵'); tuneBtn.setAttribute('aria-label', this.TUNETXT().title); tuneBtn.onclick = () => { if (this.micOn) this.tuneUp(); }; this.tuneBtn = tuneBtn; this.heardEl = this.mk('div', 'sp-heard', root);
+    const tools = this.mk('div', 'sp-tools', root); const micBtn = this.mk('button', 'pn2-tool mic' + (this.micOn ? ' on' : ''), tools, t.micBtn); this.mk('i', '', micBtn); this.micBtn = micBtn; micBtn.onclick = () => this.micToggle(); this.recInit(tools); const tuneBtn = this.mk('button', 'pn2-tool tune' + (this.micOn ? ' show' : ''), tools, '🎵'); tuneBtn.setAttribute('aria-label', this.TUNETXT().title); tuneBtn.onclick = () => { if (this.micOn) this.tuneUp(); }; this.tuneBtn = tuneBtn; this.heardEl = this.mk('div', 'sp-heard', root);
     const lb = this.mk('button', 'pn2-tool', tools, t.lessons); lb.onclick = () => this.showHub();
     const stage = this.mk('div', 'sp-stage', root);
     const blow = this.mk('button', 'sp-blow', stage); this.blowBtn = blow; this.mk('span', 'ic', blow, '💨'); this.mk('b', '', blow, t.blow);
@@ -428,15 +432,67 @@ class Component extends DCLogic {
   }
   light(big) { this.lit = Math.min(7, this.lit + 1); const L = this.lampEl; L.style.setProperty('--lit', String(0.25 + this.lit / 9)); L.classList.remove('flash'); void L.offsetWidth; L.classList.add('flash'); if (big) { L.classList.add('sweep'); this.later(() => L.classList.remove('sweep'), 4200); } this.paint(); }
   /* ---- input ---- */
+  pauseAll() {
+    // stop the lesson loop, every pending step, the guide's voice and any held tone
+    this.run++; this.voStop(); this.onBlow = null; this.onNote = null; this.onRelease = null; this.onAimOk = null; this.onThumbs = null; this.lock = true;
+    try { (this.timers || []).forEach((id) => clearTimeout(id)); this.timers = []; } catch (e) {}
+    try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {}
+    try { if (this.sustain) { this.sustain.stop && this.sustain.stop(); this.sustain = null; } } catch (e) {}
+  }
+  RECKEY() { return 'lai_rec_sopilka'; }
+  recSound(e) { this.th = [1, 1]; this.cover = this.shape(e.id); this.paint(); this.play(e.id, Math.min(1.4, Math.max(0.35, e.d || 0.6))); if (this.nbig) this.nbig.textContent = this.nName(e.id); }
+
+  /* ---- free play recorder: notes always; with the mic on also the real sound ---- */
+  RECTXT() { return this.L() === 'uk' ? { rec: '🔴 Запис', stop: '⏹ ', play: '▶ Слухати', recA: 'Записати', playA: 'Послухати запис', stopA: 'Зупинити' } : { rec: '🔴 Record', stop: '⏹ ', play: '▶ Listen', recA: 'Record', playA: 'Listen to the recording', stopA: 'Stop' }; }
+  recInit(tools) {
+    const R = this.RECTXT(); this.recBtn = this.mk('button', 'pn2-tool rec', tools, R.rec); this.recBtn.setAttribute('aria-label', R.recA); this.recBtn.onclick = () => this.recToggle();
+    this.recPlayBtn = this.mk('button', 'pn2-tool rec', tools, R.play); this.recPlayBtn.setAttribute('aria-label', R.playA); this.recPlayBtn.onclick = () => this.recPlay();
+    try { const s = JSON.parse(localStorage.getItem(this.RECKEY()) || 'null'); if (s && s.length) this.recEv = s; } catch (e) {}
+    this.recSync();
+  }
+  recShow(on) { this.recOn = !!on; if (!on) { this.recStop(); this.recPlayStop(); } this.recSync(); }
+  recSync() { [this.recBtn, this.recPlayBtn].forEach((b) => b && b.classList.toggle('show', !!this.recOn)); if (this.recPlayBtn) this.recPlayBtn.disabled = !((this.recEv && this.recEv.length) || this.recAudio); }
+  recToggle() {
+    if (this.recording) { this.recStop(); return; }
+    this.recPlayStop(); this.recEv = []; this.recAudio = null; this.recT0 = performance.now(); this.recording = true; this.recBtn.classList.add('recording');
+    const tick = () => { if (!this.recording) return; const s = Math.floor((performance.now() - this.recT0) / 1000); this.recBtn.textContent = this.RECTXT().stop + s + 's'; if (s >= 60) { this.recStop(); return; } this.recTm = setTimeout(tick, 250); }; tick();
+    if (this.micOn && this.micStream && window.MediaRecorder) { try { const mr = new MediaRecorder(this.micStream), ch = []; mr.ondataavailable = (e) => { if (e.data && e.data.size) ch.push(e.data); }; mr.onstop = () => { if (ch.length) { this.recAudio = URL.createObjectURL(new Blob(ch, { type: ch[0].type || 'audio/webm' })); this.recSync(); } }; mr.start(); this.recMr = mr; } catch (e) { this.recMr = null; } }
+  }
+  recStop() {
+    if (!this.recording) return; this.recording = false; clearTimeout(this.recTm); const R = this.RECTXT();
+    if (this.recBtn) { this.recBtn.classList.remove('recording'); this.recBtn.textContent = R.rec; }
+    if (this.recEv && this.recEv.length) { const L = this.recEv[this.recEv.length - 1]; if (L.d == null) L.d = Math.min(2, (performance.now() - this.recT0) / 1000 - L.t); try { localStorage.setItem(this.RECKEY(), JSON.stringify(this.recEv)); } catch (e) {} }
+    try { if (this.recMr && this.recMr.state !== 'inactive') this.recMr.stop(); } catch (e) {} this.recMr = null; this.recSync();
+  }
+  recNote(id, d) { if (!this.recording || !this.recEv) return; const t = (performance.now() - this.recT0) / 1000; const L = this.recEv[this.recEv.length - 1]; if (L && L.d == null) L.d = Math.max(0.1, t - L.t); this.recEv.push({ t, id, d: d == null ? null : d }); }
+  recNoteEnd() { if (!this.recording || !this.recEv || !this.recEv.length) return; const L = this.recEv[this.recEv.length - 1]; if (L.d == null) L.d = Math.max(0.1, (performance.now() - this.recT0) / 1000 - L.t); }
+  recPlay() {
+    if (this.recPlaying) { this.recPlayStop(); return; } if (this.recording) this.recStop();
+    const R = this.RECTXT(), ev = this.recEv || []; if (!ev.length && !this.recAudio) return;
+    this.recPlaying = true; this.recPlayBtn.classList.add('playing'); this.recPlayBtn.textContent = '⏹'; this.recPlayBtn.setAttribute('aria-label', R.stopA);
+    const end = (ms) => { this.recEndT = setTimeout(() => this.recPlayStop(), ms); };
+    const hold = (ms) => { const until = performance.now() + ms; this.ownUntil = Math.max(this.ownUntil || 0, until); this.lastOwn = until; };
+    if (this.recAudio) { const a = new Audio(this.recAudio); this.recAud = a; a.onended = () => this.recPlayStop(); a.onloadedmetadata = () => { if (isFinite(a.duration)) hold(a.duration * 1000 + 400); }; hold(60000); a.play().catch(() => this.recPlayStop()); return; }
+    const t0 = ev[0].t; this.recTimers = ev.map((e) => setTimeout(() => { if (!this.recPlaying) return; hold((e.d || 0.5) * 1000 + 450); try { this.recSound(e); } catch (x) {} }, (e.t - t0) * 1000));
+    const L = ev[ev.length - 1]; end((L.t - t0 + (L.d || 0.6)) * 1000 + 300);
+  }
+  recPlayStop() {
+    if (!this.recPlaying) return; this.recPlaying = false; (this.recTimers || []).forEach((x) => clearTimeout(x)); this.recTimers = []; clearTimeout(this.recEndT);
+    try { if (this.recAud) { this.recAud.pause(); this.recAud = null; } } catch (e) {} this.ownUntil = performance.now() + 300;
+    if (this.recPlayBtn) { const R = this.RECTXT(); this.recPlayBtn.classList.remove('playing'); this.recPlayBtn.textContent = R.play; this.recPlayBtn.setAttribute('aria-label', R.playA); }
+  }
   async micToggle() {
     const t = this.T();
     if (this.micOn) { this.micStop(); this.talk(t.micOff); return; }
-    const a = this.audio(); if (!a || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { this.talk(t.micNo, 'think'); return; }
+    // freeze everything behind the tune-up right away (before the iPad asks for the microphone)
+    const les = this.curLesson; this.pauseAll();
+    const resume = () => { if (les && les === this.curLesson) this.startLesson(les); };
+    const a = this.audio(); if (!a || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { this.talk(t.micNo, 'think'); resume(); return; }
     try { this.micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } }); }
-    catch (e) { this.talk(t.micNo, 'think'); return; }
+    catch (e) { this.talk(t.micNo, 'think'); resume(); return; }
     const src = a.createMediaStreamSource(this.micStream), an = a.createAnalyser(); an.fftSize = 2048; src.connect(an); this.micAn = an; this.micSrc = src;
     this.micOn = true; this.micBtn && this.micBtn.classList.add('on'); this.micBuf = new Float32Array(an.fftSize); this.micEnv = 0; this.micFloor = 1; this.micArm = 0; this.micLast = { n: null, t: 0 };
-    this.micCal = this.tuneLoad(); this.tuneBtn && this.tuneBtn.classList.add('show'); const les = this.curLesson; if (les) { this.run++; this.voStop(); this.onBlow = null; this.onNote = null; } this.tuneDone = () => { if (les && les === this.curLesson) this.startLesson(les); else this.talk(t.micOnTalk, 'cheer'); }; this.tuneUp(); const loop = () => { if (!this.micOn) return; this.micTick(); this.micRaf = requestAnimationFrame(loop); }; loop();
+    this.micCal = this.tuneLoad(); this.tuneBtn && this.tuneBtn.classList.add('show'); this.tuneDone = () => { if (les && les === this.curLesson) this.startLesson(les); else this.talk(t.micOnTalk, 'cheer'); }; this.tuneUp(); const loop = () => { if (!this.micOn) return; this.micTick(); this.micRaf = requestAnimationFrame(loop); }; loop();
   }
   TUNECFG() { const t = this.T(); return { key: 'lai_cal_sopilka', expect: 83, name: this.nName('B'), line: t.sp_listen.B, ref: () => this.play('B', 1.2) }; }
 
@@ -541,7 +597,7 @@ class Component extends DCLogic {
     const pipe = this.holesEl[0].parentNode, w = this.mk('i', 'sp-wave', pipe, this.pick(['♪', '♫'])); w.style.color = this.SOPN()[n].col; setTimeout(() => w.remove(), 1300); }
   blowNow() {
     const t = this.T(), got = this.sounding();
-    if (this.free) { if (got) { this.play(got, 0.8); this.paint(); this.nbig.textContent = this.nName(got); } else this.sopTone(1580, 0.25); return; }
+    if (this.free) { if (got) { this.recNote(got); this.play(got, 0.8); this.paint(); this.nbig.textContent = this.nName(got); } else this.sopTone(1580, 0.25); return; }
     if (this.lock || !this.target || !this.onBlow) return;
     if (got === this.target) { const f = this.onBlow; this.onBlow = null; f(); return; }
     this.blowBtn.classList.remove('no'); void this.blowBtn.offsetWidth; this.blowBtn.classList.add('no');
@@ -560,6 +616,7 @@ class Component extends DCLogic {
   }
   /* ---- hub + lessons ---- */
   showHub(first) {
+    this.recShow(false);
     this.curLesson = null; this.run++; this.voStop(); this.free = false; this.target = null; this.onBlow = null; this.onThumbs = null; this.wantThumbs = false; this.lock = true; this.songArr = null; this.songTitle = null; this.drawSong();
     this.cover = [0, 0, 0, 0, 0, 0, 0, 0]; this.paint();
     if (this.hubWrap) this.hubWrap.remove(); const wrap = this.mk('div', 'sp-hubwrap', this.main); this.hubWrap = wrap; const t = this.T(), save = this.main; this.main = wrap;
@@ -568,7 +625,7 @@ class Component extends DCLogic {
     this.talk(first ? t.sp_hi : t.sp_pick, first ? 'talk' : 'think');
   }
   hideHub() { if (this.hubWrap) { this.hubWrap.remove(); this.hubWrap = null; } }
-  startLesson(id) { this.curLesson = id; this.hideHub(); const r = ++this.run; ({ meet: () => this.lMeet(r), notes: () => this.lNotes(r), song: () => this.lSong(r), free: () => this.lFree(r), xmas: () => this.xmasPick() })[id](); }
+  startLesson(id) { if (id !== 'free') this.recShow(false); this.curLesson = id; this.hideHub(); const r = ++this.run; ({ meet: () => this.lMeet(r), notes: () => this.lNotes(r), song: () => this.lSong(r), free: () => this.lFree(r), xmas: () => this.xmasPick() })[id](); }
   lessonDone(id, text) {
     const isNew = id !== 'free' && !this.done[id]; if (isNew) { this.done[id] = 1; this.star(); }
     this.light(true); this.chime(); this.confetti(18, ['note', 'star']); this.talk(text, 'cheer'); const r = this.run;
@@ -632,7 +689,7 @@ class Component extends DCLogic {
     for (let k = 0; k < S.length; k++) { this.drawSong(k, S.length); this.sopTone(this.SOPN()[S[k]].f, Math.max(0.25, D[k] * B / 1000 * 0.85)); if (!(await this.wait(D[k] * B))) return; }
     this.drawSong(-1, S.length); this.xdone[sg.id] = 1; this.lessonDone('xmas', t.xmDone);
   }
-  lFree(r) { const t = this.T(); this.th = [1, 1]; this.free = true; this.lock = false; this.target = null; this.paint(); this.talk(t.sp_free, 'cheer'); }
+  lFree(r) { this.recShow(true); const t = this.T(); this.th = [1, 1]; this.free = true; this.lock = false; this.target = null; this.paint(); this.talk(t.sp_free, 'cheer'); }
   stopGame() { this.onBlow = null; this.onThumbs = null; }
   CLEF() { return 'M434 2Q464 -103 464 -170Q464 -223 427.0 -257.0Q390 -291 337 -291Q287 -291 250.0 -261.5Q213 -232 213 -190Q213 -160 233.5 -133.5Q254 -107 283.5 -107.0Q313 -107 331.5 -128.5Q350 -150 350 -178Q350 -240 280 -240Q298 -268 338 -268Q353 -268 368.5 -263.5Q384 -259 401.0 -248.0Q418 -237 428.5 -213.5Q439 -190 439 -157Q439 -136 411 -6Q389 -12 356 -12Q259 -12 189.5 60.0Q120 132 120 232Q120 267 131.5 303.0Q143 339 157.5 366.5Q172 394 200.5 428.5Q229 463 248.5 483.5Q268 504 303 539Q280 621 280 689Q280 779 313.0 839.5Q346 900 379 900Q389 900 401.5 887.0Q414 874 426.0 851.0Q438 828 446.5 790.5Q455 753 455 710Q455 551 342 447L368 329Q384 332 397 332Q458 332 500.0 282.5Q542 233 542 162Q542 44 434 2ZM426 746Q426 801 394 801Q358 801 333.0 748.0Q308 695 308 630Q308 588 321 557Q359 580 392.5 639.5Q426 699 426 746ZM498 128Q498 183 466.0 216.0Q434 249 383 249L428 23Q498 52 498 128ZM407 17 361 247Q334 241 311.5 214.0Q289 187 289 158Q289 143 295.0 128.5Q301 114 309.5 104.0Q318 94 327.0 86.0Q336 78 342.0 74.5Q348 71 348 71L340 66Q307 75 277.5 106.0Q248 137 248 184Q248 231 277.5 270.5Q307 310 343 323L325 430Q168 299 168 177Q168 104 223.0 55.0Q278 6 348 6Q365 6 407 17Z'; }
 
