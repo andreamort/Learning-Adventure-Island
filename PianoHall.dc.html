@@ -230,7 +230,8 @@ class Component extends DCLogic {
   L() { try { return window.localStorage.getItem('lai_lang') === 'uk' ? 'uk' : 'en'; } catch (e) { return 'en'; } }
   uk() { return this.L() === 'uk'; }
   /* voice language: Albanian voice-over can be switched on where a game has it; menus stay EN/UK */
-  VL() { try { if (window.localStorage.getItem('lai_vo') === 'sq' && (this.VO() || {}).sq) return 'sq'; } catch (e) {} return this.L(); }
+  SQON() { return false; } // Albanian voice-over is switched off for now: set to true to bring back the Shqip button
+  VL() { try { if (this.SQON() && window.localStorage.getItem('lai_vo') === 'sq' && (this.VO() || {}).sq) return 'sq'; } catch (e) {} return this.L(); }
   SQMAP() { return {}; }
   T() { return this.TXT(this.uk()); }
   A(k) { const a = this.ASSETS()[k]; return a ? './assets/' + a : ''; }
@@ -265,7 +266,7 @@ class Component extends DCLogic {
     const back = this.mk('a', 'mg-back', top); back.href = 'MelodyTown.dc.html'; back.innerHTML = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="#1E3A5F" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'; this.mk('span', '', back, t.back);
     this.mk('div', 'mg-title', top, t.title);
     const st = this.mk('div', 'mg-stars', top); const si = this.mk('img', '', st); si.src = this.A('star'); si.alt = ''; this.starEl = this.mk('span', '', st, '0'); st.setAttribute('aria-label', t.starsAria || 'Stars');
-    if ((this.VO() || {}).sq) { const vb = this.mk('button', 'mg-vo', top); const paint = () => { const on = this.VL() === 'sq'; vb.classList.toggle('on', on); vb.innerHTML = '<span>🇦🇱</span> Shqip' + (on ? ' ✓' : ''); vb.setAttribute('aria-pressed', on ? 'true' : 'false'); vb.title = 'Albanian voice / Zëri shqip'; };
+    if (this.SQON() && (this.VO() || {}).sq) { const vb = this.mk('button', 'mg-vo', top); const paint = () => { const on = this.VL() === 'sq'; vb.classList.toggle('on', on); vb.innerHTML = '<span>🇦🇱</span> Shqip' + (on ? ' ✓' : ''); vb.setAttribute('aria-pressed', on ? 'true' : 'false'); vb.title = 'Albanian voice / Zëri shqip'; };
       paint(); vb.onclick = () => { try { window.localStorage.setItem('lai_vo', this.VL() === 'sq' ? '' : 'sq'); } catch (e) {} paint(); this.pop(); if (this.lastLine) this.talk(this.lastLine); }; }
     this.main = this.mk('div', 'mg-main', root);
     const bd = this.mk('div', 'mg-buddy' + (G.buddyPos ? ' ' + G.buddyPos : ''), root); this.buddyEl = bd;
