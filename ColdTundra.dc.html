@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Who Lives in the Cold?</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<script src="./_runtime/lai-knowledge.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;family=Nunito:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#BFD9EE}
+a{color:#2E3A2A}
+.sf-b{transition:transform .15s}.sf-b:hover{transform:translateY(-3px)}
+.sf-b:focus-visible{outline:4px solid #FFFFFF;outline-offset:3px}
+@keyframes sfbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.sf-bob{animation:sfbob 2.8s ease-in-out infinite}
+@keyframes sfin{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+.sf-in{animation:sfin .45s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes sfshake{0%,100%{transform:translateX(0)}20%{transform:translateX(-12px) rotate(-4deg)}40%{transform:translateX(10px) rotate(3deg)}60%{transform:translateX(-7px)}80%{transform:translateX(5px)}}
+.sf-shake{animation:sfshake .5s ease-in-out both}
+@keyframes sfshake2{0%,100%{transform:translateX(0)}20%{transform:translateX(-12px) rotate(-4deg)}40%{transform:translateX(10px) rotate(3deg)}60%{transform:translateX(-7px)}80%{transform:translateX(5px)}}
+.sf-shake2{animation:sfshake2 .5s ease-in-out both}
+@keyframes sfjump{0%,100%{transform:translateY(0) scale(1)}30%{transform:translateY(-38px) scale(1.08)}55%{transform:translateY(0) scale(.96,1.04)}75%{transform:translateY(-14px)}}
+.sf-jump{animation:sfjump .9s ease-out both}
+@keyframes sfjump2{0%,100%{transform:translateY(0) scale(1)}30%{transform:translateY(-38px) scale(1.08)}55%{transform:translateY(0) scale(.96,1.04)}75%{transform:translateY(-14px)}}
+.sf-jump2{animation:sfjump2 .9s ease-out both}
+@keyframes sfwig{0%,100%{transform:rotate(0) scale(1)}25%{transform:rotate(-7deg) scale(1.06)}50%{transform:rotate(6deg) scale(.97)}75%{transform:rotate(-3deg)}}
+.sf-wig{animation:sfwig .55s ease-in-out both}
+@keyframes sfwig2{0%,100%{transform:rotate(0) scale(1)}25%{transform:rotate(-7deg) scale(1.06)}50%{transform:rotate(6deg) scale(.97)}75%{transform:rotate(-3deg)}}
+.sf-wig2{animation:sfwig2 .55s ease-in-out both}
+@keyframes sfstar{0%{transform:scale(0) rotate(-30deg);opacity:0}60%{transform:scale(1.2) rotate(8deg);opacity:1}100%{transform:scale(1) rotate(0);opacity:1}}
+.sf-star{animation:sfstar .7s cubic-bezier(.2,1.4,.4,1) both}
+.sf-card{transition:transform .2s, box-shadow .2s}.sf-card:hover{transform:translateY(-6px) rotate(-1deg);box-shadow:0 18px 30px rgba(40,50,40,.35)}
+.sf-dim{opacity:.45;filter:grayscale(.5)}
+
+@keyframes ctwind{0%{transform:translateX(-30vw);opacity:0}15%{opacity:.8}100%{transform:translateX(110vw);opacity:0}}
+.ct-wind{animation:ctwind var(--d) linear infinite}
+@keyframes ctshiv{0%,100%{transform:translateX(0)}25%{transform:translateX(-2px) rotate(-2deg)}75%{transform:translateX(2px) rotate(2deg)}}
+.ct-shiv{animation:ctshiv .25s linear infinite}
+.ct-move{transition:left .55s cubic-bezier(.3,1.2,.5,1), top .55s cubic-bezier(.3,1.2,.5,1)}
+@keyframes ctglow{0%,100%{box-shadow:0 0 0 0 rgba(255,201,74,.0)}50%{box-shadow:0 0 0 14px rgba(255,201,74,.55)}}
+.ct-glow{animation:ctglow 1.4s ease-in-out infinite}
+
+@media (prefers-reduced-motion:reduce){.sf-bob,.sf-in,.sf-shake,.sf-shake2,.sf-jump,.sf-jump2,.sf-wig,.sf-wig2,.sf-star,.anim{animation:none !important}.sf-card,.sf-b{transition:none}}
+@media (max-width:760px){.sf-mika{display:none !important}.sf-stage{left:2% !important;right:2% !important}.sf-bubble{left:12px !important;right:12px !important;max-width:none !important}}
+@media (max-height:560px){.sf-sec{min-height:0 !important}.sf-mika{height:34% !important}.sf-bubble{top:60px !important;padding:8px 10px 8px 14px !important}.sf-bubble div{font-size:15px !important}.sf-bubble button{width:40px !important;height:40px !important}.sf-card{width:clamp(110px, min(20vw, 42vh), 280px) !important;margin:4px 0 10px !important}.sf-menu{top:34% !important;bottom:4% !important}.sf-stage{top:30% !important}}
+@media (max-width:760px){.sf-title{display:none}.sf-dots{display:none !important}.sf-bubble{top:66px !important}.sf-menu{top:24% !important;left:4% !important;right:4% !important}.sf-card{width:clamp(120px, 40vw, 200px) !important}.sf-stage{top:30% !important}}
+</style>
+</helmet>
+<div style="font-family: Nunito, system-ui, sans-serif; color: #2E3A2A">
+<section class="sf-sec" aria-label="{{t.title}}" style="position: relative; height: 100vh; min-height: 520px; overflow: hidden; background: #BFD9EE">
+<img src="{{bg}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; transition: opacity .6s">
+<div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255,255,255,0) 55%, rgba(20,50,60,.16) 100%)"></div>
+
+<div style="position: absolute; top: 0; left: 0; right: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 14px 124px 14px max(2vw, 12px); z-index: 5">
+<a href="SproutTown.dc.html" style="display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 999px; background: rgba(255,255,255,.95); text-decoration: none; font-weight: 700; box-shadow: 0 4px 12px rgba(40,50,40,.25)">
+<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="#2E3A2A" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>{{t.back}}</a>
+<sc-if value="{{inGame}}" hint-placeholder-val="{{ false }}">
+<button class="sf-b" onClick="{{toMenu}}" style="display: inline-flex; align-items: center; padding: 11px 18px; border-radius: 999px; border: 0; background: rgba(255,255,255,.95); cursor: pointer; font: inherit; font-weight: 700; color: #2E3A2A; box-shadow: 0 4px 12px rgba(40,50,40,.25)">☰ {{t.games}}</button>
+</sc-if>
+<div style="flex: 1"></div>
+<div class="sf-title" style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(24px, 3vw, 40px); color: #FFFFFF; text-shadow: 0 3px 0 #4C7CB0, 0 8px 18px rgba(20,40,40,.4)">{{title}}</div>
+<div style="flex: 1"></div>
+<sc-if value="{{inGame}}" hint-placeholder-val="{{ false }}">
+<div class="sf-dots" aria-label="{{progressLabel}}" style="display: inline-flex; align-items: center; gap: 5px; min-height: 42px; padding: 0 14px; border-radius: 999px; background: rgba(255,255,255,.92)">
+<sc-for list="{{dots}}" as="d" hint-placeholder-count="6"><span style="width: 14px; height: 14px; border-radius: 50%; background: {{d}}; display: inline-block"></span></sc-for>
+</div>
+</sc-if>
+</div>
+
+<sc-if value="{{showMika}}" hint-placeholder-val="{{ true }}">
+<img class="sf-mika sf-bob" src="{{mikaImg}}" alt="{{t.mika}}" style="position: absolute; left: 1.5%; bottom: 2%; height: 42%; width: auto; filter: drop-shadow(0 10px 12px rgba(20,40,40,.35)); z-index: 3; pointer-events: none">
+</sc-if>
+
+<sc-if value="{{hasBubble}}" hint-placeholder-val="{{ true }}">
+<div class="sf-bubble" style="position: absolute; left: max(13%, 150px); top: 86px; max-width: min(560px, 60%); display: flex; align-items: center; gap: 12px; background: #FFFFFF; border-radius: 26px; padding: 14px 16px 14px 20px; box-shadow: 0 10px 26px rgba(20,40,40,.28); z-index: 4">
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(17px, 1.9vw, 23px); line-height: 1.3">{{bubble}}</div>
+<button class="sf-b" onClick="{{again}}" aria-label="{{t.again}}" style="flex: none; display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 50%; border: 0; background: #E3F0FA; cursor: pointer">
+<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#2E3A2A"></path><path d="M16 8.5a4.5 4.5 0 010 7M18.5 6a8 8 0 010 12" stroke="#2E3A2A" stroke-width="2" fill="none" stroke-linecap="round"></path></svg></button>
+</div>
+</sc-if>
+
+<sc-if value="{{isStart}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; z-index: 6">
+<img class="sf-bob" src="{{mikaWave}}" alt="{{t.mika}}" style="height: min(44vh, 380px); width: auto; filter: drop-shadow(0 12px 14px rgba(20,40,40,.35))">
+<button class="sf-b sf-in" onClick="{{begin}}" style="min-height: 72px; padding: 0 44px; border: 0; border-radius: 999px; background: #FF8A3D; color: #FFFFFF; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 30px; box-shadow: 0 7px 0 #C75F1C, 0 14px 24px rgba(20,40,40,.3)">{{t.start}}</button>
+</div>
+</sc-if>
+
+<sc-if value="{{isMenu}}" hint-placeholder-val="{{ false }}">
+<div class="sf-stage sf-menu" style="position: absolute; left: 22%; right: 4%; top: 30%; bottom: 6%; display: flex; align-items: center; justify-content: center; gap: 2.5%; flex-wrap: wrap; z-index: 2">
+<sc-for list="{{cards}}" as="c" hint-placeholder-count="3">
+<button class="sf-b sf-card sf-in" onClick="{{c.go}}" style="position: relative; width: clamp(170px, 22vw, 280px); aspect-ratio: 4 / 5; border: 0; border-radius: 32px; background: #FFFFFF; cursor: pointer; padding: 16px 14px; box-shadow: 0 10px 0 {{c.edge}}, 0 16px 26px rgba(20,40,40,.25); display: flex; flex-direction: column; align-items: center; justify-content: flex-end; font: inherit; color: #2E3A2A; margin: 8px 0 18px">
+<div style="position: absolute; inset: 0 0 auto 0; height: 64%; border-radius: 32px 32px 50% 50% / 32px 32px 18% 18%; background: {{c.bgc}}"></div>
+<img src="{{c.img}}" alt="" style="position: absolute; left: 8%; right: 8%; top: 6%; height: 62%; width: 84%; object-fit: contain; filter: drop-shadow(0 8px 8px rgba(20,40,40,.25))">
+<div style="position: relative; font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(20px, 2.1vw, 27px); line-height: 1.1">{{c.name}}</div>
+<div style="position: relative; font-size: 14px; font-weight: 700; color: #5E6E5A; margin-top: 4px">{{c.sub}}</div>
+<sc-if value="{{c.done}}" hint-placeholder-val="{{ false }}"><img src="{{star}}" alt="{{t.done}}" style="position: absolute; right: -10px; top: -14px; width: 58px; height: auto"></sc-if>
+</button>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{isPlay}}" hint-placeholder-val="{{ false }}">
+<div class="sf-stage gm-stage" style="position: absolute; left: 20%; right: 3%; top: 24%; bottom: 3%; z-index: 2">
+
+<sc-if value="{{isGlove}}" hint-placeholder-val="{{ false }}">
+<img src="{{bowl}}" alt="{{t.bowl}}" style="position: absolute; left: 50%; bottom: 2%; translate: -50% 0; width: min(36vw, 46vh); height: auto; pointer-events: none">
+<img src="{{thermo}}" alt="" style="position: absolute; right: 1%; bottom: 6%; height: min(52%, 34vw); width: auto; pointer-events: none">
+<sc-for list="{{tools}}" as="h" hint-placeholder-count="2">
+<button class="sf-b ct-move {{h.cls}}" onClick="{{h.tap}}" aria-label="{{h.label}}" style="position: absolute; left: {{h.x}}; top: {{h.y}}; translate: -50% -50%; width: min(max(20vw, 120px), 28vh); height: min(max(20vw, 120px), 28vh); border: 0; border-radius: 30px; background: {{h.bgc}}; cursor: pointer; padding: 8px; z-index: {{h.z}}">
+<img src="{{h.img}}" alt="" style="width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 8px 8px rgba(20,40,60,.3))">
+</button>
+</sc-for>
+<sc-if value="{{hasFeel}}" hint-placeholder-val="{{ false }}"><div class="sf-star" style="position: absolute; left: 50%; top: 4%; translate: -50% 0; padding: 12px 22px; border-radius: 22px; background: {{feelBg}}; color: #FFFFFF; font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(24px, 3vw, 38px); box-shadow: 0 6px 0 rgba(0,0,0,.18); white-space: nowrap; z-index: 5">{{feel}}</div></sc-if>
+</sc-if>
+
+<sc-if value="{{isPick}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 0; right: 0; bottom: 3%; top: 8%; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: center; gap: 2%">
+<sc-for list="{{pickers}}" as="c" hint-placeholder-count="5">
+<button class="sf-b {{c.cls}}" onClick="{{c.pick}}" aria-label="{{c.label}}" style="position: relative; flex: 0 1 18%; min-width: 110px; height: 70%; border: 0; border-radius: 28px; background: {{c.bgc}}; cursor: pointer; padding: 8px 8px 34px; display: flex; align-items: flex-end; justify-content: center; box-shadow: {{c.shadow}}">
+<img src="{{c.img}}" alt="" style="max-height: 100%; max-width: 100%; object-fit: contain; filter: drop-shadow(0 8px 8px rgba(20,40,60,.3))">
+<span style="position: absolute; left: 0; right: 0; bottom: 8px; font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(14px, 1.5vw, 19px); color: #2E3A2A">{{c.tag}}</span>
+<sc-if value="{{c.ok}}" hint-placeholder-val="{{ false }}"><img class="sf-star" src="{{star}}" alt="" style="position: absolute; right: -6px; top: -10px; width: 50px; height: auto"></sc-if>
+</button>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{isHuddle}}" hint-placeholder-val="{{ false }}">
+<sc-for list="{{wind}}" as="w" hint-placeholder-count="5"><div class="ct-wind anim" style="position: absolute; left: 0; top: {{w.y}}; width: 22vw; height: 5px; border-radius: 4px; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.95)); --d: {{w.d}}; animation-delay: {{w.delay}}; pointer-events: none"></div></sc-for>
+<div class="{{ringCls}}" style="position: absolute; left: 50%; top: 56%; translate: -50% -50%; width: {{ringW}}; aspect-ratio: 1; border-radius: 50%; border: 6px dashed rgba(255,255,255,.9); background: rgba(255,214,120,{{ringA}}); pointer-events: none"></div>
+<sc-for list="{{chicks}}" as="c" hint-placeholder-count="2"><img src="{{chick}}" alt="{{t.chick}}" style="position: absolute; left: {{c.x}}; top: {{c.y}}; translate: -50% -50%; height: 15%; width: auto; pointer-events: none; z-index: 7; filter: drop-shadow(0 6px 6px rgba(20,40,60,.3))"></sc-for>
+<sc-for list="{{pens}}" as="p" hint-placeholder-count="6"><div style="position: absolute; left: {{p.x}}; top: {{p.y}}; translate: -50% -50%; height: 24%; aspect-ratio: 3 / 4; pointer-events: none; z-index: {{p.z}}"><img class="{{p.cls}}" src="{{penguin}}" alt="" style="width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 6px 6px rgba(20,40,60,.3))"></div></sc-for>
+<button onPointerDown="{{hDown}}" onPointerMove="{{hMove}}" onPointerUp="{{hUp}}" onPointerCancel="{{hUp}}" aria-label="{{t.huddleAria}}" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0; padding: 0; background: transparent; cursor: grab; touch-action: none; z-index: 8"></button>
+<div style="position: absolute; right: 1%; top: 2%; width: 30px; height: 60%; border-radius: 15px; background: rgba(255,255,255,.9); padding: 4px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; z-index: 9" aria-label="{{warmLabel}}"><div style="width: 100%; height: {{warmH}}; border-radius: 11px; background: linear-gradient(0deg, #4FA3E0, #FFC94A 60%, #FF7A3D); transition: height .4s"></div></div>
+<div style="position: absolute; right: 0; top: calc(2% + 60% + 6px); width: 38px; text-align: center; font-size: 26px; z-index: 9">{{warmIcon}}</div>
+</sc-if>
+
+<sc-if value="{{isHide}}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{hidden}}" hint-placeholder-val="{{ false }}"><img class="sf-in" src="{{hiddenImg}}" alt="{{hiddenAlt}}" style="position: absolute; left: 50%; top: 4%; translate: -50% 0; height: 46%; width: auto; opacity: .92; filter: drop-shadow(0 6px 6px rgba(20,40,60,.2))"></sc-if>
+<div style="position: absolute; left: 0; right: 0; bottom: 2%; height: 44%; display: flex; gap: 4%; justify-content: center; align-items: stretch">
+<sc-for list="{{coats}}" as="c" hint-placeholder-count="2">
+<button class="sf-b {{c.cls}}" onClick="{{c.pick}}" aria-label="{{c.label}}" style="position: relative; flex: 0 1 34%; max-width: 300px; border: 0; border-radius: 30px; background: {{c.bgc}}; cursor: pointer; padding: 10px; display: flex; align-items: flex-end; justify-content: center; box-shadow: {{c.shadow}}">
+<img src="{{c.img}}" alt="" style="max-height: 100%; max-width: 100%; object-fit: contain; filter: drop-shadow(0 8px 8px rgba(20,40,60,.3))">
+<sc-if value="{{c.ok}}" hint-placeholder-val="{{ false }}"><img class="sf-star" src="{{star}}" alt="" style="position: absolute; right: -6px; top: -10px; width: 54px; height: auto"></sc-if>
+</button>
+</sc-for>
+</div>
+<div style="position: absolute; right: 0; top: 0; padding: 10px 20px; border-radius: 999px; background: {{seasonBg}}; color: #FFFFFF; font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(18px, 2vw, 26px); white-space: nowrap">{{seasonTxt}}</div>
+</sc-if>
+
+</div>
+</sc-if>
+
+<sc-if value="{{isEnd}}" hint-placeholder-val="{{ false }}">
+<div class="sf-in" role="dialog" aria-label="{{t.endTitle}}" style="position: absolute; left: 50%; top: 52%; translate: -50% -50%; width: min(560px, calc(100% - 28px)); background: #FFFFFF; border-radius: 34px; padding: 24px; text-align: center; box-shadow: 0 24px 60px rgba(20,40,40,.45); box-sizing: border-box; border-top: 10px solid #FFC94A; z-index: 7">
+<div style="display: flex; justify-content: center; gap: 8px"><img class="sf-star" src="{{star}}" alt="" style="width: 70px"><img class="sf-star" src="{{star}}" alt="" style="width: 90px; animation-delay: .15s"><img class="sf-star" src="{{star}}" alt="" style="width: 70px; animation-delay: .3s"></div>
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(24px, 3vw, 32px); margin: 8px 0 4px">{{t.endTitle}}</div>
+<div style="font-size: 18px; margin-bottom: 18px">{{endText}}</div>
+<div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap">
+<button class="sf-b" onClick="{{replay}}" style="min-height: 58px; padding: 0 26px; border: 0; border-radius: 999px; background: #FF8A3D; color: #FFFFFF; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 21px; box-shadow: 0 5px 0 #C75F1C">{{t.replay}}</button>
+<button class="sf-b" onClick="{{toMenu}}" style="min-height: 58px; padding: 0 26px; border: 0; border-radius: 999px; background: #3FAE5A; color: #FFFFFF; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 21px; box-shadow: 0 5px 0 #2B8442">{{t.other}}</button>
+</div>
+</div>
+</sc-if>
+</section>
+<div style="position: fixed; right: 14px; top: 12px; width: 84px; height: 110px; z-index: 40; pointer-events: none"><dc-import name="PlaytimeSun"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  L() { try { return window.localStorage.getItem('lai_lang') === 'uk' ? 'uk' : 'en'; } catch (e) { return 'en'; } }
+  ASSETS() { return {"star": "9d20b0176c43e3a6dd580544bfadd146.webp", "mika_wave": "fcf314e58723dd71aa8b43d11b587b8d.webp", "mika_point": "37dc70f73d85c2beb257ae04a19747d7.webp", "mika_cheer": "67c3c96bd6e51806e32fc8e3b0429bf7.webp", "bear": "4d18d2d2d3eb998645f80fc91420f9d8.webp", "seal": "2d2d5f8ed380901631cfbb4a20aa399c.webp", "walrus": "f924f927fbc6cf9a7068009423ef9615.webp", "penguin": "65ddf46abc31fd504195c7aadfe5b1ef.webp", "chick": "b66612f5374adacc5d4f49784d6e57e1.webp", "owl": "a8e4b371d0fb0156ea774fa54d1d5529.webp", "fox_w": "c7625d527935213779670f48ecd3c877.webp", "fox_s": "a332a356c668e769402f53eefc607fe6.webp", "hare_w": "0ba664169ebe65cf7b0834dbec122b53.webp", "hare_s": "a2db39ed39d992772a8fcf650f51a14b.webp", "ptarm_w": "a06a166a72cc19fd4e485241098d9f07.webp", "ptarm_s": "40cadedf5cfbc615af531ecbb56aadf7.webp", "hand": "df5378207d7ec208ae8f7c92365b8491.webp", "bowl": "3e3bec37901ce41ed7046a069ccb7a8d.webp", "glove": "551532c82beb072d1a8fb059ea5d7197.webp", "thermo": "73c0b11eec16e07fbe1ce87defcdb1f4.webp", "bg_snow": "9b9a6f8aca82a721fed5c6f253a484ea.webp", "bg_summer": "0de01791f44dc9972bb3acefe896c0ec.webp", "bg_main": "9b9a6f8aca82a721fed5c6f253a484ea.webp"}; }
+  VO() { return {"en": {"intro": ["96df02b61d117cf56346031dcade4668.mp3", 0, 6.706], "g1_intro": ["96df02b61d117cf56346031dcade4668.mp3", 9.068, 13.398], "g1_cold": ["96df02b61d117cf56346031dcade4668.mp3", 15.382, 19.417], "g1_warm": ["96df02b61d117cf56346031dcade4668.mp3", 20.866, 28.925], "g1_pick": ["96df02b61d117cf56346031dcade4668.mp3", 30.443, 34.692], "g1_yes": ["96df02b61d117cf56346031dcade4668.mp3", 36.59, 38.723], "g1_fur": ["96df02b61d117cf56346031dcade4668.mp3", 38.985, 42.347], "g2_intro": ["96df02b61d117cf56346031dcade4668.mp3", 44.115, 49.099], "g2_done": ["96df02b61d117cf56346031dcade4668.mp3", 50.531, 55.687], "g3_intro": ["96df02b61d117cf56346031dcade4668.mp3", 57.28, 60.322], "g3_winter": ["96df02b61d117cf56346031dcade4668.mp3", 61.554, 64.37], "g3_summer": ["96df02b61d117cf56346031dcade4668.mp3", 65.629, 69.346], "g3_yes": ["96df02b61d117cf56346031dcade4668.mp3", 70.754, 74.529], "g3_wrong": ["96df02b61d117cf56346031dcade4668.mp3", 75.135, 78.107], "done": ["96df02b61d117cf56346031dcade4668.mp3", 79.498, 81.324]}, "uk": {"intro": ["51b6c6af7be1ed92bc984a642bf0351b.mp3", 0, 7.4], "g1_intro": ["51b6c6af7be1ed92bc984a642bf0351b.mp3", 11.613, 15.771], "g1_cold": ["51b6c6af7be1ed92bc984a642bf0351b.mp3", 20.319, 25.505], "g1_warm": ["51b6c6af7be1ed92bc984a642bf0351b.mp3", 29.403, 37.979], "g1_pick": ["51b6c6af7be1ed92bc984a642bf0351b.mp3", 40.625, 47.72], "g1_yes": ["51b6c6af7be1ed92bc984a642bf0351b.mp3", 49.943, 52.378], "g1_fur": ["51b6c6af7be1ed92bc984a642bf0351b.mp3", 52.825, 56.579], "g2_intro": ["51b6c6af7be1ed92bc984a642bf0351b.mp3", 59.972, 65.743], "g2_done": ["51b6c6af7be1ed92bc984a642bf0351b.mp3", 69.178, 74.862], "g3_intro": ["51b6c6af7be1ed92bc984a642bf0351b.mp3", 78.15, 82.184], "g3_winter": ["51b6c6af7be1ed92bc984a642bf0351b.mp3", 85.595, 88.951], "g3_summer": ["51b6c6af7be1ed92bc984a642bf0351b.mp3", 89.708, 94.42], "g3_yes": ["51b6c6af7be1ed92bc984a642bf0351b.mp3", 96.377, 101.246], "g3_wrong": ["51b6c6af7be1ed92bc984a642bf0351b.mp3", 102.772, 106.33], "done": ["51b6c6af7be1ed92bc984a642bf0351b.mp3", 106.854, 109.42]}}; }
+  LINES() { return {"en": {"intro": "Brrr! Welcome to the Snowy Tundra. How do animals stay warm in the cold? Pick a game!", "g1_intro": "Let's do an experiment! Dip the bare hand into the icy water.", "g1_cold": "Brrr! Way too cold! Now try the blubber glove.", "g1_warm": "Warm and cozy! The glove has a thick layer of fat called blubber. Seals, walruses and polar bears have blubber too!", "g1_pick": "Who stays warm with blubber? Tap the animals with a thick fat layer!", "g1_yes": "Yes! Blubber keeps it warm.", "g1_fur": "That one stays warm with fluffy fur and feathers instead.", "g2_intro": "The wind is freezing! Drag the penguins close together around the chicks.", "g2_done": "Toasty! A huddle keeps everyone warm. Penguins take turns on the outside.", "g3_intro": "Hide and seek! Pick the coat that hides the animal.", "g3_winter": "It's winter. Everything is snowy white.", "g3_summer": "Now it's summer. The snow melted and the ground is brown.", "g3_yes": "Hidden! A coat that matches the ground is called camouflage.", "g3_wrong": "Oops, I can see you! Try the other coat.", "done": "You're an arctic expert!"}, "uk": {"intro": "Бррр! Ласкаво просимо до Сніжної тундри. Як тварини зігріваються на морозі? Обирай гру!", "g1_intro": "Зробімо дослід! Опусти голу руку в крижану воду.", "g1_cold": "Бррр! Дуже холодно! А тепер спробуй жирову рукавичку.", "g1_warm": "Тепло й затишно! У рукавичці товстий шар жиру. Тюлені, моржі й білі ведмеді теж мають такий жир!", "g1_pick": "Кого гріє шар жиру? Торкайся тварин із товстим шаром жиру!", "g1_yes": "Так! Жир її зігріває.", "g1_fur": "Цю тварину гріє пухнасте хутро або пір’я.", "g2_intro": "Вітер крижаний! Перетягни пінгвінів ближче одне до одного, навколо пташенят.", "g2_done": "Тепло! Купкою всім тепліше. Пінгвіни по черзі стають скраю.", "g3_intro": "Хованки! Обери шубку, яка сховає тварину.", "g3_winter": "Зараз зима. Усе довкола біле від снігу.", "g3_summer": "А тепер літо. Сніг розтанув, і земля стала бурою.", "g3_yes": "Сховалася! Шубка під колір землі називається маскуванням.", "g3_wrong": "Ой, я тебе бачу! Спробуй іншу шубку.", "done": "Ти справжній знавець Арктики!"}}; }
+  TXT(uk) { return uk ? {
+    title: 'Хто живе в холоді?', back: 'Паросток', games: 'Ігри', mika: 'Рейнджерка Міка', again: 'Скажи ще раз', start: 'Вирушаймо!', done: 'Пройдено',
+    endTitle: 'Молодець, знавцю Арктики!', replay: 'Ще раз', other: 'Інші ігри',
+    g1: 'Жирова рукавичка', g1s: 'Дослід із крижаною водою', g2: 'Купка пінгвінів', g2s: 'Зігрій пташенят', g3: 'Хованки', g3s: 'Зимова і літня шубка',
+    bowl: 'Миска з крижаною водою', hand: 'Гола рука', glove: 'Жирова рукавичка', cold: '🥶 Бррр!', warm: '😊 Тепло!', icy: '❄️ Крижано', ok: '🔥 Тепло',
+    blubber: 'Жир', fur: 'Хутро', feathers: 'Пір’я', chick: 'Пташеня', huddleAria: 'Перетягуй пінгвінів до пташенят',
+    winter: '❄️ Зима', summer: '☀️ Літо',
+    names: { seal: 'Тюлень', walrus: 'Морж', bear: 'Білий ведмідь', hare_w: 'Заєць', owl: 'Сова', fox: 'Песець', hare: 'Заєць-біляк', ptarm: 'Куріпка' },
+    endG: 'Ти справжній знавець Арктики! Нові жетони знань для тебе!'
+  } : {
+    title: 'Who Lives in the Cold?', back: 'Sprout', games: 'Games', mika: 'Ranger Mika', again: 'Say it again', start: "Let's go!", done: 'Done',
+    endTitle: 'Great job, arctic expert!', replay: 'Play again', other: 'Other games',
+    g1: 'Blubber Glove', g1s: 'Icy water experiment', g2: 'Penguin Huddle', g2s: 'Keep the chicks warm', g3: 'Hide and Seek', g3s: 'Winter and summer coats',
+    bowl: 'Bowl of icy water', hand: 'Bare hand', glove: 'Blubber glove', cold: '🥶 Brrr!', warm: '😊 Warm!', icy: '❄️ Icy', ok: '🔥 Warm',
+    blubber: 'Blubber', fur: 'Fur', feathers: 'Feathers', chick: 'Chick', huddleAria: 'Drag the penguins to the chicks',
+    winter: '❄️ Winter', summer: '☀️ Summer',
+    names: { seal: 'Seal', walrus: 'Walrus', bear: 'Polar bear', hare_w: 'Arctic hare', owl: 'Snowy owl', fox: 'Arctic fox', hare: 'Arctic hare', ptarm: 'Ptarmigan' },
+    endG: 'You are an arctic expert! Here come your knowledge tokens!'
+  }; }
+  CARDS(t) { return [
+    { id: 'glove', name: t.g1, sub: t.g1s, img: this.a('glove'), bgc: '#D9ECFA', edge: '#6FA8DC' },
+    { id: 'huddle', name: t.g2, sub: t.g2s, img: this.a('penguin'), bgc: '#E3E8F5', edge: '#7C8CC4' },
+    { id: 'hide', name: t.g3, sub: t.g3s, img: this.a('fox_w'), bgc: '#E6F2E0', edge: '#7DAE6A' }
+  ]; }
+  T() { return this.TXT(this.L() === 'uk'); }
+  line(k) { const L = this.LINES()[this.L() === 'uk' ? 'uk' : 'en'] || {}; return L[k] || ''; }
+  voInit() { if (this.ac) return; try { const C = window.AudioContext || window.webkitAudioContext; if (C) this.ac = new C(); } catch (e) {} this.vb = {}; }
+  voBuf(f) { if (!this.ac) return Promise.resolve(null); if (!this.vb[f]) this.vb[f] = fetch('./assets/' + f).then((r) => r.arrayBuffer()).then((b) => new Promise((res, rej) => this.ac.decodeAudioData(b, res, rej))).catch(() => null); return this.vb[f]; }
+  voStop() { try { if (this.vs) { this.vs.onended = null; this.vs.stop(); } } catch (e) {} this.vs = null; try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {} }
+  say(key, cb) {
+    this.voInit(); this.voStop(); this.said = key; const my = this.vt = (this.vt || 0) + 1;
+    if (this.state.bubbleKey !== key) this.setState({ bubbleKey: key });
+    const lang = this.L() === 'uk' ? 'uk' : 'en', seg = (this.VO()[lang] || {})[key];
+    let fired = false; const done = () => { if (fired) return; fired = true; clearTimeout(this.sayT); if (my === this.vt && cb) cb(); };
+    if (seg) this.sayT = setTimeout(done, (seg[2] - seg[1] + 0.8) * 1000);
+    if (!seg || !this.ac) { const txt = this.line(key); try { const ss = window.speechSynthesis; if (ss && txt) { const u = new SpeechSynthesisUtterance(txt); u.lang = lang === 'uk' ? 'uk-UA' : 'en-US'; u.onend = done; ss.speak(u); return; } } catch (e) {} setTimeout(done, 1500); return; }
+    try { if (this.ac.state === 'suspended') this.ac.resume(); } catch (e) {}
+    this.voBuf(seg[0]).then((buf) => { if (my !== this.vt) return; if (!buf) { setTimeout(done, 1200); return; } try { const s = this.ac.createBufferSource(); s.buffer = buf; s.connect(this.ac.destination); s.onended = done; s.start(0, seg[1], Math.max(0.05, seg[2] - seg[1])); this.vs = s; } catch (e) { done(); } });
+  }
+  sfx(kind) {
+    if (!this.ac) return; try {
+      const a = this.ac, t = a.currentTime;
+      const tone = (f0, f1, d, type, v, at) => { const o = a.createOscillator(), g = a.createGain(); o.type = type; o.frequency.setValueAtTime(f0, t + at); o.frequency.exponentialRampToValueAtTime(f1, t + at + d); g.gain.setValueAtTime(v, t + at); g.gain.exponentialRampToValueAtTime(0.0001, t + at + d + 0.05); o.connect(g); g.connect(a.destination); o.start(t + at); o.stop(t + at + d + 0.1); };
+      if (kind === 'ok') { tone(660, 990, 0.12, 'triangle', 0.12, 0); tone(990, 1320, 0.18, 'triangle', 0.1, 0.1); }
+      else if (kind === 'munch') { for (let i = 0; i < 3; i++) tone(240, 120, 0.06, 'square', 0.05, i * 0.12); }
+      else if (kind === 'pop') { tone(420, 900, 0.08, 'sine', 0.16, 0); }
+      else if (kind === 'slurp') { tone(1400, 300, 0.16, 'sine', 0.12, 0); tone(300, 180, 0.08, 'triangle', 0.08, 0.17); }
+      else if (kind === 'brr') { for (let i = 0; i < 6; i++) tone(180, 150, 0.05, 'sawtooth', 0.04, i * 0.06); }
+      else if (kind === 'warm') { [392, 494, 587].forEach((f, i) => tone(f, f, 0.25, 'sine', 0.08, i * 0.09)); }
+      else if (kind === 'end') { [523, 659, 784, 1047].forEach((f, i) => tone(f, f * 1.01, 0.2, 'triangle', 0.1, i * 0.13)); }
+      else tone(200, 120, 0.22, 'sawtooth', 0.05, 0);
+    } catch (e) {}
+  }
+  constructor(props) {
+    super(props);
+    let done = {}; try { done = JSON.parse(localStorage.getItem('lai_cold') || '{}') || {}; } catch (e) {}
+    this.state = Object.assign({ screen: 'start', game: '', done, bubbleKey: '', tick: 0, n: 0 }, this.blank());
+    const A = this.ASSETS(); Object.keys(A).forEach((k) => { try { const im = new Image(); im.decoding = 'async'; im.src = './assets/' + A[k]; } catch (e) {} });
+  }
+  a(k) { return './assets/' + this.ASSETS()[k]; }
+  componentDidMount() {
+    this.onSt = (e) => { if (!e || e.key === 'lai_lang') this.setState({ tick: this.state.tick + 1 }); };
+    try { window.addEventListener('storage', this.onSt); } catch (e) {}
+  }
+  componentWillUnmount() { this.voStop(); this.clearAll(); try { window.removeEventListener('storage', this.onSt); } catch (e) {} }
+  later(fn, ms) { const id = setTimeout(fn, ms); (this.tm = this.tm || []).push(id); return id; }
+  clearAll() { (this.tm || []).forEach((x) => clearTimeout(x)); this.tm = []; clearTimeout(this.sayT); }
+  shuffle(x) { const a = x.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  bump() { return { n: this.state.n + 1 }; }
+  anim(base) { return base + (this.state.n % 2 ? '2' : ''); }
+  begin() { this.voInit(); try { if (this.ac && this.ac.state === 'suspended') this.ac.resume(); } catch (e) {} this.menu(); }
+  menu() { this.voStop(); this.clearAll(); this.setState(Object.assign({ screen: 'menu', game: '' }, this.blank()), () => this.say('intro')); }
+  start(g) { this.voStop(); this.clearAll(); this.setState(Object.assign({ screen: 'play', game: g }, this.blank(), this.setup(g)), () => this.intro(g)); }
+  finish() {
+    const S = this.state, d = Object.assign({}, S.done); d[S.game] = 1; try { localStorage.setItem('lai_cold', JSON.stringify(d)); } catch (e) {}
+    this.sfx('end'); this.setState({ screen: 'end', done: d }, () => this.say('done'));
+  }
+  PICK() { return [['seal', 'blubber'], ['walrus', 'blubber'], ['bear', 'blubber'], ['hare_w', 'fur'], ['owl', 'feathers']]; }
+  RING() { return [[40, 42], [60, 42], [37, 63], [63, 63], [50, 34], [50, 77]]; }
+  PEN0() { return [[10, 22], [90, 22], [10, 82], [88, 84], [30, 12], [70, 12]]; }
+  blank() { return { step: 'hand', dipped: '', feel: '', pick: [], found: {}, wrongs: {}, cheer: false, pens: [], warm: 0, won: false, rounds: [], r: 0, solved: false, wrongAt: -1, picked: -1, busy: false }; }
+  setup(g) {
+    if (g === 'glove') return { step: 'hand', pick: this.shuffle(this.PICK()) };
+    if (g === 'huddle') return { pens: this.PEN0().map((p) => ({ x: p[0], y: p[1] })) };
+    const S = this.shuffle, an = ['fox', 'hare', 'ptarm'];
+    const rounds = S(an).map((k) => ({ k, s: 'w' })).concat(S(an).map((k) => ({ k, s: 's' })));
+    const mixed = []; for (let i = 0; i < 3; i++) { mixed.push(rounds[i]); mixed.push(rounds[i + 3]); }
+    return { rounds: mixed.map((q) => Object.assign(q, { left: Math.random() < 0.5 })) };
+  }
+  intro(g) {
+    if (g === 'glove') this.say('g1_intro');
+    else if (g === 'huddle') this.say('g2_intro');
+    else this.say('g3_intro', () => this.askHide());
+  }
+  // ---- blubber glove ----
+  dip(which) {
+    const S = this.state; if (S.busy) return;
+    if (S.step !== which) { this.sfx('no'); this.setState(this.bump()); return; }
+    this.setState({ dipped: which, busy: true });
+    this.later(() => {
+      if (which === 'hand') { this.sfx('brr'); this.setState({ feel: 'cold' }); this.say('g1_cold', () => this.setState({ dipped: '', feel: '', step: 'glove', busy: false })); this.later(() => { if (this.state.step === 'hand') this.setState({ dipped: '', feel: '', step: 'glove', busy: false }); }, 9000); }
+      else { this.sfx('warm'); this.setState({ feel: 'warm', cheer: true }); this.say('g1_warm', () => this.setState({ step: 'pick', dipped: '', feel: '', cheer: false, busy: false }, () => this.say('g1_pick'))); }
+    }, 600);
+  }
+  pickAnimal(i) {
+    const S = this.state, p = S.pick[i]; if (!p || S.found[i] || S.wrongs[i]) return;
+    if (p[1] === 'blubber') {
+      this.sfx('ok'); const found = Object.assign({}, S.found); found[i] = 1;
+      const n = Object.keys(found).length; this.setState({ found, cheer: true });
+      this.say('g1_yes', () => { this.setState({ cheer: false }); if (n >= 3) this.later(() => this.finish(), 500); });
+    } else { this.sfx('pop'); const w = Object.assign({}, S.wrongs); w[i] = 1; this.setState(Object.assign({ wrongs: w }, this.bump())); this.say('g1_fur'); }
+  }
+  // ---- penguin huddle ----
+  hpt(ev) { const r = ev.currentTarget.getBoundingClientRect(); this.asp = r.width / Math.max(1, r.height); return { x: (ev.clientX - r.left) / r.width * 100, y: (ev.clientY - r.top) / r.height * 100 }; }
+  isWarm(p) { const asp = this.asp || 1.6, dx = (p.x - 50) * asp, dy = p.y - 56; return Math.sqrt(dx * dx + dy * dy) < 30; }
+  hDown(ev) {
+    const S = this.state; if (S.won) return; const p = this.hpt(ev), asp = this.asp;
+    let best = -1, bd = 1e9; S.pens.forEach((q, i) => { const dx = (q.x - p.x) * asp, dy = q.y - p.y, d = dx * dx + dy * dy; if (d < bd) { bd = d; best = i; } });
+    if (best < 0 || bd > 18 * 18) return;
+    this.drag = { i: best, ox: S.pens[best].x - p.x, oy: S.pens[best].y - p.y }; this.sfx('pop');
+    try { ev.currentTarget.setPointerCapture(ev.pointerId); } catch (e) {}
+    this.setState({ dragI: best });
+  }
+  hMove(ev) {
+    if (!this.drag) return; const p = this.hpt(ev), S = this.state, pens = S.pens.slice();
+    pens[this.drag.i] = { x: Math.max(6, Math.min(92, p.x + this.drag.ox)), y: Math.max(10, Math.min(90, p.y + this.drag.oy)) };
+    this.setState({ pens });
+  }
+  hUp() {
+    if (!this.drag) return; const di = this.drag.i; this.drag = null; const S0 = this.state, ring = this.RING();
+    let pens = S0.pens.slice();
+    if (this.isWarm(pens[di])) {
+      const taken = pens.map((q, i) => i === di ? -1 : ring.findIndex((r) => Math.abs(r[0] - q.x) < 0.5 && Math.abs(r[1] - q.y) < 0.5));
+      let best = -1, bd = 1e9; const asp = this.asp || 1.6;
+      ring.forEach((r, k) => { if (taken.indexOf(k) >= 0) return; const dx = (r[0] - pens[di].x) * asp, dy = r[1] - pens[di].y, d = dx * dx + dy * dy; if (d < bd) { bd = d; best = k; } });
+      if (best >= 0) pens[di] = { x: ring[best][0], y: ring[best][1] };
+    }
+    this.setState({ pens }); const S = Object.assign({}, S0, { pens });
+    const warm = pens.filter((q) => this.isWarm(q)).length;
+    if (warm > S.warm) this.sfx('warm');
+    this.setState({ dragI: -1, warm });
+    if (warm >= 5 && !S.won) {
+      const ring = this.RING();
+      this.setState({ won: true, cheer: true, pens: S.pens.map((q, i) => ({ x: ring[i][0], y: ring[i][1] })), warm: 6 });
+      this.say('g2_done', () => this.later(() => this.finish(), 700));
+    }
+  }
+  // ---- hide and seek ----
+  askHide() { const q = this.state.rounds[this.state.r]; if (!q) return; this.say(q.s === 'w' ? 'g3_winter' : 'g3_summer'); }
+  pickCoat(side) {
+    const S = this.state, q = S.rounds[S.r]; if (!q || S.solved) return;
+    const coat = (side === 0) === q.left ? 'w' : 's';
+    if (coat !== q.s) { this.sfx('no'); this.setState(Object.assign({ wrongAt: side }, this.bump())); this.say('g3_wrong'); return; }
+    this.sfx('ok'); this.setState(Object.assign({ solved: true, picked: side, cheer: true, wrongAt: -1 }, this.bump()));
+    this.say('g3_yes', () => this.later(() => {
+      const T = this.state; if (T.screen !== 'play') return;
+      if (T.r + 1 >= T.rounds.length) { this.finish(); return; }
+      this.setState({ r: T.r + 1, solved: false, picked: -1, cheer: false, wrongAt: -1 }, () => this.askHide());
+    }, 600));
+  }
+  gameVals(S, t) {
+    const g = S.game, play = S.screen === 'play', v = { bg: this.a('bg_snow'), isGlove: play && g === 'glove' && S.step !== 'pick', isPick: play && g === 'glove' && S.step === 'pick', isHuddle: play && g === 'huddle', isHide: play && g === 'hide', bowl: this.a('bowl'), thermo: this.a('thermo'), penguin: this.a('penguin'), chick: this.a('chick') };
+    let dots = [];
+    if (g === 'glove') {
+      const mk = (k, x) => {
+        const isDip = S.dipped === k, active = S.step === k && !S.busy;
+        return { img: this.a(k === 'hand' ? 'hand' : 'glove'), label: t[k], x: isDip ? '50%' : x, y: isDip ? '62%' : '34%', z: isDip ? 4 : 2, tap: () => this.dip(k),
+          cls: (active ? 'ct-glow' : (S.step === 'pick' || S.step !== k ? 'sf-dim' : '')) + (S.n && S.step !== k ? ' ' + this.anim('sf-shake') : ''), bgc: active ? 'rgba(255,255,255,.85)' : 'rgba(255,255,255,.5)' };
+      };
+      v.tools = [mk('hand', '20%'), mk('glove', '80%')];
+      v.hasFeel = !!S.feel; v.feel = S.feel === 'cold' ? t.cold : t.warm; v.feelBg = S.feel === 'cold' ? '#4F8FD8' : '#FF8A3D';
+      v.tempTxt = S.feel === 'warm' ? t.ok : t.icy; v.tempBg = S.feel === 'warm' ? '#FF8A3D' : '#4F8FD8';
+      v.pickers = S.pick.map((p, i) => {
+        const ok = !!S.found[i], no = !!S.wrongs[i];
+        return { img: this.a(p[0]), label: t.names[p[0]], pick: () => this.pickAnimal(i), ok, tag: ok ? '🧈 ' + t.blubber : no ? (p[1] === 'fur' ? '🧶 ' + t.fur : '🪶 ' + t.feathers) : t.names[p[0]],
+          cls: ok ? 'sf-jump' : no ? 'sf-dim' : 'sf-in', bgc: ok ? 'rgba(255,248,220,.97)' : 'rgba(255,255,255,.8)', shadow: ok ? '0 0 0 5px #FFC94A, 0 10px 20px rgba(20,40,60,.3)' : '0 8px 0 rgba(90,130,170,.45), 0 12px 18px rgba(20,40,60,.18)' };
+      });
+      const nf = Object.keys(S.found).length;
+      dots = [S.step !== 'hand', S.step === 'pick'].map((b) => b ? '#3FAE5A' : '#E6D7BF').concat([0, 1, 2].map((i) => i < nf ? '#3FAE5A' : '#E6D7BF'));
+    } else if (g === 'huddle') {
+      const warmSet = S.pens.map((q) => this.isWarm(q));
+      v.pens = S.pens.map((q, i) => ({ x: q.x + '%', y: q.y + '%', z: S.dragI === i ? 7 : Math.round(q.y / 10) + 2, cls: S.won ? 'sf-bob' : warmSet[i] ? '' : 'ct-shiv anim' }));
+      v.chicks = [{ x: '45%', y: '58%' }, { x: '55%', y: '58%' }];
+      v.wind = S.won ? [] : [[18, 2.2, 0], [36, 2.8, 0.7], [62, 2.4, 1.3], [80, 3.1, 0.3], [48, 2.6, 1.9]].map((w) => ({ y: w[0] + '%', d: w[1] + 's', delay: w[2] + 's' }));
+      const wc = S.won ? 6 : warmSet.filter(Boolean).length;
+      v.warmH = Math.round(wc / 6 * 100) + '%'; v.warmLabel = wc + ' / 6'; v.warmIcon = wc >= 5 ? '😊' : wc >= 3 ? '🙂' : '🥶';
+      v.ringW = 'min(max(34vw, 62%), 50vh)'; v.ringA = (0.1 + wc * 0.06).toFixed(2); v.ringCls = S.won ? 'sf-star' : '';
+      v.hDown = (ev) => this.hDown(ev); v.hMove = (ev) => this.hMove(ev); v.hUp = () => this.hUp();
+      dots = [0, 1, 2, 3, 4].map((i) => i < wc ? '#3FAE5A' : '#E6D7BF');
+    } else if (g === 'hide') {
+      const q = S.rounds[S.r] || { k: 'fox', s: 'w', left: true };
+      v.bg = this.a(q.s === 'w' ? 'bg_snow' : 'bg_summer');
+      v.seasonTxt = q.s === 'w' ? t.winter : t.summer; v.seasonBg = q.s === 'w' ? '#4F8FD8' : '#E0A030';
+      v.hidden = S.solved; v.hiddenImg = this.a(q.k + '_' + q.s); v.hiddenAlt = t.names[q.k];
+      const order = q.left ? ['w', 's'] : ['s', 'w'];
+      v.coats = order.map((c, i) => {
+        const ok = S.solved && S.picked === i, dim = S.solved && !ok, sh = S.wrongAt === i && !S.solved;
+        return { img: this.a(q.k + '_' + c), label: t.names[q.k] + ' — ' + (c === 'w' ? t.winter : t.summer), pick: () => this.pickCoat(i), ok,
+          cls: ok ? 'sf-in' : sh ? this.anim('sf-shake') : dim ? 'sf-dim' : 'sf-in',
+          bgc: c === 'w' ? 'rgba(235,245,255,.92)' : 'rgba(250,236,210,.92)', shadow: '0 8px 0 rgba(90,130,170,.45), 0 12px 18px rgba(20,40,60,.18)' };
+      });
+      dots = S.rounds.map((_, i) => i < S.r || (i === S.r && S.solved) ? '#3FAE5A' : i === S.r ? '#FFC94A' : '#E6D7BF');
+    }
+    v.dots = dots; v.progressLabel = dots.filter((d) => d === '#3FAE5A').length + ' / ' + dots.length;
+    return v;
+  }
+  renderVals() {
+    const S = this.state, t = this.T();
+    const bubbleKey = S.bubbleKey || (S.screen === 'start' ? '' : 'intro');
+    const cards = this.CARDS(t).map((c) => Object.assign(c, { done: !!S.done[c.id], go: () => this.start(c.id) }));
+    const cheer = S.screen === 'end' || S.cheer;
+    const mika = cheer ? 'mika_cheer' : S.screen === 'play' ? 'mika_point' : 'mika_wave';
+    const gv = this.gameVals(S, t);
+    return Object.assign({
+      t, bg: gv.bg || this.a('bg_main'), star: this.a('star'), title: (cards.find((c) => c.id === S.game) || {}).name || t.title,
+      isStart: S.screen === 'start', isMenu: S.screen === 'menu', isPlay: S.screen === 'play', isEnd: S.screen === 'end', inGame: S.screen === 'play' || S.screen === 'end',
+      showMika: S.screen !== 'start', mikaImg: this.a(mika), mikaWave: this.a('mika_wave'),
+      hasBubble: S.screen !== 'start' && !!this.line(bubbleKey), bubble: this.line(bubbleKey), again: () => this.say(this.said || bubbleKey),
+      begin: () => this.begin(), toMenu: () => this.menu(), replay: () => this.start(S.game || 'grow'),
+      cards, endText: t.endG
+    }, gv);
+  }
+}
+</script>
+</body>
+</html>
