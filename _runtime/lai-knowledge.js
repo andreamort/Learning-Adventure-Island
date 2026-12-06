@@ -16,7 +16,7 @@
     { id: 'longago', en: 'Long Ago', uk: 'Давнина', town: 'LongAgoTown', games: ['FossilDig'], house: 1, w: ['w_trex', 'w_pyramid', 'w_amber'] },
     { id: 'sprout', en: 'Sprout', uk: 'Паросток', town: 'SproutTown', games: ['SeedToFlower', 'BusyBees', 'CompostCrew', 'WaterCycle', 'FarmersYear', 'RootsToFruits', 'SafariPark'], house: 1, w: ['w_bee', 'w_sunflower', 'w_rings'] },
     { id: 'numbers', en: 'Numbers', uk: 'Числа', games: ['CountBot'] },
-    { id: 'gearworks', en: 'Gearworks', uk: 'Механіка', games: ['GearUp'] },
+    { id: 'gearworks', en: 'Gearworks', uk: 'Механіка', town: 'GearworksTown', games: ['GearUp'] },
     { id: 'fizzle', en: 'Fizzle', uk: 'Шипучка', games: ['SinkFloat'] }
   ];
 

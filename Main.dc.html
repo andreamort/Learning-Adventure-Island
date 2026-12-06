@@ -319,9 +319,9 @@ class Component extends DCLogic {
       { id: 'nature', name: 'Sprout', subject: 'Nature and ecosystems', spot: [71.4, 51.9, 10, 24.4], banner: B('5f74d164f89f34d1ebc1d9ebf88294d7'), status: 'Coming soon',
         blurb: 'A greenhouse and a little pond. Grow plants, follow the food chain and meet the creatures that share a home.',
         activities: ['Seed to flower', 'Who eats what?', 'Pond detective'] },
-      { id: 'build', game: ['GearUp.dc.html', 'Gear Up!', 'Крути шестірні!'], name: 'Gearworks', subject: 'Architecture and engineering', spot: [65.7, 72.4, 7.9, 23.6], banner: B('3e1a0ec96e7aaaea4fba05ce0320a1d2'), status: 'Coming soon',
-        blurb: 'Cranes, gears and bridges. Design, build and test towers and machines, then see if they stand up.',
-        activities: ['Build a bridge', 'Tallest tower', 'Gear puzzles'] },
+      { id: 'build', game: ['GearUp.dc.html', 'Gear Up!', 'Крути шестірні!'], name: 'Gearworks', subject: 'Technology, robots and AI', spot: [65.7, 72.4, 7.9, 23.6], banner: B('3e1a0ec96e7aaaea4fba05ce0320a1d2'), status: 'Coming soon',
+        blurb: 'A futuristic mountain of labs where a glowing energy orb races through glass tubes. Magnets, circuits, robots, coding and AI.',
+        activities: ['Code the Bot', 'Teach the AI', 'Light It Up'] },
       { id: 'math', game: ['CountBot.dc.html', 'Count with Block Bot', 'Рахуймо з Кубоботом'], name: 'Numbers', subject: 'Mathematics', spot: [76.4, 70.7, 7.1, 26.9], banner: B('456750a3b3ba7310c637544d4b11e44e'), status: 'Coming soon',
         blurb: 'A tower of toy blocks. Count, sort, measure and spot patterns everywhere you look.',
         activities: ['Count and sort', 'Shapes and patterns', 'Measure and compare'] }
@@ -341,7 +341,7 @@ class Component extends DCLogic {
       badgeBg: s.status === 'First to open' ? '#FFD66B' : '#E1EEF7',
       badgeInk: s.status === 'First to open' ? '#5A4300' : '#1E3A5F' } : { name: '', subject: '', blurb: '', activities: [], banner: '', status: '' };
     const ukL = this.L() === 'uk';
-    return { islands, pins: islands.filter((d) => d.left), sel, hasSel: !!s, noSel: !s, selHasGame: !!s && !!s.game, selGameHref: s && s.game ? s.game[0] : 'Main.dc.html', selGameLabel: s && s.game ? (ukL ? 'Грати: ' + s.game[2] : 'Play: ' + s.game[1]) : '', selHasPage: !!s && (s.id === 'geo' || s.id === 'brain' || s.id === 'body' || s.id === 'space' || s.id === 'music' || s.id === 'town' || s.id === 'ancient' || s.id === 'nature'), selPage: s && s.id === 'geo' ? 'CompassTown.dc.html' : s && s.id === 'nature' ? 'SproutTown.dc.html' : s && s.id === 'ancient' ? 'LongAgoTown.dc.html' : s && s.id === 'town' ? 'HometownTown.dc.html' : s && s.id === 'body' ? 'HeartbeatTown.dc.html' : s && s.id === 'space' ? 'StargazerCity.dc.html' : s && s.id === 'music' ? 'MelodyTown.dc.html' : 'BrainworksTown.dc.html', joined: this.state.joined,
+    return { islands, pins: islands.filter((d) => d.left), sel, hasSel: !!s, noSel: !s, selHasGame: !!s && !!s.game, selGameHref: s && s.game ? s.game[0] : 'Main.dc.html', selGameLabel: s && s.game ? (ukL ? 'Грати: ' + s.game[2] : 'Play: ' + s.game[1]) : '', selHasPage: !!s && (s.id === 'geo' || s.id === 'brain' || s.id === 'body' || s.id === 'space' || s.id === 'music' || s.id === 'town' || s.id === 'ancient' || s.id === 'nature' || s.id === 'build'), selPage: s && s.id === 'geo' ? 'CompassTown.dc.html' : s && s.id === 'build' ? 'GearworksTown.dc.html' : s && s.id === 'nature' ? 'SproutTown.dc.html' : s && s.id === 'ancient' ? 'LongAgoTown.dc.html' : s && s.id === 'town' ? 'HometownTown.dc.html' : s && s.id === 'body' ? 'HeartbeatTown.dc.html' : s && s.id === 'space' ? 'StargazerCity.dc.html' : s && s.id === 'music' ? 'MelodyTown.dc.html' : 'BrainworksTown.dc.html', joined: this.state.joined,
       close: () => this.setState({ picked: null }),
       join: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ joined: true }); } };
   }
