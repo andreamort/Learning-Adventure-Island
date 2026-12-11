@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Wobbly Pig Race</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<script src="./_runtime/lai-knowledge.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;family=Unbounded:wght@600;800&amp;family=Nunito:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#8FCBF3}
+.popin{animation:popin .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes popin{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+.bob{animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.pulse{animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.shake{animation:shake .35s ease-in-out infinite}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.tool{transition:transform .12s ease}.tool:hover{transform:translateY(-3px)}
+.nosel{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+@media (prefers-reduced-motion:reduce){.popin,.bob,.pulse,.shake{animation:none}.tool{transition:none}}
+@media (max-width:760px){.hidesm{display:none !important}}
+
+</style>
+</helmet>
+<div class="nosel {{thCls}}" style="position: fixed; inset: 0; overflow: hidden; font-family: Nunito, system-ui, sans-serif; color: {{thInk}}; background: {{thSky}}">
+<img src="{{bgSrc}}" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%">
+<sc-if value="{{isGame}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 50%; bottom: 0; width: min(100vw, 175vh); aspect-ratio: 1344 / 768; transform: translateX(-50%)">
+<img src="{{bgSrc}}" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block">
+<sc-if value="{{cool}}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 40%, transparent 55%, rgba(5,6,20,.55) 100%); pointer-events: none"></div></sc-if>
+<sc-for list="{{obs}}" as="b" hint-placeholder-count="2"><div aria-hidden="true" style="position: absolute; left: {{b.x}}; top: {{b.y}}; width: {{b.w}}; height: {{b.h}}; transform: translate(-50%, -70%); border-radius: {{b.r}}; background: {{b.bg}}; box-shadow: {{b.sh}}; z-index: {{b.z}}"></div></sc-for>
+<sc-for list="{{pigs}}" as="p" hint-placeholder-count="3"><div style="position: absolute; left: {{p.x}}; top: {{p.y}}; height: {{p.h}}; aspect-ratio: 1.19; transform: translate(-100%, -100%) translateY({{p.hop}}) rotate({{p.rot}}); transform-origin: 50% 90%; opacity: {{p.op}}; z-index: {{p.z}}; filter: {{p.f}}">
+<sc-if value="{{p.trail}}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="position: absolute; right: 70%; top: 25%; width: {{p.tw}}; height: 50%; background: repeating-linear-gradient(180deg, rgba(59,232,255,.0) 0 6px, rgba(59,232,255,.75) 6px 9px, rgba(255,79,163,.0) 9px 15px); border-radius: 6px; opacity: .85"></div></sc-if>
+<img src="{{p.img}}" alt="{{p.name}}" style="position: relative; width: 100%; height: 100%; object-fit: contain; display: block">
+<sc-if value="{{p.mud}}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="position: absolute; left: 18%; bottom: 6%; width: 60%; height: 34%; border-radius: 40% 55% 45% 60%; background: radial-gradient(circle at 30% 40%, #7A4A22, #5A3416); opacity: .88"></div></sc-if>
+<sc-if value="{{p.tag}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; left: 50%; top: -16%; transform: translateX(-50%); white-space: nowrap; padding: 2px 9px; border-radius: {{thRadS}}; background: {{tagBg}}; color: {{tagInk}}; font-family: {{thFont}}; font-weight: 800; font-size: clamp(10px, 1.1vw, 14px); box-shadow: {{tagSh}}">{{p.tagTxt}}</div></sc-if>
+</div></sc-for>
+<sc-for list="{{splats}}" as="s" hint-placeholder-count="2"><div aria-hidden="true" style="position: absolute; left: {{s.x}}; top: {{s.y}}; width: 1.6%; aspect-ratio: 1; border-radius: 50%; background: #6B3E1A; opacity: {{s.op}}; z-index: 6"></div></sc-for>
+<sc-for list="{{pops}}" as="q" hint-placeholder-count="1"><div aria-hidden="true" style="position: absolute; left: {{q.x}}; top: {{q.y}}; transform: translate(-50%, -100%); font-family: Unbounded, Fredoka, sans-serif; font-weight: 800; font-size: clamp(12px, 1.4vw, 18px); color: {{q.c}}; text-shadow: 0 0 10px {{q.c}}; opacity: {{q.op}}; z-index: 8; white-space: nowrap">{{q.t}}</div></sc-for>
+</div>
+
+<div style="position: absolute; left: 0; right: 0; top: 0; display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding: 12px 124px 12px 14px; pointer-events: none; z-index: 10">
+<button onClick="{{toMap}}" style="pointer-events: auto; display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; border-radius: {{thRadB}}; border: {{thCardBd}}; background: {{thBubBg}}; cursor: pointer; font: inherit; font-weight: 800; color: {{thInk}}; box-shadow: 0 4px 12px rgba(0,0,0,.15)"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="{{thInk}}" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>Stop</button>
+<sc-if value="{{cool}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; gap: 6px; align-items: stretch; font-family: Unbounded, Fredoka, sans-serif">
+<div style="padding: 6px 12px; border-radius: 8px; background: rgba(12,16,38,.88); border: 1px solid rgba(59,232,255,.55); color: #3BE8FF; font-weight: 800; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; display: flex; align-items: center">{{raceTxt}}</div>
+<div style="padding: 4px 12px; border-radius: 8px; background: rgba(12,16,38,.88); border: 1px solid rgba(182,255,59,.55); color: #F2F5FF; min-width: 74px"><div style="font-size: 9px; letter-spacing: .1em; color: #B6FF3B; text-transform: uppercase">Time</div><div style="font-weight: 800; font-size: 17px; font-variant-numeric: tabular-nums">{{timeTxt}}</div></div>
+<div style="padding: 4px 12px; border-radius: 8px; background: rgba(12,16,38,.88); border: 1px solid rgba(255,79,163,.55); color: #F2F5FF; min-width: 74px"><div style="font-size: 9px; letter-spacing: .1em; color: #FF8AC6; text-transform: uppercase">Best</div><div style="font-weight: 800; font-size: 17px; font-variant-numeric: tabular-nums">{{pbTxt}}</div></div>
+<div style="padding: 6px 14px; border-radius: 8px; background: linear-gradient(90deg, #FF4FA3, #7B5CFF); color: #FFFFFF; font-weight: 800; font-size: 20px; display: flex; align-items: center; box-shadow: 0 0 14px rgba(255,79,163,.5)">{{posTxt}}</div>
+</div>
+</sc-if>
+<sc-if value="{{soft}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; gap: 8px; align-items: center; padding: 7px 12px; border-radius: 999px; background: rgba(255,255,255,.94); box-shadow: 0 4px 12px rgba(0,0,0,.15)">
+<sc-for list="{{dots}}" as="d" hint-placeholder-count="2"><span style="width: 30px; height: 30px; border-radius: 50%; background: {{d.bg}}; border: 3px solid {{d.bd}}; display: inline-flex; align-items: center; justify-content: center; font-size: 15px">{{d.icon}}</span></sc-for>
+</div>
+</sc-if>
+</div>
+
+<sc-if value="{{showCount}}" hint-placeholder-val="{{ false }}">
+<div aria-live="assertive" style="position: absolute; left: 50%; top: 34%; transform: translate(-50%, -50%); font-family: {{thFont}}; font-weight: 800; font-size: clamp(64px, 12vw, 150px); color: {{countInk}}; text-shadow: {{countSh}}; z-index: 12; pointer-events: none">{{countTxt}}</div>
+</sc-if>
+
+<sc-if value="{{showUps}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; right: 124px; top: 66px; display: flex; gap: 6px; z-index: 9">
+<sc-for list="{{ups}}" as="u" hint-placeholder-count="1"><span title="{{u.name}}" style="display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: {{thRadS}}; background: {{optBg}}; border: {{optBd}}; color: {{thInk}}; font-weight: 800; font-size: 13px"><span style="font-size: 18px">{{u.icon}}</span>{{u.name}}</span></sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{showOpts}}" hint-placeholder-val="{{ false }}">
+<div class="popin" style="position: absolute; left: 50%; bottom: 4%; transform: translateX(-50%); width: fit-content; max-width: min(92vw, 620px); display: flex; flex-direction: column; align-items: center; gap: 10px; background: {{thCardBg}}; border-radius: {{thRadL}}; padding: 14px; box-sizing: border-box; box-shadow: {{optSh}}; border: {{optWrapBd}}; z-index: 13">
+<div style="font-family: {{thFont}}; font-weight: {{thFontW}}; font-size: clamp(16px, 2vw, 20px); letter-spacing: {{thTrack}}; text-align: center; color: {{thInk}}">{{optsTitle}}</div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center">
+<sc-for list="{{opts}}" as="p" hint-placeholder-count="3"><button class="tool" onClick="{{p.tap}}" style="width: clamp(112px, 14vw, 156px); padding: 10px 8px; border-radius: {{thRadM}}; border: {{optBd}}; background: {{optBg}}; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px; box-shadow: {{optBtnSh}}"><span style="font-size: 38px; line-height: 1">{{p.icon}}</span><span style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 15px; color: {{thInk}}; line-height: 1.15">{{p.name}}</span></button></sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{showShake}}" hint-placeholder-val="{{ false }}">
+<button onClick="{{shakeTap}}" aria-label="{{shakeLabel}}" class="pulse" style="position: absolute; left: 50%; bottom: 6%; transform: translateX(-50%); padding: 14px 26px; border-radius: {{thRadB}}; border: 0; background: {{thBtnBg}}; color: {{thBtnInk}}; box-shadow: {{thBtnSh}}; font-family: {{thFont}}; font-weight: {{thFontW}}; font-size: 20px; cursor: pointer; z-index: 13">🫧 {{shakeLabel}}</button>
+</sc-if>
+
+<sc-if value="{{showPad}}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{showJump}}" hint-placeholder-val="{{ false }}">
+<button onPointerDown="{{jumpDown}}" onClick="{{noop}}" onContextMenu="{{noMenu}}" aria-label="{{jumpLabel}}" class="{{jumpCls}}" style="position: absolute; left: 3%; bottom: 4%; width: clamp(96px, 12vw, 136px); aspect-ratio: 1; border-radius: {{padRad}}; border: 0; background: {{jumpBg}}; color: {{padInk}}; box-shadow: {{jumpSh}}; cursor: pointer; touch-action: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; z-index: 12"><span style="font-size: clamp(30px, 4vw, 44px); line-height: 1">🦘</span><span style="font-family: {{thFont}}; font-weight: 800; font-size: 15px">{{jumpLabel}}</span></button>
+</sc-if>
+<div style="position: absolute; right: 3%; bottom: 4%; display: flex; flex-direction: column; align-items: center; gap: 8px; z-index: 12">
+<div aria-label="{{wobLabel}}" style="display: flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: {{thRadS}}; background: {{thBubBg}}; border: {{thCardBd}}; font-weight: 800; font-size: 12px; color: {{thInk}}"><span>{{wobLabel}}</span><span style="position: relative; width: 70px; height: 10px; border-radius: 6px; background: rgba(128,128,128,.25); overflow: hidden"><span style="position: absolute; left: 0; top: 0; bottom: 0; width: {{wobPct}}; background: {{wobBg}}"></span></span></div>
+<button onPointerDown="{{runDown}}" onClick="{{noop}}" onContextMenu="{{noMenu}}" aria-label="{{runLabel}}" style="position: relative; width: clamp(120px, 16vw, 176px); aspect-ratio: 1; border-radius: {{padRad}}; border: 0; background: {{runBg}}; color: {{padInk}}; box-shadow: {{runSh}}; transform: scale({{runScale}}); cursor: pointer; touch-action: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px">
+<sc-if value="{{showBeat}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="position: absolute; inset: -10px; border-radius: {{padRad}}; border: 5px solid {{beatInk}}; opacity: {{beatOp}}; transform: scale({{beatScale}})"></span></sc-if>
+<span style="font-size: clamp(36px, 5vw, 54px); line-height: 1">🐾</span><span style="font-family: {{thFont}}; font-weight: 800; font-size: 18px">{{runLabel}}</span></button>
+</div>
+</sc-if>
+</sc-if>
+
+
+<sc-if value="{{showBubble}}" hint-placeholder-val="{{ false }}">
+<div role="status" aria-live="polite" style="position: absolute; left: 14px; top: 66px; max-width: min(400px, 62vw); display: flex; align-items: center; gap: 8px; background: {{thBubBg}}; border-radius: {{thRadS}}; padding: 8px 10px; box-shadow: {{thBubSh}}; border: 3px solid {{bubbleBd}}; z-index: 11">
+<img src="{{bubbleImg}}" alt="{{bubbleWho}}" style="width: 46px; height: 46px; object-fit: contain; flex: 0 0 auto">
+<span style="font-size: 14px; font-weight: 700; line-height: 1.3; color: {{thInk}}">{{bubble}}</span>
+<button onClick="{{sayAgain}}" aria-label="Hear it again" style="flex: 0 0 auto; width: 36px; height: 36px; border-radius: 50%; border: 0; background: {{thPanel}}; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="{{thAccent}}"></path></svg></button>
+</div>
+</sc-if>
+
+<sc-if value="{{isMap}}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; left: 14px; top: 12px; z-index: 5"><a href="BrainworksTown.dc.html" style="display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 999px; background: rgba(255,255,255,.95); text-decoration: none; color: #1E3A5F; font-weight: 800; box-shadow: 0 4px 12px rgba(0,0,0,.15)"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="#1E3A5F" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>Brainworks</a></div>
+<div class="popin" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(94vw, 860px); max-height: 92vh; overflow: auto; background: {{thCardBg}}; border-radius: {{thRadL}}; border: {{thCardBd}}; padding: 18px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 16px 40px rgba(30,58,95,.25); z-index: 6">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px; justify-content: space-between">
+<div style="display: flex; align-items: flex-end; gap: 10px">
+<img class="bob" src="./assets/05420aae76258180422936c4247506be.webp" alt="" style="width: auto; height: clamp(64px, 10vmin, 96px)">
+<div><div style="font-family: {{thFont}}; font-weight: {{thFontW}}; font-size: {{thTitleSize}}; color: {{thAccentT}}; line-height: 1.05; letter-spacing: {{thTrack}}; text-shadow: {{thGlow}}">The Wobbly Pig Race</div><div style="font-size: 15px; font-weight: 700; color: {{thSub}}">Win or lose, shake it off and try again.</div></div>
+</div>
+<div role="radiogroup" aria-label="Player level" style="display: flex; gap: 6px; padding: 5px; border-radius: {{thRadB}}; background: {{thPanel}}">
+<button onClick="{{setLittle}}" aria-pressed="{{littleOn}}" style="padding: 8px 16px; border-radius: {{thRadB}}; border: 0; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 17px; line-height: 1.1; background: {{littleBg}}; color: {{littleInk}}">Little Racers<span style="display: block; font-family: Nunito, sans-serif; font-size: 11px; font-weight: 800; opacity: .8">Ages 4–5</span></button>
+<button onClick="{{setBig}}" aria-pressed="{{bigOn}}" style="padding: 8px 16px; border-radius: {{thRadB}}; border: 0; cursor: pointer; font-family: Unbounded, Fredoka, sans-serif; font-weight: 800; font-size: 15px; line-height: 1.1; letter-spacing: .02em; background: {{bigBg}}; color: {{bigInk}}; box-shadow: {{bigGlow}}">Big Racers<span style="display: block; font-family: Nunito, sans-serif; font-size: 11px; font-weight: 800; opacity: .8; letter-spacing: 0">Ages 6–8</span></button>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; border-radius: {{thRadM}}; overflow: hidden; background: {{thPanel}}; border: {{thPanelBd}}">
+<div style="position: relative; flex: 1 1 300px; height: clamp(150px, 26vmin, 230px); overflow: hidden; background: url({{bgSrc}}) center 85% / cover; display: flex; align-items: flex-end; justify-content: center; gap: 4px; padding-bottom: 8px; box-sizing: border-box">
+<img src="./assets/880b6097ed641134e7b5dc1a3d724b5a.webp" alt="" style="height: clamp(54px, 9vmin, 84px); width: auto; filter: drop-shadow(0 5px 6px rgba(0,0,0,.25))"><img src="./assets/b192e9321fd8475e795f4a75af8ef967.webp" alt="" style="height: clamp(66px, 11vmin, 100px); width: auto; filter: drop-shadow(0 5px 6px rgba(0,0,0,.25))"><img src="./assets/c70e9abfc0099e7d1aca352d57449408.webp" alt="" style="height: clamp(54px, 9vmin, 84px); width: auto; filter: drop-shadow(0 5px 6px rgba(0,0,0,.25))"><img src="./assets/05420aae76258180422936c4247506be.webp" alt="" style="height: clamp(70px, 12vmin, 110px); width: auto; filter: drop-shadow(0 5px 6px rgba(0,0,0,.25))">
+</div>
+<div style="flex: 1 1 280px; padding: 14px 18px; display: flex; flex-direction: column; gap: 8px">
+<div style="font-family: {{thFont}}; font-weight: {{thFontW}}; font-size: {{thCardSize}}; color: {{thInk}}; letter-spacing: {{thTrack}}">Race Day</div>
+<div style="font-size: 15px; line-height: 1.4; color: {{thSub}}; flex: 1 1 auto">{{modeBlurb}}</div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+<div style="display: flex; gap: 2px" aria-label="{{bestAria}}"><sc-for list="{{bestStars}}" as="st" hint-placeholder-count="3"><img src="./assets/01f05bb20c31d09b851ef4d472c8d335.png" alt="" style="width: 32px; height: 32px; object-fit: contain; opacity: {{st.op}}; filter: {{st.f}}"></sc-for></div>
+<button class="tool" onClick="{{play}}" style="padding: 13px 30px; border-radius: {{thRadB}}; border: 0; background: {{thBtnBg}}; color: {{thBtnInk}}; cursor: pointer; font-family: {{thFont}}; font-weight: {{thFontW}}; font-size: 21px; letter-spacing: {{thTrack}}; box-shadow: {{thBtnSh}}">Play</button>
+</div>
+</div>
+</div>
+<div style="background: {{thPanel}}; border: {{thPanelBd2}}; border-radius: {{thRadM}}; padding: 12px 16px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 6px"><span style="font-family: {{thFont}}; font-weight: {{thFontW}}; font-size: 17px; color: {{thAccent}}; letter-spacing: {{thTrack}}">Race Facts</span><span style="font-size: 14px; font-weight: 800; color: {{thAccent}}">{{factCount}}</span></div>
+<sc-for list="{{factRows}}" as="f" hint-placeholder-count="3"><div style="display: flex; gap: 10px; align-items: flex-start; font-size: 15px; line-height: 1.4; margin: 5px 0; opacity: {{f.op}}"><span style="flex: 0 0 auto; width: 20px; height: 20px; border-radius: 50%; background: {{f.dot}}; margin-top: 1px; color: #FFFFFF; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center">{{f.mark}}</span><span>{{f.t}}</span></div></sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isEnd}}" hint-placeholder-val="{{ false }}">
+<div class="popin" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(94vw, 740px); max-height: 94vh; overflow: auto; background: {{thCardBg}}; border-radius: {{thRadL}}; border: {{thCardBd}}; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; box-shadow: 0 16px 40px rgba(30,58,95,.25); z-index: 12">
+<div style="display: flex; align-items: flex-end; gap: 6px"><img class="bob" src="./assets/b192e9321fd8475e795f4a75af8ef967.webp" alt="" style="height: 84px; width: auto"><img  src="./assets/05420aae76258180422936c4247506be.webp" alt="" style="height: 100px; width: auto"><span style="font-size: 54px; line-height: 1">🏁</span></div>
+<div style="font-family: {{thFont}}; font-weight: {{thFontW}}; font-size: {{thTitleSize}}; color: {{thAccentT}}; letter-spacing: {{thTrack}}; text-shadow: {{thGlow}}">You shook it off!</div><sc-if value="{{showRank}}" hint-placeholder-val="{{ false }}"><div style="display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 8px; background: linear-gradient(90deg, #FF4FA3, #7B5CFF); color: #FFFFFF; font-family: Unbounded, sans-serif; font-weight: 800; font-size: 14px; letter-spacing: .06em; box-shadow: 0 0 18px rgba(255,79,163,.55)">{{rankTxt}}</div></sc-if>
+<div style="display: flex; gap: 6px" aria-label="{{starsAria}}"><sc-for list="{{starRow}}" as="st" hint-placeholder-count="3"><img src="./assets/01f05bb20c31d09b851ef4d472c8d335.png" alt="" style="width: 48px; height: 48px; object-fit: contain; opacity: {{st.op}}; filter: {{st.f}}"></sc-for></div>
+<div style="font-weight: 700; color: {{thSub}}">{{scoreTxt}}</div>
+<div style="align-self: stretch; text-align: left; background: {{thPanel}}; border: {{thPanelBd2}}; border-radius: {{thRadM}}; padding: 12px 16px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 6px"><span style="font-family: {{thFont}}; font-weight: {{thFontW}}; font-size: 17px; color: {{thAccent}}; letter-spacing: {{thTrack}}">Race Facts</span><span style="font-size: 14px; font-weight: 800; color: {{thAccent}}">{{factCount}}</span></div>
+<sc-for list="{{factRows}}" as="f" hint-placeholder-count="3"><div style="display: flex; gap: 10px; align-items: flex-start; font-size: 15px; line-height: 1.4; margin: 5px 0; opacity: {{f.op}}"><span style="flex: 0 0 auto; width: 20px; height: 20px; border-radius: 50%; background: {{f.dot}}; margin-top: 1px; color: #FFFFFF; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center">{{f.mark}}</span><span>{{f.t}}</span><sc-if value="{{f.isNew}}" hint-placeholder-val="{{ false }}"><span style="flex: 0 0 auto; padding: 1px 8px; border-radius: 999px; background: #FFD66B; font-size: 11px; font-weight: 800; color: #5A3B00">NEW</span></sc-if></div></sc-for>
+</div>
+<div style="align-self: stretch; text-align: left; font-size: 14px; line-height: 1.45; color: {{thSub}}; background: {{thPanel}}; border-radius: {{thRadS}}; padding: 10px 14px"><b>For grown-ups:</b> after a loss, try three steps together: name the feeling ("That felt disappointing"), shake it off with a wiggle or a breath, then ask "What's one thing we could try next time?" Praise the retry, not the result.</div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center">
+<button onClick="{{again}}" style="padding: 14px 22px; border-radius: {{thRadB}}; border: 0; background: {{thBtnBg}}; cursor: pointer; font-family: {{thFont}}; font-weight: {{thFontW}}; font-size: 18px; letter-spacing: {{thTrack}}; color: {{thBtnInk}}; box-shadow: {{thBtnSh}}">Play again</button>
+<button onClick="{{toMap}}" style="padding: 14px 22px; border-radius: {{thRadB}}; border: 0; background: {{thBtn2Bg}}; cursor: pointer; font-family: {{thFont}}; font-weight: {{thFontW}}; font-size: 18px; letter-spacing: {{thTrack}}; color: {{thBtn2Ink}}; box-shadow: {{thBtn2Sh}}">Back to the track</button>
+<a href="BrainworksTown.dc.html" style="padding: 14px 22px; border-radius: {{thRadB}}; background: {{thBtn3Bg}}; border: {{thBtn3Bd}}; text-decoration: none; font-family: {{thFont}}; font-weight: {{thFontW}}; font-size: 18px; letter-spacing: {{thTrack}}; color: {{thBtn3Ink}}">Brainworks</a>
+</div>
+</div>
+</sc-if>
+<div style="position: fixed; right: 14px; top: 12px; width: 84px; height: 110px; z-index: 40; pointer-events: none"><dc-import name="PlaytimeSun"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  /*LAI_I18N*/ L() { try { return window.localStorage.getItem('lai_lang') === 'uk' ? 'uk' : 'en'; } catch (e) { return 'en'; } }
+  VOUK() { return ["./assets/56daa945cc306ba702999ee10949abd2.mp4",{"p_intro":[0,6.87],"p_how":[7.17,8.441],"p_ready":[15.911,2.87],"p_race2":[19.081,4.768],"p_race3":[24.149,4.914],"p_mud":[29.363,3.43],"p_hay":[33.093,2.79],"p_tumble":[36.183,3.83],"p_keep":[40.313,1.201],"p_w_biscuit":[41.814,1.79],"p_w_cocoa":[43.904,1.91],"p_w_you":[46.114,3.13],"p_pb":[49.544,2.196],"p_lost_l":[52.04,6.801],"p_lost_b":[59.141,8.361],"p_feel":[67.802,3.59],"p_sport_l":[71.692,4.87],"p_sport_b":[76.862,6.11],"p_sport_no":[83.272,6.15],"p_sport_yes":[89.722,4.47],"p_shake":[94.492,4.47],"p_try_l":[99.262,5.55],"p_try_b":[105.112,6.47],"p_try2":[111.882,2.95],"p_jump_tip":[115.132,3.11],"p_hay_tip":[118.542,4.11],"p_beat_tip":[122.952,4.51],"p_boots_tip":[127.762,5.03],"p_ghost":[133.092,5.39],"p_winner_q":[138.782,5.83],"p_brag_no":[144.912,6.39],"p_kind_win":[151.602,4.002],"p_end":[155.904,6.209]}]; }
+  i18nInit() {
+    if (!this.i18nL) { this.i18nL = (e) => { if (!e || e.key === 'lai_lang') this.i18nApply(); }; try { window.addEventListener('storage', this.i18nL); } catch (e) {} }
+    if (this.L() === 'uk') this.i18nStart();
+  }
+  i18nApply() {
+    try { if (this.voStop) this.voStop(); } catch (e) {} this.voP = null;
+    if (this.L() === 'uk') this.i18nStart(); else this.i18nStop();
+    try { this.setState({}); } catch (e) { try { this.forceUpdate(); } catch (e2) {} }
+  }
+  i18nStart() {
+    if (this.i18nOn) return; this.i18nOn = true; this.i18nOrig = new Map();
+    try { document.documentElement.lang = 'uk'; if (!this.i18nSt) { const st = document.createElement('style'); st.textContent = '[style*="Fredoka"]{font-family:Fredoka,Nunito,system-ui,sans-serif!important}'; this.i18nSt = st; } document.head.appendChild(this.i18nSt); } catch (e) {}
+    const go = (D) => {
+      if (this.dead || !this.i18nOn) return; this.i18nD = D;
+      this.i18nWalk(document.body);
+      try { if (this.i18nMO) this.i18nMO.disconnect(); this.i18nMO = new MutationObserver((ms) => { if (!this.i18nOn) return; ms.forEach((m) => { if (m.type === 'characterData') this.i18nNode(m.target); else if (m.type === 'attributes') this.i18nAttr(m.target); else m.addedNodes.forEach((n) => this.i18nWalk(n)); }); }); this.i18nMO.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['aria-label', 'placeholder', 'alt', 'title', 'src'] }); } catch (e) {}
+    };
+    if (this.i18nD) { go(this.i18nD); return; }
+    fetch('./assets/8998d29cbb278e151f8b8a619e9b7348.json').then((r) => r.json()).then((D) => { D.rx = D.r.map((p) => [new RegExp(p[0]), p[1]]); go(D); }).catch(() => {});
+  }
+  i18nStop() {
+    if (!this.i18nOn) return; this.i18nOn = false;
+    try { if (this.i18nMO) this.i18nMO.disconnect(); } catch (e) {} this.i18nMO = null;
+    try { (this.i18nOrig || new Map()).forEach((v, n) => { try { if (n.nodeType === 3) { if (n.nodeValue === v.uk) n.nodeValue = v.en; } else Object.keys(v).forEach((a) => { if (n.getAttribute(a) === v[a].uk) n.setAttribute(a, v[a].en); }); } catch (e) {} }); } catch (e) {}
+    this.i18nOrig = new Map();
+    try { document.documentElement.lang = 'en'; if (this.i18nSt && this.i18nSt.parentNode) this.i18nSt.parentNode.removeChild(this.i18nSt); } catch (e) {}
+  }
+  i18nTx(s) {
+    const D = this.i18nD; if (!D || typeof s !== 'string') return null; const t = s.trim(); if (!t || !/[A-Za-z]/.test(t)) return null;
+    if (Object.prototype.hasOwnProperty.call(D.x, t)) return s.replace(t, D.x[t]);
+    for (const [re, tpl] of D.rx) { const m = t.match(re); if (m) { const out = tpl.replace(/\{(\d)\}/g, (_, i) => { const v = this.i18nTx(m[i] || ''); return v ? v.trim() : (m[i] || ''); }).replace(/\$(\d)/g, (_, i) => m[i] || ''); return s.replace(t, out); } }
+    let out = t, hit = false; for (const [en, uk] of D.f) { if (out.indexOf(en) >= 0) { out = out.split(en).join(uk); hit = true; } }
+    return hit ? s.replace(t, out) : null;
+  }
+  i18nNode(n) { if (!this.i18nOn || !n || n.nodeType !== 3) return; const p = n.parentNode; if (p && /^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)) return; const o = n.nodeValue; const v = this.i18nTx(o); if (v !== null && v !== o) { this.i18nOrig.set(n, { en: o, uk: v }); n.nodeValue = v; } }
+  i18nAttr(el) { if (!this.i18nOn || !el || el.nodeType !== 1) return; ['aria-label', 'placeholder', 'alt', 'title'].forEach((a) => { const o = el.getAttribute && el.getAttribute(a); if (o) { const v = this.i18nTx(o); if (v !== null && v !== o) { const r = this.i18nOrig.get(el) || {}; r[a] = { en: o, uk: v }; this.i18nOrig.set(el, r); el.setAttribute(a, v); } } }); if (el.nodeName === 'IMG' && this.i18nD && this.i18nD.img) { const o = el.getAttribute('src'); const m = o && o.match(/[0-9a-f]{32}/); if (m && this.i18nD.img[m[0]]) { const v = o.replace(m[0], this.i18nD.img[m[0]]); const r = this.i18nOrig.get(el) || {}; r.src = { en: o, uk: v }; this.i18nOrig.set(el, r); el.setAttribute('src', v); } } }
+  i18nWalk(root) {
+    if (!root) return; if (root.nodeType === 3) { this.i18nNode(root); return; } if (root.nodeType !== 1) return;
+    this.i18nAttr(root); const w = document.createTreeWalker(root, 5); let n = w.nextNode(); while (n) { if (n.nodeType === 3) this.i18nNode(n); else this.i18nAttr(n); n = w.nextNode(); }
+  }
+
+  constructor(props) {
+    super(props);
+    let best = {};
+    try { best = JSON.parse(window.localStorage.getItem('lai_pig') || '{}') || {}; } catch (e) { best = {}; }
+    if (!best || typeof best !== 'object') best = {};
+    this.state = { screen: 'map', n: 0, best, bubble: '', voKey: '', mode: 'little', res: null };
+    this.timers = [];
+  }
+  T() { return {"p_intro": "Welcome to the Wobbly Pig Race! Your pig is Wobbles, number one. Let's race!", "p_how": "Tap the run button to make Wobbles run. Tap steady, like a drum. Too fast, and Wobbles wobbles!", "p_ready": "Ready... set... go!", "p_race2": "Race two! Ready... set... go!", "p_race3": "Final race! Ready... set... go!", "p_mud": "Oh no! Mud! Wobbles is stuck!", "p_hay": "Bonk! Wobbles hit the hay!", "p_tumble": "Whoa! Too fast! Wobbles tumbled!", "p_keep": "Keep tapping!", "p_w_biscuit": "Biscuit wins the race!", "p_w_cocoa": "Cocoa wins the race!", "p_w_you": "Wobbles wins! What a race!", "p_pb": "New personal best!", "p_lost_l": "Wobbles didn't win this time. Losing feels bad. How do you feel? Mad, or sad?", "p_lost_b": "Wobbles didn't win this time. Losing feels bad. How do you feel? Mad, sad, or disappointed?", "p_feel": "That makes sense. Every racer feels that way sometimes.", "p_sport_l": "What do you say to the winner? Good race, or no fair?", "p_sport_b": "What do you say to the winner? Good race, no fair, or stomp away?", "p_sport_no": "Hmm. The winner raced fair. That would make the race feel worse for everyone. Try again.", "p_sport_yes": "Good sport! The winner oinks thank you.", "p_shake": "Let's shake it off! Tap Wobbles to shake off the mud.", "p_try_l": "What will you try next race? Tap steady, or jump the mud?", "p_try_b": "What will you try next race? Steady beat, jump button, or grippy boots?", "p_try2": "Nice! Pick one more thing to try.", "p_jump_tip": "Tap jump right before the mud!", "p_hay_tip": "Watch out, there's hay on the track too. Jump over it!", "p_beat_tip": "Tap when the ring glows. Steady beats fast!", "p_boots_tip": "Grippy boots on! Mud won't slow Wobbles as much.", "p_ghost": "See the see-through pig? That's your last race. Try to beat it!", "p_winner_q": "Wobbles won! What do you say? Good race, or I'm the best?", "p_brag_no": "Hmm. Bragging makes the others feel bad. Winners can be kind too. Try again.", "p_kind_win": "Good winner! Everyone wants to race with you again.", "p_end": "Win or lose, you shook it off and tried again. That's what real champions do!"}; }
+  componentDidMount() { this.i18nInit(); const T = this.T(); this.voIntro('p_intro', T['p_intro']); this.setState({ bubble: T['p_intro'], voKey: 'p_intro' }); }
+  componentWillUnmount() { this.dead = true; if (this.loop) clearInterval(this.loop); this.timers.forEach((t) => clearTimeout(t)); this.voStop(); try { this.ac && this.ac.close(); } catch (e) {} }
+  later(fn, ms) { const t = setTimeout(() => { if (!this.dead) fn(); }, ms); this.timers.push(t); return t; }
+  B(id) { return 'assets/' + id; }
+  voInit() {
+    try {
+      const A = window.AudioContext || window.webkitAudioContext; if (!A) return;
+      this.ac = this.ac || new A();
+      if (!this.voP) this.voP = fetch(this.L() === 'uk' && this.VOUK() ? this.VOUK()[0] : './assets/6caf608572b9dcc82ebff49ec6f4a907.mp4').then((r) => r.arrayBuffer()).then((b) => new Promise((res, rej) => this.ac.decodeAudioData(b, res, rej))).catch(() => null);
+    } catch (e) { this.voP = null; }
+  }
+  vo(key, text, then) {
+    const M = (this.L() === 'uk' && this.VOUK()) ? this.VOUK()[1] : {"p_intro":[0,6.39],"p_how":[6.69,7.59],"p_ready":[14.58,2.31],"p_race2":[17.19,3.59],"p_race3":[21.08,3.55],"p_mud":[24.93,3.31],"p_hay":[28.54,2.19],"p_tumble":[31.03,3.31],"p_keep":[34.64,1.23],"p_w_biscuit":[36.17,1.817],"p_w_cocoa":[38.287,1.577],"p_w_you":[40.164,2.727],"p_pb":[43.191,1.941],"p_lost_l":[45.432,7.27],"p_lost_b":[53.002,8.23],"p_feel":[61.532,3.75],"p_sport_l":[65.582,4.31],"p_sport_b":[70.192,5.35],"p_sport_no":[75.842,6.63],"p_sport_yes":[82.772,2.91],"p_shake":[85.982,3.91],"p_try_l":[90.192,4.097],"p_try_b":[94.589,5.59],"p_try2":[100.479,4.07],"p_jump_tip":[104.849,2.39],"p_hay_tip":[107.539,3.75],"p_beat_tip":[111.589,3.396],"p_boots_tip":[115.285,4.881],"p_ghost":[120.466,5.533],"p_winner_q":[126.299,5.19],"p_brag_no":[131.789,7.51],"p_kind_win":[139.599,3.222],"p_end":[143.121,5.311]}, m = M[key];
+    this.voStop();
+    const tok = this.voTok = (this.voTok || 0) + 1;
+    const fallback = () => { try { const s = window.speechSynthesis; if (s && text) { s.cancel(); const u = new SpeechSynthesisUtterance(text); u.rate = 0.95; if (then) u.onend = () => { if (tok === this.voTok) then(); }; s.speak(u); } else if (then) then(); } catch (e) {} };
+    try {
+      this.voInit();
+      if (!this.ac || !this.voP || !m) { fallback(); return; }
+      if (this.ac.state === 'suspended') { try { this.ac.resume(); } catch (e) {} }
+      this.voP.then((buf) => {
+        if (tok !== this.voTok) return;
+        if (!buf) { fallback(); return; }
+        const s = this.ac.createBufferSource(); s.buffer = buf; s.connect(this.ac.destination);
+        s.onended = () => { if (tok === this.voTok && then) then(); };
+        s.start(0, m[0], m[1]); this.voSrc = s;
+      });
+    } catch (e) { fallback(); }
+  }
+  voStop() { try { if (this.voSrc) { this.voSrc.onended = null; this.voSrc.stop(); } } catch (e) {} this.voSrc = null; try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {} }
+  voIntro(key, text) {
+    this.voInit();
+    try { if (this.voP) this.voP.then((buf) => { if (buf && this.ac && this.ac.state === 'running' && !this.voTok) this.vo(key, text); }); } catch (e) {}
+  }
+  say(key, then) { const text = this.T()[key] || ''; this.voBusy = this.now() + 0.6 + text.split(' ').length * 0.34; this.setState({ bubble: text, voKey: key }); this.vo(key, text, then); }
+  seq(keys, done) { const go = (i) => { if (i >= keys.length) { if (done) done(); return; } this.say(keys[i], () => go(i + 1)); }; go(0); }
+  step(keys, done, maxMs) { const tok = this.stepTok = (this.stepTok || 0) + 1; let fired = false; const fin = () => { if (fired || tok !== this.stepTok) return; fired = true; if (done) done(); }; this.seq(keys, fin); this.later(fin, maxMs || 20000); }
+  quiet() { return !this.voBusy || this.now() > this.voBusy; }
+  now() { return (typeof performance !== 'undefined' ? performance.now() : Date.now()) / 1000; }
+  audio() { try { const A = window.AudioContext || window.webkitAudioContext; if (!A) return null; this.ac = this.ac || new A(); if (this.ac.state === 'suspended') this.ac.resume(); return this.ac; } catch (e) { return null; } }
+  blip(kind) {
+    const ac = this.audio(); if (!ac) return; const t = ac.currentTime;
+    const tone = (f, s, d, type, vol, f2) => { const o = ac.createOscillator(), gn = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f, t + s); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + s + d); gn.gain.setValueAtTime(0.0001, t + s); gn.gain.exponentialRampToValueAtTime(vol, t + s + 0.02); gn.gain.exponentialRampToValueAtTime(0.0001, t + s + d); o.connect(gn); gn.connect(ac.destination); o.start(t + s); o.stop(t + s + d + 0.02); };
+    if (kind === 'ok') tone(880, 0, 0.22, 'sine', 0.05, 1320);
+    if (kind === 'nope') tone(300, 0, 0.2, 'triangle', 0.05, 200);
+    if (kind === 'pop') tone(520, 0, 0.12, 'sine', 0.06, 900);
+    if (kind === 'ding') { tone(1046, 0, 0.3, 'sine', 0.06); tone(1318, 0.12, 0.35, 'sine', 0.05); }
+    if (kind === 'thud') tone(120, 0, 0.25, 'sine', 0.12, 50);
+    if (kind === 'whoosh') tone(400, 0, 0.6, 'sawtooth', 0.012, 120);
+    if (kind === 'sparkle') [1318, 1568, 2093].forEach((f, i) => tone(f, i * 0.07, 0.18, 'sine', 0.035));
+    if (kind === 'win') [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.1, 0.25, 'triangle', 0.08));
+  }
+  shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  stopAll() { if (this.loop) clearInterval(this.loop); this.loop = null; this.stepTok = (this.stepTok || 0) + 1; this.g = null; this.voStop(); }
+  runLoop() { if (this.loop) clearInterval(this.loop); this.loop = setInterval(() => { if (this.dead) return; this.tick(); this.setState({ n: this.state.n + 1 }); }, 40); }
+  got(i) { const b = this.state.best || {}; return i < 2 ? !!(b.little || b.big) : !!b.big; }
+  saveBest(stars) { const S = this.state, best = JSON.parse(JSON.stringify(S.best || {})); const before = [0, 1, 2].map((i) => this.got(i)); best[S.mode] = Math.max(best[S.mode] || 0, stars); try { window.localStorage.setItem('lai_pig', JSON.stringify(best)); } catch (e) {} return { best, before }; }
+  cool() { return this.state.mode === 'big'; }
+  theme() {
+    const c = this.cool();
+    const base = { bgSrc: 'assets/' + (c ? 'd687254f0aa95925ecf6c9fedf52a5e8' : '62297f4349d916d5cd83e8ccaac6dac4'), thCls: c ? 'cool' : 'soft' };
+    if (!c) return Object.assign(base, { thSky: '#8FCBF3', thInk: '#2A2F45', thSub: '#4A5470', thAccent: '#1E5A8A', thAccentT: '#D9486E', thPanel: '#EAF5FD', thPanelBd: '3px solid #9FD3F2', thPanelBd2: '0', thCardBg: 'rgba(255,255,255,.96)', thCardBd: '0', thBubBg: 'rgba(255,255,255,.96)', thBubSh: '0 6px 16px rgba(0,0,0,.15)',
+      thFont: 'Fredoka, sans-serif', thFontW: '600', thTrack: '0', thGlow: 'none', thTitleSize: 'clamp(26px, 3.4vw, 38px)', thCardSize: '28px', thRadL: '34px', thRadM: '22px', thRadS: '20px', thRadB: '999px',
+      thBtnBg: '#FFC83D', thBtnInk: '#5A3B00', thBtnSh: '0 6px 0 #D9A21E', thBtn2Bg: '#6EC1F2', thBtn2Ink: '#0F2A47', thBtn2Sh: '0 5px 0 #3A8CC0', thBtn3Bg: '#FFFFFF', thBtn3Bd: '3px solid #C9D3E6', thBtn3Ink: '#1E3A5F' });
+    return Object.assign(base, { thSky: '#0B1020', thInk: '#F2F5FF', thSub: '#AEB8DA', thAccent: '#3BE8FF', thAccentT: '#B6FF3B', thPanel: 'rgba(255,255,255,.07)', thPanelBd: '1px solid rgba(59,232,255,.45)', thPanelBd2: '1px solid rgba(59,232,255,.25)', thCardBg: 'rgba(12,16,38,.93)', thCardBd: '1px solid rgba(59,232,255,.5)', thBubBg: 'rgba(12,16,38,.92)', thBubSh: '0 0 18px rgba(59,232,255,.35)',
+      thFont: 'Unbounded, Fredoka, sans-serif', thFontW: '800', thTrack: '.02em', thGlow: '0 0 18px rgba(182,255,59,.45)', thTitleSize: 'clamp(22px, 3vw, 34px)', thCardSize: '22px', thRadL: '18px', thRadM: '12px', thRadS: '10px', thRadB: '10px',
+      thBtnBg: 'linear-gradient(90deg, #B6FF3B, #3BE8FF)', thBtnInk: '#0B1020', thBtnSh: '0 0 18px rgba(59,232,255,.55)', thBtn2Bg: 'rgba(255,255,255,.08)', thBtn2Ink: '#F2F5FF', thBtn2Sh: 'inset 0 0 0 1px rgba(59,232,255,.6)', thBtn3Bg: 'transparent', thBtn3Bd: '1px solid rgba(255,79,163,.7)', thBtn3Ink: '#FF8AC6' });
+  }
+  commonVals() {
+    const S = this.state, scr = S.screen, res = S.res || { stars: 0 }, best = S.best || {}, set = (o) => this.setState(o);
+    const FA = this.FACTS(), gotN = [0, 1, 2].filter((i) => this.got(i)).length;
+    const factRows = FA.map((t, i) => { const got = this.got(i), isNew = !!(scr === 'end' && res.before && got && !res.before[i]); return { t: got ? t : (i < 2 ? 'Locked: finish a race day to unlock this fact.' : 'Locked: play Big Racers to unlock this fact.'), op: got ? 1 : 0.55, dot: got ? (isNew ? '#FFB020' : '#4FA6DB') : '#C9CFDA', mark: got ? '✓' : '?', isNew }; });
+    const stars = (n) => [0, 1, 2].map((i) => ({ op: i < n ? 1 : 0.35, f: i < n ? 'none' : 'grayscale(1)' }));
+    const mb = best[S.mode] || 0;
+    return {
+      isMap: scr === 'map', isEnd: scr === 'end', factRows, factCount: gotN + ' of 3 collected', bestStars: stars(mb), bestAria: mb + ' of 3 stars',
+      play: () => this.startGame(S.mode), setLittle: () => set({ mode: 'little' }), setBig: () => set({ mode: 'big' }), littleOn: S.mode === 'little' ? 'true' : 'false', bigOn: S.mode === 'big' ? 'true' : 'false',
+      littleBg: S.mode === 'little' ? '#9FD3F2' : 'transparent', littleInk: S.mode === 'little' ? '#0F2A47' : '#8F9AB8', bigBg: S.mode === 'big' ? 'linear-gradient(90deg, #B6FF3B, #3BE8FF)' : '#141A36', bigInk: S.mode === 'big' ? '#0B1020' : '#B6FF3B', bigGlow: S.mode === 'big' ? '0 0 16px rgba(59,232,255,.6)' : 'none',
+      showRank: false, rankTxt: '', ...this.theme(),
+      toMap: () => { this.stopAll(); set({ screen: 'map' }); this.say('p_intro'); },
+      sayAgain: () => { if (S.voKey) this.vo(S.voKey, S.bubble); },
+      starRow: stars(res.stars), starsAria: res.stars + ' of 3 stars', again: () => this.startGame(S.mode),
+      noMenu: (ev) => { try { ev.preventDefault(); } catch (e) {} }
+    };
+  }
+
+  FACTS() { return ['Losing feels bad for everyone. Naming the feeling helps it pass.', 'Steady and calm often beats fast and frantic.', 'Champions change one thing and try again, and they race their own best time.']; }
+  CFG() { return {
+    little: [{ T: [8.0, 8.6], rule: 'lose', hay: false }, { T: [7.2, 7.8], rule: 'win', hay: false }],
+    big: [{ T: [8.0, 8.6], rule: 'lose', hay: false }, { T: [9.3, 9.9], rule: 'fair', hay: true }, { T: [8.5, 9.1], rule: 'fair', hay: true }] }; }
+  UPS() { return { beat: { icon: '🥁', name: 'Steady beat', nameL: 'Tap steady', tip: 'p_beat_tip' }, jump: { icon: '🦘', name: 'Jump button', nameL: 'Jump the mud', tip: 'p_jump_tip' }, boots: { icon: '👢', name: 'Grippy boots', nameL: 'Grippy boots', tip: 'p_boots_tip' } }; }
+  LANES(cool) { return cool ? { feet: [69.5, 76.5, 87.5], fin: [70.5, 74.5, 81], h: [8, 9.5, 11.5] } : { feet: [63.5, 73.5, 84], fin: [82.5, 85, 87.5], h: [7.5, 9, 10.5] }; }
+  startGame(mode) {
+    this.stopAll(); const L = mode === 'little';
+    this.g = { mode, L, r: 0, nR: L ? 2 : 3, phase: 'intro', p: 0, v: 0, wob: 0, lastTap: 0, tumble: 0, stun: 0, air: -9, said: {}, up: {}, upList: [], rivals: [], miss: 0, splats: [], pops: [], opts: null, gone: [], shakeN: 0, muddy: false, places: [], times: [], best: null, ghostPrev: null, ghost: [], last: this.now(), t0: 0, ft: null, improved: false };
+    this.audio(); this.setState({ screen: 'game', mode, res: null }); this.runLoop();
+    this.step(['p_how'], () => this.countdown(), 12000);
+  }
+  countdown() {
+    const g = this.g; if (!g) return; const C = this.CFG()[g.mode][g.r];
+    Object.assign(g, { phase: 'count', c0: this.now(), p: 0, v: 0, wob: 0, tumble: 0, stun: 0, air: -9, muddy: false, mudHit: false, hayHit: false, hay: C.hay, rule: C.rule, ft: null, ghost: [], idleSaid: false, lastTap: 0, place: 0, endAt: 0 });
+    g.rivals = [{ key: 'biscuit', name: 'Biscuit', img: '880b6097ed641134e7b5dc1a3d724b5a', T: C.T[0], p: 0, ft: null, lane: 0 }, { key: 'cocoa', name: 'Cocoa', img: 'c70e9abfc0099e7d1aca352d57449408', T: C.T[1], p: 0, ft: null, lane: 1 }];
+    this.say(['p_ready', 'p_race2', 'p_race3'][g.r]);
+  }
+  tap() {
+    const g = this.g; if (!g || g.phase !== 'race') return; const t = this.now(); this.audio();
+    const gap = t - (g.lastTap || 0); g.lastTap = t; g.tapAt = t;
+    if (g.tumble > t || g.stun > t) return;
+    if (gap < 0.19) g.wob += 0.3; else g.wob = Math.max(0, g.wob - 0.12);
+    const P = 0.42, ph = ((t - g.t0) % P) / P, err = Math.min(ph, 1 - ph) * P, beat = !!g.up.beat;
+    let dv = 0.05;
+    if (beat && err < 0.11) { dv = 0.065; if (!g.L) this.pop('PERFECT!', '#B6FF3B'); }
+    g.v = Math.min(beat ? 0.15 : 0.13, g.v + dv);
+    this.blip(beat && err < 0.11 ? 'ding' : 'pop');
+    if (g.wob >= 1) { g.wob = 0; g.v = 0; g.tumble = t + 1.1; this.blip('thud'); if (!g.said.tumble) { g.said.tumble = 1; this.say('p_tumble'); } }
+  }
+  jump() { const g = this.g; if (!g || g.phase !== 'race' || !g.up.jump) return; const t = this.now(); if (t - g.air < 0.62) return; g.air = t; this.blip('whoosh'); }
+  pop(txt, c) { const g = this.g; if (!g) return; g.pops.push({ t: txt, c, t0: this.now(), p: g.p }); }
+  nose(p, lane) { const Lz = this.LANES(this.cool()); return 14 + Math.max(0, Math.min(1.02, p)) * (Lz.fin[lane] - 14); }
+  tick() {
+    const g = this.g; if (!g) return; const t = this.now(), dt = Math.min(0.08, t - g.last); g.last = t;
+    g.pops = g.pops.filter((q) => t - q.t0 < 0.9); g.splats = g.splats.filter((s) => t - s.t0 < 0.9);
+    if (g.phase === 'count' && t - g.c0 > 2.0) { g.phase = 'race'; g.t0 = t; g.lastTap = 0; g.tapAt = t; }
+    if (g.phase !== 'race' && g.phase !== 'done') return;
+    const rt = t - g.t0, MUD = 0.46, MUDL = 0.06, HAY = 0.74;
+    if (g.phase === 'race') {
+      const grip = g.up.boots || (g.L && g.up.beat), air = t - g.air < 0.6;
+      g.wob = Math.max(0, g.wob - 0.4 * dt);
+      if (g.stun > t) { g.v = 0; }
+      else {
+        g.v = Math.max(0, g.v - g.v * 0.9 * dt);
+        const inMud = g.p >= MUD && g.p <= MUD + MUDL;
+        if (inMud && !air) { g.v = Math.min(g.v, grip ? 0.06 : 0.022); g.muddy = true; if (!g.mudHit) { g.mudHit = true; this.blip('thud'); if (!g.said['mud' + g.r]) { g.said['mud' + g.r] = 1; this.say('p_mud'); } } }
+        if (inMud && air && !g.jumpedMud) { g.jumpedMud = true; this.pop(g.L ? 'Boing!' : 'NICE JUMP!', '#3BE8FF'); }
+        let np = g.p + g.v * dt;
+        if (g.hay && g.p < HAY && np >= HAY) {
+          if (!air) { np = HAY - 0.004; g.v = 0; g.stun = t + 0.7; this.blip('thud'); if (!g.hayHit) { g.hayHit = true; this.say('p_hay'); } }
+          else this.pop(g.L ? 'Boing!' : 'NICE JUMP!', '#3BE8FF');
+        }
+        const leader = g.rivals.find((r) => r.ft != null);
+        if (leader && t - leader.ftAbs > 4 && np < 1) { g.v = Math.max(g.v, 0.07); np = g.p + g.v * dt; }
+        g.p = np;
+      }
+      g.ghost.push([rt, g.p]);
+      if (!g.idleSaid && g.p < 1 && t - (g.tapAt || g.t0) > 3.2) { g.idleSaid = true; this.say('p_keep'); }
+      if (g.p >= 1 && g.ft == null) {
+        g.ft = rt; g.p = 1; g.place = 1 + g.rivals.filter((r) => r.ft != null).length; g.phase = 'done'; g.endAt = t; this.blip(g.place === 1 ? 'win' : 'ding');
+      }
+    }
+    g.rivals.forEach((r, i) => {
+      if (r.ft != null) { if (r.p < 1.03) r.p += dt * 0.05; return; }
+      const base = 1 / r.T; let v = base * (0.95 + 0.1 * Math.sin(rt * 1.7 + i * 2));
+      if (g.rule === 'lose' && g.p > 0.3) { const target = Math.min(1.02, g.p + (i === 0 ? 0.08 : 0.04)); if (r.p < target) v = Math.max(v, (target - r.p) * 2.5); }
+      if (g.rule === 'win' && rt > 1.2 && g.ft == null) { const cap = g.p - (i === 0 ? 0.035 : 0.07); if (r.p > cap) v = Math.min(v, Math.max(0, g.v * 0.55)); }
+      r.p += v * dt;
+      if (r.p >= 1) { r.ft = g.phase === 'race' ? rt : rt + 0.01; r.ftAbs = t; if (g.ft == null) this.blip('ding'); }
+    });
+    if (g.phase === 'done' && (g.rivals.every((r) => r.ft != null) || t - g.endAt > 2.5)) { g.phase = 'results'; this.results(); }
+  }
+  results() {
+    const g = this.g; if (!g) return;
+    g.places.push(g.place); g.times.push(g.ft);
+    const improved = !g.L && g.best != null && g.ft < g.best - 0.005; g.improved = g.improved || improved;
+    if (g.best == null || g.ft < g.best) g.best = g.ft;
+    g.ghostPrev = g.ghost.slice();
+    const keys = [];
+    if (g.place === 1) keys.push('p_w_you'); else { const w = g.rivals.slice().sort((a, b) => (a.ft == null ? 99 : a.ft) - (b.ft == null ? 99 : b.ft))[0]; keys.push(w.key === 'biscuit' ? 'p_w_biscuit' : 'p_w_cocoa'); }
+    if (improved) keys.push('p_pb');
+    if (improved) this.pop('NEW BEST!', '#FF8AC6');
+    this.step(keys, () => this.afterRace(), 9000);
+  }
+  afterRace() {
+    const g = this.g; if (!g) return;
+    if (g.place === 1) { g.phase = 'winq'; g.opts = this.shuffle(['good', 'brag']); g.gone = []; this.say('p_winner_q'); }
+    else { g.phase = 'feel'; g.opts = g.L ? ['mad', 'sad'] : ['mad', 'sad', 'disappointed']; g.gone = []; this.say(g.L ? 'p_lost_l' : 'p_lost_b'); }
+  }
+  pick(k) {
+    const g = this.g; if (!g) return; this.audio();
+    if (g.phase === 'feel') { this.blip('ok'); g.phase = 'felt'; g.feel = k; this.step(['p_feel'], () => { if (this.g !== g) return; g.phase = 'sport'; g.opts = this.shuffle(g.L ? ['good', 'nofair'] : ['good', 'nofair', 'stomp']); g.gone = []; this.say(g.L ? 'p_sport_l' : 'p_sport_b'); }, 8000); return; }
+    if (g.phase === 'sport' || g.phase === 'winq') {
+      if (k !== 'good') { g.miss++; g.gone.push(k); this.blip('nope'); this.say(g.phase === 'winq' ? 'p_brag_no' : 'p_sport_no'); return; }
+      this.blip('sparkle'); const wq = g.phase === 'winq'; g.phase = 'sported';
+      this.step([wq ? 'p_kind_win' : 'p_sport_yes'], () => { if (this.g !== g) return; if (g.r === 0 && g.muddy) { g.phase = 'shake'; g.shakeN = 0; this.say('p_shake'); } else this.nextStep(); }, 9000); return;
+    }
+    if (g.phase === 'try') {
+      this.blip('ok'); g.up[k] = true; g.upList.push(k); g.phase = 'tried'; const U = this.UPS();
+      const keys = [U[k].tip]; if (!g.L && g.r === 0) keys.push('p_hay_tip', 'p_ghost');
+      g.r++; this.step(keys, () => this.countdown(), 16000); return;
+    }
+  }
+  shakeTap() {
+    const g = this.g; if (!g || g.phase !== 'shake') return; this.audio(); g.shakeN++; this.blip('pop'); const t = this.now();
+    for (let k = 0; k < 4; k++) g.splats.push({ t0: t, a: Math.random() * Math.PI * 2 });
+    if (g.shakeN >= 4) { g.muddy = false; g.phase = 'shook'; this.blip('sparkle'); this.later(() => { if (this.g === g) this.nextStep(); }, 700); }
+  }
+  nextStep() {
+    const g = this.g; if (!g) return;
+    if (g.r + 1 >= g.nR) { this.finish(); return; }
+    const left = ['beat', 'jump', 'boots'].filter((u) => !g.up[u] && (!g.L || u !== 'boots'));
+    g.phase = 'try'; g.opts = left; g.gone = []; this.say(g.L ? 'p_try_l' : g.r === 0 ? 'p_try_b' : 'p_try2');
+  }
+  rank(b) { return b < 8.0 ? 'Rank: Legend' : b < 9.0 ? 'Rank: Pro' : b < 10.5 ? 'Rank: Racer' : 'Rank: Rookie'; }
+  finish() {
+    const g = this.g, st = g.miss <= 1 ? 3 : g.miss <= 3 ? 2 : 1;
+    const sv = this.saveBest(st); if (this.loop) clearInterval(this.loop); this.loop = null; this.g = null;
+    this.setState({ screen: 'end', best: sv.best, res: { stars: st, miss: g.miss, n: g.nR, bestT: g.best, before: sv.before, L: g.L, wins: g.places.filter((x) => x === 1).length } }); this.blip('win');
+    this.seq(['p_end']);
+  }
+  renderVals() {
+    const S = this.state, now = this.now(), g = S.screen === 'game' ? this.g : null, res = S.res || {}, T = this.T(), cool = this.cool(), U = this.UPS();
+    const JOY = { p_ready: 1, p_race2: 1, p_race3: 1, p_mud: 1, p_hay: 1, p_tumble: 1, p_w_biscuit: 1, p_w_cocoa: 1, p_w_you: 1, p_pb: 1, p_sport_yes: 1, p_kind_win: 1 };
+    const isJoy = !!JOY[S.voKey || ''];
+    const o = Object.assign(this.commonVals(), {
+      isGame: !!g, cool, soft: !cool, showBubble: !!g, bubble: S.bubble, bubbleImg: this.B(isJoy ? '05420aae76258180422936c4247506be' : 'f9cf7d11fe24772490e40f95d7c5774e'), bubbleWho: isJoy ? 'Joyce Joy' : 'Captain Logic', bubbleBd: cool ? (isJoy ? '#FF4FA3' : '#3BE8FF') : (isJoy ? '#F3C64A' : '#9FC2E8'),
+      modeBlurb: S.mode === 'little' ? 'Two races with Wobbles. Tap steady to run! If you lose, name the feeling, shake it off, and pick one thing to try next time.' : 'Three night races under the lights. Race your own ghost, beat your best time, stack strategies, and earn a rank.',
+      scoreTxt: res.L ? 'Races won: ' + (res.wins || 0) + ' of ' + (res.n || 0) + ' · Oopses: ' + (res.miss || 0) + '.' : 'Best time: ' + (res.bestT ? res.bestT.toFixed(2) : '--') + ' s · Oopses: ' + (res.miss || 0) + '.',
+      showRank: S.screen === 'end' && !res.L && !!res.bestT, rankTxt: res.bestT ? this.rank(res.bestT) : '',
+      obs: [], pigs: [], splats: [], pops: [], dots: [], ups: [], showUps: false, raceTxt: '', timeTxt: '0.00', pbTxt: '--', posTxt: 'P3',
+      showCount: false, countTxt: '', countInk: cool ? '#B6FF3B' : '#FFFFFF', countSh: cool ? '0 0 30px rgba(182,255,59,.8), 0 0 60px rgba(59,232,255,.6)' : '0 6px 0 rgba(30,58,95,.35), 0 0 24px rgba(255,255,255,.6)',
+      showOpts: false, optsTitle: '', opts: [], showShake: false, shakeLabel: 'Tap to shake!', showPad: false, showJump: false, showBeat: false,
+      optBg: cool ? 'rgba(255,255,255,.06)' : '#FFFFFF', optBd: cool ? '1px solid rgba(59,232,255,.55)' : '4px solid #E3E7EF', optSh: cool ? '0 0 26px rgba(59,232,255,.3)' : '0 12px 30px rgba(30,58,95,.25)', optWrapBd: cool ? '1px solid rgba(59,232,255,.6)' : '5px solid #F3C64A', optBtnSh: cool ? '0 0 0 rgba(0,0,0,0)' : '0 5px 0 rgba(0,0,0,.1)',
+      tagBg: cool ? '#B6FF3B' : '#FFFFFF', tagInk: cool ? '#0B1020' : '#B2335F', tagSh: cool ? '0 0 10px rgba(182,255,59,.7)' : '0 2px 6px rgba(0,0,0,.2)',
+      padRad: cool ? '22px' : '50%', padInk: cool ? '#0B1020' : '#5A3B00', runBg: cool ? 'linear-gradient(135deg, #B6FF3B, #3BE8FF)' : '#FFC83D', runSh: cool ? '0 0 24px rgba(182,255,59,.6)' : '0 8px 0 #D9A21E', jumpBg: cool ? 'linear-gradient(135deg, #FF4FA3, #7B5CFF)' : '#8FD3FF', jumpSh: cool ? '0 0 22px rgba(255,79,163,.6)' : '0 8px 0 #3A8CC0', jumpCls: '', beatInk: cool ? '#FF4FA3' : '#FF7A59', beatOp: '0', beatScale: '1', runScale: '1',
+      runLabel: 'Run', jumpLabel: 'Jump', wobLabel: 'Wobble', wobPct: '0%', wobBg: '#7BD389',
+      runDown: (ev) => { try { ev.preventDefault(); } catch (e) {} this.tap(); }, jumpDown: (ev) => { try { ev.preventDefault(); } catch (e) {} this.jump(); }, noop: () => {}, shakeTap: () => this.shakeTap()
+    });
+    if (!g) return o;
+    const Lz = this.LANES(cool), rt = g.phase === 'race' ? now - g.t0 : g.phase === 'done' ? (g.ft || 0) : (g.ft || 0);
+    const MUD = 0.46, HAY = 0.74;
+    o.obs.push({ x: this.nose(MUD + 0.03, 2).toFixed(2) + '%', y: Lz.feet[2] + '%', w: '7.5%', h: '3.2%', r: '50%', bg: 'radial-gradient(ellipse at 40% 40%, #8A5528, #5A3416 70%)', sh: cool ? '0 0 14px rgba(255,79,163,.35)' : 'none', z: 3 });
+    if (g.hay) o.obs.push({ x: this.nose(HAY + 0.005, 2).toFixed(2) + '%', y: Lz.feet[2] + '%', w: '3%', h: '7%', r: '16%', bg: 'repeating-linear-gradient(90deg, #E8C25A 0 6px, #C99A35 6px 9px)', sh: cool ? '0 0 12px rgba(232,194,90,.6)' : '0 3px 0 rgba(0,0,0,.2)', z: 4 });
+    const air = now - g.air < 0.6 ? Math.sin(((now - g.air) / 0.6) * Math.PI) : 0;
+    const pigObj = (p, lane, img, name, extra) => {
+      const moving = (g.phase === 'race' || g.phase === 'done' || g.phase === 'count') && p < 1.05;
+      const bounce = moving ? Math.abs(Math.sin(now * 14 + lane)) * 6 : 0;
+      return Object.assign({ x: this.nose(p, lane).toFixed(2) + '%', y: Lz.feet[lane] + '%', h: Lz.h[lane] + '%', hop: '-' + bounce.toFixed(1) + '%', rot: '0deg', op: '1', z: 5 + lane, f: 'drop-shadow(0 6px 6px rgba(0,0,0,.25))', img: this.B(img), name, trail: false, tw: '0%', mud: false, tag: false, tagTxt: '' }, extra || {});
+    };
+    if (!g.L && g.ghostPrev && g.ghostPrev.length && (g.phase === 'race' || g.phase === 'count' || g.phase === 'done')) {
+      const gp = g.ghostPrev; let gpp = 0; for (let i = 0; i < gp.length; i++) { if (gp[i][0] <= rt) gpp = gp[i][1]; else break; } if (g.phase === 'count') gpp = 0;
+      o.pigs.push(pigObj(gpp, 2, 'b192e9321fd8475e795f4a75af8ef967', 'Last run', { op: '0.35', z: 6, f: 'drop-shadow(0 0 8px #3BE8FF) saturate(0.4)', tag: Math.abs(gpp - g.p) > 0.12, tagTxt: 'Last run' }));
+    }
+    g.rivals.forEach((r) => o.pigs.push(pigObj(r.p, r.lane, r.img, r.name)));
+    const me = pigObj(g.p, 2, 'b192e9321fd8475e795f4a75af8ef967', 'Wobbles', { z: 8, mud: g.muddy, tag: true, tagTxt: 'You' });
+    let rot = 0; if (g.tumble > now) rot = (1 - (g.tumble - now) / 1.1) * 360; else if (g.wob > 0.3) rot = Math.sin(now * 30) * g.wob * 12;
+    if (g.phase === 'shake') rot = Math.sin(now * 40) * 8;
+    me.rot = rot.toFixed(1) + 'deg'; me.hop = '-' + (air * 75 + (g.phase === 'race' && g.v > 0.01 ? Math.abs(Math.sin(now * 16)) * 7 : 0)).toFixed(1) + '%';
+    if (cool && g.phase === 'race' && g.v > 0.08) { me.trail = true; me.tw = Math.round(g.v * 700) + '%'; }
+    o.pigs.push(me);
+    o.splats = g.splats.map((s) => { const a = Math.min(1, (now - s.t0) / 0.8), x = this.nose(g.p, 2) - 4 + Math.cos(s.a) * a * 9, y = Lz.feet[2] - 7 + Math.sin(s.a) * a * 10 + a * a * 8; return { x: x.toFixed(1) + '%', y: y.toFixed(1) + '%', op: (1 - a).toFixed(2) }; });
+    o.pops = g.pops.map((q) => { const a = (now - q.t0) / 0.9; return { t: q.t, c: q.c, x: this.nose(q.p, 2).toFixed(1) + '%', y: (Lz.feet[2] - Lz.h[2] - 2 - a * 6).toFixed(1) + '%', op: (1 - a).toFixed(2) }; });
+    o.showCount = g.phase === 'count' || (g.phase === 'race' && now - g.t0 < 0.6);
+    if (o.showCount) { const c = now - g.c0; o.countTxt = g.phase === 'race' ? 'GO!' : c < 0.7 ? 'Ready...' : c < 1.4 ? 'Set...' : 'GO!'; }
+    const pos = g.ft != null ? g.place : 1 + g.rivals.filter((r) => r.p > g.p).length;
+    o.raceTxt = 'Race ' + (g.r + 1) + ' / ' + g.nR; o.timeTxt = rt.toFixed(2); o.pbTxt = g.best != null ? g.best.toFixed(2) : '--'; o.posTxt = 'P' + pos;
+    o.dots = Array.from({ length: g.nR }, (_, i) => ({ icon: i < g.places.length ? ['🥇', '🥈', '🥉'][g.places[i] - 1] : i === g.r ? '🐷' : '', bg: i < g.places.length ? '#FFF4D6' : i === g.r ? '#FFE3EC' : '#FFFFFF', bd: i < g.places.length ? '#E0A100' : i === g.r ? '#E86A92' : '#E3E7EF' }));
+    o.showUps = g.upList.length > 0 && ['race', 'count', 'done'].indexOf(g.phase) >= 0;
+    o.ups = g.upList.map((u) => ({ icon: U[u].icon, name: g.L ? U[u].nameL : U[u].name }));
+    o.showPad = g.phase === 'race' || g.phase === 'count';
+    if (o.showPad) {
+      o.showJump = !!g.up.jump; const nearObs = (g.p > 0.36 && g.p < 0.47) || (g.hay && g.p > 0.66 && g.p < 0.745); if (o.showJump && nearObs) o.jumpCls = 'pulse';
+      o.wobPct = Math.round(Math.min(1, g.wob) * 100) + '%'; o.wobBg = g.wob > 0.66 ? '#FF5A5A' : g.wob > 0.33 ? '#FFC83D' : '#7BD389';
+      o.showBeat = !!g.up.beat || g.r === 0; const P = 0.42, ph = g.phase === 'race' ? ((now - g.t0) % P) / P : 0; const pk = Math.max(0, 1 - Math.min(ph, 1 - ph) * 5);
+      o.beatOp = (g.up.beat ? 0.25 + 0.75 * pk : 0.15 + 0.35 * pk).toFixed(2); o.beatScale = (1 + 0.08 * pk).toFixed(3);
+      o.runScale = g.tapAt && now - g.tapAt < 0.09 ? '0.93' : '1';
+    }
+    const OP = { mad: ['😠', 'Mad'], sad: ['😢', 'Sad'], disappointed: ['😞', 'Disappointed'], good: ['🤝', 'Good race!'], nofair: ['😤', 'No fair!'], stomp: ['🦶', 'Stomp away'], brag: ['😎', "I'm the best!"] };
+    if (['feel', 'sport', 'winq', 'try'].indexOf(g.phase) >= 0) {
+      o.showOpts = true;
+      o.optsTitle = g.phase === 'feel' ? 'How do you feel?' : g.phase === 'try' ? 'What will you try next race?' : 'What do you say?';
+      o.opts = g.opts.filter((x) => g.gone.indexOf(x) < 0).map((x) => g.phase === 'try' ? { icon: U[x].icon, name: g.L ? U[x].nameL : U[x].name, tap: () => this.pick(x) } : { icon: OP[x][0], name: OP[x][1], tap: () => this.pick(x) });
+    }
+    o.showShake = g.phase === 'shake'; o.shakeLabel = 'Tap to shake! ' + g.shakeN + ' / 4';
+    return o;
+  }
+
+}
+</script>
+</body>
+</html>

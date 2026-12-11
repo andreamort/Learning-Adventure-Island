@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Great Sibling Rewind</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<script src="./_runtime/lai-knowledge.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;family=Unbounded:wght@600;800&amp;family=Nunito:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#8FCBF3}
+.popin{animation:popin .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes popin{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+.bob{animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.pulse{animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.shake{animation:shake .35s ease-in-out infinite}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.tool{transition:transform .12s ease}.tool:hover{transform:translateY(-3px)}
+.nosel{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+@media (prefers-reduced-motion:reduce){.popin,.bob,.pulse,.shake{animation:none}.tool{transition:none}}
+@media (max-width:760px){.hidesm{display:none !important}}
+
+</style>
+</helmet>
+<div class="nosel {{thCls}}" style="position: fixed; inset: 0; overflow: hidden; font-family: Nunito, system-ui, sans-serif; color: {{thInk}}; background: {{thSky}}">
+<img src="{{bgSrc}}" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%">
+<sc-if value="{{isGame}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 50%; bottom: 0; width: min(100vw, 175vh); aspect-ratio: 1344 / 768; transform: translateX(-50%); overflow: hidden">
+<img src="{{bgSrc}}" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; filter: {{sceneF}}">
+<sc-if value="{{showTable}}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="position: absolute; left: 50%; top: 93%; width: 15%; height: 22%; transform: translate(-50%, -100%); z-index: 3">
+<div style="position: absolute; left: 0; right: 0; top: 0; height: 14%; border-radius: 10px; background: #D98C5F; box-shadow: 0 4px 0 #B86E44"></div>
+<div style="position: absolute; left: 10%; top: 14%; width: 9%; bottom: 0; border-radius: 0 0 6px 6px; background: #C77A4E"></div><div style="position: absolute; right: 10%; top: 14%; width: 9%; bottom: 0; border-radius: 0 0 6px 6px; background: #C77A4E"></div>
+<div style="position: absolute; left: 50%; top: 0; transform: translate(-50%, -78%); width: 60%; height: 12%; border-radius: 50%; background: #FFFFFF; box-shadow: 0 2px 0 #D8DDE8"></div>
+<div style="position: absolute; left: 50%; top: 0; transform: translate(-50%, -100%); font-size: clamp(20px, 3.4vw, 46px); line-height: 1; white-space: nowrap">{{plateTxt}}</div>
+</div></sc-if>
+<sc-if value="{{showTower}}" hint-placeholder-val="{{ false }}"><img class="{{towerCls}}" src="{{towerImg}}" alt="" aria-hidden="true" style="position: absolute; left: 77%; top: 93%; height: {{towerH}}; transform: translate(-50%, -100%); z-index: 3; filter: drop-shadow(0 6px 6px rgba(0,0,0,.25))"></sc-if>
+<sc-for list="{{marbles}}" as="m" hint-placeholder-count="1"><div aria-hidden="true" style="position: absolute; left: {{m.x}}; top: {{m.y}}; width: 1.6%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #FFFFFF, {{m.c}} 55%); z-index: 6"></div></sc-for>
+<sc-for list="{{kids}}" as="k" hint-placeholder-count="2"><div style="position: absolute; left: {{k.x}}; top: {{k.y}}; height: {{k.h}}; transform: translate(-50%, -100%) rotate({{k.rot}}); transform-origin: 50% 100%; z-index: {{k.z}}; opacity: {{k.op}}; filter: {{k.f}}">
+<img class="{{k.cls}}" src="{{k.img}}" alt="{{k.name}}" style="height: 100%; width: auto; display: block; transform: scaleX({{k.flip}})">
+<sc-if value="{{k.scoot}}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="position: absolute; left: 50%; bottom: -6%; transform: translateX(-50%) rotate({{k.scootRot}}); font-size: clamp(34px, 6vw, 84px); line-height: 1; z-index: -1">🛴</div></sc-if>
+<sc-if value="{{k.hold}}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="position: absolute; right: -6%; top: 38%; font-size: clamp(16px, 2.4vw, 32px)">{{k.holdTxt}}</div></sc-if>
+<sc-if value="{{k.think}}" hint-placeholder-val="{{ false }}"><div class="popin" style="position: absolute; left: 50%; bottom: 104%; transform: translateX(-50%); display: flex; gap: 4px; align-items: center; padding: 8px 14px; border-radius: 26px; background: {{thinkBg}}; border: {{thinkBd}}; box-shadow: {{thinkSh}}; font-size: clamp(20px, 3vw, 40px); white-space: nowrap">{{k.thinkTxt}}<span aria-hidden="true" style="position: absolute; left: 44%; bottom: -16px; width: 14px; height: 14px; border-radius: 50%; background: {{thinkBg}}; border: {{thinkBd}}"></span></div></sc-if>
+</div></sc-for>
+<sc-if value="{{showBurst}}" hint-placeholder-val="{{ false }}"><div class="popin" aria-hidden="true" style="position: absolute; left: {{burstX}}; top: {{burstY}}; transform: translate(-50%, -50%); font-size: clamp(44px, 8vw, 110px); z-index: 7">{{burstTxt}}</div></sc-if>
+<sc-if value="{{vhs}}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="position: absolute; inset: 0; z-index: 8; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(255,255,255,{{scanA}}) 0 2px, transparent 2px 5px), linear-gradient(90deg, rgba(255,79,163,{{tintA}}), rgba(59,232,255,{{tintA}})); mix-blend-mode: screen"></div></sc-if>
+</div>
+
+<div style="position: absolute; left: 0; right: 0; top: 0; display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding: 12px 124px 12px 14px; pointer-events: none; z-index: 10">
+<button onClick="{{toMap}}" style="pointer-events: auto; display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; border-radius: {{thRadB}}; border: {{thCardBd}}; background: {{thBubBg}}; cursor: pointer; font: inherit; font-weight: 800; color: {{thInk}}; box-shadow: 0 4px 12px rgba(0,0,0,.15)"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="{{thInk}}" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>Stop</button>
+<sc-if value="{{cool}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; gap: 6px; align-items: stretch; font-family: Unbounded, Fredoka, sans-serif">
+<div style="padding: 6px 12px; border-radius: 8px; background: rgba(12,16,38,.88); border: 1px solid rgba(255,79,163,.6); color: #FF8AC6; font-weight: 800; font-size: 13px; letter-spacing: .08em; display: flex; align-items: center; gap: 8px"><span style="width: 10px; height: 10px; border-radius: 50%; background: #FF3B5C; opacity: {{recOp}}; box-shadow: 0 0 8px #FF3B5C"></span><span>{{tapeMode}}</span></div>
+<div style="padding: 6px 12px; border-radius: 8px; background: rgba(12,16,38,.88); border: 1px solid rgba(59,232,255,.55); color: #F2F5FF; font-weight: 800; font-size: 15px; font-variant-numeric: tabular-nums; display: flex; align-items: center">{{timecode}}</div>
+<div style="padding: 6px 12px; border-radius: 8px; background: rgba(12,16,38,.88); border: 1px solid rgba(182,255,59,.55); color: #B6FF3B; font-weight: 800; font-size: 13px; letter-spacing: .06em; display: flex; align-items: center">{{caseTxt}}</div>
+</div>
+</sc-if>
+<sc-if value="{{soft}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; gap: 8px; align-items: center; padding: 7px 12px; border-radius: 999px; background: rgba(255,255,255,.94); box-shadow: 0 4px 12px rgba(0,0,0,.15)">
+<sc-for list="{{dots}}" as="d" hint-placeholder-count="2"><span style="width: 30px; height: 30px; border-radius: 50%; background: {{d.bg}}; border: 3px solid {{d.bd}}; display: inline-flex; align-items: center; justify-content: center; font-size: 15px">{{d.icon}}</span></sc-for>
+</div>
+</sc-if>
+</div>
+
+<sc-if value="{{showSide}}" hint-placeholder-val="{{ false }}">
+<div class="popin" style="position: absolute; left: 50%; top: 13%; transform: translateX(-50%); padding: 8px 18px; border-radius: {{thRadB}}; background: {{sideBg}}; color: {{sideInk}}; font-family: {{thFont}}; font-weight: {{thFontW}}; font-size: clamp(15px, 1.8vw, 20px); letter-spacing: {{thTrack}}; box-shadow: {{sideSh}}; z-index: 11">{{sideTxt}}</div>
+</sc-if>
+
+<sc-if value="{{showTape}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 50%; bottom: 3%; transform: translateX(-50%); width: min(86vw, 640px); display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px 16px; border-radius: {{thRadL}}; background: {{thCardBg}}; border: {{thCardBd}}; box-shadow: {{tapeSh}}; z-index: 12">
+<div style="font-family: {{thFont}}; font-weight: {{thFontW}}; font-size: clamp(14px, 1.7vw, 18px); letter-spacing: {{thTrack}}; color: {{thInk}}; text-align: center">{{tapeTitle}}</div>
+<div onPointerDown="{{scrubDown}}" onPointerMove="{{scrubMove}}" onPointerUp="{{scrubUp}}" onPointerLeave="{{scrubUp}}" style="position: relative; width: 100%; height: 54px; touch-action: none; cursor: pointer">
+<div style="position: absolute; left: 4%; right: 4%; top: 50%; height: 10px; transform: translateY(-50%); border-radius: 6px; background: {{trackBg}}"></div>
+<div style="position: absolute; left: 4%; width: {{fillW}}; top: 50%; height: 10px; transform: translateY(-50%); border-radius: 6px; background: {{fillBg}}"></div>
+<sc-for list="{{ticks}}" as="t" hint-placeholder-count="4"><button onClick="{{t.tap}}" aria-label="{{t.label}}" style="position: absolute; left: {{t.x}}; top: 50%; transform: translate(-50%, -50%); width: 40px; height: 40px; border-radius: {{tickRad}}; border: {{t.bd}}; background: {{t.bg}}; cursor: pointer; font-size: 18px; display: flex; align-items: center; justify-content: center; padding: 0">{{t.icon}}</button></sc-for>
+<div aria-hidden="true" style="position: absolute; left: {{headX}}; top: 50%; width: 8px; height: 50px; transform: translate(-50%, -50%); border-radius: 4px; background: {{headBg}}; box-shadow: {{headSh}}; pointer-events: none"></div>
+</div>
+<sc-if value="{{showStop}}" hint-placeholder-val="{{ false }}"><button onClick="{{stopHere}}" style="padding: 10px 22px; border-radius: {{thRadB}}; border: 0; background: {{stopBg}}; color: #FFFFFF; font-family: {{thFont}}; font-weight: {{thFontW}}; font-size: 16px; letter-spacing: {{thTrack}}; cursor: pointer; box-shadow: {{stopSh}}">⏹ {{stopLabel}}</button></sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{showHold}}" hint-placeholder-val="{{ false }}">
+<button onPointerDown="{{holdDown}}" onPointerUp="{{holdUp}}" onPointerLeave="{{holdUp}}" onPointerCancel="{{holdUp}}" onContextMenu="{{noMenu}}" aria-label="{{holdLabel}}" class="{{holdCls}}" style="position: absolute; left: 11%; bottom: 4%; transform: translateX(-50%) translateY({{holdPress}}); width: clamp(130px, 16vw, 180px); aspect-ratio: 1; border-radius: 50%; border: 0; background: #FF8AA8; box-shadow: 0 8px 0 #D45C7C; cursor: pointer; touch-action: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; z-index: 12">
+<span style="font-size: clamp(36px, 5vw, 54px); line-height: 1; color: #FFFFFF">⏪</span><span style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 16px; color: #5A1530; text-align: center; padding: 0 8px">{{holdLabel}}</span>
+</button>
+</sc-if>
+
+<sc-if value="{{showOpts}}" hint-placeholder-val="{{ false }}">
+<div class="popin" style="position: absolute; left: 50%; bottom: 4%; transform: translateX(-50%); width: fit-content; max-width: min(94vw, 660px); display: flex; flex-direction: column; align-items: center; gap: 10px; background: {{thCardBg}}; border-radius: {{thRadL}}; padding: 14px; box-sizing: border-box; box-shadow: {{optSh}}; border: {{optWrapBd}}; z-index: 13">
+<div style="font-family: {{thFont}}; font-weight: {{thFontW}}; font-size: clamp(16px, 2vw, 20px); letter-spacing: {{thTrack}}; text-align: center; color: {{thInk}}">{{optsTitle}}</div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center">
+<sc-for list="{{opts}}" as="p" hint-placeholder-count="3"><button class="tool" onClick="{{p.tap}}" style="width: clamp(118px, 15vw, 172px); padding: 10px 8px; border-radius: {{thRadM}}; border: {{optBd}}; background: {{optBg}}; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px; box-shadow: {{optBtnSh}}"><span style="font-size: 36px; line-height: 1">{{p.icon}}</span><span style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 14px; color: {{thInk}}; line-height: 1.15">{{p.name}}</span></button></sc-for>
+</div>
+</div>
+</sc-if>
+</sc-if>
+
+
+<sc-if value="{{showBubble}}" hint-placeholder-val="{{ false }}">
+<div role="status" aria-live="polite" style="position: absolute; left: 14px; top: 66px; max-width: min(400px, 62vw); display: flex; align-items: center; gap: 8px; background: {{thBubBg}}; border-radius: {{thRadS}}; padding: 8px 10px; box-shadow: {{thBubSh}}; border: 3px solid {{bubbleBd}}; z-index: 11">
+<img src="{{bubbleImg}}" alt="{{bubbleWho}}" style="width: 46px; height: 46px; object-fit: contain; flex: 0 0 auto">
+<span style="font-size: 14px; font-weight: 700; line-height: 1.3; color: {{thInk}}">{{bubble}}</span>
+<button onClick="{{sayAgain}}" aria-label="Hear it again" style="flex: 0 0 auto; width: 36px; height: 36px; border-radius: 50%; border: 0; background: {{thPanel}}; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="{{thAccent}}"></path></svg></button>
+</div>
+</sc-if>
+
+<sc-if value="{{isMap}}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; left: 14px; top: 12px; z-index: 5"><a href="BrainworksTown.dc.html" style="display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 999px; background: rgba(255,255,255,.95); text-decoration: none; color: #1E3A5F; font-weight: 800; box-shadow: 0 4px 12px rgba(0,0,0,.15)"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="#1E3A5F" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>Brainworks</a></div>
+<div class="popin" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(94vw, 860px); max-height: 92vh; overflow: auto; background: {{thCardBg}}; border-radius: {{thRadL}}; border: {{thCardBd}}; padding: 18px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 16px 40px rgba(30,58,95,.25); z-index: 6">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px; justify-content: space-between">
+<div style="display: flex; align-items: flex-end; gap: 10px">
+<img class="bob" src="./assets/0a8b18e147d0e2409dbebd26e746fd62.webp" alt="" style="width: auto; height: clamp(64px, 10vmin, 96px)">
+<div><div style="font-family: {{thFont}}; font-weight: {{thFontW}}; font-size: {{thTitleSize}}; color: {{thAccentT}}; line-height: 1.05; letter-spacing: {{thTrack}}; text-shadow: {{thGlow}}">The Great Sibling Rewind</div><div style="font-size: 15px; font-weight: 700; color: {{thSub}}">See both sides, then make it right.</div></div>
+</div>
+<div role="radiogroup" aria-label="Player level" style="display: flex; gap: 6px; padding: 5px; border-radius: {{thRadB}}; background: {{thPanel}}">
+<button onClick="{{setLittle}}" aria-pressed="{{littleOn}}" style="padding: 8px 16px; border-radius: {{thRadB}}; border: 0; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 17px; line-height: 1.1; background: {{littleBg}}; color: {{littleInk}}">Little Rewinders<span style="display: block; font-family: Nunito, sans-serif; font-size: 11px; font-weight: 800; opacity: .8">Ages 4–5</span></button>
+<button onClick="{{setBig}}" aria-pressed="{{bigOn}}" style="padding: 8px 16px; border-radius: {{thRadB}}; border: 0; cursor: pointer; font-family: Unbounded, Fredoka, sans-serif; font-weight: 800; font-size: 15px; line-height: 1.1; letter-spacing: .02em; background: {{bigBg}}; color: {{bigInk}}; box-shadow: {{bigGlow}}">Big Rewinders<span style="display: block; font-family: Nunito, sans-serif; font-size: 11px; font-weight: 800; opacity: .8; letter-spacing: 0">Ages 6–8</span></button>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; border-radius: {{thRadM}}; overflow: hidden; background: {{thPanel}}; border: {{thPanelBd}}">
+<div style="position: relative; flex: 1 1 300px; height: clamp(150px, 26vmin, 230px); overflow: hidden; background: url({{bgSrc}}) center 85% / cover; display: flex; align-items: flex-end; justify-content: center; gap: 4px; padding-bottom: 8px; box-sizing: border-box">
+<img src="./assets/0a8b18e147d0e2409dbebd26e746fd62.webp" alt="" style="height: clamp(80px, 14vmin, 128px); width: auto; filter: drop-shadow(0 5px 6px rgba(0,0,0,.25))"><img src="./assets/4150c7c939ae4497cd42825ee9e222a1.webp" alt="" style="height: clamp(66px, 11vmin, 104px); width: auto; filter: drop-shadow(0 5px 6px rgba(0,0,0,.25))"><img src="./assets/f9cf7d11fe24772490e40f95d7c5774e.webp" alt="" style="height: clamp(64px, 11vmin, 100px); width: auto; filter: drop-shadow(0 5px 6px rgba(0,0,0,.25))">
+</div>
+<div style="flex: 1 1 280px; padding: 14px 18px; display: flex; flex-direction: column; gap: 8px">
+<div style="font-family: {{thFont}}; font-weight: {{thFontW}}; font-size: {{thCardSize}}; color: {{thInk}}; letter-spacing: {{thTrack}}">Rewind Time</div>
+<div style="font-size: 15px; line-height: 1.4; color: {{thSub}}; flex: 1 1 auto">{{modeBlurb}}</div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+<div style="display: flex; gap: 2px" aria-label="{{bestAria}}"><sc-for list="{{bestStars}}" as="st" hint-placeholder-count="3"><img src="./assets/01f05bb20c31d09b851ef4d472c8d335.png" alt="" style="width: 32px; height: 32px; object-fit: contain; opacity: {{st.op}}; filter: {{st.f}}"></sc-for></div>
+<button class="tool" onClick="{{play}}" style="padding: 13px 30px; border-radius: {{thRadB}}; border: 0; background: {{thBtnBg}}; color: {{thBtnInk}}; cursor: pointer; font-family: {{thFont}}; font-weight: {{thFontW}}; font-size: 21px; letter-spacing: {{thTrack}}; box-shadow: {{thBtnSh}}">Play</button>
+</div>
+</div>
+</div>
+<div style="background: {{thPanel}}; border: {{thPanelBd2}}; border-radius: {{thRadM}}; padding: 12px 16px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 6px"><span style="font-family: {{thFont}}; font-weight: {{thFontW}}; font-size: 17px; color: {{thAccent}}; letter-spacing: {{thTrack}}">Rewind Facts</span><span style="font-size: 14px; font-weight: 800; color: {{thAccent}}">{{factCount}}</span></div>
+<sc-for list="{{factRows}}" as="f" hint-placeholder-count="3"><div style="display: flex; gap: 10px; align-items: flex-start; font-size: 15px; line-height: 1.4; margin: 5px 0; opacity: {{f.op}}"><span style="flex: 0 0 auto; width: 20px; height: 20px; border-radius: 50%; background: {{f.dot}}; margin-top: 1px; color: #FFFFFF; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center">{{f.mark}}</span><span>{{f.t}}</span></div></sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isEnd}}" hint-placeholder-val="{{ false }}">
+<div class="popin" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(94vw, 740px); max-height: 94vh; overflow: auto; background: {{thCardBg}}; border-radius: {{thRadL}}; border: {{thCardBd}}; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; box-shadow: 0 16px 40px rgba(30,58,95,.25); z-index: 12">
+<div style="display: flex; align-items: flex-end; gap: 6px"><img class="bob" src="./assets/0a8b18e147d0e2409dbebd26e746fd62.webp" alt="" style="height: 100px; width: auto"><img  src="./assets/4150c7c939ae4497cd42825ee9e222a1.webp" alt="" style="height: 86px; width: auto"><span style="font-size: 54px; line-height: 1">⏪</span></div>
+<div style="font-family: {{thFont}}; font-weight: {{thFontW}}; font-size: {{thTitleSize}}; color: {{thAccentT}}; letter-spacing: {{thTrack}}; text-shadow: {{thGlow}}">Fights fixed!</div><sc-if value="{{showRank}}" hint-placeholder-val="{{ false }}"><div style="display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 8px; background: linear-gradient(90deg, #FF4FA3, #7B5CFF); color: #FFFFFF; font-family: Unbounded, sans-serif; font-weight: 800; font-size: 14px; letter-spacing: .06em; box-shadow: 0 0 18px rgba(255,79,163,.55)">{{rankTxt}}</div></sc-if>
+<div style="display: flex; gap: 6px" aria-label="{{starsAria}}"><sc-for list="{{starRow}}" as="st" hint-placeholder-count="3"><img src="./assets/01f05bb20c31d09b851ef4d472c8d335.png" alt="" style="width: 48px; height: 48px; object-fit: contain; opacity: {{st.op}}; filter: {{st.f}}"></sc-for></div>
+<div style="font-weight: 700; color: {{thSub}}">{{scoreTxt}}</div>
+<div style="align-self: stretch; text-align: left; background: {{thPanel}}; border: {{thPanelBd2}}; border-radius: {{thRadM}}; padding: 12px 16px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 6px"><span style="font-family: {{thFont}}; font-weight: {{thFontW}}; font-size: 17px; color: {{thAccent}}; letter-spacing: {{thTrack}}">Rewind Facts</span><span style="font-size: 14px; font-weight: 800; color: {{thAccent}}">{{factCount}}</span></div>
+<sc-for list="{{factRows}}" as="f" hint-placeholder-count="3"><div style="display: flex; gap: 10px; align-items: flex-start; font-size: 15px; line-height: 1.4; margin: 5px 0; opacity: {{f.op}}"><span style="flex: 0 0 auto; width: 20px; height: 20px; border-radius: 50%; background: {{f.dot}}; margin-top: 1px; color: #FFFFFF; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center">{{f.mark}}</span><span>{{f.t}}</span><sc-if value="{{f.isNew}}" hint-placeholder-val="{{ false }}"><span style="flex: 0 0 auto; padding: 1px 8px; border-radius: 999px; background: #FFD66B; font-size: 11px; font-weight: 800; color: #5A3B00">NEW</span></sc-if></div></sc-for>
+</div>
+<div style="align-self: stretch; text-align: left; font-size: 14px; line-height: 1.45; color: {{thSub}}; background: {{thPanel}}; border-radius: {{thRadS}}; padding: 10px 14px"><b>For grown-ups:</b> after a sibling fight, once everyone is calm, "rewind" together: ask each child what happened from their side, and how the other one felt. Then help them pick a repair that is "sorry" plus an action.</div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center">
+<button onClick="{{again}}" style="padding: 14px 22px; border-radius: {{thRadB}}; border: 0; background: {{thBtnBg}}; cursor: pointer; font-family: {{thFont}}; font-weight: {{thFontW}}; font-size: 18px; letter-spacing: {{thTrack}}; color: {{thBtnInk}}; box-shadow: {{thBtnSh}}">Play again</button>
+<button onClick="{{toMap}}" style="padding: 14px 22px; border-radius: {{thRadB}}; border: 0; background: {{thBtn2Bg}}; cursor: pointer; font-family: {{thFont}}; font-weight: {{thFontW}}; font-size: 18px; letter-spacing: {{thTrack}}; color: {{thBtn2Ink}}; box-shadow: {{thBtn2Sh}}">Back to the playroom</button>
+<a href="BrainworksTown.dc.html" style="padding: 14px 22px; border-radius: {{thRadB}}; background: {{thBtn3Bg}}; border: {{thBtn3Bd}}; text-decoration: none; font-family: {{thFont}}; font-weight: {{thFontW}}; font-size: 18px; letter-spacing: {{thTrack}}; color: {{thBtn3Ink}}">Brainworks</a>
+</div>
+</div>
+</sc-if>
+<div style="position: fixed; right: 14px; top: 12px; width: 84px; height: 110px; z-index: 40; pointer-events: none"><dc-import name="PlaytimeSun"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  /*LAI_I18N*/ L() { try { return window.localStorage.getItem('lai_lang') === 'uk' ? 'uk' : 'en'; } catch (e) { return 'en'; } }
+  VOUK() { return ["./assets/4e51da8550da1daef6bd113ac4361c14.mp4",{"r_intro":[0,11.27],"r_watch":[11.57,1.537],"r_fight":[13.407,3.67],"r_hold":[17.377,3.521],"r_drag":[21.198,2.647],"r_bo_side":[24.145,2.979],"r_mila_side":[27.424,1.99],"r_q1":[29.714,2.87],"r_q2":[32.884,2.921],"r_q3":[36.105,3.03],"r_feel_yes":[39.435,2.481],"r_feel_no":[42.216,2.71],"r_mean1":[45.226,2.15],"r_mean2":[47.676,2.23],"r_mean_no":[50.206,3.67],"r_accident":[54.176,6.401],"r_didnt":[60.877,5.841],"r_find1":[67.018,5.07],"r_find2":[72.388,3.75],"r_find_no":[76.438,3.43],"r_find_y1":[80.168,2.881],"r_find_y2":[83.349,3.761],"r_fix_bo":[87.41,2.87],"r_fix_mila":[90.58,2.63],"r_fix_both":[93.51,2.95],"r_fix_now_bo":[96.76,1.041],"r_worse":[98.101,3.91],"r_fixed":[102.311,2.081],"r_end":[104.692,4.532],"m1_proud":[109.524,3.79],"m1_yell":[113.614,2.59],"m1_think":[116.504,4.35],"m1_hurt":[121.154,2.007],"m1_ok":[123.461,3.603],"m2_yum":[127.364,2.443],"m2_oops":[130.107,2.13],"m2_think":[132.537,5.777],"m2_fix":[138.614,3.55],"m2_bad":[142.464,2.47],"m3_ride":[145.234,3.143],"m3_more":[148.677,2.67],"m3_ow":[151.647,2.63],"m3_think":[154.577,4.21],"m3_fix":[159.087,4.818],"m3_bad":[164.205,2.182],"m3_ok":[166.687,2.631],"b1_come":[169.618,2.55],"b1_oops":[172.468,1.71],"b1_think":[174.478,6.07],"b1_fix":[180.848,4.23],"b1_bad":[185.378,2.087],"b2_save":[187.765,3.177],"b2_yell":[191.242,3.91],"b2_think":[195.452,4.79],"b2_hurt":[200.542,1.95],"b2_ok":[202.792,3.47],"b3_ask":[206.562,1.761],"b3_push":[208.623,2.27],"b3_think":[211.193,3.773],"b3_fix":[215.266,3.881],"b3_bad":[219.447,1.39],"b3_yay":[221.137,1.242]}]; }
+  i18nInit() {
+    if (!this.i18nL) { this.i18nL = (e) => { if (!e || e.key === 'lai_lang') this.i18nApply(); }; try { window.addEventListener('storage', this.i18nL); } catch (e) {} }
+    if (this.L() === 'uk') this.i18nStart();
+  }
+  i18nApply() {
+    try { if (this.voStop) this.voStop(); } catch (e) {} this.voP = null;
+    if (this.L() === 'uk') this.i18nStart(); else this.i18nStop();
+    try { this.setState({}); } catch (e) { try { this.forceUpdate(); } catch (e2) {} }
+  }
+  i18nStart() {
+    if (this.i18nOn) return; this.i18nOn = true; this.i18nOrig = new Map();
+    try { document.documentElement.lang = 'uk'; if (!this.i18nSt) { const st = document.createElement('style'); st.textContent = '[style*="Fredoka"]{font-family:Fredoka,Nunito,system-ui,sans-serif!important}'; this.i18nSt = st; } document.head.appendChild(this.i18nSt); } catch (e) {}
+    const go = (D) => {
+      if (this.dead || !this.i18nOn) return; this.i18nD = D;
+      this.i18nWalk(document.body);
+      try { if (this.i18nMO) this.i18nMO.disconnect(); this.i18nMO = new MutationObserver((ms) => { if (!this.i18nOn) return; ms.forEach((m) => { if (m.type === 'characterData') this.i18nNode(m.target); else if (m.type === 'attributes') this.i18nAttr(m.target); else m.addedNodes.forEach((n) => this.i18nWalk(n)); }); }); this.i18nMO.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['aria-label', 'placeholder', 'alt', 'title', 'src'] }); } catch (e) {}
+    };
+    if (this.i18nD) { go(this.i18nD); return; }
+    fetch('./assets/8998d29cbb278e151f8b8a619e9b7348.json').then((r) => r.json()).then((D) => { D.rx = D.r.map((p) => [new RegExp(p[0]), p[1]]); go(D); }).catch(() => {});
+  }
+  i18nStop() {
+    if (!this.i18nOn) return; this.i18nOn = false;
+    try { if (this.i18nMO) this.i18nMO.disconnect(); } catch (e) {} this.i18nMO = null;
+    try { (this.i18nOrig || new Map()).forEach((v, n) => { try { if (n.nodeType === 3) { if (n.nodeValue === v.uk) n.nodeValue = v.en; } else Object.keys(v).forEach((a) => { if (n.getAttribute(a) === v[a].uk) n.setAttribute(a, v[a].en); }); } catch (e) {} }); } catch (e) {}
+    this.i18nOrig = new Map();
+    try { document.documentElement.lang = 'en'; if (this.i18nSt && this.i18nSt.parentNode) this.i18nSt.parentNode.removeChild(this.i18nSt); } catch (e) {}
+  }
+  i18nTx(s) {
+    const D = this.i18nD; if (!D || typeof s !== 'string') return null; const t = s.trim(); if (!t || !/[A-Za-z]/.test(t)) return null;
+    if (Object.prototype.hasOwnProperty.call(D.x, t)) return s.replace(t, D.x[t]);
+    for (const [re, tpl] of D.rx) { const m = t.match(re); if (m) { const out = tpl.replace(/\{(\d)\}/g, (_, i) => { const v = this.i18nTx(m[i] || ''); return v ? v.trim() : (m[i] || ''); }).replace(/\$(\d)/g, (_, i) => m[i] || ''); return s.replace(t, out); } }
+    let out = t, hit = false; for (const [en, uk] of D.f) { if (out.indexOf(en) >= 0) { out = out.split(en).join(uk); hit = true; } }
+    return hit ? s.replace(t, out) : null;
+  }
+  i18nNode(n) { if (!this.i18nOn || !n || n.nodeType !== 3) return; const p = n.parentNode; if (p && /^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)) return; const o = n.nodeValue; const v = this.i18nTx(o); if (v !== null && v !== o) { this.i18nOrig.set(n, { en: o, uk: v }); n.nodeValue = v; } }
+  i18nAttr(el) { if (!this.i18nOn || !el || el.nodeType !== 1) return; ['aria-label', 'placeholder', 'alt', 'title'].forEach((a) => { const o = el.getAttribute && el.getAttribute(a); if (o) { const v = this.i18nTx(o); if (v !== null && v !== o) { const r = this.i18nOrig.get(el) || {}; r[a] = { en: o, uk: v }; this.i18nOrig.set(el, r); el.setAttribute(a, v); } } }); if (el.nodeName === 'IMG' && this.i18nD && this.i18nD.img) { const o = el.getAttribute('src'); const m = o && o.match(/[0-9a-f]{32}/); if (m && this.i18nD.img[m[0]]) { const v = o.replace(m[0], this.i18nD.img[m[0]]); const r = this.i18nOrig.get(el) || {}; r.src = { en: o, uk: v }; this.i18nOrig.set(el, r); el.setAttribute('src', v); } } }
+  i18nWalk(root) {
+    if (!root) return; if (root.nodeType === 3) { this.i18nNode(root); return; } if (root.nodeType !== 1) return;
+    this.i18nAttr(root); const w = document.createTreeWalker(root, 5); let n = w.nextNode(); while (n) { if (n.nodeType === 3) this.i18nNode(n); else this.i18nAttr(n); n = w.nextNode(); }
+  }
+
+  constructor(props) {
+    super(props);
+    let best = {};
+    try { best = JSON.parse(window.localStorage.getItem('lai_rew') || '{}') || {}; } catch (e) { best = {}; }
+    if (!best || typeof best !== 'object') best = {};
+    this.state = { screen: 'map', n: 0, best, bubble: '', voKey: '', mode: 'little', res: null };
+    this.timers = [];
+  }
+  T() { return {"r_intro": "Welcome to the Great Sibling Rewind! Meet Mila and her little brother Bo. Sometimes they fight. Let's rewind and see both sides.", "r_watch": "Watch what happens.", "r_fight": "Uh-oh. A big fight! Let's rewind.", "r_hold": "Hold the rewind button to go back in time.", "r_drag": "Drag the tape all the way back to the start.", "r_bo_side": "Now watch it again, from Bo's side.", "r_mila_side": "Now watch it from Mila's side.", "r_q1": "How did Mila feel when her tower fell?", "r_q2": "How did Bo feel when his cookie was gone?", "r_q3": "How did Bo feel when he didn't get a turn?", "r_feel_yes": "Yes. That's how it felt.", "r_feel_no": "Hmm. Look at the face again.", "r_mean1": "Did Bo mean to knock it down?", "r_mean2": "Did Mila know the cookie was Bo's?", "r_mean_no": "Hmm. Think about how it looked from their side.", "r_accident": "Right. It was an accident. But Mila is still sad. Accidents need fixing too.", "r_didnt": "Right. She didn't know. But Bo is still sad. Mistakes need fixing too.", "r_find1": "Drag the tape to the moment it started going wrong. Then tap stop.", "r_find2": "Good! Was there another wrong moment? Find it.", "r_find_no": "Hmm, things were still okay there. Keep looking.", "r_find_y1": "Yes! Mila didn't give Bo his turn.", "r_find_y2": "Yes! Bo pushed Mila. Pushing hurts.", "r_fix_bo": "What can Bo do to make it right?", "r_fix_mila": "What can Mila do to make it right?", "r_fix_both": "They both need to fix something. Start with Mila.", "r_fix_now_bo": "Now, Bo.", "r_worse": "Hmm. That would make it worse. Try another way.", "r_fixed": "They fixed it together!", "r_end": "Everyone makes mistakes. Rewind, see both sides, then make it right.", "m1_proud": "Look at my tower! It's the tallest ever!", "m1_yell": "Bo! You wrecked my tower!", "m1_think": "I worked on my tower all morning. I was so proud of it.", "m1_hurt": "Hey! That's mean!", "m1_ok": "Okay! You can put your marble on top!", "m2_yum": "Ooh, a cookie! Yum!", "m2_oops": "I didn't know it was yours!", "m2_think": "I was hungry, and nobody was there. I thought the cookie was for anyone.", "m2_fix": "I'm sorry, Bo. Let's bake more cookies together!", "m2_bad": "Too bad! It's gone!", "m3_ride": "Wheee! Scooter time!", "m3_more": "One more minute! One more minute!", "m3_ow": "Ow! You pushed me!", "m3_think": "I was having so much fun, I forgot about Bo's turn.", "m3_fix": "Sorry, Bo. Let's use a timer so we both get turns.", "m3_bad": "It's mine. Go away!", "m3_ok": "I'm okay. You can go first!", "b1_come": "Ooh! Can I add my marble?", "b1_oops": "I didn't mean to!", "b1_think": "I just wanted to put my marble on top. I wanted to play with Mila.", "b1_fix": "Sorry, Mila! Can I help you build it again?", "b1_bad": "It was a dumb tower anyway!", "b2_save": "I'll save this cookie for after my bath!", "b2_yell": "My cookie! You ate my cookie!", "b2_think": "I saved that cookie all day. It was my special treat.", "b2_hurt": "That's not fair!", "b2_ok": "Yay! Can I do the sprinkles?", "b3_ask": "Mila, is it my turn now?", "b3_push": "Give it! It's my turn!", "b3_think": "I waited and waited, and my turn never came.", "b3_fix": "Sorry I pushed you, Mila. Are you okay?", "b3_bad": "You deserved it!", "b3_yay": "Thanks, Mila!"}; }
+  componentDidMount() { this.i18nInit(); const T = this.T(); this.voIntro('r_intro', T['r_intro']); this.setState({ bubble: T['r_intro'], voKey: 'r_intro' }); }
+  componentWillUnmount() { this.dead = true; if (this.loop) clearInterval(this.loop); this.timers.forEach((t) => clearTimeout(t)); this.voStop(); try { this.ac && this.ac.close(); } catch (e) {} }
+  later(fn, ms) { const t = setTimeout(() => { if (!this.dead) fn(); }, ms); this.timers.push(t); return t; }
+  B(id) { return 'assets/' + id; }
+  voInit() {
+    try {
+      const A = window.AudioContext || window.webkitAudioContext; if (!A) return;
+      this.ac = this.ac || new A();
+      if (!this.voP) this.voP = fetch(this.L() === 'uk' && this.VOUK() ? this.VOUK()[0] : './assets/7a361b9e9ecbe820ec440c51c79e0efe.mp4').then((r) => r.arrayBuffer()).then((b) => new Promise((res, rej) => this.ac.decodeAudioData(b, res, rej))).catch(() => null);
+    } catch (e) { this.voP = null; }
+  }
+  vo(key, text, then) {
+    const M = (this.L() === 'uk' && this.VOUK()) ? this.VOUK()[1] : {"r_intro":[0,9.537],"r_watch":[9.837,1.23],"r_fight":[11.367,3.35],"r_hold":[15.017,2.51],"r_drag":[17.827,2.417],"r_bo_side":[20.544,2.31],"r_mila_side":[23.154,1.937],"r_q1":[25.391,2.537],"r_q2":[28.228,3.57],"r_q3":[32.098,3.43],"r_feel_yes":[35.828,2.87],"r_feel_no":[38.998,3.41],"r_mean1":[42.708,3.03],"r_mean2":[46.038,3.133],"r_mean_no":[49.471,4.47],"r_accident":[54.241,6.301],"r_didnt":[60.842,6.45],"r_find1":[67.592,5.41],"r_find2":[73.302,4.39],"r_find_no":[77.992,4.47],"r_find_y1":[82.762,3.83],"r_find_y2":[86.892,4.55],"r_fix_bo":[91.742,2.953],"r_fix_mila":[94.995,3.09],"r_fix_both":[98.385,4.23],"r_fix_now_bo":[102.915,2.15],"r_worse":[105.365,4.31],"r_fixed":[109.975,2.55],"r_end":[112.825,4.999],"m1_proud":[118.124,3.67],"m1_yell":[122.094,2.567],"m1_think":[124.961,4.79],"m1_hurt":[130.051,2.346],"m1_ok":[132.697,2.862],"m2_yum":[135.859,2.75],"m2_oops":[138.909,2.19],"m2_think":[141.399,4.95],"m2_fix":[146.649,3.63],"m2_bad":[150.579,2.502],"m3_ride":[153.381,2.546],"m3_more":[156.227,2.59],"m3_ow":[159.117,2.214],"m3_think":[161.631,4.093],"m3_fix":[166.024,3.67],"m3_bad":[169.994,2.422],"m3_ok":[172.716,2.221],"b1_come":[175.237,2.23],"b1_oops":[177.767,1.71],"b1_think":[179.777,4.75],"b1_fix":[184.827,2.697],"b1_bad":[187.824,2.17],"b2_save":[190.294,2.91],"b2_yell":[193.504,2.666],"b2_think":[196.47,4.15],"b2_hurt":[200.92,1.607],"b2_ok":[202.827,2.841],"b3_ask":[205.968,1.91],"b3_push":[208.178,2.066],"b3_think":[210.544,4.15],"b3_fix":[214.994,2.737],"b3_bad":[218.031,1.287],"b3_yay":[219.618,1.084]}, m = M[key];
+    this.voStop();
+    const tok = this.voTok = (this.voTok || 0) + 1;
+    const fallback = () => { try { const s = window.speechSynthesis; if (s && text) { s.cancel(); const u = new SpeechSynthesisUtterance(text); u.rate = 0.95; if (then) u.onend = () => { if (tok === this.voTok) then(); }; s.speak(u); } else if (then) then(); } catch (e) {} };
+    try {
+      this.voInit();
+      if (!this.ac || !this.voP || !m) { fallback(); return; }
+      if (this.ac.state === 'suspended') { try { this.ac.resume(); } catch (e) {} }
+      this.voP.then((buf) => {
+        if (tok !== this.voTok) return;
+        if (!buf) { fallback(); return; }
+        const s = this.ac.createBufferSource(); s.buffer = buf; s.connect(this.ac.destination);
+        s.onended = () => { if (tok === this.voTok && then) then(); };
+        s.start(0, m[0], m[1]); this.voSrc = s;
+      });
+    } catch (e) { fallback(); }
+  }
+  voStop() { try { if (this.voSrc) { this.voSrc.onended = null; this.voSrc.stop(); } } catch (e) {} this.voSrc = null; try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {} }
+  voIntro(key, text) {
+    this.voInit();
+    try { if (this.voP) this.voP.then((buf) => { if (buf && this.ac && this.ac.state === 'running' && !this.voTok) this.vo(key, text); }); } catch (e) {}
+  }
+  say(key, then) { const text = this.T()[key] || ''; this.voBusy = this.now() + 0.6 + text.split(' ').length * 0.34; this.setState({ bubble: text, voKey: key }); this.vo(key, text, then); }
+  seq(keys, done) { const go = (i) => { if (i >= keys.length) { if (done) done(); return; } this.say(keys[i], () => go(i + 1)); }; go(0); }
+  step(keys, done, maxMs) { const tok = this.stepTok = (this.stepTok || 0) + 1; let fired = false; const fin = () => { if (fired || tok !== this.stepTok) return; fired = true; if (done) done(); }; this.seq(keys, fin); this.later(fin, maxMs || 20000); }
+  quiet() { return !this.voBusy || this.now() > this.voBusy; }
+  now() { return (typeof performance !== 'undefined' ? performance.now() : Date.now()) / 1000; }
+  audio() { try { const A = window.AudioContext || window.webkitAudioContext; if (!A) return null; this.ac = this.ac || new A(); if (this.ac.state === 'suspended') this.ac.resume(); return this.ac; } catch (e) { return null; } }
+  blip(kind) {
+    const ac = this.audio(); if (!ac) return; const t = ac.currentTime;
+    const tone = (f, s, d, type, vol, f2) => { const o = ac.createOscillator(), gn = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f, t + s); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + s + d); gn.gain.setValueAtTime(0.0001, t + s); gn.gain.exponentialRampToValueAtTime(vol, t + s + 0.02); gn.gain.exponentialRampToValueAtTime(0.0001, t + s + d); o.connect(gn); gn.connect(ac.destination); o.start(t + s); o.stop(t + s + d + 0.02); };
+    if (kind === 'ok') tone(880, 0, 0.22, 'sine', 0.05, 1320);
+    if (kind === 'nope') tone(300, 0, 0.2, 'triangle', 0.05, 200);
+    if (kind === 'pop') tone(520, 0, 0.12, 'sine', 0.06, 900);
+    if (kind === 'ding') { tone(1046, 0, 0.3, 'sine', 0.06); tone(1318, 0.12, 0.35, 'sine', 0.05); }
+    if (kind === 'thud') tone(120, 0, 0.25, 'sine', 0.12, 50);
+    if (kind === 'whoosh') tone(400, 0, 0.6, 'sawtooth', 0.012, 120);
+    if (kind === 'sparkle') [1318, 1568, 2093].forEach((f, i) => tone(f, i * 0.07, 0.18, 'sine', 0.035));
+    if (kind === 'win') [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.1, 0.25, 'triangle', 0.08));
+  }
+  shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  stopAll() { if (this.loop) clearInterval(this.loop); this.loop = null; this.stepTok = (this.stepTok || 0) + 1; this.g = null; this.voStop(); }
+  runLoop() { if (this.loop) clearInterval(this.loop); this.loop = setInterval(() => { if (this.dead) return; this.tick(); this.setState({ n: this.state.n + 1 }); }, 40); }
+  got(i) { const b = this.state.best || {}; return i < 2 ? !!(b.little || b.big) : !!b.big; }
+  saveBest(stars) { const S = this.state, best = JSON.parse(JSON.stringify(S.best || {})); const before = [0, 1, 2].map((i) => this.got(i)); best[S.mode] = Math.max(best[S.mode] || 0, stars); try { window.localStorage.setItem('lai_rew', JSON.stringify(best)); } catch (e) {} return { best, before }; }
+  cool() { return this.state.mode === 'big'; }
+  theme() {
+    const c = this.cool();
+    const base = { bgSrc: 'assets/' + (c ? 'ff00f4834f479f9dca064a0c230ae86c' : '92d3cc37ac7b8479a069abc40240e010'), thCls: c ? 'cool' : 'soft' };
+    if (!c) return Object.assign(base, { thSky: '#8FCBF3', thInk: '#2A2F45', thSub: '#4A5470', thAccent: '#1E5A8A', thAccentT: '#E0607E', thPanel: '#EAF5FD', thPanelBd: '3px solid #9FD3F2', thPanelBd2: '0', thCardBg: 'rgba(255,255,255,.96)', thCardBd: '0', thBubBg: 'rgba(255,255,255,.96)', thBubSh: '0 6px 16px rgba(0,0,0,.15)',
+      thFont: 'Fredoka, sans-serif', thFontW: '600', thTrack: '0', thGlow: 'none', thTitleSize: 'clamp(26px, 3.4vw, 38px)', thCardSize: '28px', thRadL: '34px', thRadM: '22px', thRadS: '20px', thRadB: '999px',
+      thBtnBg: '#FFC83D', thBtnInk: '#5A3B00', thBtnSh: '0 6px 0 #D9A21E', thBtn2Bg: '#6EC1F2', thBtn2Ink: '#0F2A47', thBtn2Sh: '0 5px 0 #3A8CC0', thBtn3Bg: '#FFFFFF', thBtn3Bd: '3px solid #C9D3E6', thBtn3Ink: '#1E3A5F' });
+    return Object.assign(base, { thSky: '#0B1020', thInk: '#F2F5FF', thSub: '#AEB8DA', thAccent: '#3BE8FF', thAccentT: '#B6FF3B', thPanel: 'rgba(255,255,255,.07)', thPanelBd: '1px solid rgba(59,232,255,.45)', thPanelBd2: '1px solid rgba(59,232,255,.25)', thCardBg: 'rgba(12,16,38,.93)', thCardBd: '1px solid rgba(59,232,255,.5)', thBubBg: 'rgba(12,16,38,.92)', thBubSh: '0 0 18px rgba(59,232,255,.35)',
+      thFont: 'Unbounded, Fredoka, sans-serif', thFontW: '800', thTrack: '.02em', thGlow: '0 0 18px rgba(182,255,59,.45)', thTitleSize: 'clamp(22px, 3vw, 34px)', thCardSize: '22px', thRadL: '18px', thRadM: '12px', thRadS: '10px', thRadB: '10px',
+      thBtnBg: 'linear-gradient(90deg, #B6FF3B, #3BE8FF)', thBtnInk: '#0B1020', thBtnSh: '0 0 18px rgba(59,232,255,.55)', thBtn2Bg: 'rgba(255,255,255,.08)', thBtn2Ink: '#F2F5FF', thBtn2Sh: 'inset 0 0 0 1px rgba(59,232,255,.6)', thBtn3Bg: 'transparent', thBtn3Bd: '1px solid rgba(255,79,163,.7)', thBtn3Ink: '#FF8AC6' });
+  }
+  commonVals() {
+    const S = this.state, scr = S.screen, res = S.res || { stars: 0 }, best = S.best || {}, set = (o) => this.setState(o);
+    const FA = this.FACTS(), gotN = [0, 1, 2].filter((i) => this.got(i)).length;
+    const factRows = FA.map((t, i) => { const got = this.got(i), isNew = !!(scr === 'end' && res.before && got && !res.before[i]); return { t: got ? t : (i < 2 ? 'Locked: fix a fight to unlock this fact.' : 'Locked: play Big Rewinders to unlock this fact.'), op: got ? 1 : 0.55, dot: got ? (isNew ? '#FFB020' : '#4FA6DB') : '#C9CFDA', mark: got ? '✓' : '?', isNew }; });
+    const stars = (n) => [0, 1, 2].map((i) => ({ op: i < n ? 1 : 0.35, f: i < n ? 'none' : 'grayscale(1)' }));
+    const mb = best[S.mode] || 0;
+    return {
+      isMap: scr === 'map', isEnd: scr === 'end', factRows, factCount: gotN + ' of 3 collected', bestStars: stars(mb), bestAria: mb + ' of 3 stars',
+      play: () => this.startGame(S.mode), setLittle: () => set({ mode: 'little' }), setBig: () => set({ mode: 'big' }), littleOn: S.mode === 'little' ? 'true' : 'false', bigOn: S.mode === 'big' ? 'true' : 'false',
+      littleBg: S.mode === 'little' ? '#9FD3F2' : 'transparent', littleInk: S.mode === 'little' ? '#0F2A47' : '#8F9AB8', bigBg: S.mode === 'big' ? 'linear-gradient(90deg, #B6FF3B, #3BE8FF)' : '#141A36', bigInk: S.mode === 'big' ? '#0B1020' : '#B6FF3B', bigGlow: S.mode === 'big' ? '0 0 16px rgba(59,232,255,.6)' : 'none',
+      showRank: false, rankTxt: '', ...this.theme(),
+      toMap: () => { this.stopAll(); set({ screen: 'map' }); this.say('r_intro'); },
+      sayAgain: () => { if (S.voKey) this.vo(S.voKey, S.bubble); },
+      starRow: stars(res.stars), starsAria: res.stars + ' of 3 stars', again: () => this.startGame(S.mode),
+      noMenu: (ev) => { try { ev.preventDefault(); } catch (e) {} }
+    };
+  }
+
+  FACTS() { return ['Every fight has two sides. Rewinding in your head helps you see the other one.', 'Accidents and mistakes still hurt, so they still need fixing.', 'A good repair is "sorry" plus an action that makes it better.']; }
+  IMG() { return { mila: { happy: '0a8b18e147d0e2409dbebd26e746fd62', angry: 'deb77923aa7ca0856156f40db7df66f7', sad: '9dcf75942c54b0d4b1471d0223b1206b', kind: '1c729f1024a5d8dc808382fb6b3b47e9' }, bo: { happy: '4150c7c939ae4497cd42825ee9e222a1', angry: '4835d23cc98d1dc297463982326cf9f8', sad: '3c3be524dc356db22bbad39bdb75e3d4', sorry: '17172ba86a383110c5617d8657133bd0' } }; }
+  ST() { return {
+    tower: { icon: '🗼', frames: [
+      { mila: [58, 'happy'], bo: [-15, 'happy'], tower: 'up', say: ['m1_proud'] },
+      { mila: [58, 'happy'], bo: [30, 'happy', { hold: '🔵' }], tower: 'up', say: ['b1_come'] },
+      { mila: [50, 'happy'], bo: [68, 'happy'], tower: 'down', burst: '💥', bx: 75, say: [] },
+      { mila: [58, 'angry'], bo: [33, 'sad'], tower: 'down', say: ['m1_yell', 'b1_oops'] }],
+      thinkA: { who: 'bo', f: 1, txt: '🔵 ➡️ 🗼 💛', line: 'b1_think' }, thinkB: { who: 'mila', f: 0, txt: '🏗️ ⏰ 😊', line: 'm1_think' }, sideA: 'r_bo_side', sideB: 'r_mila_side',
+      q: 'r_q1', feel: 'sad', mean: 'r_mean1', meanOk: 'r_accident', fixQ: 'r_fix_bo',
+      fixes: [{ fixer: 'bo', good: 'b1_fix', bad: 'b1_bad', hurt: 'm1_hurt', gI: '🙏', gN: 'Say sorry and help rebuild', bI: '😝', bN: 'Say "It was a dumb tower!"' }], reply: ['m1_ok'],
+      fixed: { mila: [62, 'happy'], bo: [40, 'happy'], tower: 'up', marbles: true } },
+    cookie: { icon: '🍪', frames: [
+      { mila: [115, 'happy'], bo: [36, 'happy'], plate: '🍪', say: ['b2_save'] },
+      { mila: [70, 'happy'], bo: [-15, 'happy'], plate: '🍪', say: ['m2_yum'] },
+      { mila: [60, 'happy'], bo: [-15, 'happy'], plate: '', burst: '😋', bx: 68, by: 34, say: [] },
+      { mila: [68, 'sad'], bo: [31, 'angry'], plate: '', say: ['b2_yell', 'm2_oops'] }],
+      thinkA: { who: 'mila', f: 1, txt: '😋 🍪 ❓', line: 'm2_think' }, thinkB: { who: 'bo', f: 0, txt: '🍪 ⏳ 🛁 💛', line: 'b2_think' }, sideA: 'r_mila_side', sideB: 'r_bo_side',
+      q: 'r_q2', feel: 'mad', mean: 'r_mean2', meanOk: 'r_didnt', fixQ: 'r_fix_mila',
+      fixes: [{ fixer: 'mila', good: 'm2_fix', bad: 'm2_bad', hurt: 'b2_hurt', gI: '🧁', gN: 'Say sorry and bake more', bI: '🤷', bN: 'Say "Too bad!"' }], reply: ['b2_ok'],
+      fixed: { mila: [66, 'happy'], bo: [34, 'happy'], plate: '🍪🍪🍪' } },
+    scooter: { icon: '🛴', frames: [
+      { mila: [56, 'happy', { scoot: 1 }], bo: [22, 'happy'], say: ['m3_ride'] },
+      { mila: [74, 'happy', { scoot: 1 }], bo: [27, 'sad'], say: ['b3_ask', 'm3_more'] },
+      { mila: [66, 'angry', { scoot: 1 }], bo: [53, 'angry'], say: ['b3_push'] },
+      { mila: [74, 'sad', { rot: -12, scoot: 1, scootRot: '-80deg' }], bo: [47, 'angry'], say: ['m3_ow'] }],
+      thinkA: { who: 'bo', f: 1, txt: '⏳ ⏳ 😞', line: 'b3_think' }, thinkB: { who: 'mila', f: 1, txt: '🛴 😄 💭', line: 'm3_think' }, sideA: 'r_bo_side', sideB: 'r_mila_side',
+      q: 'r_q3', feel: 'sad', find: [1, 2], fixQ: 'r_fix_both',
+      fixes: [{ fixer: 'mila', good: 'm3_fix', bad: 'm3_bad', hurt: null, gI: '⏲️', gN: 'Say sorry and use a timer', bI: '😤', bN: 'Say "It\'s mine. Go away!"' }, { fixer: 'bo', good: 'b3_fix', bad: 'b3_bad', hurt: null, gI: '🩹', gN: 'Say sorry and ask "Are you okay?"', bI: '😠', bN: 'Say "You deserved it!"' }], reply: ['m3_ok', 'b3_yay'],
+      fixed: { mila: [62, 'happy'], bo: [36, 'happy', { scoot: 1 }], timer: true } } }; }
+  startGame(mode) {
+    this.stopAll(); const L = mode === 'little';
+    this.g = { mode, L, list: L ? ['tower', 'cookie'] : ['tower', 'cookie', 'scooter'], i: 0, phase: 'intro', tc: 0, tcT: 0, speed: 1.2, hold: false, drag: false, think: null, opts: null, gone: [], miss: 0, fixI: 0, found: 0, last: this.now() };
+    this.audio(); this.setState({ screen: 'game', mode, res: null }); this.runLoop();
+    this.step(['r_intro'], () => this.startStory(0), 14000);
+  }
+  S() { const g = this.g; return this.ST()[g.list[g.i]]; }
+  startStory(i) {
+    const g = this.g; if (!g) return; Object.assign(g, { i, phase: 'play', tc: 0, tcT: 0, speed: 1.1, think: null, opts: null, gone: [], fixI: 0, found: 0, fixedOn: false });
+    this.step(['r_watch'], () => this.playFrame(0), 6000);
+  }
+  playFrame(f) {
+    const g = this.g; if (!g || g.phase !== 'play') return; const S = this.S(); g.tcT = f;
+    const go = () => { if (this.g !== g || g.phase !== 'play') return; if (S.frames[f].burst) this.blip(f === 2 && g.list[g.i] === 'tower' ? 'thud' : 'pop');
+      this.step(S.frames[f].say, () => this.later(() => { if (this.g !== g) return; if (f < 3) this.playFrame(f + 1); else this.toRewind(); }, 450), 12000); };
+    if (f === 0) go(); else this.later(go, 950);
+  }
+  toRewind() {
+    const g = this.g; if (!g) return; g.phase = 'fight'; this.blip('nope');
+    this.step(['r_fight', g.L ? 'r_hold' : 'r_drag'], null, 9000); this.later(() => { if (this.g === g && g.phase === 'fight') { g.phase = 'rewind'; g.speed = 1.6; } }, 1200);
+  }
+  holdDown(ev) { try { ev && ev.preventDefault(); } catch (e) {} const g = this.g; if (!g) return; this.audio(); g.hold = true; }
+  holdUp() { const g = this.g; if (g) g.hold = false; }
+  scrubTo(f) { const g = this.g; if (!g || (g.phase !== 'rewind' && g.phase !== 'find')) return; this.audio(); g.tcT = Math.max(0, Math.min(3, f)); g.speed = 4; this.blip('whoosh'); }
+  scrubEv(ev) { try { const r = ev.currentTarget.getBoundingClientRect(); const a = ((ev.clientX - r.left) / r.width - 0.04) / 0.92; this.scrubTo(Math.round(Math.max(0, Math.min(1, a)) * 3 * 4) / 4); } catch (e) {} }
+  rewound() {
+    const g = this.g; if (!g) return; g.phase = 'rewound'; g.hold = false; this.blip('sparkle'); this.later(() => this.side('A'), 500);
+  }
+  side(which) {
+    const g = this.g; if (!g) return; const S = this.S(), th = which === 'A' ? S.thinkA : S.thinkB;
+    g.phase = 'side' + which; g.think = null; g.tcT = th.f; g.speed = 3;
+    this.step([which === 'A' ? S.sideA : S.sideB], () => {
+      if (this.g !== g) return; g.think = th; this.blip('pop');
+      this.step([th.line], () => this.later(() => { if (this.g !== g) return; g.think = null; if (which === 'A') this.side('B'); else this.toFeel(); }, 500), 12000);
+    }, 8000);
+  }
+  toFeel() { const g = this.g; if (!g) return; const S = this.S(); g.tcT = 3; g.speed = 4; g.phase = 'feel'; g.opts = this.shuffle(g.L ? [S.feel, 'happy'] : ['sad', 'mad', 'happy']); g.gone = []; this.say(S.q); }
+  afterFeel() {
+    const g = this.g; if (!g) return; const S = this.S();
+    if (!g.L && S.mean) { g.phase = 'mean'; g.opts = ['yes', 'no']; g.gone = []; this.say(S.mean); return; }
+    if (!g.L && S.find) { g.phase = 'find'; g.found = 0; g.tcT = 3; this.say('r_find1'); return; }
+    this.toFix();
+  }
+  toFix() {
+    const g = this.g; if (!g) return; const S = this.S(), F = S.fixes[g.fixI];
+    g.phase = 'fix'; g.opts = this.shuffle(g.L ? ['good', 'bad'] : ['good', 'bad', 'hide']); g.gone = []; this.say(g.fixI === 0 ? S.fixQ : 'r_fix_now_bo');
+  }
+  stopHere() {
+    const g = this.g; if (!g || g.phase !== 'find') return; const S = this.S(), f = Math.round(g.tc), want = S.find[g.found];
+    if (f !== want) { g.miss++; this.blip('nope'); this.say('r_find_no'); return; }
+    this.blip('ok'); g.found++; g.phase = 'found';
+    this.step([g.found === 1 ? 'r_find_y1' : 'r_find_y2'], () => { if (this.g !== g) return; if (g.found < S.find.length) { g.phase = 'find'; this.say('r_find2'); } else this.toFix(); }, 9000);
+  }
+  pick(k) {
+    const g = this.g; if (!g) return; const S = this.S(); this.audio();
+    if (g.phase === 'feel') {
+      if (k === 'happy') { g.miss++; g.gone.push(k); this.blip('nope'); this.say('r_feel_no'); return; }
+      this.blip('ok'); g.phase = 'felt'; this.step(['r_feel_yes'], () => this.afterFeel(), 7000); return;
+    }
+    if (g.phase === 'mean') {
+      if (k === 'yes') { g.miss++; g.gone.push(k); this.blip('nope'); this.say('r_mean_no'); return; }
+      this.blip('ok'); g.phase = 'meant'; this.step([S.meanOk], () => this.toFix(), 12000); return;
+    }
+    if (g.phase === 'fix') {
+      const F = S.fixes[g.fixI];
+      if (k !== 'good') {
+        g.miss++; g.gone.push(k); this.blip('nope'); g.oops = this.now(); g.phase = 'oops';
+        const keys = k === 'bad' ? [F.bad].concat(F.hurt ? [F.hurt] : []).concat(['r_worse']) : ['r_worse'];
+        this.step(keys, () => { if (this.g === g && g.phase === 'oops') g.phase = 'fix'; }, 12000); return;
+      }
+      this.blip('ok'); g.phase = 'fixing'; g.lastFix = F.fixer;
+      this.step([F.good], () => {
+        if (this.g !== g) return;
+        if (g.fixI + 1 < S.fixes.length) { g.fixI++; this.toFix(); return; }
+        g.phase = 'fixed'; g.fixedOn = true; g.fixedAt = this.now(); this.blip('sparkle');
+        this.step(S.reply.concat(['r_fixed']), () => this.later(() => { if (this.g !== g) return; if (g.i + 1 < g.list.length) this.startStory(g.i + 1); else this.finish(); }, 900), 16000);
+      }, 10000);
+    }
+  }
+  tick() {
+    const g = this.g; if (!g) return; const t = this.now(), dt = Math.min(0.08, t - g.last); g.last = t;
+    if (g.phase === 'rewind' && g.L) { if (g.hold) g.tcT = Math.max(0, g.tc - 0.5); else g.tcT = g.tc; }
+    const d = g.tcT - g.tc, s = (g.speed || 1.2) * dt; g.tc += Math.max(-s, Math.min(s, d));
+    if (g.phase === 'rewind' && g.tc <= 0.02 && g.tcT <= 0.02) this.rewound();
+  }
+  rankR(m) { return m === 0 ? 'Rank: Master Fixer' : m <= 2 ? 'Rank: Pro Fixer' : 'Rank: Fixer'; }
+  finish() {
+    const g = this.g, st = g.miss <= 1 ? 3 : g.miss <= 3 ? 2 : 1;
+    const sv = this.saveBest(st); if (this.loop) clearInterval(this.loop); this.loop = null; this.g = null;
+    this.setState({ screen: 'end', best: sv.best, res: { stars: st, miss: g.miss, n: g.list.length, before: sv.before, L: g.L } }); this.blip('win');
+    this.seq(['r_end']);
+  }
+  renderVals() {
+    const S0 = this.state, now = this.now(), g = S0.screen === 'game' ? this.g : null, res = S0.res || {}, T = this.T(), cool = this.cool(), IM = this.IMG();
+    const k = S0.voKey || '', who = k[0] === 'm' ? 'mila' : k[0] === 'b' && k[1] !== '_' ? 'bo' : 'logic';
+    const o = Object.assign(this.commonVals(), {
+      isGame: !!g, cool, soft: !cool, showBubble: !!g, bubble: S0.bubble, bubbleImg: this.B(who === 'mila' ? IM.mila.happy : who === 'bo' ? IM.bo.happy : 'f9cf7d11fe24772490e40f95d7c5774e'), bubbleWho: who === 'mila' ? 'Mila' : who === 'bo' ? 'Bo' : 'Captain Logic', bubbleBd: who === 'mila' ? '#5ED3B5' : who === 'bo' ? '#FF9A3D' : cool ? '#3BE8FF' : '#9FC2E8',
+      modeBlurb: S0.mode === 'little' ? 'Watch Mila and Bo have a fight. Hold to rewind, see each side, then help them make it right. Two stories.' : 'Three cases. Scrub the tape, find the exact moment it went wrong, figure out who meant what, and fix it.',
+      scoreTxt: 'Stories fixed: ' + (res.n || 0) + ' · Oopses: ' + (res.miss || 0) + '.', showRank: S0.screen === 'end' && res.L === false, rankTxt: this.rankR(res.miss || 0),
+      kids: [], marbles: [], showTable: false, plateTxt: '', showTower: false, towerImg: '', towerH: '40%', towerCls: '', showBurst: false, burstTxt: '', burstX: '50%', burstY: '58%', vhs: cool, scanA: '0.03', tintA: '0', sceneF: 'none',
+      recOp: '1', tapeMode: '▶ PLAY', timecode: '00:00:00', caseTxt: '', dots: [], showSide: false, sideTxt: '', sideBg: '#FFFFFF', sideInk: '#2A2F45', sideSh: 'none',
+      showTape: false, tapeTitle: '', ticks: [], fillW: '0%', headX: '4%', showStop: false, stopLabel: 'Stop here', showHold: false, holdLabel: 'Hold to rewind', holdCls: '', holdPress: '0px',
+      showOpts: false, optsTitle: '', opts: [],
+      thinkBg: cool ? 'rgba(12,16,38,.94)' : '#FFFFFF', thinkBd: cool ? '1px solid rgba(59,232,255,.7)' : '3px solid #E3E7EF', thinkSh: cool ? '0 0 18px rgba(59,232,255,.5)' : '0 6px 14px rgba(0,0,0,.15)',
+      optBg: cool ? 'rgba(255,255,255,.06)' : '#FFFFFF', optBd: cool ? '1px solid rgba(59,232,255,.55)' : '4px solid #E3E7EF', optSh: cool ? '0 0 26px rgba(59,232,255,.3)' : '0 12px 30px rgba(30,58,95,.25)', optWrapBd: cool ? '1px solid rgba(255,79,163,.6)' : '5px solid #FFB3C7', optBtnSh: cool ? 'none' : '0 5px 0 rgba(0,0,0,.1)',
+      tapeSh: cool ? '0 0 24px rgba(255,79,163,.35)' : '0 10px 24px rgba(30,58,95,.2)', trackBg: cool ? 'rgba(255,255,255,.12)' : '#EAF0F8', fillBg: cool ? 'linear-gradient(90deg, #FF4FA3, #3BE8FF)' : '#FF8AA8', headBg: cool ? '#B6FF3B' : '#D45C7C', headSh: cool ? '0 0 12px #B6FF3B' : 'none', tickRad: cool ? '8px' : '50%',
+      stopBg: cool ? 'linear-gradient(90deg, #FF3B5C, #FF4FA3)' : '#E8604A', stopSh: cool ? '0 0 16px rgba(255,59,92,.6)' : '0 5px 0 #B8452F',
+      holdDown: (ev) => this.holdDown(ev), holdUp: () => this.holdUp(), stopHere: () => this.stopHere(),
+      scrubDown: (ev) => { if (this.g) this.g.drag = true; this.scrubEv(ev); }, scrubMove: (ev) => { if (this.g && this.g.drag) this.scrubEv(ev); }, scrubUp: () => { if (this.g) this.g.drag = false; }
+    });
+    if (!g) return o;
+    const S = this.S(), fr = S.frames, tc = Math.max(0, Math.min(3, g.tc)), f0 = Math.floor(tc), f1 = Math.min(3, f0 + 1), a = tc - f0, fn = Math.round(tc);
+    const fixed = g.fixedOn, F = fixed ? S.fixed : fr[fn];
+    const kid = (name) => {
+      let x, st;
+      if (fixed) { st = S.fixed[name]; x = st[0]; } else { const A = fr[f0][name], B = fr[f1][name]; x = A[0] + (B[0] - A[0]) * a; st = fr[fn][name]; }
+      let pose = st[1]; const ex = st[2] || {};
+      if (g.phase === 'fixing' && g.lastFix === name) pose = name === 'bo' ? 'sorry' : 'kind';
+      if (g.phase === 'oops' && now - g.oops < 2.5) { const F0 = S.fixes[g.fixI]; pose = name === F0.fixer ? 'angry' : 'sad'; }
+      const thinking = g.think && g.think.who === name, dim = g.think && g.think.who !== name;
+      const h = name === 'mila' ? 41 : 34;
+      return { x: x.toFixed(1) + '%', y: '93%', h: h + '%', img: this.B(IM[name][pose]), name: name === 'mila' ? 'Mila' : 'Bo', rot: (ex.rot || 0) + 'deg', z: name === 'mila' ? 5 : 6, op: dim ? '0.45' : '1', f: thinking ? (cool ? 'drop-shadow(0 0 14px #3BE8FF)' : 'drop-shadow(0 0 12px #FFFFFF)') : 'drop-shadow(0 8px 8px rgba(0,0,0,.25))', cls: (pose === 'angry' && !fixed) ? 'shake' : g.phase === 'fixed' ? 'bob' : '', flip: name === 'bo' && pose === 'sorry' && x > (S.fixed.mila ? 50 : 50) ? '-1' : '1', scoot: !!ex.scoot, scootRot: ex.scootRot || '0deg', hold: !!ex.hold, holdTxt: ex.hold || '', think: !!thinking, thinkTxt: thinking ? g.think.txt : '' };
+    };
+    o.kids = [kid('mila'), kid('bo')];
+    if (fixed && S.fixed.timer) o.kids[0].hold = true, o.kids[0].holdTxt = '⏲️';
+    if (F.tower) { o.showTower = true; o.towerImg = this.B(F.tower === 'up' ? '96cf1e3e745d132dcb00b4dee5ee81f6' : 'bd51c24204e8da97bfb773f1a565ecbb'); o.towerH = F.tower === 'up' ? '44%' : '27%'; }
+    if (F.plate !== undefined) { o.showTable = true; o.plateTxt = F.plate; }
+    if (!fixed && fr[fn].burst && Math.abs(tc - fn) < 0.3 && g.phase === 'play') { o.showBurst = true; o.burstTxt = fr[fn].burst; o.burstX = fr[fn].bx + '%'; o.burstY = (fr[fn].by || 58) + '%'; }
+    if (fixed && S.fixed.marbles) { const cols = ['#E8604A', '#3A7BD5', '#3E9A55', '#E0A100']; o.marbles = cols.map((c, j) => { const u = ((now - g.fixedAt) * 0.45 + j / 4) % 1; return { c, x: (77 + Math.sin(u * Math.PI * 6) * 4).toFixed(1) + '%', y: (52 + u * 39).toFixed(1) + '%' }; }); }
+    const rew = g.phase === 'rewind';
+    if (rew) { o.vhs = true; o.scanA = cool ? '0.10' : '0.07'; o.tintA = '0.10'; o.sceneF = 'saturate(.75) contrast(1.05)'; }
+    o.recOp = Math.floor(now * 2) % 2 ? '1' : '0.25';
+    o.tapeMode = rew || g.phase === 'find' ? '◀◀ REWIND' : g.phase === 'play' ? '▶ PLAY' : g.phase.indexOf('side') === 0 ? '▶ REPLAY' : '❚❚ PAUSE';
+    o.timecode = '00:0' + Math.floor(tc) + ':' + String(Math.floor((tc % 1) * 30)).padStart(2, '0');
+    o.caseTxt = 'Case ' + (g.i + 1) + ' / ' + g.list.length;
+    o.dots = g.list.map((s, j) => ({ icon: j < g.i ? '✅' : j === g.i ? this.ST()[s].icon : '', bg: j < g.i ? '#E3F6E8' : j === g.i ? '#FFF0F4' : '#FFFFFF', bd: j < g.i ? '#3E9A55' : j === g.i ? '#FF8AA8' : '#E3E7EF' }));
+    if (g.phase === 'sideA' || g.phase === 'sideB') {
+      const th = g.phase === 'sideA' ? S.thinkA : S.thinkB; o.showSide = true; o.sideTxt = th.who === 'bo' ? "Bo's side" : "Mila's side";
+      o.sideBg = cool ? (th.who === 'bo' ? 'linear-gradient(90deg, #FF9A3D, #FF4FA3)' : 'linear-gradient(90deg, #3BE8FF, #5ED3B5)') : th.who === 'bo' ? '#FFB067' : '#7FE0C6'; o.sideInk = cool ? '#0B1020' : '#2A2F45'; o.sideSh = cool ? '0 0 16px rgba(59,232,255,.5)' : '0 6px 14px rgba(0,0,0,.15)';
+    }
+    o.showTape = (rew && !g.L) || g.phase === 'find' || g.phase === 'found';
+    if (o.showTape || (rew && g.L)) {
+      o.tapeTitle = g.phase === 'find' || g.phase === 'found' ? (g.found === 0 ? 'Find when it started going wrong' : 'Find the second wrong moment') : 'Drag back to the start';
+      const icons = ['🙂', '🤔', '😬', '💢'];
+      o.ticks = [0, 1, 2, 3].map((j) => ({ x: (4 + j / 3 * 92) + '%', icon: icons[j], label: 'Moment ' + (j + 1), bd: Math.round(tc) === j ? (cool ? '2px solid #B6FF3B' : '3px solid #D45C7C') : (cool ? '1px solid rgba(59,232,255,.5)' : '3px solid #E3E7EF'), bg: cool ? 'rgba(12,16,38,.95)' : '#FFFFFF', tap: () => this.scrubTo(j) }));
+      o.fillW = (tc / 3 * 92).toFixed(1) + '%'; o.headX = (4 + tc / 3 * 92).toFixed(1) + '%'; o.showStop = g.phase === 'find';
+    }
+    o.showHold = rew && g.L; if (o.showHold) { o.holdLabel = g.hold ? 'Rewinding...' : 'Hold to rewind'; o.holdCls = g.hold ? '' : 'pulse'; o.holdPress = g.hold ? '6px' : '0px'; }
+    const FE = { sad: ['😢', 'Sad'], mad: ['😠', 'Mad'], happy: ['😄', 'Happy'] };
+    if (['feel', 'mean', 'fix'].indexOf(g.phase) >= 0) {
+      o.showOpts = true;
+      if (g.phase === 'feel') { o.optsTitle = T[S.q] || ''; o.opts = g.opts.filter((x) => g.gone.indexOf(x) < 0).map((x) => ({ icon: FE[x][0], name: FE[x][1], tap: () => this.pick(x) })); }
+      if (g.phase === 'mean') { o.optsTitle = T[S.mean] || ''; o.opts = g.opts.filter((x) => g.gone.indexOf(x) < 0).map((x) => ({ icon: x === 'yes' ? '👍' : '👎', name: x === 'yes' ? 'Yes' : 'No', tap: () => this.pick(x) })); }
+      if (g.phase === 'fix') { const Fx = S.fixes[g.fixI]; o.optsTitle = Fx.fixer === 'bo' ? 'What can Bo do?' : 'What can Mila do?'; const D = { good: [Fx.gI, Fx.gN], bad: [Fx.bI, Fx.bN], hide: ['🙈', 'Run and hide'] }; o.opts = g.opts.filter((x) => g.gone.indexOf(x) < 0).map((x) => ({ icon: D[x][0], name: D[x][1], tap: () => this.pick(x) })); }
+    }
+    return o;
+  }
+
+}
+</script>
+</body>
+</html>

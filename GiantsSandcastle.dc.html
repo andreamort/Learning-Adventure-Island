@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Giant's Sandcastle</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<script src="./_runtime/lai-knowledge.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;family=Nunito:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#8FCBF3}
+.popin{animation:popin .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes popin{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+.bob{animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.pulse{animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.shake{animation:shake .35s ease-in-out infinite}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.tool{transition:transform .12s ease}.tool:hover{transform:translateY(-3px)}
+.nosel{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+@media (prefers-reduced-motion:reduce){.popin,.bob,.pulse,.shake{animation:none}.tool{transition:none}}
+@media (max-width:760px){.hidesm{display:none !important}}
+
+</style>
+</helmet>
+<div class="nosel" style="position: fixed; inset: 0; overflow: hidden; font-family: Nunito, system-ui, sans-serif; color: #2A2F45; background: #8FCBF3">
+<img src="./assets/a9ff1796a54941cf552c9477601d6fa9.webp" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%">
+<div style="position: absolute; left: 50%; bottom: 0; width: min(100vw, 175vh); aspect-ratio: 1344 / 768; transform: translateX(-50%)">
+<img src="./assets/a9ff1796a54941cf552c9477601d6fa9.webp" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block">
+<div style="position: absolute; inset: 0; transform-origin: 42% 82%; transform: {{castleT}}; opacity: {{castleOp}}; transition: transform .35s ease, opacity .5s ease">
+<sc-for list="{{pieces}}" as="p" hint-placeholder-count="4">
+<div class="popin" style="position: absolute; left: {{p.l}}; bottom: {{p.b}}; width: {{p.w}}; height: {{p.h}}; border-radius: {{p.r}}; background: linear-gradient(180deg, #F6D38D 0%, #E9B562 70%, #D99E4C 100%); box-shadow: inset 0 -6px 0 rgba(150,95,30,.25), 0 6px 10px rgba(120,70,20,.25)">
+<div style="position: absolute; left: 0; right: 0; top: -14%; height: 18%; background: repeating-linear-gradient(90deg, #F6D38D 0 22%, transparent 22% 39%); border-radius: 4px 4px 0 0"></div>
+<div style="position: absolute; left: 50%; top: 30%; transform: translateX(-50%); font-size: clamp(10px, 1.4vw, 20px)">{{p.mid}}</div>
+<div style="position: absolute; left: 50%; bottom: 100%; transform: translateX(-30%); font-size: clamp(16px, 2.6vw, 36px); line-height: 1">{{p.top}}</div>
+</div>
+</sc-for>
+</div>
+<sc-if value="{{showCrumbs}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 26%; bottom: 15%; width: 34%; height: 7%; border-radius: 50%; background: radial-gradient(ellipse at 50% 40%, #EFC478 0%, #DDA557 70%, rgba(221,165,87,0) 100%)"></div>
+</sc-if>
+<sc-for list="{{spots}}" as="s" hint-placeholder-count="4">
+<button class="pulse" onClick="{{s.tap}}" aria-label="Build here" style="position: absolute; left: {{s.x}}; bottom: {{s.y}}; width: clamp(44px, 6vw, 76px); aspect-ratio: 1; margin-left: calc(clamp(44px, 6vw, 76px) / -2); margin-bottom: calc(clamp(44px, 6vw, 76px) / -2); border-radius: 50%; border: 4px dashed #FFFFFF; background: rgba(255,214,107,.55); cursor: pointer; font-size: clamp(18px, 2.4vw, 30px); box-shadow: 0 0 18px rgba(255,214,107,.9)">{{s.icon}}</button>
+</sc-for>
+<sc-if value="{{showWave}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: {{waveX}}; bottom: 4%; width: 62%; height: 34%; border-radius: 48% 52% 10% 10% / 70% 70% 10% 10%; background: linear-gradient(180deg, rgba(255,255,255,.95) 0%, #9FDDF7 18%, #4FB3E8 70%, rgba(79,179,232,.85) 100%); box-shadow: 0 -6px 18px rgba(255,255,255,.6)"></div>
+</sc-if>
+<sc-if value="{{showGiant}}" hint-placeholder-val="{{ false }}">
+<img src="./assets/f1b0b9933b4d45dff5202a13be245606.webp" alt="The Giant" style="position: absolute; left: {{gX}}; bottom: {{gB}}; height: 56%; width: auto; transform: translateX(-50%) {{gT}}; transform-origin: 50% 100%; filter: drop-shadow(0 10px 10px rgba(0,0,0,.25)); z-index: 2">
+</sc-if>
+<sc-if value="{{showMeter}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 3%; bottom: 16%; display: flex; align-items: flex-end; gap: 6px; z-index: 3">
+<img class="{{angCls}}" src="./assets/503fa36cc1d1e1621b29d37bbc0667ff.webp" alt="Anger Ranger" style="height: clamp(90px, 16vw, 210px); width: auto; filter: drop-shadow(0 6px 8px rgba(0,0,0,.25))">
+<div aria-label="{{meterAria}}" style="width: clamp(18px, 2vw, 26px); height: clamp(110px, 18vw, 230px); border-radius: 999px; background: rgba(255,255,255,.9); border: 3px solid #FFFFFF; box-shadow: 0 4px 10px rgba(0,0,0,.2); position: relative; overflow: hidden">
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: {{meterPct}}; background: linear-gradient(0deg, #FF7A45, #E63946); transition: height .3s ease"></div>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{showSpark}}" hint-placeholder-val="{{ false }}">
+<div class="popin" style="position: absolute; left: 24%; bottom: 52%; font-size: clamp(22px, 3vw, 40px)">✨</div>
+<div class="popin" style="position: absolute; left: 52%; bottom: 58%; font-size: clamp(22px, 3vw, 40px)">✨</div>
+<div class="popin" style="position: absolute; left: 40%; bottom: 66%; font-size: clamp(26px, 3.6vw, 48px)">⭐</div>
+</sc-if>
+</div>
+
+<sc-if value="{{isGame}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 0; right: 0; top: 0; display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding: 12px 124px 12px 14px; pointer-events: none; z-index: 10">
+<button onClick="{{toMap}}" style="pointer-events: auto; display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; border-radius: 999px; border: 0; background: rgba(255,255,255,.95); cursor: pointer; font: inherit; font-weight: 800; color: #1E3A5F; box-shadow: 0 4px 12px rgba(0,0,0,.15)"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="#1E3A5F" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>Stop</button>
+<div style="display: flex; gap: 8px; align-items: center; padding: 7px 12px; border-radius: 999px; background: rgba(255,255,255,.94); box-shadow: 0 4px 12px rgba(0,0,0,.15)">
+<sc-for list="{{dots}}" as="d" hint-placeholder-count="3"><span style="width: 30px; height: 30px; border-radius: 50%; background: {{d.bg}}; border: 3px solid {{d.bd}}; display: inline-flex; align-items: center; justify-content: center; font-size: 15px">{{d.icon}}</span></sc-for>
+</div>
+</div>
+
+<sc-if value="{{showCards}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 50%; bottom: 3%; transform: translateX(-50%); display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; width: min(94vw, 760px); z-index: 9">
+<sc-for list="{{cards}}" as="c" hint-placeholder-count="4"><button class="tool" onClick="{{c.tap}}" style="width: clamp(118px, 15vw, 168px); padding: 12px 8px; border-radius: 22px; border: 5px solid {{c.bd}}; background: #FFFFFF; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; box-shadow: 0 6px 0 rgba(0,0,0,.12)"><span style="font-size: clamp(30px, 4vw, 44px); line-height: 1">{{c.icon}}</span><span style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 16px; color: #2A2F45; line-height: 1.15">{{c.name}}</span></button></sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{showAct}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 50%; bottom: 3%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; z-index: 9">
+<div style="padding: 5px 16px; border-radius: 999px; background: rgba(255,255,255,.95); font-weight: 800; color: #1E5A8A">{{actHint}}</div>
+<button onPointerDown="{{actDown}}" onPointerUp="{{actUp}}" onPointerLeave="{{actUp}}" onPointerCancel="{{actUp}}" onContextMenu="{{noMenu}}" aria-label="{{actLabel}}" class="{{actCls}}" style="position: relative; width: clamp(120px, 15vw, 170px); aspect-ratio: 1; border-radius: 50%; border: 0; background: {{actBg}}; cursor: pointer; box-shadow: 0 8px 0 {{actSh}}; transform: translateY({{actPress}}) scale({{actScale}}); touch-action: none; display: flex; flex-direction: column; align-items: center; justify-content: center">
+<svg viewBox="0 0 100 100" aria-hidden="true" style="position: absolute; inset: -6%; width: 112%; height: 112%; transform: rotate(-90deg)"><circle cx="50" cy="50" r="46" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="6"></circle><circle cx="50" cy="50" r="46" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="{{ringOff}}"></circle></svg>
+<span style="font-size: clamp(40px, 5vw, 58px); line-height: 1">{{actIcon}}</span>
+<span style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 17px; color: {{actInk}}">{{actLabel}}</span>
+</button>
+</div>
+</sc-if>
+
+<sc-if value="{{showSay}}" hint-placeholder-val="{{ false }}">
+<div class="popin" style="position: absolute; left: 50%; top: 12%; transform: translateX(-50%); width: min(94vw, 720px); display: flex; flex-direction: column; align-items: center; gap: 12px; background: rgba(255,255,255,.97); border-radius: 28px; padding: 14px 16px 16px; box-shadow: 0 12px 30px rgba(30,58,95,.25); border: 5px solid #FFB4A2; box-sizing: border-box; z-index: 9">
+<div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: center">
+<sc-for list="{{slots}}" as="sl" hint-placeholder-count="3"><div style="padding: 8px 14px; border-radius: 16px; border: 3px {{sl.bs}} {{sl.bd}}; background: {{sl.bg}}; font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(15px, 1.8vw, 19px); color: {{sl.ink}}">{{sl.t}}</div></sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center">
+<sc-for list="{{tiles}}" as="t" hint-placeholder-count="3"><button class="tool" onClick="{{t.tap}}" style="max-width: 220px; padding: 10px 14px; border-radius: 18px; border: 4px solid #E3E7EF; background: #FFFFFF; cursor: pointer; display: flex; align-items: center; gap: 8px; box-shadow: 0 5px 0 rgba(0,0,0,.1); text-align: left"><span style="font-size: 30px; line-height: 1">{{t.icon}}</span><span style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 16px; color: #2A2F45; line-height: 1.2">{{t.text}}</span></button></sc-for>
+</div>
+</div>
+</sc-if>
+</sc-if>
+
+
+<sc-if value="{{showBubble}}" hint-placeholder-val="{{ false }}">
+<div role="status" aria-live="polite" style="position: absolute; left: 14px; top: 66px; max-width: min(400px, 62vw); display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,.96); border-radius: 20px; padding: 8px 10px; box-shadow: 0 6px 16px rgba(0,0,0,.15); border: 3px solid {{bubbleBd}}; z-index: 11">
+<img src="{{bubbleImg}}" alt="{{bubbleWho}}" style="width: 46px; height: 46px; object-fit: contain; flex: 0 0 auto">
+<span style="font-size: 14px; font-weight: 700; line-height: 1.3">{{bubble}}</span>
+<button onClick="{{sayAgain}}" aria-label="Hear it again" style="flex: 0 0 auto; width: 36px; height: 36px; border-radius: 50%; border: 0; background: #EAF5FD; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="#1E5A8A"></path></svg></button>
+</div>
+</sc-if>
+
+<sc-if value="{{isMap}}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; left: 14px; top: 12px; z-index: 5"><a href="BrainworksTown.dc.html" style="display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 999px; background: rgba(255,255,255,.95); text-decoration: none; color: #1E3A5F; font-weight: 800; box-shadow: 0 4px 12px rgba(0,0,0,.15)"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="#1E3A5F" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>Brainworks</a></div>
+<div class="popin" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(94vw, 860px); max-height: 92vh; overflow: auto; background: rgba(255,255,255,.96); border-radius: 34px; padding: 18px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 16px 40px rgba(30,58,95,.25); z-index: 6">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px; justify-content: space-between">
+<div style="display: flex; align-items: flex-end; gap: 10px">
+<img class="bob" src="./assets/503fa36cc1d1e1621b29d37bbc0667ff.webp" alt="" style="width: auto; height: clamp(64px, 10vmin, 96px)">
+<div><div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(26px, 3.4vw, 38px); color: #E8604A; line-height: 1.05">The Giant's Sandcastle</div><div style="font-size: 15px; font-weight: 700; color: #4A5470">Mad is okay. Hurting is not.</div></div>
+</div>
+<div role="radiogroup" aria-label="Player level" style="display: flex; gap: 6px; padding: 5px; border-radius: 999px; background: #EAF5FD">
+<button onClick="{{setLittle}}" aria-pressed="{{littleOn}}" style="padding: 10px 18px; border-radius: 999px; border: 0; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 17px; background: {{littleBg}}; color: {{littleInk}}">Little Builders</button>
+<button onClick="{{setBig}}" aria-pressed="{{bigOn}}" style="padding: 10px 18px; border-radius: 999px; border: 0; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 17px; background: {{bigBg}}; color: {{bigInk}}">Big Builders</button>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; border-radius: 26px; overflow: hidden; background: #EAF5FD; border: 3px solid #9FD3F2">
+<div style="position: relative; flex: 1 1 300px; height: clamp(150px, 26vmin, 230px); overflow: hidden; background: url(./assets/a9ff1796a54941cf552c9477601d6fa9.webp) center 85% / cover; display: flex; align-items: flex-end; justify-content: center; gap: 4px; padding-bottom: 8px; box-sizing: border-box">
+<img src="./assets/503fa36cc1d1e1621b29d37bbc0667ff.webp" alt="" style="height: clamp(70px, 13vmin, 118px); width: auto; filter: drop-shadow(0 5px 6px rgba(0,0,0,.25))"><img src="./assets/f1b0b9933b4d45dff5202a13be245606.webp" alt="" style="height: clamp(90px, 17vmin, 150px); width: auto; filter: drop-shadow(0 5px 6px rgba(0,0,0,.25))"><img src="./assets/f9cf7d11fe24772490e40f95d7c5774e.webp" alt="" style="height: clamp(64px, 12vmin, 108px); width: auto; filter: drop-shadow(0 5px 6px rgba(0,0,0,.25))">
+</div>
+<div style="flex: 1 1 280px; padding: 14px 18px; display: flex; flex-direction: column; gap: 8px">
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 28px; color: #2A2F45">Sandcastle Day</div>
+<div style="font-size: 15px; line-height: 1.4; color: #4A5470; flex: 1 1 auto">{{modeBlurb}}</div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+<div style="display: flex; gap: 2px" aria-label="{{bestAria}}"><sc-for list="{{bestStars}}" as="st" hint-placeholder-count="3"><img src="./assets/01f05bb20c31d09b851ef4d472c8d335.png" alt="" style="width: 32px; height: 32px; object-fit: contain; opacity: {{st.op}}; filter: {{st.f}}"></sc-for></div>
+<button class="tool" onClick="{{play}}" style="padding: 13px 30px; border-radius: 999px; border: 0; background: #FFC83D; color: #5A3B00; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 21px; box-shadow: 0 6px 0 #D9A21E">Play</button>
+</div>
+</div>
+</div>
+<div style="background: #EAF5FD; border-radius: 22px; padding: 12px 16px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 6px"><span style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 18px; color: #1E5A8A">Beach Facts</span><span style="font-size: 14px; font-weight: 800; color: #1E5A8A">{{factCount}}</span></div>
+<sc-for list="{{factRows}}" as="f" hint-placeholder-count="3"><div style="display: flex; gap: 10px; align-items: flex-start; font-size: 15px; line-height: 1.4; margin: 5px 0; opacity: {{f.op}}"><span style="flex: 0 0 auto; width: 20px; height: 20px; border-radius: 50%; background: {{f.dot}}; margin-top: 1px; color: #FFFFFF; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center">{{f.mark}}</span><span>{{f.t}}</span></div></sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isEnd}}" hint-placeholder-val="{{ false }}">
+<div class="popin" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(94vw, 740px); max-height: 94vh; overflow: auto; background: rgba(255,255,255,.97); border-radius: 32px; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; box-shadow: 0 16px 40px rgba(30,58,95,.25); z-index: 12">
+<div style="display: flex; align-items: flex-end; gap: 6px"><img class="bob" src="./assets/503fa36cc1d1e1621b29d37bbc0667ff.webp" alt="" style="height: 96px; width: auto"><img  src="./assets/f1b0b9933b4d45dff5202a13be245606.webp" alt="" style="height: 110px; width: auto"><span style="font-size: 54px; line-height: 1">🏰</span></div>
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(24px, 3.2vw, 34px)">Biggest castle on the beach!</div>
+<div style="display: flex; gap: 6px" aria-label="{{starsAria}}"><sc-for list="{{starRow}}" as="st" hint-placeholder-count="3"><img src="./assets/01f05bb20c31d09b851ef4d472c8d335.png" alt="" style="width: 48px; height: 48px; object-fit: contain; opacity: {{st.op}}; filter: {{st.f}}"></sc-for></div>
+<div style="font-weight: 700; color: #4A5470">{{scoreTxt}}</div>
+<div style="align-self: stretch; text-align: left; background: #EAF5FD; border-radius: 22px; padding: 12px 16px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 6px"><span style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 18px; color: #1E5A8A">Beach Facts</span><span style="font-size: 14px; font-weight: 800; color: #1E5A8A">{{factCount}}</span></div>
+<sc-for list="{{factRows}}" as="f" hint-placeholder-count="3"><div style="display: flex; gap: 10px; align-items: flex-start; font-size: 15px; line-height: 1.4; margin: 5px 0; opacity: {{f.op}}"><span style="flex: 0 0 auto; width: 20px; height: 20px; border-radius: 50%; background: {{f.dot}}; margin-top: 1px; color: #FFFFFF; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center">{{f.mark}}</span><span>{{f.t}}</span><sc-if value="{{f.isNew}}" hint-placeholder-val="{{ false }}"><span style="flex: 0 0 auto; padding: 1px 8px; border-radius: 999px; background: #FFD66B; font-size: 11px; font-weight: 800; color: #5A3B00">NEW</span></sc-if></div></sc-for>
+</div>
+<div style="align-self: stretch; text-align: left; font-size: 14px; line-height: 1.45; color: #4A5470; background: #F3F5FA; border-radius: 16px; padding: 10px 14px"><b>For grown-ups:</b> after a big mad moment, help your child finish this sentence: "I feel ___ because ___." Then ask, "What would help?" Naming the hurt turns a fight into a fix.</div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center">
+<button onClick="{{again}}" style="padding: 14px 22px; border-radius: 999px; border: 0; background: #FFC83D; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 19px; color: #5A3B00; box-shadow: 0 5px 0 #D9A21E">Play again</button>
+<button onClick="{{toMap}}" style="padding: 14px 22px; border-radius: 999px; border: 0; background: #6EC1F2; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 19px; color: #0F2A47; box-shadow: 0 5px 0 #3A8CC0">Back to the beach</button>
+<a href="BrainworksTown.dc.html" style="padding: 14px 22px; border-radius: 999px; background: #FFFFFF; border: 3px solid #C9D3E6; text-decoration: none; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 19px; color: #1E3A5F">Brainworks</a>
+</div>
+</div>
+</sc-if>
+<div style="position: fixed; right: 14px; top: 12px; width: 84px; height: 110px; z-index: 40; pointer-events: none"><dc-import name="PlaytimeSun"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  /*LAI_I18N*/ L() { try { return window.localStorage.getItem('lai_lang') === 'uk' ? 'uk' : 'en'; } catch (e) { return 'en'; } }
+  VOUK() { return ["./assets/0d81b2ef84319b93eacea984ffc82001.mp4",{"s_intro":[0,5.09],"s_build":[5.39,3.38],"s_built":[9.07,2.691],"s_giant":[12.061,4.475],"s_splash":[16.836,3.955],"s_laugh_g":[21.091,4.139],"s_oops_g":[25.53,5.336],"s_mad":[31.166,4.587],"s_mad2":[36.053,2.948],"s_ok":[39.301,8.847],"s_more":[48.448,3.157],"s_stomp":[51.905,3.028],"s_roar":[55.233,2.635],"s_wave":[58.168,4.583],"s_unsafe":[63.051,8.957],"s_cool":[72.308,3.245],"s_words":[75.853,8.564],"s_blame":[84.717,8.012],"s_wrong":[93.029,3.539],"s_confused":[96.868,2.686],"s_good":[99.854,3.676],"s_sorry1":[103.83,7.953],"s_sorry2":[112.083,6.784],"s_sorry3":[119.167,6.472],"s_rebuild":[125.939,3.788],"s_end":[130.027,8.143],"s_win":[138.47,5.68],"t_mad":[144.451,1.629],"t_sad":[146.38,1.448],"t_emb":[148.128,1.497],"t_squash":[149.925,2.268],"t_splash":[152.493,2.798],"t_laugh":[155.591,2.346],"t_meanie":[158.237,1.868],"t_fix":[160.405,2.803],"t_careful":[163.508,2.43],"t_sorry":[166.238,2.149]}]; }
+  i18nInit() {
+    if (!this.i18nL) { this.i18nL = (e) => { if (!e || e.key === 'lai_lang') this.i18nApply(); }; try { window.addEventListener('storage', this.i18nL); } catch (e) {} }
+    if (this.L() === 'uk') this.i18nStart();
+  }
+  i18nApply() {
+    try { if (this.voStop) this.voStop(); } catch (e) {} this.voP = null;
+    if (this.L() === 'uk') this.i18nStart(); else this.i18nStop();
+    try { this.setState({}); } catch (e) { try { this.forceUpdate(); } catch (e2) {} }
+  }
+  i18nStart() {
+    if (this.i18nOn) return; this.i18nOn = true; this.i18nOrig = new Map();
+    try { document.documentElement.lang = 'uk'; if (!this.i18nSt) { const st = document.createElement('style'); st.textContent = '[style*="Fredoka"]{font-family:Fredoka,Nunito,system-ui,sans-serif!important}'; this.i18nSt = st; } document.head.appendChild(this.i18nSt); } catch (e) {}
+    const go = (D) => {
+      if (this.dead || !this.i18nOn) return; this.i18nD = D;
+      this.i18nWalk(document.body);
+      try { if (this.i18nMO) this.i18nMO.disconnect(); this.i18nMO = new MutationObserver((ms) => { if (!this.i18nOn) return; ms.forEach((m) => { if (m.type === 'characterData') this.i18nNode(m.target); else if (m.type === 'attributes') this.i18nAttr(m.target); else m.addedNodes.forEach((n) => this.i18nWalk(n)); }); }); this.i18nMO.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['aria-label', 'placeholder', 'alt', 'title', 'src'] }); } catch (e) {}
+    };
+    if (this.i18nD) { go(this.i18nD); return; }
+    fetch('./assets/8998d29cbb278e151f8b8a619e9b7348.json').then((r) => r.json()).then((D) => { D.rx = D.r.map((p) => [new RegExp(p[0]), p[1]]); go(D); }).catch(() => {});
+  }
+  i18nStop() {
+    if (!this.i18nOn) return; this.i18nOn = false;
+    try { if (this.i18nMO) this.i18nMO.disconnect(); } catch (e) {} this.i18nMO = null;
+    try { (this.i18nOrig || new Map()).forEach((v, n) => { try { if (n.nodeType === 3) { if (n.nodeValue === v.uk) n.nodeValue = v.en; } else Object.keys(v).forEach((a) => { if (n.getAttribute(a) === v[a].uk) n.setAttribute(a, v[a].en); }); } catch (e) {} }); } catch (e) {}
+    this.i18nOrig = new Map();
+    try { document.documentElement.lang = 'en'; if (this.i18nSt && this.i18nSt.parentNode) this.i18nSt.parentNode.removeChild(this.i18nSt); } catch (e) {}
+  }
+  i18nTx(s) {
+    const D = this.i18nD; if (!D || typeof s !== 'string') return null; const t = s.trim(); if (!t || !/[A-Za-z]/.test(t)) return null;
+    if (Object.prototype.hasOwnProperty.call(D.x, t)) return s.replace(t, D.x[t]);
+    for (const [re, tpl] of D.rx) { const m = t.match(re); if (m) { const out = tpl.replace(/\{(\d)\}/g, (_, i) => { const v = this.i18nTx(m[i] || ''); return v ? v.trim() : (m[i] || ''); }).replace(/\$(\d)/g, (_, i) => m[i] || ''); return s.replace(t, out); } }
+    let out = t, hit = false; for (const [en, uk] of D.f) { if (out.indexOf(en) >= 0) { out = out.split(en).join(uk); hit = true; } }
+    return hit ? s.replace(t, out) : null;
+  }
+  i18nNode(n) { if (!this.i18nOn || !n || n.nodeType !== 3) return; const p = n.parentNode; if (p && /^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)) return; const o = n.nodeValue; const v = this.i18nTx(o); if (v !== null && v !== o) { this.i18nOrig.set(n, { en: o, uk: v }); n.nodeValue = v; } }
+  i18nAttr(el) { if (!this.i18nOn || !el || el.nodeType !== 1) return; ['aria-label', 'placeholder', 'alt', 'title'].forEach((a) => { const o = el.getAttribute && el.getAttribute(a); if (o) { const v = this.i18nTx(o); if (v !== null && v !== o) { const r = this.i18nOrig.get(el) || {}; r[a] = { en: o, uk: v }; this.i18nOrig.set(el, r); el.setAttribute(a, v); } } }); if (el.nodeName === 'IMG' && this.i18nD && this.i18nD.img) { const o = el.getAttribute('src'); const m = o && o.match(/[0-9a-f]{32}/); if (m && this.i18nD.img[m[0]]) { const v = o.replace(m[0], this.i18nD.img[m[0]]); const r = this.i18nOrig.get(el) || {}; r.src = { en: o, uk: v }; this.i18nOrig.set(el, r); el.setAttribute('src', v); } } }
+  i18nWalk(root) {
+    if (!root) return; if (root.nodeType === 3) { this.i18nNode(root); return; } if (root.nodeType !== 1) return;
+    this.i18nAttr(root); const w = document.createTreeWalker(root, 5); let n = w.nextNode(); while (n) { if (n.nodeType === 3) this.i18nNode(n); else this.i18nAttr(n); n = w.nextNode(); }
+  }
+
+  constructor(props) {
+    super(props);
+    let best = {};
+    try { best = JSON.parse(window.localStorage.getItem('lai_sand') || '{}') || {}; } catch (e) { best = {}; }
+    if (!best || typeof best !== 'object') best = {};
+    this.state = { screen: 'map', n: 0, best, bubble: '', voKey: '', mode: 'little', res: null };
+    this.timers = [];
+  }
+  T() { return {"s_intro": "Welcome to the beach! Let's build the best sandcastle ever.", "s_build": "Tap the sand to build your castle.", "s_built": "Wow! What a castle!", "s_giant": "Uh-oh. Here comes the Giant. He's not looking where he's going...", "s_splash": "The Giant is jumping into the sea. Watch out for the wave!", "s_laugh_g": "Ha ha! That castle looks like a lumpy potato!", "s_oops_g": "Oops! Wobble, wobble... whoa!", "s_mad": "Grrr! My castle! I'm so mad!", "s_mad2": "Hey! That's not funny!", "s_ok": "Big mad! Feeling mad is okay. Hurting is not. Let's let the mad out safely. Pick one.", "s_more": "Still a little steamy. Pick one more.", "s_stomp": "Stomp in the sand! Tap, tap, tap!", "s_roar": "Hold the shell and roar into it!", "s_wave": "Breathe in with the wave... and out with the wave.", "s_unsafe": "Whoa. Throwing sand could hurt the Giant's eyes. Mad is okay, hurting is not. Try a safe way.", "s_cool": "Phew. I feel cooler now.", "s_words": "Now you're calm enough for words. Tell the Giant what hurt. Pick a tile for each part.", "s_blame": "Hmm. Calling names makes the Giant feel bad, and he still doesn't know what hurt. Try saying what hurt.", "s_wrong": "Hmm, is that what happened? Look again.", "s_confused": "Huh? What did I do?", "s_good": "Great words! Now listen to the Giant.", "s_sorry1": "Oh no, I squashed it! I'm so sorry. I didn't see it. Can I help you build it again?", "s_sorry2": "Oh no, my splash knocked it down! I'm sorry. Let's build it again, farther from the water.", "s_sorry3": "You're right. That wasn't kind. I'm sorry. Your castle is great. Can I help?", "s_rebuild": "Building it together! It's even bigger this time.", "s_end": "When you're mad, let the mad out safely. Then say what hurt, so others can help fix it.", "s_win": "I was so mad. And now we have the biggest castle on the beach!", "t_mad": "I feel mad.", "t_sad": "I feel sad.", "t_emb": "I feel embarrassed.", "t_squash": "Because you squashed my castle.", "t_splash": "Because your splash knocked down my castle.", "t_laugh": "Because you laughed at my castle.", "t_meanie": "You're a big meanie!", "t_fix": "Please help me fix it.", "t_careful": "Please be more careful.", "t_sorry": "Please say sorry."}; }
+  componentDidMount() { this.i18nInit(); const T = this.T(); this.voIntro('s_intro', T['s_intro']); this.setState({ bubble: T['s_intro'], voKey: 's_intro' }); }
+  componentWillUnmount() { this.dead = true; if (this.loop) clearInterval(this.loop); this.timers.forEach((t) => clearTimeout(t)); this.voStop(); try { this.ac && this.ac.close(); } catch (e) {} }
+  later(fn, ms) { const t = setTimeout(() => { if (!this.dead) fn(); }, ms); this.timers.push(t); return t; }
+  B(id) { return 'assets/' + id; }
+  voInit() {
+    try {
+      const A = window.AudioContext || window.webkitAudioContext; if (!A) return;
+      this.ac = this.ac || new A();
+      if (!this.voP) this.voP = fetch(this.L() === 'uk' && this.VOUK() ? this.VOUK()[0] : './assets/c904cd31db8f09202697b6aa45ea5f64.mp4').then((r) => r.arrayBuffer()).then((b) => new Promise((res, rej) => this.ac.decodeAudioData(b, res, rej))).catch(() => null);
+    } catch (e) { this.voP = null; }
+  }
+  vo(key, text, then) {
+    const M = (this.L() === 'uk' && this.VOUK()) ? this.VOUK()[1] : {"s_intro":[0,4.903],"s_build":[5.203,3.644],"s_built":[9.147,3.686],"s_giant":[13.133,5.442],"s_splash":[18.875,4.522],"s_laugh_g":[23.697,4.544],"s_oops_g":[28.541,4.578],"s_mad":[33.419,3.988],"s_mad2":[37.707,2.766],"s_ok":[40.773,9.229],"s_more":[50.302,3.968],"s_stomp":[54.57,3.678],"s_roar":[58.548,3.333],"s_wave":[62.181,5.088],"s_unsafe":[67.569,9.036],"s_cool":[76.905,3.098],"s_words":[80.303,6.698],"s_blame":[87.301,8.336],"s_wrong":[95.937,3.924],"s_confused":[100.161,2.705],"s_good":[103.166,3.869],"s_sorry1":[107.335,7.664],"s_sorry2":[115.299,7.252],"s_sorry3":[122.851,5.853],"s_rebuild":[129.004,4.154],"s_end":[133.458,6.72],"s_win":[140.478,4.437],"t_mad":[145.215,2.437],"t_sad":[147.952,2.265],"t_emb":[150.517,2.257],"t_squash":[153.074,2.761],"t_splash":[156.135,3.411],"t_laugh":[159.846,2.776],"t_meanie":[162.922,2.397],"t_fix":[165.619,2.336],"t_careful":[168.255,2.196],"t_sorry":[170.751,1.832]}, m = M[key];
+    this.voStop();
+    const tok = this.voTok = (this.voTok || 0) + 1;
+    const fallback = () => { try { const s = window.speechSynthesis; if (s && text) { s.cancel(); const u = new SpeechSynthesisUtterance(text); u.rate = 0.95; if (then) u.onend = () => { if (tok === this.voTok) then(); }; s.speak(u); } else if (then) then(); } catch (e) {} };
+    try {
+      this.voInit();
+      if (!this.ac || !this.voP || !m) { fallback(); return; }
+      if (this.ac.state === 'suspended') { try { this.ac.resume(); } catch (e) {} }
+      this.voP.then((buf) => {
+        if (tok !== this.voTok) return;
+        if (!buf) { fallback(); return; }
+        const s = this.ac.createBufferSource(); s.buffer = buf; s.connect(this.ac.destination);
+        s.onended = () => { if (tok === this.voTok && then) then(); };
+        s.start(0, m[0], m[1]); this.voSrc = s;
+      });
+    } catch (e) { fallback(); }
+  }
+  voStop() { try { if (this.voSrc) { this.voSrc.onended = null; this.voSrc.stop(); } } catch (e) {} this.voSrc = null; try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {} }
+  voIntro(key, text) {
+    this.voInit();
+    try { if (this.voP) this.voP.then((buf) => { if (buf && this.ac && this.ac.state === 'running' && !this.voTok) this.vo(key, text); }); } catch (e) {}
+  }
+  say(key, then) { const text = this.T()[key] || ''; this.voBusy = this.now() + 0.6 + text.split(' ').length * 0.34; this.setState({ bubble: text, voKey: key }); this.vo(key, text, then); }
+  seq(keys, done) { const go = (i) => { if (i >= keys.length) { if (done) done(); return; } this.say(keys[i], () => go(i + 1)); }; go(0); }
+  step(keys, done, maxMs) { const tok = this.stepTok = (this.stepTok || 0) + 1; let fired = false; const fin = () => { if (fired || tok !== this.stepTok) return; fired = true; if (done) done(); }; this.seq(keys, fin); this.later(fin, maxMs || 20000); }
+  quiet() { return !this.voBusy || this.now() > this.voBusy; }
+  now() { return (typeof performance !== 'undefined' ? performance.now() : Date.now()) / 1000; }
+  audio() { try { const A = window.AudioContext || window.webkitAudioContext; if (!A) return null; this.ac = this.ac || new A(); if (this.ac.state === 'suspended') this.ac.resume(); return this.ac; } catch (e) { return null; } }
+  blip(kind) {
+    const ac = this.audio(); if (!ac) return; const t = ac.currentTime;
+    const tone = (f, s, d, type, vol, f2) => { const o = ac.createOscillator(), gn = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f, t + s); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + s + d); gn.gain.setValueAtTime(0.0001, t + s); gn.gain.exponentialRampToValueAtTime(vol, t + s + 0.02); gn.gain.exponentialRampToValueAtTime(0.0001, t + s + d); o.connect(gn); gn.connect(ac.destination); o.start(t + s); o.stop(t + s + d + 0.02); };
+    if (kind === 'ok') tone(880, 0, 0.22, 'sine', 0.05, 1320);
+    if (kind === 'nope') tone(300, 0, 0.2, 'triangle', 0.05, 200);
+    if (kind === 'pop') tone(520, 0, 0.12, 'sine', 0.06, 900);
+    if (kind === 'ding') { tone(1046, 0, 0.3, 'sine', 0.06); tone(1318, 0.12, 0.35, 'sine', 0.05); }
+    if (kind === 'thud') tone(120, 0, 0.25, 'sine', 0.12, 50);
+    if (kind === 'whoosh') tone(400, 0, 0.6, 'sawtooth', 0.012, 120);
+    if (kind === 'sparkle') [1318, 1568, 2093].forEach((f, i) => tone(f, i * 0.07, 0.18, 'sine', 0.035));
+    if (kind === 'win') [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.1, 0.25, 'triangle', 0.08));
+  }
+  shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  stopAll() { if (this.loop) clearInterval(this.loop); this.loop = null; this.stepTok = (this.stepTok || 0) + 1; this.g = null; this.voStop(); }
+  runLoop() { if (this.loop) clearInterval(this.loop); this.loop = setInterval(() => { if (this.dead) return; this.tick(); this.setState({ n: this.state.n + 1 }); }, 40); }
+  got(i) { const b = this.state.best || {}; return i < 2 ? !!(b.little || b.big) : !!b.big; }
+  saveBest(stars) { const S = this.state, best = JSON.parse(JSON.stringify(S.best || {})); const before = [0, 1, 2].map((i) => this.got(i)); best[S.mode] = Math.max(best[S.mode] || 0, stars); try { window.localStorage.setItem('lai_sand', JSON.stringify(best)); } catch (e) {} return { best, before }; }
+  commonVals() {
+    const S = this.state, scr = S.screen, res = S.res || { stars: 0 }, best = S.best || {}, set = (o) => this.setState(o);
+    const FA = this.FACTS(), gotN = [0, 1, 2].filter((i) => this.got(i)).length;
+    const factRows = FA.map((t, i) => { const got = this.got(i), isNew = !!(scr === 'end' && res.before && got && !res.before[i]); return { t: got ? t : (i < 2 ? 'Locked: build a sandcastle to unlock this fact.' : 'Locked: play Big Builders to unlock this fact.'), op: got ? 1 : 0.55, dot: got ? (isNew ? '#FFB020' : '#4FA6DB') : '#C9CFDA', mark: got ? '✓' : '?', isNew }; });
+    const stars = (n) => [0, 1, 2].map((i) => ({ op: i < n ? 1 : 0.35, f: i < n ? 'none' : 'grayscale(1)' }));
+    const mb = best[S.mode] || 0;
+    return {
+      isMap: scr === 'map', isEnd: scr === 'end', factRows, factCount: gotN + ' of 3 collected', bestStars: stars(mb), bestAria: mb + ' of 3 stars',
+      play: () => this.startGame(S.mode), setLittle: () => set({ mode: 'little' }), setBig: () => set({ mode: 'big' }), littleOn: S.mode === 'little' ? 'true' : 'false', bigOn: S.mode === 'big' ? 'true' : 'false',
+      littleBg: S.mode === 'little' ? '#9FD3F2' : 'transparent', littleInk: S.mode === 'little' ? '#0F2A47' : '#6A6F80', bigBg: S.mode === 'big' ? '#1E5A8A' : 'transparent', bigInk: S.mode === 'big' ? '#FFFFFF' : '#6A6F80',
+      toMap: () => { this.stopAll(); set({ screen: 'map' }); this.say('s_intro'); },
+      sayAgain: () => { if (S.voKey) this.vo(S.voKey, S.bubble); },
+      starRow: stars(res.stars), starsAria: res.stars + ' of 3 stars', again: () => this.startGame(S.mode),
+      noMenu: (ev) => { try { ev.preventDefault(); } catch (e) {} }
+    };
+  }
+
+  FACTS() { return ['Feeling mad is okay. Hurting is not.', 'Let the mad out safely: stomp, roar into a shell, or breathe with the waves.', 'Say what hurt: I feel... because... Then people can help fix it.']; }
+  BASE() { return [
+    { l: 30, b: 18, w: 24, h: 12, r: '8px 8px 6px 6px', mid: '🐚', top: '' },
+    { l: 27, b: 18, w: 7, h: 24, r: '12px 12px 6px 6px', mid: '', top: '' },
+    { l: 50, b: 18, w: 7, h: 24, r: '12px 12px 6px 6px', mid: '', top: '' },
+    { l: 38, b: 30, w: 9, h: 21, r: '12px 12px 6px 6px', mid: '🐚', top: '🚩' }]; }
+  EXTRA() { return [
+    { l: 21.5, b: 18, w: 6, h: 18, r: '12px 12px 6px 6px', mid: '', top: '🚩' },
+    { l: 56.5, b: 18, w: 6, h: 18, r: '12px 12px 6px 6px', mid: '', top: '🚩' },
+    { l: 31, b: 42, w: 4, h: 9, r: '10px 10px 4px 4px', mid: '', top: '' },
+    { l: 50, b: 42, w: 4, h: 9, r: '10px 10px 4px 4px', mid: '', top: '' }]; }
+  WHY() { return { squash: 't_squash', splash: 't_splash', laugh: 't_laugh' }; }
+  TILE_ICON() { return { t_mad: '😠', t_sad: '😢', t_emb: '😳', t_squash: '👣', t_splash: '🌊', t_laugh: '😆', t_meanie: '👉', t_fix: '🛠️', t_careful: '👀', t_sorry: '💬' }; }
+  startGame(mode) {
+    this.stopAll(); const L = mode === 'little';
+    this.g = { mode, L, rounds: L ? ['squash', 'splash'] : ['squash', 'splash', 'laugh'], r: 0, phase: 'intro', miss: 0, last: this.now(), built: [false, false, false, false], castle: 'build', gx: 118, gTarget: 118, gy: 0, gPose: 'walk', wave: 120, waveOn: false, meter: 0, ang: false, cards: [], used: 0, act: '', hold: false, prog: 0, taps: 0, br: 0, ex: 0, cyc: 0, slot: 0, sent: [], gone: [], spark: false };
+    this.audio(); this.setState({ screen: 'game', mode, res: null }); this.runLoop();
+    this.startRound(0, true);
+  }
+  startRound(i, first) {
+    const g = this.g; if (!g) return;
+    Object.assign(g, { r: i, phase: 'build', built: [false, false, false, false], castle: 'build', gx: 118, gTarget: 118, gy: 0, gPose: 'walk', waveOn: false, wave: 120, meter: 0, ang: false, used: 0, act: '', slot: 0, sent: [], gone: [], spark: false, jumped: 0, waveBack: false, meterTo: null, cards: [] });
+    this.step(first ? ['s_intro', 's_build'] : ['s_build'], null, 12000);
+  }
+  buildTap(k) {
+    const g = this.g; if (!g || g.phase !== 'build' || g.built[k]) return;
+    g.built[k] = true; this.blip('pop');
+    if (g.built.every((b) => b)) { g.phase = 'built'; this.blip('sparkle'); this.step(['s_built'], () => this.later(() => this.hit(), 400), 4000); }
+  }
+  hit() {
+    const g = this.g; if (!g) return; const kind = g.rounds[g.r]; g.phase = 'event';
+    g.walking = true; g.jumped = 0;
+    if (kind === 'squash') { g.gTarget = 47; g.gPose = 'walk'; this.step(['s_giant', 's_oops_g'], null, 9000); }
+    if (kind === 'splash') { g.gTarget = 86; g.gPose = 'walk'; this.step(['s_splash'], null, 6000); }
+    if (kind === 'laugh') { g.gTarget = 72; g.gPose = 'walk'; this.step(['s_laugh_g'], () => this.mad(), 8000); }
+  }
+  mad() {
+    const g = this.g; if (!g || g.phase !== 'event') return;
+    g.phase = 'mad'; g.ang = true; g.meter = 1; this.blip('thud');
+    const kind = g.rounds[g.r];
+    this.step([kind === 'laugh' ? 's_mad2' : 's_mad', 's_ok'], () => this.toCards(), 14000);
+  }
+  toCards() {
+    const g = this.g; if (!g) return;
+    if (!g.cards.length || g.used === 0) g.cards = this.shuffle(['stomp', 'roar', 'wave', 'throw']);
+    g.phase = 'cool'; g.act = '';
+  }
+  pickCard(c) {
+    const g = this.g; if (!g || g.phase !== 'cool') return;
+    if (c === 'throw') { g.miss++; this.blip('nope'); g.cards = g.cards.filter((x) => x !== 'throw'); this.say('s_unsafe'); return; }
+    g.cards = g.cards.filter((x) => x !== c); g.act = c; g.phase = 'act'; g.prog = 0; g.taps = 0; g.br = 0; g.ex = 0; g.cyc = 0; g.hold = false;
+    this.say(c === 'stomp' ? 's_stomp' : c === 'roar' ? 's_roar' : 's_wave');
+  }
+  actDown(ev) {
+    try { ev.preventDefault(); } catch (e) {}
+    const g = this.g; if (!g || g.phase !== 'act') return; this.audio();
+    if (g.act === 'stomp') { g.taps++; g.shake = this.now(); this.blip('thud'); g.meter = Math.max(0, g.meter - 0.06); if (g.taps >= 6) this.actDone(); return; }
+    g.hold = true;
+  }
+  actUp() { const g = this.g; if (g) g.hold = false; }
+  actDone() {
+    const g = this.g; if (!g || g.phase !== 'act') return; g.phase = 'cooling'; g.used++; this.blip('ok');
+    const target = g.L ? 0.25 : (g.used >= 2 ? 0.25 : 0.55);
+    g.meterTo = target;
+    this.later(() => {
+      if (this.g !== g) return;
+      if (target <= 0.3) { g.ang = 'cool'; this.step(['s_cool', 's_words'], () => this.toSay(), 14000); }
+      else { g.phase = 'cool'; g.act = ''; this.say('s_more'); }
+    }, 700);
+  }
+  toSay() {
+    const g = this.g; if (!g) return; g.phase = 'say'; g.slot = 0; g.sent = []; g.gone = [];
+    g.slots = g.L ? ['feel', 'why'] : ['feel', 'why', 'please'];
+  }
+  tilesFor() {
+    const g = this.g, kind = g.rounds[g.r], slot = g.slots[g.slot], W = this.WHY();
+    let t = [];
+    if (slot === 'feel') t = g.L ? ['t_mad', 't_sad'] : ['t_mad', 't_sad', 't_emb'];
+    if (slot === 'why') { t = [W[kind], 't_meanie']; if (!g.L) t.push(W[kind === 'squash' ? 'laugh' : 'squash']); }
+    if (slot === 'please') t = kind === 'laugh' ? ['t_sorry', 't_careful'] : ['t_fix', 't_careful', 't_sorry'];
+    if (!g.order || g.order.k !== g.r + ':' + g.slot) g.order = { k: g.r + ':' + g.slot, list: this.shuffle(t) };
+    return g.order.list.filter((x) => g.gone.indexOf(x) < 0);
+  }
+  tapTile(key) {
+    const g = this.g; if (!g || g.phase !== 'say') return; const kind = g.rounds[g.r], slot = g.slots[g.slot];
+    if (key === 't_meanie') { g.miss++; g.gone.push(key); this.blip('nope'); g.gPose = 'confused'; this.step(['t_meanie', 's_confused', 's_blame'], () => { if (this.g === g) g.gPose = 'stand'; }, 12000); return; }
+    if (slot === 'why' && key !== this.WHY()[kind]) { g.miss++; g.gone.push(key); this.blip('nope'); this.step(['s_wrong'], null, 5000); return; }
+    this.blip('pop'); g.sent.push(key); g.slot++;
+    if (g.slot >= g.slots.length) {
+      g.phase = 'heard';
+      const sorry = kind === 'squash' ? 's_sorry1' : kind === 'splash' ? 's_sorry2' : 's_sorry3';
+      if (kind === 'splash') { g.gx = 80; g.gy = 0; g.gPose = 'stand'; }
+      this.step([key, 's_good', sorry], () => this.rebuild(), 22000);
+    } else this.step([key], null, 5000);
+  }
+  rebuild() {
+    const g = this.g; if (!g) return; g.phase = 'rebuild'; g.castle = 'rebuilt'; g.gTarget = 66; g.gPose = 'crouch'; g.spark = true; g.ang = false; this.blip('sparkle');
+    this.step(['s_rebuild'], () => this.later(() => { if (this.g !== g) return; if (g.r + 1 < g.rounds.length) this.startRound(g.r + 1); else this.finish(); }, 900), 9000);
+  }
+  tick() {
+    const g = this.g; if (!g) return; const t = this.now(), dt = Math.min(0.08, t - g.last); g.last = t;
+    if (Math.abs(g.gx - g.gTarget) > 0.3) { const s = 16 * dt; g.gx += Math.max(-s, Math.min(s, g.gTarget - g.gx)); g.walking = true; } else g.walking = false;
+    const kind = g.rounds[g.r];
+    if (g.phase === 'event' && kind === 'squash' && !g.walking && g.castle !== 'squashed') { g.castle = 'squashed'; this.blip('thud'); g.shake = t; this.later(() => { if (this.g === g) { g.gTarget = 74; g.gPose = 'stand'; } }, 500); this.later(() => this.mad(), 1300); }
+    if (g.phase === 'event' && kind === 'splash' && !g.walking && !g.jumped) { g.jumped = t; }
+    if (g.jumped && g.phase === 'event' && kind === 'splash') {
+      const a = t - g.jumped; g.gy = a < 0.5 ? 14 * Math.sin(a / 0.5 * Math.PI / 2) : Math.max(-60, 14 - (a - 0.5) * 120);
+      if (a > 0.9 && !g.waveOn) { g.waveOn = true; g.wave = 100; this.blip('whoosh'); }
+    }
+    if (g.waveOn) {
+      if (!g.waveBack) { g.wave -= 55 * dt; if (g.wave < 40 && g.castle !== 'gone') { g.castle = 'gone'; } if (g.wave <= 12) g.waveBack = true; }
+      else { g.wave += 45 * dt; if (g.wave > 110) { g.waveOn = false; g.waveBack = false; g.jumped = 0; this.later(() => this.mad(), 200); } }
+    }
+    if (g.phase === 'act' && g.act === 'roar') { if (g.hold) { g.prog = Math.min(1, g.prog + dt / 1.8); g.meter = Math.max(0.3, g.meter - dt * 0.12); } else g.prog = Math.max(0, g.prog - dt * 0.6); if (g.prog >= 1) this.actDone(); }
+    if (g.phase === 'act' && g.act === 'wave') {
+      const inT = 2.5, need = g.L ? 1 : 2;
+      if (g.br < 1) { if (g.hold) g.br = Math.min(1, g.br + dt / inT); else g.br = Math.max(0, g.br - dt * 0.3); if (g.br >= 1) g.ex = 1; }
+      else { if (!g.hold) g.ex = Math.max(0, g.ex - dt / inT); if (g.ex <= 0) { g.cyc++; g.meter = Math.max(0.3, g.meter - 0.15); this.blip('ok'); if (g.cyc >= need) this.actDone(); else { g.br = 0; g.ex = 0; } } }
+    }
+    if (g.meterTo != null) { g.meter += (g.meterTo - g.meter) * Math.min(1, dt * 4); if (Math.abs(g.meter - g.meterTo) < 0.01) { g.meter = g.meterTo; g.meterTo = null; } }
+  }
+  finish() {
+    const g = this.g, st = g.miss <= 1 ? 3 : g.miss <= 3 ? 2 : 1;
+    const sv = this.saveBest(st); if (this.loop) clearInterval(this.loop); this.loop = null; this.g = null;
+    this.setState({ screen: 'end', best: sv.best, res: { stars: st, miss: g.miss, n: g.rounds.length, before: sv.before } }); this.blip('win');
+    this.seq(['s_win', 's_end']);
+  }
+  renderVals() {
+    const S = this.state, now = this.now(), g = S.screen === 'game' ? this.g : null, res = S.res || {};
+    const k = S.voKey || '', who = /^s_(mad|mad2|cool|win)$/.test(k) ? 'anger' : /_g$|^s_confused$|^s_sorry/.test(k) ? 'giant' : 'logic';
+    const IMG = { anger: '503fa36cc1d1e1621b29d37bbc0667ff', giant: 'f1b0b9933b4d45dff5202a13be245606', logic: 'f9cf7d11fe24772490e40f95d7c5774e' };
+    const o = Object.assign(this.commonVals(), {
+      isGame: !!g, showBubble: !!g, bubble: S.bubble, bubbleImg: this.B(IMG[who]), bubbleWho: who === 'anger' ? 'Anger Ranger' : who === 'giant' ? 'The Giant' : 'Captain Logic', bubbleBd: who === 'anger' ? '#F28B82' : who === 'giant' ? '#F5C242' : '#9FC2E8',
+      modeBlurb: S.mode === 'little' ? 'Build a sandcastle, let the mad out safely when the Giant knocks it down, then tell him what hurt. Two rounds.' : 'Three rounds, trickier word choices, and two ways to cool down each time.',
+      scoreTxt: 'Castles rebuilt: ' + (res.n || 0) + ' · Oopses: ' + (res.miss || 0) + '.',
+      pieces: [], spots: [], castleT: 'none', castleOp: '1', showCrumbs: false, showWave: false, waveX: '110%', showGiant: false, gX: '118%', gB: '12%', gT: '', showMeter: false, angCls: '', meterPct: '0%', meterAria: '', showSpark: false,
+      dots: [], showCards: false, cards: [], showAct: false, actHint: '', actLabel: '', actIcon: '', actCls: '', actBg: '#FF8A5B', actSh: '#C9572E', actInk: '#FFFFFF', actPress: '0px', actScale: '1', ringOff: '289',
+      showSay: false, slots: [], tiles: [],
+      actDown: (ev) => this.actDown(ev), actUp: () => this.actUp()
+    });
+    if (!g) return o;
+    const T = this.T(), base = this.BASE(), pc = (p) => ({ l: p.l + '%', b: p.b + '%', w: p.w + '%', h: p.h + '%', r: p.r, mid: p.mid, top: p.top });
+    if (g.castle === 'build') o.pieces = base.filter((p, i) => g.built[i]).map(pc); else o.pieces = base.map(pc).concat(g.castle === 'rebuilt' ? this.EXTRA().map(pc) : []);
+    if (g.phase === 'build') o.spots = base.map((p, i) => ({ i, p })).filter((x) => !g.built[x.i]).map((x) => ({ x: (x.p.l + x.p.w / 2) + '%', y: (x.p.b + x.p.h / 2) + '%', icon: x.i === 3 ? '🚩' : '🏰', tap: () => this.buildTap(x.i) }));
+    const sh = g.shake && now - g.shake < 0.3 ? Math.sin(now * 80) * 4 : 0;
+    o.castleT = g.castle === 'squashed' ? 'scaleY(0.2) scaleX(1.15)' : g.castle === 'gone' ? 'scaleY(0.08) scaleX(1.2)' : g.castle === 'rebuilt' ? 'scale(1.1)' : 'translateX(' + sh.toFixed(1) + 'px)';
+    o.castleOp = g.castle === 'gone' ? '0.35' : '1'; o.showCrumbs = g.castle === 'squashed' || g.castle === 'gone';
+    o.showWave = g.waveOn; o.waveX = g.wave.toFixed(1) + '%';
+    o.showGiant = g.gx < 112 && g.gy > -50; o.gX = g.gx.toFixed(1) + '%'; o.gB = (12 + g.gy).toFixed(1) + '%';
+    const bob = g.walking ? Math.abs(Math.sin(now * 7)) * -10 : 0;
+    o.gT = g.gPose === 'crouch' ? 'scale(0.92, 0.86)' : g.gPose === 'confused' ? 'rotate(' + (Math.sin(now * 3) * 4).toFixed(1) + 'deg)' : (g.rounds[g.r] === 'laugh' && g.phase === 'event' && !g.walking) ? 'rotate(' + (Math.sin(now * 14) * 3).toFixed(1) + 'deg)' : 'translateY(' + bob.toFixed(1) + 'px) rotate(' + (g.walking ? Math.sin(now * 7) * 3 : 0).toFixed(1) + 'deg)';
+    o.showMeter = !!g.ang; o.angCls = g.ang === true && g.meter > 0.6 ? 'shake' : 'bob'; o.meterPct = Math.round(g.meter * 100) + '%'; o.meterAria = 'Mad meter ' + Math.round(g.meter * 100) + ' percent';
+    o.showSpark = g.spark;
+    o.dots = g.rounds.map((r, i) => ({ icon: i < g.r ? '🏰' : i === g.r ? '🏖️' : '', bg: i < g.r ? '#E3F6E8' : i === g.r ? '#FFF1D6' : '#FFFFFF', bd: i < g.r ? '#3E9A55' : i === g.r ? '#FFC83D' : '#E3E7EF' }));
+    const CARD = { stomp: ['👣', 'Stomp in the sand'], roar: ['🐚', 'Roar into a shell'], wave: ['🌊', 'Wave breaths'], throw: ['🪣', 'Throw sand at the Giant'] };
+    o.showCards = g.phase === 'cool'; if (o.showCards) o.cards = g.cards.map((c) => ({ icon: CARD[c][0], name: CARD[c][1], bd: c === 'throw' ? '#F5C2B8' : '#BFE3F7', tap: () => this.pickCard(c) }));
+    o.showAct = g.phase === 'act';
+    if (o.showAct) {
+      if (g.act === 'stomp') { o.actIcon = '👣'; o.actLabel = 'Stomp!'; o.actHint = g.taps + ' / 6'; o.ringOff = (289 * (1 - g.taps / 6)).toFixed(0); o.actCls = 'pulse'; o.actPress = g.shake && now - g.shake < 0.12 ? '6px' : '0px'; }
+      if (g.act === 'roar') { o.actIcon = '🐚'; o.actLabel = g.hold ? 'ROAR!' : 'Hold to roar'; o.actHint = 'Hold the shell'; o.ringOff = (289 * (1 - g.prog)).toFixed(0); o.actScale = (1 + g.prog * 0.15).toFixed(2); if (!g.hold) o.actCls = 'pulse'; }
+      if (g.act === 'wave') { const inh = g.br < 1; o.actIcon = '🌊'; o.actLabel = inh ? (g.hold ? 'Breathe in...' : 'Hold to breathe in') : 'Let go, breathe out...'; o.actHint = 'Wave ' + Math.min(g.cyc + 1, g.L ? 1 : 2) + ' / ' + (g.L ? 1 : 2); o.ringOff = (289 * (1 - (inh ? g.br : g.ex))).toFixed(0); o.actBg = '#6EC1F2'; o.actSh = '#3A8CC0'; o.actInk = '#0F2A47'; o.actScale = (0.9 + (inh ? g.br : g.ex) * 0.2).toFixed(2); if (inh && !g.hold) o.actCls = 'pulse'; }
+      o.actPress = g.hold ? '6px' : o.actPress;
+    }
+    o.showSay = g.phase === 'say';
+    if (o.showSay) {
+      const PH = { feel: 'I feel...', why: 'because...', please: 'Please...' };
+      o.slots = g.slots.map((s, i) => { const done = i < g.sent.length, cur = i === g.slot; return { t: done ? (T[g.sent[i]] || '') : PH[s], bs: done ? 'solid' : 'dashed', bd: done ? '#3E9A55' : cur ? '#FF8A5B' : '#C9D3E6', bg: done ? '#E3F6E8' : cur ? '#FFF1EA' : '#F5F7FB', ink: done ? '#1F5130' : '#6A6F80' }; });
+      const IC = this.TILE_ICON(); o.tiles = this.tilesFor().map((key) => ({ icon: IC[key], text: T[key], tap: () => this.tapTile(key) }));
+    }
+    return o;
+  }
+
+}
+</script>
+</body>
+</html>

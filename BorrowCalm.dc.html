@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Can I Borrow Your Calm?</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<script src="./_runtime/lai-knowledge.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;family=Nunito:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#8FCBF3}
+.popin{animation:popin .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes popin{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+.bob{animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.pulse{animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.shake{animation:shake .35s ease-in-out infinite}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+.tool{transition:transform .12s ease}.tool:hover{transform:translateY(-3px)}
+.nosel{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+@media (prefers-reduced-motion:reduce){.popin,.bob,.pulse,.shake{animation:none}.tool{transition:none}}
+@media (max-width:760px){.hidesm{display:none !important}}
+
+</style>
+</helmet>
+<div class="nosel" style="position: fixed; inset: 0; overflow: hidden; font-family: Nunito, system-ui, sans-serif; color: #2A2F45; background: #8FCBF3">
+<img src="./assets/3131692f70b799179f4eaaece6c40ca0.webp" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%">
+<sc-if value="{{isGame}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 50%; bottom: 0; width: min(100vw, 175vh); aspect-ratio: 1344 / 768; transform: translateX(-50%)">
+<img src="./assets/3131692f70b799179f4eaaece6c40ca0.webp" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block">
+<div style="position: absolute; left: 13%; bottom: 10%; width: 14%; display: flex; flex-direction: column; align-items: center; gap: 6px; z-index: 3">
+<div style="position: relative; width: 100%; aspect-ratio: 0.78; border-radius: 22% 22% 26% 26%; background: rgba(235,246,255,.82); border: 4px solid rgba(255,255,255,.95); box-shadow: inset 0 0 18px rgba(255,255,255,.6), 0 8px 20px rgba(30,70,140,.25); overflow: hidden">
+<div style="position: absolute; left: 18%; right: 18%; top: -3%; height: 9%; border-radius: 8px; background: #C8925A"></div>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: {{jarPct}}; background: linear-gradient(0deg, rgba(120,190,255,.95), rgba(190,230,255,.75)); box-shadow: 0 -6px 18px rgba(255,240,150,.8); transition: height .25s ease"></div>
+<sc-for list="{{jarFlies}}" as="f" hint-placeholder-count="5"><div style="position: absolute; left: {{f.x}}; bottom: {{f.y}}; width: 9%; aspect-ratio: 1; border-radius: 50%; background: #FFF6A8; box-shadow: 0 0 10px 4px rgba(255,230,120,.9)"></div></sc-for>
+</div>
+<div style="padding: 3px 12px; border-radius: 999px; background: rgba(255,255,255,.95); font-weight: 800; font-size: 14px; color: #1E5A8A; white-space: nowrap">My calm jar</div>
+</div>
+<sc-if value="{{showFriend}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: {{fX}}; bottom: 9%; height: 52%; aspect-ratio: 0.8; transform: translateX(-50%); z-index: 2">
+<div style="position: absolute; left: 50%; top: -18%; width: 120%; height: 34%; transform: translateX(-50%) scale({{storm}}); transform-origin: 50% 100%; opacity: {{stormOp}}; transition: transform .5s ease, opacity .5s ease">
+<div style="position: absolute; left: 8%; right: 8%; bottom: 18%; height: 56%; border-radius: 999px; background: #8E97AD"></div>
+<div style="position: absolute; left: 22%; width: 34%; bottom: 36%; aspect-ratio: 1; border-radius: 50%; background: #9AA3B9"></div>
+<div style="position: absolute; left: 44%; width: 40%; bottom: 30%; aspect-ratio: 1; border-radius: 50%; background: #8A93A9"></div>
+<div style="position: absolute; left: 20%; bottom: -8%; font-size: clamp(12px, 1.6vw, 22px)">💧</div>
+<div style="position: absolute; left: 50%; bottom: -16%; font-size: clamp(12px, 1.6vw, 22px)">💧</div>
+<div style="position: absolute; left: 72%; bottom: -4%; font-size: clamp(12px, 1.6vw, 22px)">💧</div>
+</div>
+<img class="{{fCls}}" src="{{fImg}}" alt="{{fName}}" style="position: absolute; left: 50%; bottom: 0; height: 100%; width: auto; transform: translateX(-50%) scale({{fScale}}); transform-origin: 50% 100%; filter: drop-shadow(0 10px 10px rgba(0,0,0,.25))">
+</div>
+</sc-if>
+<sc-for list="{{flies}}" as="f" hint-placeholder-count="5"><div style="position: absolute; left: {{f.x}}; bottom: {{f.y}}; width: 1.2%; aspect-ratio: 1; border-radius: 50%; background: #FFF6A8; box-shadow: 0 0 12px 5px rgba(255,230,120,.95); z-index: 4"></div></sc-for>
+<sc-if value="{{showRainbow}}" hint-placeholder-val="{{ false }}"><div class="popin" style="position: absolute; left: {{fX}}; bottom: 64%; transform: translateX(-50%); font-size: clamp(40px, 6vw, 80px); z-index: 3">🌈</div></sc-if>
+</div>
+
+<div style="position: absolute; left: 0; right: 0; top: 0; display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding: 12px 124px 12px 14px; pointer-events: none; z-index: 10">
+<button onClick="{{toMap}}" style="pointer-events: auto; display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; border-radius: 999px; border: 0; background: rgba(255,255,255,.95); cursor: pointer; font: inherit; font-weight: 800; color: #1E3A5F; box-shadow: 0 4px 12px rgba(0,0,0,.15)"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="#1E3A5F" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>Stop</button>
+<div style="display: flex; gap: 8px; align-items: center; padding: 7px 12px; border-radius: 999px; background: rgba(255,255,255,.94); box-shadow: 0 4px 12px rgba(0,0,0,.15)">
+<sc-for list="{{dots}}" as="d" hint-placeholder-count="2"><span style="width: 30px; height: 30px; border-radius: 50%; background: {{d.bg}}; border: 3px solid {{d.bd}}; display: inline-flex; align-items: center; justify-content: center; font-size: 15px">{{d.icon}}</span></sc-for>
+</div>
+</div>
+
+<sc-if value="{{showOpts}}" hint-placeholder-val="{{ false }}">
+<div class="popin" style="position: absolute; left: 48%; bottom: 4%; transform: translateX(-50%); width: fit-content; max-width: min(70vw, 560px); display: flex; flex-direction: column; align-items: center; gap: 10px; background: rgba(255,255,255,.96); border-radius: 26px; padding: 14px; box-sizing: border-box; box-shadow: 0 12px 30px rgba(30,58,95,.25); border: 5px solid #A9CBF2; z-index: 9">
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(17px, 2vw, 21px); text-align: center">{{optsTitle}}</div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center">
+<sc-for list="{{opts}}" as="p" hint-placeholder-count="3"><button class="tool" onClick="{{p.tap}}" style="width: clamp(120px, 14vw, 158px); padding: 10px 8px; border-radius: 20px; border: 4px solid #E3E7EF; background: #FFFFFF; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px; box-shadow: 0 5px 0 rgba(0,0,0,.1)"><span style="font-size: 38px; line-height: 1">{{p.icon}}</span><span style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 15px; color: #2A2F45; line-height: 1.15">{{p.name}}</span></button></sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{showAct}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 47%; bottom: 3%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; z-index: 9">
+<div style="padding: 5px 16px; border-radius: 999px; background: rgba(255,255,255,.95); font-weight: 800; color: #1E5A8A">{{actHint}}</div>
+<button onPointerDown="{{actDown}}" onPointerUp="{{actUp}}" onPointerLeave="{{actUp}}" onPointerCancel="{{actUp}}" onContextMenu="{{noMenu}}" aria-label="{{actLabel}}" class="{{actCls}}" style="position: relative; width: clamp(120px, 15vw, 170px); aspect-ratio: 1; border-radius: 50%; border: 0; background: #6EC1F2; cursor: pointer; box-shadow: 0 8px 0 #3A8CC0; transform: translateY({{actPress}}) scale({{actScale}}); touch-action: none; display: flex; flex-direction: column; align-items: center; justify-content: center">
+<svg viewBox="0 0 100 100" aria-hidden="true" style="position: absolute; inset: -6%; width: 112%; height: 112%; transform: rotate(-90deg)"><circle cx="50" cy="50" r="46" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="6"></circle><circle cx="50" cy="50" r="46" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="{{ringOff}}"></circle></svg>
+<span style="font-size: clamp(38px, 5vw, 54px); line-height: 1">🫧</span>
+<span style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 16px; color: #0F2A47; text-align: center; padding: 0 8px">{{actLabel}}</span>
+</button>
+</div>
+</sc-if>
+</sc-if>
+
+
+<sc-if value="{{showBubble}}" hint-placeholder-val="{{ false }}">
+<div role="status" aria-live="polite" style="position: absolute; left: 14px; top: 66px; max-width: min(400px, 62vw); display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,.96); border-radius: 20px; padding: 8px 10px; box-shadow: 0 6px 16px rgba(0,0,0,.15); border: 3px solid {{bubbleBd}}; z-index: 11">
+<img src="{{bubbleImg}}" alt="{{bubbleWho}}" style="width: 46px; height: 46px; object-fit: contain; flex: 0 0 auto">
+<span style="font-size: 14px; font-weight: 700; line-height: 1.3">{{bubble}}</span>
+<button onClick="{{sayAgain}}" aria-label="Hear it again" style="flex: 0 0 auto; width: 36px; height: 36px; border-radius: 50%; border: 0; background: #EAF5FD; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="#1E5A8A"></path></svg></button>
+</div>
+</sc-if>
+
+<sc-if value="{{isMap}}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; left: 14px; top: 12px; z-index: 5"><a href="BrainworksTown.dc.html" style="display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 999px; background: rgba(255,255,255,.95); text-decoration: none; color: #1E3A5F; font-weight: 800; box-shadow: 0 4px 12px rgba(0,0,0,.15)"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="#1E3A5F" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>Brainworks</a></div>
+<div class="popin" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(94vw, 860px); max-height: 92vh; overflow: auto; background: rgba(255,255,255,.96); border-radius: 34px; padding: 18px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 16px 40px rgba(30,58,95,.25); z-index: 6">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px; justify-content: space-between">
+<div style="display: flex; align-items: flex-end; gap: 10px">
+<img class="bob" src="./assets/deaacc055f076985e7ff884a99a54424.webp" alt="" style="width: auto; height: clamp(64px, 10vmin, 96px)">
+<div><div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(26px, 3.4vw, 38px); color: #3A7BD5; line-height: 1.05">Can I Borrow Your Calm?</div><div style="font-size: 15px; font-weight: 700; color: #4A5470">Calm grows when you share it.</div></div>
+</div>
+<div role="radiogroup" aria-label="Player level" style="display: flex; gap: 6px; padding: 5px; border-radius: 999px; background: #EAF5FD">
+<button onClick="{{setLittle}}" aria-pressed="{{littleOn}}" style="padding: 10px 18px; border-radius: 999px; border: 0; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 17px; background: {{littleBg}}; color: {{littleInk}}">Little Helpers</button>
+<button onClick="{{setBig}}" aria-pressed="{{bigOn}}" style="padding: 10px 18px; border-radius: 999px; border: 0; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 17px; background: {{bigBg}}; color: {{bigInk}}">Big Helpers</button>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; border-radius: 26px; overflow: hidden; background: #EAF5FD; border: 3px solid #9FD3F2">
+<div style="position: relative; flex: 1 1 300px; height: clamp(150px, 26vmin, 230px); overflow: hidden; background: url(./assets/3131692f70b799179f4eaaece6c40ca0.webp) center 85% / cover; display: flex; align-items: flex-end; justify-content: center; gap: 4px; padding-bottom: 8px; box-sizing: border-box">
+<img src="./assets/deaacc055f076985e7ff884a99a54424.webp" alt="" style="height: clamp(70px, 13vmin, 118px); width: auto; filter: drop-shadow(0 5px 6px rgba(0,0,0,.25))"><img src="./assets/96407a3816518690684d9aa3c02b0b23.webp" alt="" style="height: clamp(70px, 13vmin, 118px); width: auto; filter: drop-shadow(0 5px 6px rgba(0,0,0,.25))"><img src="./assets/f9cf7d11fe24772490e40f95d7c5774e.webp" alt="" style="height: clamp(70px, 13vmin, 118px); width: auto; filter: drop-shadow(0 5px 6px rgba(0,0,0,.25))">
+</div>
+<div style="flex: 1 1 280px; padding: 14px 18px; display: flex; flex-direction: column; gap: 8px">
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 28px; color: #2A2F45">Calm Helper</div>
+<div style="font-size: 15px; line-height: 1.4; color: #4A5470; flex: 1 1 auto">{{modeBlurb}}</div>
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+<div style="display: flex; gap: 2px" aria-label="{{bestAria}}"><sc-for list="{{bestStars}}" as="st" hint-placeholder-count="3"><img src="./assets/01f05bb20c31d09b851ef4d472c8d335.png" alt="" style="width: 32px; height: 32px; object-fit: contain; opacity: {{st.op}}; filter: {{st.f}}"></sc-for></div>
+<button class="tool" onClick="{{play}}" style="padding: 13px 30px; border-radius: 999px; border: 0; background: #FFC83D; color: #5A3B00; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 21px; box-shadow: 0 6px 0 #D9A21E">Play</button>
+</div>
+</div>
+</div>
+<div style="background: #EAF5FD; border-radius: 22px; padding: 12px 16px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 6px"><span style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 18px; color: #1E5A8A">Calm Facts</span><span style="font-size: 14px; font-weight: 800; color: #1E5A8A">{{factCount}}</span></div>
+<sc-for list="{{factRows}}" as="f" hint-placeholder-count="3"><div style="display: flex; gap: 10px; align-items: flex-start; font-size: 15px; line-height: 1.4; margin: 5px 0; opacity: {{f.op}}"><span style="flex: 0 0 auto; width: 20px; height: 20px; border-radius: 50%; background: {{f.dot}}; margin-top: 1px; color: #FFFFFF; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center">{{f.mark}}</span><span>{{f.t}}</span></div></sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isEnd}}" hint-placeholder-val="{{ false }}">
+<div class="popin" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(94vw, 740px); max-height: 94vh; overflow: auto; background: rgba(255,255,255,.97); border-radius: 32px; padding: 20px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; box-shadow: 0 16px 40px rgba(30,58,95,.25); z-index: 12">
+<div style="display: flex; align-items: flex-end; gap: 6px"><img class="bob" src="./assets/deaacc055f076985e7ff884a99a54424.webp" alt="" style="height: 96px; width: auto"><img  src="./assets/96407a3816518690684d9aa3c02b0b23.webp" alt="" style="height: 96px; width: auto"><span style="font-size: 54px; line-height: 1">🫙</span></div>
+<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(24px, 3.2vw, 34px)">You're a calm helper!</div>
+<div style="display: flex; gap: 6px" aria-label="{{starsAria}}"><sc-for list="{{starRow}}" as="st" hint-placeholder-count="3"><img src="./assets/01f05bb20c31d09b851ef4d472c8d335.png" alt="" style="width: 48px; height: 48px; object-fit: contain; opacity: {{st.op}}; filter: {{st.f}}"></sc-for></div>
+<div style="font-weight: 700; color: #4A5470">{{scoreTxt}}</div>
+<div style="align-self: stretch; text-align: left; background: #EAF5FD; border-radius: 22px; padding: 12px 16px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 6px"><span style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 18px; color: #1E5A8A">Calm Facts</span><span style="font-size: 14px; font-weight: 800; color: #1E5A8A">{{factCount}}</span></div>
+<sc-for list="{{factRows}}" as="f" hint-placeholder-count="3"><div style="display: flex; gap: 10px; align-items: flex-start; font-size: 15px; line-height: 1.4; margin: 5px 0; opacity: {{f.op}}"><span style="flex: 0 0 auto; width: 20px; height: 20px; border-radius: 50%; background: {{f.dot}}; margin-top: 1px; color: #FFFFFF; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center">{{f.mark}}</span><span>{{f.t}}</span><sc-if value="{{f.isNew}}" hint-placeholder-val="{{ false }}"><span style="flex: 0 0 auto; padding: 1px 8px; border-radius: 999px; background: #FFD66B; font-size: 11px; font-weight: 800; color: #5A3B00">NEW</span></sc-if></div></sc-for>
+</div>
+<div style="align-self: stretch; text-align: left; font-size: 14px; line-height: 1.45; color: #4A5470; background: #F3F5FA; border-radius: 16px; padding: 10px 14px"><b>For grown-ups:</b> when your child is upset, lend your calm: get down to their level, speak softly, name the feeling, and breathe slowly together. Kids learn to calm others by being calmed.</div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center">
+<button onClick="{{again}}" style="padding: 14px 22px; border-radius: 999px; border: 0; background: #FFC83D; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 19px; color: #5A3B00; box-shadow: 0 5px 0 #D9A21E">Play again</button>
+<button onClick="{{toMap}}" style="padding: 14px 22px; border-radius: 999px; border: 0; background: #6EC1F2; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 19px; color: #0F2A47; box-shadow: 0 5px 0 #3A8CC0">Back to the meadow</button>
+<a href="BrainworksTown.dc.html" style="padding: 14px 22px; border-radius: 999px; background: #FFFFFF; border: 3px solid #C9D3E6; text-decoration: none; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 19px; color: #1E3A5F">Brainworks</a>
+</div>
+</div>
+</sc-if>
+<div style="position: fixed; right: 14px; top: 12px; width: 84px; height: 110px; z-index: 40; pointer-events: none"><dc-import name="PlaytimeSun"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+  /*LAI_I18N*/ L() { try { return window.localStorage.getItem('lai_lang') === 'uk' ? 'uk' : 'en'; } catch (e) { return 'en'; } }
+  VOUK() { return ["./assets/631af19b4ab7d77b46dcc05fb4177584.mp4",{"b_intro":[0,6.509],"b_jar":[6.809,9.356],"b_jar_ok":[16.465,6.396],"b_e_sad":[23.161,4.856],"b_e_fear":[28.317,4.601],"b_e_anger":[33.218,4.334],"b_e_worry":[37.852,4.587],"b_f_sad":[42.739,4.593],"b_f_fear":[47.632,3.907],"b_f_anger":[51.839,3.729],"b_f_worry":[55.868,5.157],"b_notice":[61.325,3.972],"b_name":[65.597,5.547],"b_nope":[71.444,3.821],"b_help":[75.565,4.076],"b_h_ok_sad":[79.941,3.25],"b_h_ok_fear":[83.491,3.501],"b_h_ok_anger":[87.292,4.67],"b_h_ok_worry":[92.262,4.482],"b_h_no_sad":[97.044,4.188],"b_h_no_fear":[101.532,2.789],"b_h_no_anger":[104.621,5.134],"b_h_no_worry":[110.055,4.224],"b_ask":[114.579,4.327],"b_breathe":[119.206,7.553],"b_out":[127.059,4.238],"b_again":[131.597,4.05],"b_calm":[135.947,3.745],"b_t_sad":[139.992,2.912],"b_t_fear":[143.204,3.086],"b_t_anger":[146.59,3.694],"b_t_worry":[150.585,2.856],"b_gift":[153.741,6.201],"b_end":[160.242,9.3],"b_good":[169.842,2.991],"h_sit":[173.133,2.565],"h_stop":[175.998,3.259],"h_hand":[179.557,2.9],"h_laugh":[182.757,2.695],"h_space":[185.752,3.751],"h_hug":[189.803,3.477],"h_plan":[193.58,2.847],"h_silly":[196.727,3.056],"h_ask":[200.083,2.815]}]; }
+  i18nInit() {
+    if (!this.i18nL) { this.i18nL = (e) => { if (!e || e.key === 'lai_lang') this.i18nApply(); }; try { window.addEventListener('storage', this.i18nL); } catch (e) {} }
+    if (this.L() === 'uk') this.i18nStart();
+  }
+  i18nApply() {
+    try { if (this.voStop) this.voStop(); } catch (e) {} this.voP = null;
+    if (this.L() === 'uk') this.i18nStart(); else this.i18nStop();
+    try { this.setState({}); } catch (e) { try { this.forceUpdate(); } catch (e2) {} }
+  }
+  i18nStart() {
+    if (this.i18nOn) return; this.i18nOn = true; this.i18nOrig = new Map();
+    try { document.documentElement.lang = 'uk'; if (!this.i18nSt) { const st = document.createElement('style'); st.textContent = '[style*="Fredoka"]{font-family:Fredoka,Nunito,system-ui,sans-serif!important}'; this.i18nSt = st; } document.head.appendChild(this.i18nSt); } catch (e) {}
+    const go = (D) => {
+      if (this.dead || !this.i18nOn) return; this.i18nD = D;
+      this.i18nWalk(document.body);
+      try { if (this.i18nMO) this.i18nMO.disconnect(); this.i18nMO = new MutationObserver((ms) => { if (!this.i18nOn) return; ms.forEach((m) => { if (m.type === 'characterData') this.i18nNode(m.target); else if (m.type === 'attributes') this.i18nAttr(m.target); else m.addedNodes.forEach((n) => this.i18nWalk(n)); }); }); this.i18nMO.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['aria-label', 'placeholder', 'alt', 'title', 'src'] }); } catch (e) {}
+    };
+    if (this.i18nD) { go(this.i18nD); return; }
+    fetch('./assets/8998d29cbb278e151f8b8a619e9b7348.json').then((r) => r.json()).then((D) => { D.rx = D.r.map((p) => [new RegExp(p[0]), p[1]]); go(D); }).catch(() => {});
+  }
+  i18nStop() {
+    if (!this.i18nOn) return; this.i18nOn = false;
+    try { if (this.i18nMO) this.i18nMO.disconnect(); } catch (e) {} this.i18nMO = null;
+    try { (this.i18nOrig || new Map()).forEach((v, n) => { try { if (n.nodeType === 3) { if (n.nodeValue === v.uk) n.nodeValue = v.en; } else Object.keys(v).forEach((a) => { if (n.getAttribute(a) === v[a].uk) n.setAttribute(a, v[a].en); }); } catch (e) {} }); } catch (e) {}
+    this.i18nOrig = new Map();
+    try { document.documentElement.lang = 'en'; if (this.i18nSt && this.i18nSt.parentNode) this.i18nSt.parentNode.removeChild(this.i18nSt); } catch (e) {}
+  }
+  i18nTx(s) {
+    const D = this.i18nD; if (!D || typeof s !== 'string') return null; const t = s.trim(); if (!t || !/[A-Za-z]/.test(t)) return null;
+    if (Object.prototype.hasOwnProperty.call(D.x, t)) return s.replace(t, D.x[t]);
+    for (const [re, tpl] of D.rx) { const m = t.match(re); if (m) { const out = tpl.replace(/\{(\d)\}/g, (_, i) => { const v = this.i18nTx(m[i] || ''); return v ? v.trim() : (m[i] || ''); }).replace(/\$(\d)/g, (_, i) => m[i] || ''); return s.replace(t, out); } }
+    let out = t, hit = false; for (const [en, uk] of D.f) { if (out.indexOf(en) >= 0) { out = out.split(en).join(uk); hit = true; } }
+    return hit ? s.replace(t, out) : null;
+  }
+  i18nNode(n) { if (!this.i18nOn || !n || n.nodeType !== 3) return; const p = n.parentNode; if (p && /^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)) return; const o = n.nodeValue; const v = this.i18nTx(o); if (v !== null && v !== o) { this.i18nOrig.set(n, { en: o, uk: v }); n.nodeValue = v; } }
+  i18nAttr(el) { if (!this.i18nOn || !el || el.nodeType !== 1) return; ['aria-label', 'placeholder', 'alt', 'title'].forEach((a) => { const o = el.getAttribute && el.getAttribute(a); if (o) { const v = this.i18nTx(o); if (v !== null && v !== o) { const r = this.i18nOrig.get(el) || {}; r[a] = { en: o, uk: v }; this.i18nOrig.set(el, r); el.setAttribute(a, v); } } }); if (el.nodeName === 'IMG' && this.i18nD && this.i18nD.img) { const o = el.getAttribute('src'); const m = o && o.match(/[0-9a-f]{32}/); if (m && this.i18nD.img[m[0]]) { const v = o.replace(m[0], this.i18nD.img[m[0]]); const r = this.i18nOrig.get(el) || {}; r.src = { en: o, uk: v }; this.i18nOrig.set(el, r); el.setAttribute('src', v); } } }
+  i18nWalk(root) {
+    if (!root) return; if (root.nodeType === 3) { this.i18nNode(root); return; } if (root.nodeType !== 1) return;
+    this.i18nAttr(root); const w = document.createTreeWalker(root, 5); let n = w.nextNode(); while (n) { if (n.nodeType === 3) this.i18nNode(n); else this.i18nAttr(n); n = w.nextNode(); }
+  }
+
+  constructor(props) {
+    super(props);
+    let best = {};
+    try { best = JSON.parse(window.localStorage.getItem('lai_calm') || '{}') || {}; } catch (e) { best = {}; }
+    if (!best || typeof best !== 'object') best = {};
+    this.state = { screen: 'map', n: 0, best, bubble: '', voKey: '', mode: 'little', res: null };
+    this.timers = [];
+  }
+  T() { return {"b_intro": "When a friend has a big feeling, you can lend them some of your calm. Let's try!", "b_jar": "First, fill your own calm jar. Hold to breathe in, let go to breathe out.", "b_jar_ok": "Your jar is full of calm. Now you can share it.", "b_e_sad": "Oh! Sadie's drawing got caught in the rain.", "b_e_fear": "Oh! A big dog barked at Fear Seer.", "b_e_anger": "Oh! Anger Ranger's robot got broken.", "b_e_worry": "Oh! Worry Murray starts a new class tomorrow.", "b_f_sad": "My drawing is all wet... and it was my best one.", "b_f_fear": "That dog was so loud! I'm shaking!", "b_f_anger": "Grrr! Somebody broke my robot!", "b_f_worry": "What if nobody plays with me? What if I get lost?", "b_notice": "Look closely. How is your friend feeling?", "b_name": "You noticed! Saying the feeling out loud helps.", "b_nope": "Look again at their face and body.", "b_help": "What would help this friend right now?", "b_h_ok_sad": "Yes... can you sit with me?", "b_h_ok_fear": "Holding your hand helps.", "b_h_ok_anger": "Thanks for giving me some space. Can we breathe together?", "b_h_ok_worry": "A plan? Okay. That helps a little.", "b_h_no_sad": "Telling me to stop crying makes me feel worse.", "b_h_no_fear": "Please don't laugh at me.", "b_h_no_anger": "Not now! Too close! I need some space.", "b_h_no_worry": "But I can't just stop worrying...", "b_ask": "Asking what they need is always a good idea.", "b_breathe": "Now breathe together. Your friend will copy you. Hold to breathe in...", "b_out": "...and let go to breathe out slowly.", "b_again": "Again. Slow and calm.", "b_calm": "Look! The storm cloud is gone.", "b_t_sad": "Thank you for staying with me. I feel a little better.", "b_t_fear": "My knees stopped shaking. Thank you!", "b_t_anger": "Phew. I'm cooler now. Thanks, friend.", "b_t_worry": "I feel ready now. Thank you for helping me.", "b_gift": "Your friend gave you a firefly back. Sharing calm doesn't use it up!", "b_end": "To lend your calm: fill your jar, notice the feeling, ask what helps, and breathe together.", "b_good": "You're a calm helper!", "h_sit": "Sit with her.", "h_stop": "Tell her to stop crying.", "h_hand": "Hold his hand.", "h_laugh": "Laugh at the dog.", "h_space": "Give him space and stay nearby.", "h_hug": "Hug him tight right away.", "h_plan": "Make a plan together.", "h_silly": "Say: don't be silly.", "h_ask": "Ask: what do you need?"}; }
+  componentDidMount() { this.i18nInit(); const T = this.T(); this.voIntro('b_intro', T['b_intro']); this.setState({ bubble: T['b_intro'], voKey: 'b_intro' }); }
+  componentWillUnmount() { this.dead = true; if (this.loop) clearInterval(this.loop); this.timers.forEach((t) => clearTimeout(t)); this.voStop(); try { this.ac && this.ac.close(); } catch (e) {} }
+  later(fn, ms) { const t = setTimeout(() => { if (!this.dead) fn(); }, ms); this.timers.push(t); return t; }
+  B(id) { return 'assets/' + id; }
+  voInit() {
+    try {
+      const A = window.AudioContext || window.webkitAudioContext; if (!A) return;
+      this.ac = this.ac || new A();
+      if (!this.voP) this.voP = fetch(this.L() === 'uk' && this.VOUK() ? this.VOUK()[0] : './assets/1e4fff8c52b0f66d7bb057af4fa6a507.mp4').then((r) => r.arrayBuffer()).then((b) => new Promise((res, rej) => this.ac.decodeAudioData(b, res, rej))).catch(() => null);
+    } catch (e) { this.voP = null; }
+  }
+  vo(key, text, then) {
+    const M = (this.L() === 'uk' && this.VOUK()) ? this.VOUK()[1] : {"b_intro":[0,6.033],"b_jar":[6.333,7.671],"b_jar_ok":[14.304,5.101],"b_e_sad":[19.705,4.541],"b_e_fear":[24.546,4.277],"b_e_anger":[29.123,4.258],"b_e_worry":[33.681,4.417],"b_f_sad":[38.398,4.903],"b_f_fear":[43.601,3.649],"b_f_anger":[47.55,3.506],"b_f_worry":[51.356,4.459],"b_notice":[56.115,3.993],"b_name":[60.408,4.363],"b_nope":[65.071,3.129],"b_help":[68.5,2.824],"b_h_ok_sad":[71.624,3.574],"b_h_ok_fear":[75.498,2.382],"b_h_ok_anger":[78.18,4.169],"b_h_ok_worry":[82.649,4.419],"b_h_no_sad":[87.368,4.231],"b_h_no_fear":[91.899,2.47],"b_h_no_anger":[94.669,3.76],"b_h_no_worry":[98.729,3.037],"b_ask":[102.066,3.651],"b_breathe":[106.017,5.883],"b_out":[112.2,3.333],"b_again":[115.833,3.472],"b_calm":[119.605,3.292],"b_t_sad":[123.197,3.266],"b_t_fear":[126.763,2.801],"b_t_anger":[129.864,3.428],"b_t_worry":[133.592,2.947],"b_gift":[136.839,5.607],"b_end":[142.746,8.528],"b_good":[151.574,2.597],"h_sit":[154.471,1.807],"h_stop":[156.578,2.559],"h_hand":[159.437,1.981],"h_laugh":[161.718,2.247],"h_space":[164.265,3.271],"h_hug":[167.836,2.897],"h_plan":[171.033,2.202],"h_silly":[173.535,2.796],"h_ask":[176.631,2.342]}, m = M[key];
+    this.voStop();
+    const tok = this.voTok = (this.voTok || 0) + 1;
+    const fallback = () => { try { const s = window.speechSynthesis; if (s && text) { s.cancel(); const u = new SpeechSynthesisUtterance(text); u.rate = 0.95; if (then) u.onend = () => { if (tok === this.voTok) then(); }; s.speak(u); } else if (then) then(); } catch (e) {} };
+    try {
+      this.voInit();
+      if (!this.ac || !this.voP || !m) { fallback(); return; }
+      if (this.ac.state === 'suspended') { try { this.ac.resume(); } catch (e) {} }
+      this.voP.then((buf) => {
+        if (tok !== this.voTok) return;
+        if (!buf) { fallback(); return; }
+        const s = this.ac.createBufferSource(); s.buffer = buf; s.connect(this.ac.destination);
+        s.onended = () => { if (tok === this.voTok && then) then(); };
+        s.start(0, m[0], m[1]); this.voSrc = s;
+      });
+    } catch (e) { fallback(); }
+  }
+  voStop() { try { if (this.voSrc) { this.voSrc.onended = null; this.voSrc.stop(); } } catch (e) {} this.voSrc = null; try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {} }
+  voIntro(key, text) {
+    this.voInit();
+    try { if (this.voP) this.voP.then((buf) => { if (buf && this.ac && this.ac.state === 'running' && !this.voTok) this.vo(key, text); }); } catch (e) {}
+  }
+  say(key, then) { const text = this.T()[key] || ''; this.voBusy = this.now() + 0.6 + text.split(' ').length * 0.34; this.setState({ bubble: text, voKey: key }); this.vo(key, text, then); }
+  seq(keys, done) { const go = (i) => { if (i >= keys.length) { if (done) done(); return; } this.say(keys[i], () => go(i + 1)); }; go(0); }
+  step(keys, done, maxMs) { const tok = this.stepTok = (this.stepTok || 0) + 1; let fired = false; const fin = () => { if (fired || tok !== this.stepTok) return; fired = true; if (done) done(); }; this.seq(keys, fin); this.later(fin, maxMs || 20000); }
+  quiet() { return !this.voBusy || this.now() > this.voBusy; }
+  now() { return (typeof performance !== 'undefined' ? performance.now() : Date.now()) / 1000; }
+  audio() { try { const A = window.AudioContext || window.webkitAudioContext; if (!A) return null; this.ac = this.ac || new A(); if (this.ac.state === 'suspended') this.ac.resume(); return this.ac; } catch (e) { return null; } }
+  blip(kind) {
+    const ac = this.audio(); if (!ac) return; const t = ac.currentTime;
+    const tone = (f, s, d, type, vol, f2) => { const o = ac.createOscillator(), gn = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f, t + s); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + s + d); gn.gain.setValueAtTime(0.0001, t + s); gn.gain.exponentialRampToValueAtTime(vol, t + s + 0.02); gn.gain.exponentialRampToValueAtTime(0.0001, t + s + d); o.connect(gn); gn.connect(ac.destination); o.start(t + s); o.stop(t + s + d + 0.02); };
+    if (kind === 'ok') tone(880, 0, 0.22, 'sine', 0.05, 1320);
+    if (kind === 'nope') tone(300, 0, 0.2, 'triangle', 0.05, 200);
+    if (kind === 'pop') tone(520, 0, 0.12, 'sine', 0.06, 900);
+    if (kind === 'ding') { tone(1046, 0, 0.3, 'sine', 0.06); tone(1318, 0.12, 0.35, 'sine', 0.05); }
+    if (kind === 'thud') tone(120, 0, 0.25, 'sine', 0.12, 50);
+    if (kind === 'whoosh') tone(400, 0, 0.6, 'sawtooth', 0.012, 120);
+    if (kind === 'sparkle') [1318, 1568, 2093].forEach((f, i) => tone(f, i * 0.07, 0.18, 'sine', 0.035));
+    if (kind === 'win') [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.1, 0.25, 'triangle', 0.08));
+  }
+  shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  stopAll() { if (this.loop) clearInterval(this.loop); this.loop = null; this.stepTok = (this.stepTok || 0) + 1; this.g = null; this.voStop(); }
+  runLoop() { if (this.loop) clearInterval(this.loop); this.loop = setInterval(() => { if (this.dead) return; this.tick(); this.setState({ n: this.state.n + 1 }); }, 40); }
+  got(i) { const b = this.state.best || {}; return i < 2 ? !!(b.little || b.big) : !!b.big; }
+  saveBest(stars) { const S = this.state, best = JSON.parse(JSON.stringify(S.best || {})); const before = [0, 1, 2].map((i) => this.got(i)); best[S.mode] = Math.max(best[S.mode] || 0, stars); try { window.localStorage.setItem('lai_calm', JSON.stringify(best)); } catch (e) {} return { best, before }; }
+  commonVals() {
+    const S = this.state, scr = S.screen, res = S.res || { stars: 0 }, best = S.best || {}, set = (o) => this.setState(o);
+    const FA = this.FACTS(), gotN = [0, 1, 2].filter((i) => this.got(i)).length;
+    const factRows = FA.map((t, i) => { const got = this.got(i), isNew = !!(scr === 'end' && res.before && got && !res.before[i]); return { t: got ? t : (i < 2 ? 'Locked: help a friend to unlock this fact.' : 'Locked: play Big Helpers to unlock this fact.'), op: got ? 1 : 0.55, dot: got ? (isNew ? '#FFB020' : '#4FA6DB') : '#C9CFDA', mark: got ? '✓' : '?', isNew }; });
+    const stars = (n) => [0, 1, 2].map((i) => ({ op: i < n ? 1 : 0.35, f: i < n ? 'none' : 'grayscale(1)' }));
+    const mb = best[S.mode] || 0;
+    return {
+      isMap: scr === 'map', isEnd: scr === 'end', factRows, factCount: gotN + ' of 3 collected', bestStars: stars(mb), bestAria: mb + ' of 3 stars',
+      play: () => this.startGame(S.mode), setLittle: () => set({ mode: 'little' }), setBig: () => set({ mode: 'big' }), littleOn: S.mode === 'little' ? 'true' : 'false', bigOn: S.mode === 'big' ? 'true' : 'false',
+      littleBg: S.mode === 'little' ? '#9FD3F2' : 'transparent', littleInk: S.mode === 'little' ? '#0F2A47' : '#6A6F80', bigBg: S.mode === 'big' ? '#1E5A8A' : 'transparent', bigInk: S.mode === 'big' ? '#FFFFFF' : '#6A6F80',
+      toMap: () => { this.stopAll(); set({ screen: 'map' }); this.say('b_intro'); },
+      sayAgain: () => { if (S.voKey) this.vo(S.voKey, S.bubble); },
+      starRow: stars(res.stars), starsAria: res.stars + ' of 3 stars', again: () => this.startGame(S.mode),
+      noMenu: (ev) => { try { ev.preventDefault(); } catch (e) {} }
+    };
+  }
+
+  FACTS() { return ['Calm can be shared. Fill your own calm jar first.', 'Different friends need different help. Asking "What do you need?" always helps.', 'Breathing slowly together helps a friend\'s body calm down.']; }
+  FR() { return {
+    sad: { img: 'deaacc055f076985e7ff884a99a54424', name: 'Sadie Sad', ev: 'b_e_sad', f: 'b_f_sad', good: 'h_sit', bad: 'h_stop', ok: 'b_h_ok_sad', no: 'b_h_no_sad', thx: 'b_t_sad', feel: 'Sadness', icon: '😢', gi: '🪑', bi: '🤫' },
+    fear: { img: '96407a3816518690684d9aa3c02b0b23', name: 'Fear Seer', ev: 'b_e_fear', f: 'b_f_fear', good: 'h_hand', bad: 'h_laugh', ok: 'b_h_ok_fear', no: 'b_h_no_fear', thx: 'b_t_fear', feel: 'Fear', icon: '😨', gi: '🤝', bi: '😂' },
+    anger: { img: '503fa36cc1d1e1621b29d37bbc0667ff', name: 'Anger Ranger', ev: 'b_e_anger', f: 'b_f_anger', good: 'h_space', bad: 'h_hug', ok: 'b_h_ok_anger', no: 'b_h_no_anger', thx: 'b_t_anger', feel: 'Anger', icon: '😠', gi: '🧍', bi: '🫂' },
+    worry: { img: 'cacd956c4a4d739e61a9f1260500415e', name: 'Worry Murray', ev: 'b_e_worry', f: 'b_f_worry', good: 'h_plan', bad: 'h_silly', ok: 'b_h_ok_worry', no: 'b_h_no_worry', thx: 'b_t_worry', feel: 'Worry', icon: '😟', gi: '📝', bi: '🙄' } }; }
+  startGame(mode) {
+    this.stopAll(); const L = mode === 'little';
+    this.g = { mode, L, friends: L ? ['sad', 'fear'] : ['sad', 'fear', 'anger', 'worry'], i: 0, phase: 'intro', jar: 0.1, storm: 1, hold: false, br: 0, ex: 0, cyc: 0, need: 1, opts: null, gone: [], flies: [], miss: 0, last: this.now(), fX: 115, rainbow: false };
+    this.audio(); this.setState({ screen: 'game', mode, res: null }); this.runLoop();
+    this.step(['b_intro'], () => this.startFriend(0), 9000);
+  }
+  startFriend(i) {
+    const g = this.g; if (!g) return; const F = this.FR()[g.friends[i]];
+    Object.assign(g, { i, phase: 'event', storm: 1, rainbow: false, opts: null, gone: [], fX: 115, fTarget: 76, cyc: 0, br: 0, ex: 0 });
+    this.step([F.ev, F.f], () => this.toJar(), 14000);
+  }
+  toJar() { const g = this.g; if (!g) return; g.phase = 'jar'; g.cyc = 0; g.br = 0; g.ex = 0; g.need = g.i === 0 && !g.L ? 2 : 1; g.jarFrom = g.jar; this.say('b_jar'); }
+  toNotice() {
+    const g = this.g; if (!g) return; const fr = this.FR(), me = g.friends[g.i];
+    const others = this.shuffle(Object.keys(fr).filter((k) => k !== me)).slice(0, g.L ? 1 : 2);
+    g.opts = this.shuffle([me].concat(others)); g.gone = []; g.phase = 'notice'; this.say('b_notice');
+  }
+  pickFeel(k) {
+    const g = this.g; if (!g || g.phase !== 'notice') return; const me = g.friends[g.i];
+    if (k !== me) { g.miss++; g.gone.push(k); this.blip('nope'); this.say('b_nope'); return; }
+    this.blip('ok'); g.phase = 'named';
+    this.step(['b_name', 'b_help'], () => this.toHelp(), 12000);
+  }
+  toHelp() {
+    const g = this.g; if (!g) return; const F = this.FR()[g.friends[g.i]];
+    g.opts = this.shuffle(g.L ? [F.good, F.bad] : [F.good, F.bad, 'h_ask']); g.gone = []; g.phase = 'help';
+  }
+  pickHelp(h) {
+    const g = this.g; if (!g || g.phase !== 'help') return; const F = this.FR()[g.friends[g.i]];
+    if (h === F.bad) { g.miss++; g.gone.push(h); this.blip('nope'); g.hurt = this.now(); this.step([h, F.no], null, 9000); return; }
+    this.blip('ok'); g.phase = 'helped'; g.fTarget = 67;
+    this.step(h === 'h_ask' ? [h, 'b_ask', F.ok] : [h, F.ok], () => this.toBreathe(), 15000);
+  }
+  toBreathe() { const g = this.g; if (!g) return; g.phase = 'breathe'; g.cyc = 0; g.br = 0; g.ex = 0; g.need = g.L ? 2 : 3; this.say('b_breathe'); }
+  actDown(ev) { try { ev.preventDefault(); } catch (e) {} const g = this.g; if (!g) return; this.audio(); if (g.phase === 'jar' || g.phase === 'breathe') g.hold = true; }
+  actUp() { const g = this.g; if (g) g.hold = false; }
+  cycleDone() {
+    const g = this.g; g.cyc++; this.blip('ok');
+    if (g.phase === 'jar') {
+      g.jar = Math.min(1, g.jarFrom + (1 - g.jarFrom) * (g.cyc / g.need));
+      if (g.cyc >= g.need) { g.phase = 'jarok'; this.step(['b_jar_ok'], () => this.toNotice(), 7000); } else { g.br = 0; g.ex = 0; }
+      return;
+    }
+    const t = this.now();
+    for (let k = 0; k < 5; k++) g.flies.push({ t0: t + k * 0.12, d: 1.3 });
+    g.storm = Math.max(0, 1 - g.cyc / g.need); g.jar = Math.max(0.15, g.jar - 0.22);
+    if (g.cyc >= g.need) {
+      g.phase = 'calm'; this.later(() => { if (this.g === g) { g.rainbow = true; this.blip('sparkle'); } }, 900);
+      const F = this.FR()[g.friends[g.i]];
+      this.step(['b_calm', F.thx, 'b_gift'], () => {
+        if (this.g !== g) return; g.jar = Math.min(1, g.jar + 0.15);
+        this.later(() => { if (this.g !== g) return; if (g.i + 1 < g.friends.length) this.startFriend(g.i + 1); else this.finish(); }, 700);
+      }, 22000);
+    } else { g.br = 0; g.ex = 0; if (g.cyc === 1) this.say('b_again'); }
+  }
+  tick() {
+    const g = this.g; if (!g) return; const t = this.now(), dt = Math.min(0.08, t - g.last); g.last = t;
+    if (g.fTarget != null && Math.abs(g.fX - g.fTarget) > 0.2) { const s = 22 * dt; g.fX += Math.max(-s, Math.min(s, g.fTarget - g.fX)); }
+    if (g.phase === 'jar' || g.phase === 'breathe') {
+      const inT = 2.6;
+      if (g.br < 1) { if (g.hold) g.br = Math.min(1, g.br + dt / inT); else g.br = Math.max(0, g.br - dt * 0.3); if (g.br >= 1) { g.ex = 1; if (g.phase === 'breathe' && g.cyc === 0) this.say('b_out'); } }
+      else { if (!g.hold) g.ex = Math.max(0, g.ex - dt / inT); if (g.ex <= 0) this.cycleDone(); }
+    }
+    g.flies = g.flies.filter((f) => t - f.t0 < f.d);
+  }
+  finish() {
+    const g = this.g, st = g.miss <= 1 ? 3 : g.miss <= 3 ? 2 : 1;
+    const sv = this.saveBest(st); if (this.loop) clearInterval(this.loop); this.loop = null; this.g = null;
+    this.setState({ screen: 'end', best: sv.best, res: { stars: st, miss: g.miss, n: g.friends.length, before: sv.before } }); this.blip('win');
+    this.seq(['b_good', 'b_end']);
+  }
+  renderVals() {
+    const S = this.state, now = this.now(), g = S.screen === 'game' ? this.g : null, res = S.res || {}, T = this.T(), FR = this.FR();
+    const k = S.voKey || '';
+    let who = 'logic'; Object.keys(FR).forEach((f) => { if (k === FR[f].f || k === FR[f].ok || k === FR[f].no || k === FR[f].thx) who = f; });
+    const img = who === 'logic' ? 'f9cf7d11fe24772490e40f95d7c5774e' : FR[who].img;
+    const o = Object.assign(this.commonVals(), {
+      isGame: !!g, showBubble: !!g, bubble: S.bubble, bubbleImg: this.B(img), bubbleWho: who === 'logic' ? 'Captain Logic' : FR[who].name, bubbleBd: who === 'logic' ? '#9FC2E8' : '#A9CBF2',
+      modeBlurb: S.mode === 'little' ? 'Fill your calm jar, notice how a friend feels, pick what helps, and breathe together. Two friends need you.' : 'Four friends, four different big feelings, and each one needs a different kind of help.',
+      scoreTxt: 'Friends helped: ' + (res.n || 0) + ' · Oopses: ' + (res.miss || 0) + '.',
+      jarPct: '10%', jarFlies: [], showFriend: false, fX: '115%', storm: '1', stormOp: '1', fCls: '', fImg: '', fName: '', fScale: '1', flies: [], showRainbow: false, dots: [],
+      showOpts: false, optsTitle: '', opts: [], showAct: false, actHint: '', actLabel: '', actCls: '', actPress: '0px', actScale: '1', ringOff: '289',
+      actDown: (ev) => this.actDown(ev), actUp: () => this.actUp()
+    });
+    if (!g) return o;
+    const me = g.friends[g.i], F = FR[me];
+    o.jarPct = Math.round(g.jar * 100) + '%';
+    const nf = Math.round(g.jar * 7); o.jarFlies = Array.from({ length: nf }, (_, j) => ({ x: (14 + ((j * 37) % 70) + Math.sin(now * 1.3 + j) * 4).toFixed(1) + '%', y: (6 + ((j * 23) % Math.max(10, g.jar * 85)) + Math.cos(now * 1.1 + j) * 3).toFixed(1) + '%' }));
+    o.showFriend = true; o.fX = g.fX.toFixed(1) + '%'; o.fImg = this.B(F.img); o.fName = F.name;
+    o.storm = (0.15 + 0.85 * g.storm).toFixed(2); o.stormOp = g.storm <= 0.02 ? '0' : '1';
+    const upset = g.storm > 0.5 && g.phase !== 'calm';
+    o.fCls = g.hurt && now - g.hurt < 1.2 ? 'shake' : upset && (me === 'fear' || me === 'anger') ? 'shake' : 'bob';
+    if (g.phase === 'breathe') { const b = g.br < 1 ? g.br : g.ex; o.fScale = (1 + b * 0.06).toFixed(3); }
+    o.flies = g.flies.map((f) => { const a = Math.max(0, Math.min(1, (now - f.t0) / f.d)); const x0 = 20, y0 = 30, x1 = g.fX, y1 = 40; return { x: (x0 + (x1 - x0) * a).toFixed(1) + '%', y: (y0 + (y1 - y0) * a + Math.sin(a * Math.PI) * 18).toFixed(1) + '%' }; }).filter((f, i) => g.flies[i].t0 <= now);
+    o.showRainbow = g.rainbow;
+    o.dots = g.friends.map((f, i) => ({ icon: i < g.i ? '🌈' : i === g.i ? FR[f].icon : '', bg: i < g.i ? '#E3F6E8' : i === g.i ? '#EAF2FF' : '#FFFFFF', bd: i < g.i ? '#3E9A55' : i === g.i ? '#6E9FE0' : '#E3E7EF' }));
+    if (g.phase === 'notice') { o.showOpts = true; o.optsTitle = T.b_notice; o.opts = g.opts.filter((x) => g.gone.indexOf(x) < 0).map((x) => ({ icon: FR[x].icon, name: FR[x].feel, tap: () => this.pickFeel(x) })); }
+    if (g.phase === 'help') { o.showOpts = true; o.optsTitle = T.b_help; const IC = { [F.good]: F.gi, [F.bad]: F.bi, h_ask: '❓' }; o.opts = g.opts.filter((x) => g.gone.indexOf(x) < 0).map((x) => ({ icon: IC[x], name: (T[x] || '').replace(/\.$/, ''), tap: () => this.pickHelp(x) })); }
+    o.showAct = g.phase === 'jar' || g.phase === 'breathe';
+    if (o.showAct) {
+      const inh = g.br < 1, b = inh ? g.br : g.ex;
+      o.actLabel = inh ? (g.hold ? 'Breathe in...' : 'Hold to breathe in') : 'Let go, breathe out...';
+      o.actHint = (g.phase === 'jar' ? 'Fill my jar ' : 'Breathe together ') + Math.min(g.cyc + 1, g.need) + ' / ' + g.need;
+      o.ringOff = (289 * (1 - b)).toFixed(0); o.actScale = (0.9 + b * 0.2).toFixed(2); o.actPress = g.hold ? '6px' : '0px'; if (inh && !g.hold) o.actCls = 'pulse';
+    }
+    return o;
+  }
+
+}
+</script>
+</body>
+</html>
