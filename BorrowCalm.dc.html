@@ -153,27 +153,29 @@ body{margin:0;background:#8FCBF3}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
 class Component extends DCLogic {
-  /*LAI_I18N*/ L() { try { return window.localStorage.getItem('lai_lang') === 'uk' ? 'uk' : 'en'; } catch (e) { return 'en'; } }
+  /*LAI_I18N*/ L() { try { const v = window.localStorage.getItem('lai_lang'); return v === 'uk' || v === 'sq' ? v : 'en'; } catch (e) { return 'en'; } }
+  VOSQ() { return ["./assets/39fe28bda84b2872b06463c843d43831.mp4",{"b_intro":[0.0,6.03],"b_jar":[6.33,6.784],"b_jar_ok":[13.414,3.94],"b_e_sad":[17.654,3.336],"b_e_fear":[21.29,3.058],"b_e_anger":[24.648,3.185],"b_e_worry":[28.133,3.197],"b_f_sad":[31.63,5.374],"b_f_fear":[37.304,3.667],"b_f_anger":[41.271,3.006],"b_f_worry":[44.577,3.812],"b_notice":[48.689,2.674],"b_name":[51.663,3.371],"b_nope":[55.334,2.395],"b_help":[58.029,2.035],"b_h_ok_sad":[60.364,2.755],"b_h_ok_fear":[63.419,1.827],"b_h_ok_anger":[65.546,3.522],"b_h_ok_worry":[69.368,2.813],"b_h_no_sad":[72.481,3.487],"b_h_no_fear":[76.268,2.187],"b_h_no_anger":[78.755,3.336],"b_h_no_worry":[82.391,2.501],"b_ask":[85.192,3.15],"b_breathe":[88.642,5.588],"b_out":[94.53,2.082],"b_again":[96.912,2.419],"b_calm":[99.631,2.408],"b_t_sad":[102.339,3.975],"b_t_fear":[106.614,2.814],"b_t_anger":[109.728,3.58],"b_t_worry":[113.608,3.023],"b_gift":[116.931,4.543],"b_end":[121.774,7.202],"b_good":[129.276,1.734],"h_sit":[131.31,0.735],"h_stop":[132.345,1.304],"h_hand":[133.949,1.095],"h_laugh":[135.344,1.014],"h_space":[136.658,1.966],"h_hug":[138.924,1.803],"h_plan":[141.027,1.339],"h_silly":[142.666,1.908],"h_ask":[144.874,1.607]}]; }
   VOUK() { return ["./assets/631af19b4ab7d77b46dcc05fb4177584.mp4",{"b_intro":[0,6.509],"b_jar":[6.809,9.356],"b_jar_ok":[16.465,6.396],"b_e_sad":[23.161,4.856],"b_e_fear":[28.317,4.601],"b_e_anger":[33.218,4.334],"b_e_worry":[37.852,4.587],"b_f_sad":[42.739,4.593],"b_f_fear":[47.632,3.907],"b_f_anger":[51.839,3.729],"b_f_worry":[55.868,5.157],"b_notice":[61.325,3.972],"b_name":[65.597,5.547],"b_nope":[71.444,3.821],"b_help":[75.565,4.076],"b_h_ok_sad":[79.941,3.25],"b_h_ok_fear":[83.491,3.501],"b_h_ok_anger":[87.292,4.67],"b_h_ok_worry":[92.262,4.482],"b_h_no_sad":[97.044,4.188],"b_h_no_fear":[101.532,2.789],"b_h_no_anger":[104.621,5.134],"b_h_no_worry":[110.055,4.224],"b_ask":[114.579,4.327],"b_breathe":[119.206,7.553],"b_out":[127.059,4.238],"b_again":[131.597,4.05],"b_calm":[135.947,3.745],"b_t_sad":[139.992,2.912],"b_t_fear":[143.204,3.086],"b_t_anger":[146.59,3.694],"b_t_worry":[150.585,2.856],"b_gift":[153.741,6.201],"b_end":[160.242,9.3],"b_good":[169.842,2.991],"h_sit":[173.133,2.565],"h_stop":[175.998,3.259],"h_hand":[179.557,2.9],"h_laugh":[182.757,2.695],"h_space":[185.752,3.751],"h_hug":[189.803,3.477],"h_plan":[193.58,2.847],"h_silly":[196.727,3.056],"h_ask":[200.083,2.815]}]; }
   i18nInit() {
     if (!this.i18nL) { this.i18nL = (e) => { if (!e || e.key === 'lai_lang') this.i18nApply(); }; try { window.addEventListener('storage', this.i18nL); } catch (e) {} }
-    if (this.L() === 'uk') this.i18nStart();
+    if (this.L() !== 'en') this.i18nStart();
   }
   i18nApply() {
     try { if (this.voStop) this.voStop(); } catch (e) {} this.voP = null;
-    if (this.L() === 'uk') this.i18nStart(); else this.i18nStop();
+    this.i18nStop(); if (this.L() !== 'en') this.i18nStart();
     try { this.setState({}); } catch (e) { try { this.forceUpdate(); } catch (e2) {} }
   }
   i18nStart() {
     if (this.i18nOn) return; this.i18nOn = true; this.i18nOrig = new Map();
-    try { document.documentElement.lang = 'uk'; if (!this.i18nSt) { const st = document.createElement('style'); st.textContent = '[style*="Fredoka"]{font-family:Fredoka,Nunito,system-ui,sans-serif!important}'; this.i18nSt = st; } document.head.appendChild(this.i18nSt); } catch (e) {}
+    try { document.documentElement.lang = this.L(); if (!this.i18nSt) { const st = document.createElement('style'); st.textContent = '[style*="Fredoka"]{font-family:Fredoka,Nunito,system-ui,sans-serif!important}'; this.i18nSt = st; } document.head.appendChild(this.i18nSt); } catch (e) {}
     const go = (D) => {
       if (this.dead || !this.i18nOn) return; this.i18nD = D;
       this.i18nWalk(document.body);
       try { if (this.i18nMO) this.i18nMO.disconnect(); this.i18nMO = new MutationObserver((ms) => { if (!this.i18nOn) return; ms.forEach((m) => { if (m.type === 'characterData') this.i18nNode(m.target); else if (m.type === 'attributes') this.i18nAttr(m.target); else m.addedNodes.forEach((n) => this.i18nWalk(n)); }); }); this.i18nMO.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['aria-label', 'placeholder', 'alt', 'title', 'src'] }); } catch (e) {}
     };
-    if (this.i18nD) { go(this.i18nD); return; }
-    fetch('./assets/8998d29cbb278e151f8b8a619e9b7348.json').then((r) => r.json()).then((D) => { D.rx = D.r.map((p) => [new RegExp(p[0]), p[1]]); go(D); }).catch(() => {});
+    if (this.i18nD && this.i18nDL === this.L()) { go(this.i18nD); return; }
+    const lang = this.L();
+    fetch(lang === 'sq' ? './assets/80358f9ee81f9b474e2847ffab6655e5.json' : './assets/8998d29cbb278e151f8b8a619e9b7348.json').then((r) => r.json()).then((D) => { D.rx = D.r.map((p) => [new RegExp(p[0]), p[1]]); this.i18nDL = lang; go(D); }).catch(() => {});
   }
   i18nStop() {
     if (!this.i18nOn) return; this.i18nOn = false;
@@ -213,11 +215,11 @@ class Component extends DCLogic {
     try {
       const A = window.AudioContext || window.webkitAudioContext; if (!A) return;
       this.ac = this.ac || new A();
-      if (!this.voP) this.voP = fetch(this.L() === 'uk' && this.VOUK() ? this.VOUK()[0] : './assets/1e4fff8c52b0f66d7bb057af4fa6a507.mp4').then((r) => r.arrayBuffer()).then((b) => new Promise((res, rej) => this.ac.decodeAudioData(b, res, rej))).catch(() => null);
+      if (!this.voP) this.voP = fetch(this.L() === 'uk' && this.VOUK() ? this.VOUK()[0] : this.L() === 'sq' ? this.VOSQ()[0] : './assets/1e4fff8c52b0f66d7bb057af4fa6a507.mp4').then((r) => r.arrayBuffer()).then((b) => new Promise((res, rej) => this.ac.decodeAudioData(b, res, rej))).catch(() => null);
     } catch (e) { this.voP = null; }
   }
   vo(key, text, then) {
-    const M = (this.L() === 'uk' && this.VOUK()) ? this.VOUK()[1] : {"b_intro":[0,6.033],"b_jar":[6.333,7.671],"b_jar_ok":[14.304,5.101],"b_e_sad":[19.705,4.541],"b_e_fear":[24.546,4.277],"b_e_anger":[29.123,4.258],"b_e_worry":[33.681,4.417],"b_f_sad":[38.398,4.903],"b_f_fear":[43.601,3.649],"b_f_anger":[47.55,3.506],"b_f_worry":[51.356,4.459],"b_notice":[56.115,3.993],"b_name":[60.408,4.363],"b_nope":[65.071,3.129],"b_help":[68.5,2.824],"b_h_ok_sad":[71.624,3.574],"b_h_ok_fear":[75.498,2.382],"b_h_ok_anger":[78.18,4.169],"b_h_ok_worry":[82.649,4.419],"b_h_no_sad":[87.368,4.231],"b_h_no_fear":[91.899,2.47],"b_h_no_anger":[94.669,3.76],"b_h_no_worry":[98.729,3.037],"b_ask":[102.066,3.651],"b_breathe":[106.017,5.883],"b_out":[112.2,3.333],"b_again":[115.833,3.472],"b_calm":[119.605,3.292],"b_t_sad":[123.197,3.266],"b_t_fear":[126.763,2.801],"b_t_anger":[129.864,3.428],"b_t_worry":[133.592,2.947],"b_gift":[136.839,5.607],"b_end":[142.746,8.528],"b_good":[151.574,2.597],"h_sit":[154.471,1.807],"h_stop":[156.578,2.559],"h_hand":[159.437,1.981],"h_laugh":[161.718,2.247],"h_space":[164.265,3.271],"h_hug":[167.836,2.897],"h_plan":[171.033,2.202],"h_silly":[173.535,2.796],"h_ask":[176.631,2.342]}, m = M[key];
+    const M = (this.L() === 'uk' && this.VOUK()) ? this.VOUK()[1] : this.L() === 'sq' ? this.VOSQ()[1] : {"b_intro":[0,6.033],"b_jar":[6.333,7.671],"b_jar_ok":[14.304,5.101],"b_e_sad":[19.705,4.541],"b_e_fear":[24.546,4.277],"b_e_anger":[29.123,4.258],"b_e_worry":[33.681,4.417],"b_f_sad":[38.398,4.903],"b_f_fear":[43.601,3.649],"b_f_anger":[47.55,3.506],"b_f_worry":[51.356,4.459],"b_notice":[56.115,3.993],"b_name":[60.408,4.363],"b_nope":[65.071,3.129],"b_help":[68.5,2.824],"b_h_ok_sad":[71.624,3.574],"b_h_ok_fear":[75.498,2.382],"b_h_ok_anger":[78.18,4.169],"b_h_ok_worry":[82.649,4.419],"b_h_no_sad":[87.368,4.231],"b_h_no_fear":[91.899,2.47],"b_h_no_anger":[94.669,3.76],"b_h_no_worry":[98.729,3.037],"b_ask":[102.066,3.651],"b_breathe":[106.017,5.883],"b_out":[112.2,3.333],"b_again":[115.833,3.472],"b_calm":[119.605,3.292],"b_t_sad":[123.197,3.266],"b_t_fear":[126.763,2.801],"b_t_anger":[129.864,3.428],"b_t_worry":[133.592,2.947],"b_gift":[136.839,5.607],"b_end":[142.746,8.528],"b_good":[151.574,2.597],"h_sit":[154.471,1.807],"h_stop":[156.578,2.559],"h_hand":[159.437,1.981],"h_laugh":[161.718,2.247],"h_space":[164.265,3.271],"h_hug":[167.836,2.897],"h_plan":[171.033,2.202],"h_silly":[173.535,2.796],"h_ask":[176.631,2.342]}, m = M[key];
     this.voStop();
     const tok = this.voTok = (this.voTok || 0) + 1;
     const fallback = () => { try { const s = window.speechSynthesis; if (s && text) { s.cancel(); const u = new SpeechSynthesisUtterance(text); u.rate = 0.95; if (then) u.onend = () => { if (tok === this.voTok) then(); }; s.speak(u); } else if (then) then(); } catch (e) {} };

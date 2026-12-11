@@ -64,7 +64,7 @@ input[type=range]{accent-color:#E08A00;height:28px}
 <button onClick="{{fresh}}" style="align-self: flex-start; padding: 12px 20px; border-radius: 999px; border: 0; background: #E08A00; color: #FFFFFF; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 18px; box-shadow: 0 4px 0 #B86E00">Start a fresh playtime</button>
 <div role="status" style="min-height: 18px; font-weight: 800; color: #3E9A55">{{msg}}</div>
 </div>
-<div style="background: #FFFFFF; border-radius: 22px; padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap"><div><div style="font-weight: 800; color: #2A2F45">Language · Мова</div><div style="font-size: 13px; color: #5A6380">Voices and words in every game</div></div><div role="group" aria-label="Language" style="display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: #F1F2F6"><button onClick="{{setEn}}" aria-pressed="{{enOn}}" style="padding: 9px 16px; border-radius: 999px; border: 0; background: {{enBg}}; color: {{enInk}}; cursor: pointer; font: inherit; font-weight: 800">English</button><button onClick="{{setUk}}" aria-pressed="{{ukOn}}" style="padding: 9px 16px; border-radius: 999px; border: 0; background: {{ukBg}}; color: {{ukInk}}; cursor: pointer; font: inherit; font-weight: 800">Українська</button></div></div>
+<div style="background: #FFFFFF; border-radius: 22px; padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap"><div><div style="font-weight: 800; color: #2A2F45">Language · Мова · Gjuha</div><div style="font-size: 13px; color: #5A6380">Voices and words in every game</div></div><div role="group" aria-label="Language" style="display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: #F1F2F6"><button onClick="{{setEn}}" aria-pressed="{{enOn}}" style="padding: 9px 16px; border-radius: 999px; border: 0; background: {{enBg}}; color: {{enInk}}; cursor: pointer; font: inherit; font-weight: 800">English</button><button onClick="{{setUk}}" aria-pressed="{{ukOn}}" style="padding: 9px 16px; border-radius: 999px; border: 0; background: {{ukBg}}; color: {{ukInk}}; cursor: pointer; font: inherit; font-weight: 800">Українська</button><button onClick="{{setSq}}" aria-pressed="{{sqOn}}" style="padding: 9px 16px; border-radius: 999px; border: 0; background: {{sqBg}}; color: {{sqInk}}; cursor: pointer; font: inherit; font-weight: 800">Shqip</button></div></div>
 <div style="background: #FFFFFF; border-radius: 22px; padding: 16px 20px; font-size: 14px; line-height: 1.5; color: #4A5470"><b>What your child sees:</b> a small sun in the top-right corner of every island page. Its golden ring gets shorter and the banner shows the minutes left. When time is up, the sun closes its eyes. With the timer off, the sun shrinks to a small, still badge. Kids can't change the time from the game. Playtime resets each day, or when you press "Start a fresh playtime".</div>
 <button onClick="{{changePin}}" style="align-self: flex-start; border: 0; background: transparent; color: #4E7FC4; font: inherit; font-weight: 800; cursor: pointer; text-decoration: underline">Change the PIN</button>
 </div>
@@ -136,10 +136,12 @@ class Component extends DCLogic {
 
 
   /*LAI_LANGUI*/ langVals() {
-    const uk = this.L() === 'uk';
-    const setL = (l) => { try { window.localStorage.setItem('lai_lang', l); } catch (e) {} this.i18nApply(); };
-    return { langAria: uk ? 'Мова: українська. Натисни, щоб перейти на англійську' : 'Language: English. Tap for Ukrainian', toggleLang: () => setL(uk ? 'en' : 'uk'), setEn: () => setL('en'), setUk: () => setL('uk'),
-      enBg: uk ? 'transparent' : '#1E3A5F', enInk: uk ? '#1E3A5F' : '#FFFFFF', ukBg: uk ? '#1E3A5F' : 'transparent', ukInk: uk ? '#FFFFFF' : '#1E3A5F', enOn: uk ? 'false' : 'true', ukOn: uk ? 'true' : 'false' };
+    let cur = 'en'; try { const v = window.localStorage.getItem('lai_lang'); if (v === 'uk' || v === 'sq') cur = v; } catch (e) {}
+    const setL = (l) => { try { window.localStorage.setItem('lai_lang', l); } catch (e) {} this.i18nApply(); try { this.setState({}); } catch (e) {} };
+    const pill = (l) => ({ bg: cur === l ? '#1E3A5F' : 'transparent', ink: cur === l ? '#FFFFFF' : '#1E3A5F' });
+    return { langAria: cur, toggleLang: () => setL(cur === 'en' ? 'uk' : cur === 'uk' ? 'sq' : 'en'), setEn: () => setL('en'), setUk: () => setL('uk'), setSq: () => setL('sq'),
+      enBg: pill('en').bg, enInk: pill('en').ink, ukBg: pill('uk').bg, ukInk: pill('uk').ink, sqBg: pill('sq').bg, sqInk: pill('sq').ink,
+      enOn: cur === 'en' ? 'true' : 'false', ukOn: cur === 'uk' ? 'true' : 'false', sqOn: cur === 'sq' ? 'true' : 'false' };
   }
   renderVals() { return Object.assign({}, this.renderVals0(), this.langVals()); }
 

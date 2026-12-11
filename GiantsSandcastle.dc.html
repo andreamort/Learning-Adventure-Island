@@ -172,27 +172,29 @@ body{margin:0;background:#8FCBF3}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
 class Component extends DCLogic {
-  /*LAI_I18N*/ L() { try { return window.localStorage.getItem('lai_lang') === 'uk' ? 'uk' : 'en'; } catch (e) { return 'en'; } }
+  /*LAI_I18N*/ L() { try { const v = window.localStorage.getItem('lai_lang'); return v === 'uk' || v === 'sq' ? v : 'en'; } catch (e) { return 'en'; } }
+  VOSQ() { return ["./assets/d5c5164d2a1b55aabffba8776f5dbd20.mp4",{"s_intro":[0.0,4.643],"s_build":[4.943,2.36],"s_built":[7.603,2.175],"s_giant":[10.078,3.545],"s_splash":[13.923,2.953],"s_laugh_g":[17.176,4.051],"s_oops_g":[21.527,3.928],"s_mad":[25.755,3.853],"s_mad2":[29.908,2.21],"s_ok":[32.418,8.932],"s_more":[41.65,2.5],"s_stomp":[44.45,2.419],"s_roar":[47.169,2.535],"s_wave":[50.004,2.953],"s_unsafe":[53.257,7.829],"s_cool":[61.386,2.036],"s_words":[63.722,6.471],"s_blame":[70.493,8.7],"s_wrong":[79.493,3.034],"s_confused":[82.827,1.757],"s_good":[84.884,3.522],"s_sorry1":[88.706,6.575],"s_sorry2":[95.581,6.901],"s_sorry3":[102.782,7.307],"s_rebuild":[110.389,3.394],"s_end":[114.083,7.829],"s_win":[122.212,4.938],"t_mad":[127.45,1.281],"t_sad":[129.031,1.234],"t_emb":[130.565,1.083],"t_squash":[131.948,1.698],"t_splash":[133.946,2.802],"t_laugh":[137.048,2.035],"t_meanie":[139.383,1.2],"t_fix":[140.883,2.094],"t_careful":[143.277,2.001],"t_sorry":[145.578,1.838]}]; }
   VOUK() { return ["./assets/0d81b2ef84319b93eacea984ffc82001.mp4",{"s_intro":[0,5.09],"s_build":[5.39,3.38],"s_built":[9.07,2.691],"s_giant":[12.061,4.475],"s_splash":[16.836,3.955],"s_laugh_g":[21.091,4.139],"s_oops_g":[25.53,5.336],"s_mad":[31.166,4.587],"s_mad2":[36.053,2.948],"s_ok":[39.301,8.847],"s_more":[48.448,3.157],"s_stomp":[51.905,3.028],"s_roar":[55.233,2.635],"s_wave":[58.168,4.583],"s_unsafe":[63.051,8.957],"s_cool":[72.308,3.245],"s_words":[75.853,8.564],"s_blame":[84.717,8.012],"s_wrong":[93.029,3.539],"s_confused":[96.868,2.686],"s_good":[99.854,3.676],"s_sorry1":[103.83,7.953],"s_sorry2":[112.083,6.784],"s_sorry3":[119.167,6.472],"s_rebuild":[125.939,3.788],"s_end":[130.027,8.143],"s_win":[138.47,5.68],"t_mad":[144.451,1.629],"t_sad":[146.38,1.448],"t_emb":[148.128,1.497],"t_squash":[149.925,2.268],"t_splash":[152.493,2.798],"t_laugh":[155.591,2.346],"t_meanie":[158.237,1.868],"t_fix":[160.405,2.803],"t_careful":[163.508,2.43],"t_sorry":[166.238,2.149]}]; }
   i18nInit() {
     if (!this.i18nL) { this.i18nL = (e) => { if (!e || e.key === 'lai_lang') this.i18nApply(); }; try { window.addEventListener('storage', this.i18nL); } catch (e) {} }
-    if (this.L() === 'uk') this.i18nStart();
+    if (this.L() !== 'en') this.i18nStart();
   }
   i18nApply() {
     try { if (this.voStop) this.voStop(); } catch (e) {} this.voP = null;
-    if (this.L() === 'uk') this.i18nStart(); else this.i18nStop();
+    this.i18nStop(); if (this.L() !== 'en') this.i18nStart();
     try { this.setState({}); } catch (e) { try { this.forceUpdate(); } catch (e2) {} }
   }
   i18nStart() {
     if (this.i18nOn) return; this.i18nOn = true; this.i18nOrig = new Map();
-    try { document.documentElement.lang = 'uk'; if (!this.i18nSt) { const st = document.createElement('style'); st.textContent = '[style*="Fredoka"]{font-family:Fredoka,Nunito,system-ui,sans-serif!important}'; this.i18nSt = st; } document.head.appendChild(this.i18nSt); } catch (e) {}
+    try { document.documentElement.lang = this.L(); if (!this.i18nSt) { const st = document.createElement('style'); st.textContent = '[style*="Fredoka"]{font-family:Fredoka,Nunito,system-ui,sans-serif!important}'; this.i18nSt = st; } document.head.appendChild(this.i18nSt); } catch (e) {}
     const go = (D) => {
       if (this.dead || !this.i18nOn) return; this.i18nD = D;
       this.i18nWalk(document.body);
       try { if (this.i18nMO) this.i18nMO.disconnect(); this.i18nMO = new MutationObserver((ms) => { if (!this.i18nOn) return; ms.forEach((m) => { if (m.type === 'characterData') this.i18nNode(m.target); else if (m.type === 'attributes') this.i18nAttr(m.target); else m.addedNodes.forEach((n) => this.i18nWalk(n)); }); }); this.i18nMO.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['aria-label', 'placeholder', 'alt', 'title', 'src'] }); } catch (e) {}
     };
-    if (this.i18nD) { go(this.i18nD); return; }
-    fetch('./assets/8998d29cbb278e151f8b8a619e9b7348.json').then((r) => r.json()).then((D) => { D.rx = D.r.map((p) => [new RegExp(p[0]), p[1]]); go(D); }).catch(() => {});
+    if (this.i18nD && this.i18nDL === this.L()) { go(this.i18nD); return; }
+    const lang = this.L();
+    fetch(lang === 'sq' ? './assets/80358f9ee81f9b474e2847ffab6655e5.json' : './assets/8998d29cbb278e151f8b8a619e9b7348.json').then((r) => r.json()).then((D) => { D.rx = D.r.map((p) => [new RegExp(p[0]), p[1]]); this.i18nDL = lang; go(D); }).catch(() => {});
   }
   i18nStop() {
     if (!this.i18nOn) return; this.i18nOn = false;
@@ -232,11 +234,11 @@ class Component extends DCLogic {
     try {
       const A = window.AudioContext || window.webkitAudioContext; if (!A) return;
       this.ac = this.ac || new A();
-      if (!this.voP) this.voP = fetch(this.L() === 'uk' && this.VOUK() ? this.VOUK()[0] : './assets/c904cd31db8f09202697b6aa45ea5f64.mp4').then((r) => r.arrayBuffer()).then((b) => new Promise((res, rej) => this.ac.decodeAudioData(b, res, rej))).catch(() => null);
+      if (!this.voP) this.voP = fetch(this.L() === 'uk' && this.VOUK() ? this.VOUK()[0] : this.L() === 'sq' ? this.VOSQ()[0] : './assets/c904cd31db8f09202697b6aa45ea5f64.mp4').then((r) => r.arrayBuffer()).then((b) => new Promise((res, rej) => this.ac.decodeAudioData(b, res, rej))).catch(() => null);
     } catch (e) { this.voP = null; }
   }
   vo(key, text, then) {
-    const M = (this.L() === 'uk' && this.VOUK()) ? this.VOUK()[1] : {"s_intro":[0,4.903],"s_build":[5.203,3.644],"s_built":[9.147,3.686],"s_giant":[13.133,5.442],"s_splash":[18.875,4.522],"s_laugh_g":[23.697,4.544],"s_oops_g":[28.541,4.578],"s_mad":[33.419,3.988],"s_mad2":[37.707,2.766],"s_ok":[40.773,9.229],"s_more":[50.302,3.968],"s_stomp":[54.57,3.678],"s_roar":[58.548,3.333],"s_wave":[62.181,5.088],"s_unsafe":[67.569,9.036],"s_cool":[76.905,3.098],"s_words":[80.303,6.698],"s_blame":[87.301,8.336],"s_wrong":[95.937,3.924],"s_confused":[100.161,2.705],"s_good":[103.166,3.869],"s_sorry1":[107.335,7.664],"s_sorry2":[115.299,7.252],"s_sorry3":[122.851,5.853],"s_rebuild":[129.004,4.154],"s_end":[133.458,6.72],"s_win":[140.478,4.437],"t_mad":[145.215,2.437],"t_sad":[147.952,2.265],"t_emb":[150.517,2.257],"t_squash":[153.074,2.761],"t_splash":[156.135,3.411],"t_laugh":[159.846,2.776],"t_meanie":[162.922,2.397],"t_fix":[165.619,2.336],"t_careful":[168.255,2.196],"t_sorry":[170.751,1.832]}, m = M[key];
+    const M = (this.L() === 'uk' && this.VOUK()) ? this.VOUK()[1] : this.L() === 'sq' ? this.VOSQ()[1] : {"s_intro":[0,4.903],"s_build":[5.203,3.644],"s_built":[9.147,3.686],"s_giant":[13.133,5.442],"s_splash":[18.875,4.522],"s_laugh_g":[23.697,4.544],"s_oops_g":[28.541,4.578],"s_mad":[33.419,3.988],"s_mad2":[37.707,2.766],"s_ok":[40.773,9.229],"s_more":[50.302,3.968],"s_stomp":[54.57,3.678],"s_roar":[58.548,3.333],"s_wave":[62.181,5.088],"s_unsafe":[67.569,9.036],"s_cool":[76.905,3.098],"s_words":[80.303,6.698],"s_blame":[87.301,8.336],"s_wrong":[95.937,3.924],"s_confused":[100.161,2.705],"s_good":[103.166,3.869],"s_sorry1":[107.335,7.664],"s_sorry2":[115.299,7.252],"s_sorry3":[122.851,5.853],"s_rebuild":[129.004,4.154],"s_end":[133.458,6.72],"s_win":[140.478,4.437],"t_mad":[145.215,2.437],"t_sad":[147.952,2.265],"t_emb":[150.517,2.257],"t_squash":[153.074,2.761],"t_splash":[156.135,3.411],"t_laugh":[159.846,2.776],"t_meanie":[162.922,2.397],"t_fix":[165.619,2.336],"t_careful":[168.255,2.196],"t_sorry":[170.751,1.832]}, m = M[key];
     this.voStop();
     const tok = this.voTok = (this.voTok || 0) + 1;
     const fallback = () => { try { const s = window.speechSynthesis; if (s && text) { s.cancel(); const u = new SpeechSynthesisUtterance(text); u.rate = 0.95; if (then) u.onend = () => { if (tok === this.voTok) then(); }; s.speak(u); } else if (then) then(); } catch (e) {} };

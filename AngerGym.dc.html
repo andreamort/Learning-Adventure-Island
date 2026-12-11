@@ -154,27 +154,29 @@ body{margin:0;background:#F6D9C8}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
 class Component extends DCLogic {
-  /*LAI_I18N*/ L() { try { return window.localStorage.getItem('lai_lang') === 'uk' ? 'uk' : 'en'; } catch (e) { return 'en'; } }
+  /*LAI_I18N*/ L() { try { const v = window.localStorage.getItem('lai_lang'); return v === 'uk' || v === 'sq' ? v : 'en'; } catch (e) { return 'en'; } }
+  VOSQ() { return ["./assets/117771b02aa90e2988176d50aefeb48e.mp4",{"g_intro":[0.0,4.341],"g_intro2":[4.641,2.906],"g_why":[7.847,7.191],"g_wall":[15.338,6.819],"g_wall_ok":[22.457,2.907],"g_ball":[25.664,6.575],"g_ball_ok":[32.539,3.916],"g_stomp":[36.755,7.806],"g_stomp_ok":[44.861,4.334],"g_bell":[49.495,9.896],"g_bell_ok":[59.691,6.831],"g_more":[66.822,1.571],"g_slower":[68.693,2.988],"g_wait":[71.981,0.851],"g_early":[73.132,2.581],"g_one":[76.013,0.655],"g_two":[76.968,0.677],"g_three":[77.945,0.492],"g_pick":[78.737,4.613],"g_pick_ok":[83.65,2.28],"g_pick_no":[86.23,3.905],"g_win":[90.435,6.541],"g_good":[97.276,1.583]}]; }
   VOUK() { return ["./assets/948051637e2feb21afab8c33503c10ec.mp4",{"g_intro":[0,5.024],"g_intro2":[5.324,3.807],"g_why":[9.431,8.428],"g_wall":[18.159,6.515],"g_wall_ok":[24.974,4.388],"g_ball":[29.662,7.471],"g_ball_ok":[37.433,4.892],"g_stomp":[42.625,7.434],"g_stomp_ok":[50.359,5.128],"g_bell":[55.787,10.632],"g_bell_ok":[66.719,7.198],"g_more":[74.217,2.195],"g_slower":[76.712,3.992],"g_wait":[81.004,1.748],"g_early":[83.052,3.977],"g_one":[87.329,1.291],"g_two":[88.92,1.518],"g_three":[90.738,1.238],"g_pick":[92.276,5.247],"g_pick_ok":[97.823,2.805],"g_pick_no":[100.928,4.722],"g_win":[105.95,6.994],"g_good":[113.244,2.264]}]; }
   i18nInit() {
     if (!this.i18nL) { this.i18nL = (e) => { if (!e || e.key === 'lai_lang') this.i18nApply(); }; try { window.addEventListener('storage', this.i18nL); } catch (e) {} }
-    if (this.L() === 'uk') this.i18nStart();
+    if (this.L() !== 'en') this.i18nStart();
   }
   i18nApply() {
     try { if (this.voStop) this.voStop(); } catch (e) {} this.voP = null;
-    if (this.L() === 'uk') this.i18nStart(); else this.i18nStop();
+    this.i18nStop(); if (this.L() !== 'en') this.i18nStart();
     try { this.setState({}); } catch (e) { try { this.forceUpdate(); } catch (e2) {} }
   }
   i18nStart() {
     if (this.i18nOn) return; this.i18nOn = true; this.i18nOrig = new Map();
-    try { document.documentElement.lang = 'uk'; if (!this.i18nSt) { const st = document.createElement('style'); st.textContent = '[style*="Fredoka"]{font-family:Fredoka,Nunito,system-ui,sans-serif!important}'; this.i18nSt = st; } document.head.appendChild(this.i18nSt); } catch (e) {}
+    try { document.documentElement.lang = this.L(); if (!this.i18nSt) { const st = document.createElement('style'); st.textContent = '[style*="Fredoka"]{font-family:Fredoka,Nunito,system-ui,sans-serif!important}'; this.i18nSt = st; } document.head.appendChild(this.i18nSt); } catch (e) {}
     const go = (D) => {
       if (this.dead || !this.i18nOn) return; this.i18nD = D;
       this.i18nWalk(document.body);
       try { if (this.i18nMO) this.i18nMO.disconnect(); this.i18nMO = new MutationObserver((ms) => { if (!this.i18nOn) return; ms.forEach((m) => { if (m.type === 'characterData') this.i18nNode(m.target); else if (m.type === 'attributes') this.i18nAttr(m.target); else m.addedNodes.forEach((n) => this.i18nWalk(n)); }); }); this.i18nMO.observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['aria-label', 'placeholder', 'alt', 'title', 'src'] }); } catch (e) {}
     };
-    if (this.i18nD) { go(this.i18nD); return; }
-    fetch('./assets/686aa92bac619bfde1b054ce6ee56e14.json').then((r) => r.json()).then((D) => { D.rx = D.r.map((p) => [new RegExp(p[0]), p[1]]); go(D); }).catch(() => {});
+    if (this.i18nD && this.i18nDL === this.L()) { go(this.i18nD); return; }
+    const lang = this.L();
+    fetch(lang === 'sq' ? './assets/80358f9ee81f9b474e2847ffab6655e5.json' : './assets/686aa92bac619bfde1b054ce6ee56e14.json').then((r) => r.json()).then((D) => { D.rx = D.r.map((p) => [new RegExp(p[0]), p[1]]); this.i18nDL = lang; go(D); }).catch(() => {});
   }
   i18nStop() {
     if (!this.i18nOn) return; this.i18nOn = false;
@@ -215,11 +217,11 @@ class Component extends DCLogic {
     try {
       const A = window.AudioContext || window.webkitAudioContext; if (!A) return;
       this.ac = this.ac || new A();
-      if (!this.voP) this.voP = fetch(this.L() === 'uk' && this.VOUK() ? this.VOUK()[0] : './assets/a6f7e3e0758384b973be61da723b11ee.mp4').then((r) => r.arrayBuffer()).then((b) => new Promise((res, rej) => this.ac.decodeAudioData(b, res, rej))).catch(() => null);
+      if (!this.voP) this.voP = fetch(this.L() === 'uk' && this.VOUK() ? this.VOUK()[0] : this.L() === 'sq' ? this.VOSQ()[0] : './assets/a6f7e3e0758384b973be61da723b11ee.mp4').then((r) => r.arrayBuffer()).then((b) => new Promise((res, rej) => this.ac.decodeAudioData(b, res, rej))).catch(() => null);
     } catch (e) { this.voP = null; }
   }
   vo(key, text, then) {
-    const M = (this.L() === 'uk' && this.VOUK()) ? this.VOUK()[1] : {"g_intro":[0,4.364],"g_intro2":[4.664,3.452],"g_why":[8.416,8.224],"g_wall":[16.94,7.281],"g_wall_ok":[24.521,3.714],"g_ball":[28.535,7.431],"g_ball_ok":[36.266,4.58],"g_stomp":[41.146,8.523],"g_stomp_ok":[49.969,4.513],"g_bell":[54.782,10.142],"g_bell_ok":[65.224,7.89],"g_more":[73.414,3.165],"g_slower":[76.879,4.443],"g_wait":[81.622,2.124],"g_early":[84.046,3.893],"g_one":[88.239,1.461],"g_two":[90.0,1.411],"g_three":[91.711,1.57],"g_pick":[93.581,5.583],"g_pick_ok":[99.464,3.393],"g_pick_no":[103.157,4.722],"g_win":[108.179,5.706],"g_good":[114.185,2.188]}, m = M[key];
+    const M = (this.L() === 'uk' && this.VOUK()) ? this.VOUK()[1] : this.L() === 'sq' ? this.VOSQ()[1] : {"g_intro":[0,4.364],"g_intro2":[4.664,3.452],"g_why":[8.416,8.224],"g_wall":[16.94,7.281],"g_wall_ok":[24.521,3.714],"g_ball":[28.535,7.431],"g_ball_ok":[36.266,4.58],"g_stomp":[41.146,8.523],"g_stomp_ok":[49.969,4.513],"g_bell":[54.782,10.142],"g_bell_ok":[65.224,7.89],"g_more":[73.414,3.165],"g_slower":[76.879,4.443],"g_wait":[81.622,2.124],"g_early":[84.046,3.893],"g_one":[88.239,1.461],"g_two":[90.0,1.411],"g_three":[91.711,1.57],"g_pick":[93.581,5.583],"g_pick_ok":[99.464,3.393],"g_pick_no":[103.157,4.722],"g_win":[108.179,5.706],"g_good":[114.185,2.188]}, m = M[key];
     this.voStop();
     const tok = this.voTok = (this.voTok || 0) + 1;
     const fallback = () => { try { const s = window.speechSynthesis; if (s && text) { s.cancel(); const u = new SpeechSynthesisUtterance(text); u.rate = 0.95; if (then) u.onend = () => { if (tok === this.voTok) then(); }; s.speak(u); } else if (then) then(); } catch (e) {} };
