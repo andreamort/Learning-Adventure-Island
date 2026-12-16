@@ -40,14 +40,14 @@ a{color:#1E3A5F}a:hover{color:#E8665A}
 <sc-if value="{{loading}}" hint-placeholder-val="{{ true }}">
 <div role="status" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: rgba(255,255,255,.95); border-radius: 26px; padding: 18px 24px; box-shadow: 0 14px 40px rgba(30,58,95,.25); display: flex; align-items: center; gap: 14px; font-weight: 700">
 <svg class="spin" width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="13" stroke="#DDEFFB" stroke-width="5" fill="none"></circle><path d="M17 4a13 13 0 0113 13" stroke="#F2765B" stroke-width="5" fill="none" stroke-linecap="round"></path></svg>
-<span>Building the town... {{pct}}</span>
+<span>Building the town...</span>
 </div>
 </sc-if>
 
 <sc-if value="{{failed}}" hint-placeholder-val="{{ false }}">
 <div role="alert" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: #FFFFFF; border-radius: 26px; padding: 20px 24px; box-shadow: 0 14px 40px rgba(30,58,95,.25); text-align: center; max-width: 86vw">
 <div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 22px; margin-bottom: 10px">The 3D town couldn't load on this device</div>
-<a href="Brainworks.dc.html" style="display: inline-block; padding: 12px 22px; border-radius: 999px; background: #FFD66B; color: #5A4300; text-decoration: none; font-weight: 700">Open the flat map</a>
+<a href="BrainworksTown.dc.html" style="display: inline-block; padding: 12px 22px; border-radius: 999px; background: #FFD66B; color: #5A4300; text-decoration: none; font-weight: 700">{{retryLabel}}</a>
 </div>
 </sc-if>
 
@@ -58,7 +58,6 @@ a{color:#1E3A5F}a:hover{color:#E8665A}
 <div style="display: flex; gap: 8px; pointer-events: auto">
 <button onClick="{{home}}" style="display: inline-flex; align-items: center; gap: 6px; padding: 11px 16px; min-height: 44px; border-radius: 999px; border: 0; background: rgba(255,255,255,.95); cursor: pointer; font: inherit; font-weight: 700; color: #1E3A5F; box-shadow: 0 4px 12px rgba(30,58,95,.15)">
 <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z" stroke="#1E3A5F" stroke-width="2" fill="none" stroke-linejoin="round"></path></svg>Whole town</button>
-<a href="Brainworks.dc.html" style="display: inline-flex; align-items: center; padding: 11px 16px; border-radius: 999px; background: rgba(255,255,255,.95); text-decoration: none; font-weight: 700; box-shadow: 0 4px 12px rgba(30,58,95,.15)">Flat map</a>
 <button onClick="{{toggleSound}}" aria-pressed="{{soundOn}}" style="display: inline-flex; align-items: center; gap: 6px; padding: 11px 16px; min-height: 44px; border-radius: 999px; border: 0; background: rgba(255,255,255,.95); cursor: pointer; font: inherit; font-weight: 700; color: #1E3A5F; box-shadow: 0 4px 12px rgba(60,40,20,.2)"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#1E3A5F"></path><path d="M16 8c1.5 1.2 1.5 6.8 0 8M19 5c3 2.6 3 11.4 0 14" stroke="#1E3A5F" stroke-width="2" fill="none" stroke-linecap="round" opacity="{{soundWaves}}"></path></svg>{{soundLabel}}</button>
 <a href="Create.dc.html" style="display: inline-flex; align-items: center; padding: 11px 18px; border-radius: 999px; background: #FFD66B; color: #5A4300; text-decoration: none; font-weight: 700; box-shadow: 0 4px 12px rgba(200,150,30,.3)">My hero</a>
 <button onClick="{{introReplay}}" aria-label="Watch the Brainworks intro video" style="display: inline-flex; align-items: center; gap: 6px; padding: 11px 16px; min-height: 44px; border-radius: 999px; border: 0; background: rgba(255,255,255,.95); cursor: pointer; font: inherit; font-weight: 700; color: #1E3A5F; box-shadow: 0 4px 12px rgba(30,58,95,.15)"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="#1E3A5F"></path></svg>Intro</button>
@@ -174,7 +173,7 @@ class Component extends DCLogic {
   constructor(props) {
     super(props);
     let seen = false; try { seen = window.localStorage.getItem('lai_bw_intro') === '1'; } catch (e) {}
-    this.state = { picked: null, hood: null, loading: true, pct: 0, failed: false, hover: null, touched: false, sound: false, intro: 'play' };
+    this.state = { picked: null, hood: null, loading: true, failed: false, hover: null, touched: false, sound: false, intro: 'play' };
     this.canvasRef = (el) => { this.canvas = el; };
     this.skyRef = (el) => { this.sky = el; };
     this.introRef = (el) => { if (el && el !== this.introEl) { this.introEl = el; el.addEventListener('ended', () => this.introClose()); } };
@@ -296,7 +295,7 @@ class Component extends DCLogic {
       const mk = () => { let n = 0; const w = () => { if (this.dead) return; if (this.L() !== 'uk' || this.i18nD || n++ > 40) this.makeLabels(); else setTimeout(w, 100); }; w(); };
       try { (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(mk, mk); } catch (e) { mk(); }
       this.setState({ loading: false });
-    }, (x) => { if (x && x.total) { const p = Math.round(100 * x.loaded / x.total); if (p !== this.state.pct) this.setState({ pct: p }); } },
+    }, undefined,
     () => { this.setState({ failed: true, loading: false }); });
     const ray = new T.Raycaster(), ndc = new T.Vector2();
     const hit = (ev) => {
@@ -541,7 +540,7 @@ class Component extends DCLogic {
       toggleSound: () => { const on = !S.sound; this.userMuted = !on; this.triedSound = true; this.setSound(on); },
       introOn: S.intro !== 'off', introAsk: S.intro === 'ask', introRef: this.introRef, introSrc: (this.L && this.L() === 'uk') ? this.INTRO().uk : this.INTRO().en, introPoster: this.INTRO().poster,
       introPlay: () => { if (S.sound) this.setSound(false); this.introPlay(); }, introSkip: () => this.introClose(), introMuted: S.intro === 'play' && !!S.introMuted, introUnmute: () => this.introUnmute(), introUnmuteLabel: (this.L && this.L() === 'uk') ? 'Натисни, щоб увімкнути звук' : 'Tap for sound', introReplay: () => { if (S.sound) this.setSound(false); this.introPlay(); },
-      loading: S.loading, failed: S.failed, pct: S.pct ? S.pct + '%' : '',
+      loading: S.loading, failed: S.failed, retryLabel: this.L() === 'uk' ? 'Спробувати ще раз' : 'Try again',
       showHint: !S.loading && !S.failed && !S.touched && !sel,
       cursor: hv ? 'pointer' : 'grab',
       hoverOn: false, hoverName: hv ? hv.name : '', hoverColor: hv ? hv.color : '#FFFFFF',

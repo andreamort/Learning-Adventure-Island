@@ -303,7 +303,7 @@ class Component extends DCLogic {
       { id: 'body', name: 'Heartbeat', subject: 'The human body and immune system', spot: [27.1, 36.2, 12.9, 32], banner: B('7b2b71e1bf1b6734d764bfdf6011962b'), status: 'Coming soon',
         blurb: 'Shrink down and tour the body: ride the bloodstream, follow your lunch through the tummy, see what bones and muscles do and meet the defender cells that fight germs.',
         activities: ['Ride the bloodstream', 'Follow a sandwich', 'Germ defenders'] },
-      { id: 'brain', name: 'Brainworks', subject: 'The brain, feelings and habits', spot: [26.9, 64.3, 11.8, 27.8], banner: B('ed5a214341004ae03e0e393f11faf4e7'), status: 'Coming soon',
+      { id: 'brain', name: 'Brainworks', subject: 'The brain, feelings and habits', spot: [26.9, 64.3, 11.8, 27.8], banner: B('ed5a214341004ae03e0e393f11faf4e7'), status: (this.L() === 'uk' ? 'Грати' : this.langVals().sqOn === 'true' ? 'Luaj tani' : 'Play now'),
         blurb: 'A friendly town inside your head. Find out how the brain learns and remembers, why we feel big feelings, why screens need breaks and how little habits grow into big ones.',
         activities: ['Name that feeling', 'How memory works', 'Build a good habit'] },
       { id: 'space', name: 'Stargazer', subject: 'Space and astronomy', spot: [40.1, 26.6, 10.4, 19.4], banner: B('783b6a505618def448ff473d7557b5ae'), status: 'Coming soon',
