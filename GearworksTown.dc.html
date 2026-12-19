@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="en">
 <head>
+<head>
 <meta charset="utf-8">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="manifest" href="site.webmanifest">
 <title>Gearworks 3D tech island</title>
 <script src="./_runtime/react.js"></script>
 <script src="./_runtime/react-dom.js"></script>
@@ -14,6 +14,12 @@
 <script src="./assets/8368cef67b5cb2009c4e4164fdfb6777.js"></script>
 <script src="./assets/f29a4733abbdd36badc741e40633cb92.js"></script>
 <script src="./assets/b69151966dad1cc480dd43e860b44a09.js"></script>
+<link rel="stylesheet" href="./_runtime/walk.css?v=9bbb9d550d">
+<script src="./_runtime/hero.js?v=9bbb9d550d"></script>
+<script src="./_runtime/buddy.js?v=9bbb9d550d"></script>
+<script src="./_runtime/adrian.js?v=9bbb9d550d"></script>
+<script src="./_runtime/terrain.js?v=9bbb9d550d"></script>
+<script src="./_runtime/walk.js?v=9bbb9d550d"></script>
 </head>
 <body>
 <x-dc>
@@ -159,6 +165,7 @@ class Component extends DCLogic {
   }
   componentDidUpdate() { if (this.labelLang && this.labelLang !== this.L()) { try { this.makeLabels(); } catch (e) {} } }
   componentWillUnmount() {
+    this.heroControl?.destroy();
     this.dead = true; clearTimeout(this.wait);
     if (this.raf) cancelAnimationFrame(this.raf);
     try { this.ro && this.ro.disconnect(); } catch (e) {}
@@ -379,13 +386,14 @@ class Component extends DCLogic {
         this.trims.forEach((m, k) => { const h = (t * 0.05 + k * 0.5) % 1; m.color.setHSL(0.52 + 0.22 * Math.sin(h * Math.PI * 2), 0.9, 0.7); this.linC && this.linC(m.color); });
       }
       if (this.fly) { const f = this.fly, k = Math.min(1, (performance.now() - f.t0) / f.dur), e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; cam.position.lerpVectors(f.p0, f.p1, e); ctr.target.lerpVectors(f.q0, f.q1, e); if (k >= 1) this.fly = null; }
-      ctr.update();
+      if (!this.walking) ctr.update();
       const picked = this.state.picked, hv = this.hoverId;
       Object.keys(this.labels).forEach((id, i) => {
         const l = this.labels[id], pn = this.pins[id], g = this.groups[id]; if (!g || !g.topPos) return;
         l.position.set(g.topPos.x, g.topPos.y + Math.sin(t * 2 + i) * 0.08, g.topPos.z); l.visible = id === picked || id === hv;
         if (pn) { pn.position.copy(l.position); pn.visible = !l.visible; const u = pn.userData; if (u.glow) { u.glow.position.copy(pn.position); u.glow.position.y += 0.6; u.glow.visible = pn.visible; u.glow.material.opacity = 0.55 + 0.45 * Math.sin(t * 2.4 + i); } }
       });
+      window.WhyoWalk?.step(this);
       renderer.render(scene, cam);
     };
     loop();

@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="en">
 <head>
+<head>
 <meta charset="utf-8">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="manifest" href="site.webmanifest">
 <title>Melody 3D record town</title>
 <script src="./_runtime/react.js"></script>
 <script src="./_runtime/react-dom.js"></script>
@@ -14,6 +14,12 @@
 <script src="./assets/8368cef67b5cb2009c4e4164fdfb6777.js"></script>
 <script src="./assets/f29a4733abbdd36badc741e40633cb92.js"></script>
 <script src="./assets/b69151966dad1cc480dd43e860b44a09.js"></script>
+<link rel="stylesheet" href="./_runtime/walk.css?v=9bbb9d550d">
+<script src="./_runtime/hero.js?v=9bbb9d550d"></script>
+<script src="./_runtime/buddy.js?v=9bbb9d550d"></script>
+<script src="./_runtime/adrian.js?v=9bbb9d550d"></script>
+<script src="./_runtime/terrain.js?v=9bbb9d550d"></script>
+<script src="./_runtime/walk.js?v=9bbb9d550d"></script>
 </head>
 <body>
 <x-dc>
@@ -32,10 +38,20 @@ a{color:#1E3A5F}a:hover{color:#E8665A}
 .ml-sky{background:#F6B7B5 url(./assets/959051cae1dc1ed1fce8dd22cac0dd1c.jpg) center/cover no-repeat}
 @media (max-width:1050px){.ml-title{top:66px !important;font-size:30px !important}.ml-hint{top:118px !important}}
 @media (max-width:640px){.ml-sheet{left:10px !important;right:10px !important;bottom:10px !important;width:auto !important}.ml-chips{display:none !important}}
+
+body:has(.ml-sheet) .laik-house{display:none!important}
+.ml-sky:before{content:'';position:absolute;inset:0;background:linear-gradient(#ff678e40,#ffa29315 62%,#ffc65824)}
+.ml-orb,.ml-tone{position:absolute;pointer-events:none;animation:drift 7s ease-in-out infinite alternate}
+.ml-orb{aspect-ratio:1;border-radius:50%;background:radial-gradient(ellipse at 27% 18%,#fff9eddd 0 5%,transparent 10%),radial-gradient(circle at 60% 37%,#ffcbb336 47%,#aa738d5c 72%,#fff4d888 79%);box-shadow:inset 0 1px 2px #fffd, inset 0 -3px 3px #81365e44}
+.ml-tone{font-family:Arial,sans-serif;line-height:1;font-weight:bold;text-shadow:0 0 9px #fffcccbd}
+@keyframes drift{from{transform:translate(-5px,8px) rotate(-7deg)}to{transform:translate(7px,-10px) rotate(12deg)}}
+[data-moving=false] .ml-tone,[data-moving=false] .ml-orb{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.ml-tone,.ml-orb{animation:none}}
 </style>
 </helmet>
 <div style="font-family: Nunito, system-ui, sans-serif; color: #1E3A5F">
-<section class="ml-sky" aria-label="{{t.title}}" style="position: relative; height: 100vh; min-height: 560px; overflow: hidden">
+<section class="ml-sky" data-moving="{{playing}}" aria-label="{{t.title}}" style="position: relative; height: 100vh; min-height: 560px; overflow: hidden">
+<div aria-hidden="true"><i class="ml-orb" style="left:16%;top:9%;width:clamp(10px,2.923076923076923vw,38px);animation-delay:-0.0s"></i><i class="ml-orb" style="left:12%;top:17%;width:clamp(10px,1.1538461538461537vw,15px);animation-delay:-1.85s"></i><i class="ml-orb" style="left:21%;top:16%;width:clamp(10px,1.6153846153846154vw,21px);animation-delay:-3.7s"></i><i class="ml-orb" style="left:5%;top:73%;width:clamp(10px,2.6153846153846154vw,34px);animation-delay:-5.550000000000001s"></i><i class="ml-orb" style="left:90%;top:71%;width:clamp(10px,2.0vw,26px);animation-delay:-7.4s"></i><i class="ml-orb" style="left:94%;top:77%;width:clamp(10px,3.0vw,39px);animation-delay:-9.25s"></i><i class="ml-orb" style="left:94%;top:28%;width:clamp(10px,2.3076923076923075vw,30px);animation-delay:-11.100000000000001s"></i><i class="ml-orb" style="left:96%;top:34%;width:clamp(10px,1.0769230769230769vw,14px);animation-delay:-12.950000000000001s"></i><span class="ml-tone" style="left:29%;top:16%;font-size:clamp(16px,1.55vw,36px);color:#fff4a1;animation-delay:-0.0s">♫</span><span class="ml-tone" style="left:44%;top:9%;font-size:clamp(16px,1.86vw,36px);color:#a4ffff;animation-delay:-1.73s">♪</span><span class="ml-tone" style="left:56%;top:13%;font-size:clamp(16px,2.17vw,36px);color:#ffdea6;animation-delay:-3.46s">♪</span><span class="ml-tone" style="left:79%;top:15%;font-size:clamp(16px,1.55vw,36px);color:#fff4a1;animation-delay:-5.1899999999999995s">♫</span><span class="ml-tone" style="left:90%;top:27%;font-size:clamp(16px,1.86vw,36px);color:#a4ffff;animation-delay:-6.92s">♪</span><span class="ml-tone" style="left:69%;top:11%;font-size:clamp(16px,2.17vw,36px);color:#ffdea6;animation-delay:-8.65s">♪</span><span class="ml-tone" style="left:7%;top:31%;font-size:clamp(16px,1.55vw,36px);color:#fff4a1;animation-delay:-10.379999999999999s">♫</span></div>
 <canvas ref="{{canvasRef}}" aria-label="{{t.canvas}}" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab"></canvas>
 
 <sc-if value="{{loading}}" hint-placeholder-val="{{ true }}">
@@ -196,7 +212,8 @@ class Component extends DCLogic {
   }
   componentDidUpdate() { if (this.labelLang && this.labelLang !== this.L()) { try { this.makeLabels(); } catch (e) {} } }
   componentWillUnmount() {
-    this.dead = true; clearTimeout(this.wait);
+    this.heroControl?.destroy();
+    this.dead = true;clearTimeout(this.hintTimer);if(this.mirror)this.mirror.dispose(); clearTimeout(this.wait);
     try { if (this.audio) { this.audio.pause(); this.audio.src = ''; } } catch (e) {}
     if (this.raf) cancelAnimationFrame(this.raf);
     try { this.ro && this.ro.disconnect(); } catch (e) {}
@@ -229,24 +246,8 @@ class Component extends DCLogic {
     renderer.shadowMap.enabled = false;
     const scene = new T.Scene(); this.scene = scene; scene.background = null;
     const cam = new T.PerspectiveCamera(40, 1, 0.1, 500); this.cam = cam;
-    this.home0 = { pos: new T.Vector3(0, 21, 30), tgt: new T.Vector3(0, 0.4, 0.6) };
+    this.home0 = { pos: new T.Vector3(0, 24, 44), tgt: new T.Vector3(0, .13, 0) };
     cam.position.copy(this.home0.pos);
-    // sunset lighting: warm low sun with soft shadows, cool sky fill from the other side, pink rim, and a sky reflection map
-    scene.add(new T.HemisphereLight(0xffe6dc, 0xb98a8a, 0.42));
-    scene.add(new T.AmbientLight(0xffffff, 0.06));
-    const sun = new T.DirectionalLight(0xffcf9e, 1.5); sun.position.set(-22, 22, 14); scene.add(sun); this.sun = sun;
-    sun.castShadow = false; sun.shadow.mapSize.set(small ? 1024 : 2048, small ? 1024 : 2048); sun.shadow.radius = 5; sun.shadow.normalBias = 0.03;
-    const sc = sun.shadow.camera; sc.left = -18; sc.right = 18; sc.top = 18; sc.bottom = -18; sc.near = 1; sc.far = 90; sun.shadow.bias = -0.0006;
-    const fill = new T.DirectionalLight(0xbfcdff, 0.28); fill.position.set(20, 12, -14); scene.add(fill);
-    const rim = new T.DirectionalLight(0xffb0c6, 0.45); rim.position.set(8, 9, -26); scene.add(rim);
-    try {
-      const pm = new T.PMREMGenerator(renderer), es = new T.Scene();
-      es.add(new T.Mesh(new T.SphereGeometry(10, 32, 16), new T.ShaderMaterial({ side: T.BackSide, depthWrite: false,
-        vertexShader: 'varying vec3 p; void main(){ p = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
-        fragmentShader: 'varying vec3 p; void main(){ vec3 d = normalize(p); float h = d.y; vec3 top = vec3(0.95,0.78,0.80), hor = vec3(1.0,0.74,0.58), bot = vec3(0.42,0.30,0.34);' +
-          ' vec3 c = h > 0.0 ? mix(hor, top, pow(h, 0.6)) : mix(hor, bot, pow(-h, 0.5)); c += vec3(1.0,0.75,0.45) * 2.5 * pow(max(dot(d, normalize(vec3(-0.75,0.45,0.47))), 0.0), 40.0); gl_FragColor = vec4(c, 1.0); }' })));
-      scene.environment = pm.fromScene(es, 0.04).texture; pm.dispose();
-    } catch (e) {}
     try { this.post = this.makePost(renderer); } catch (e) { this.post = null; }
     const ctr = new T.OrbitControls(cam, cv); this.controls = ctr;
     ctr.target.copy(this.home0.tgt); ctr.enableDamping = true; ctr.dampingFactor = 0.08;
@@ -255,62 +256,21 @@ class Component extends DCLogic {
     ctr.addEventListener('start', () => { this.fly = null; if (!this.state.touched) this.setState({ touched: true }); });
     const resize = () => {
       const w = cv.clientWidth || 1, h = cv.clientHeight || 1;
-      renderer.setSize(w, h, false); cam.aspect = w / h; cam.fov = w / h < 1 ? 62 : 40; cam.updateProjectionMatrix();
+      renderer.setSize(w, h, false); cam.aspect = w / h; cam.fov = Math.atan(Math.max(.174,.267/cam.aspect))*360/Math.PI; cam.updateProjectionMatrix();
       try { this.post && this.post.size(w, h); } catch (e) { this.post = null; }
     };
     resize();
     try { this.ro = new ResizeObserver(resize); this.ro.observe(cv); } catch (e) { window.addEventListener('resize', resize); }
     this.groups = {}; this.pickables = []; this.labels = {}; this.pins = {}; this.nodes = {};
     const loader = new T.GLTFLoader();
-    loader.load('./assets/b4ef7b52a435b2796270b5bab1c2c880.bin', (gltf) => {
+    loader.load('./assets/Melody.glb', (gltf) => {
       if (this.dead) return;
       const root = gltf.scene; scene.add(root); this.root = root;
-      const aniso = renderer.capabilities.getMaxAnisotropy ? Math.min(8, renderer.capabilities.getMaxAnisotropy()) : 1, catchers = [];
-      root.traverse((o) => {
-        if (o.userData && o.userData.place) this.nodes[o.userData.place] = o;
-        if (o.name === 'ML_Island') this.island = o;
-        if (!o.isMesh) return;
-        let a = o, id = null; while (a && !id) { id = a.userData && a.userData.place; a = a.parent; }
-        if (id === 'melody' || id === 'arrival_arch' || id === 'xylophone_bridge') id = null;
-        let mt = o.material;
-        o.castShadow = false; o.receiveShadow = false;
-        if (mt && /^BAKED_/.test(mt.name || '')) { catchers.push(o);
-          // baked ground: light, soft shadows and surface detail are already painted in, so draw it unlit
-          const bm = mt; o.material = mt = new T.MeshBasicMaterial({ map: bm.map || bm.emissiveMap || null, color: 0xffffff });
-          mt.color.setScalar(1.08); if (mt.map) mt.map.anisotropy = aniso;
-        } else if (mt) {
-          if (mt.map) mt.map.anisotropy = aniso;
-          mt.metalness = Math.min(mt.metalness || 0, 0.1); mt.roughness = Math.max(/Hero/.test(o.name) ? 0.6 : 0.42, mt.roughness || 0.6);
-          if (mt.clearcoat) mt.clearcoat = Math.min(mt.clearcoat, 0.3);
-          if (mt.transmission > 0) { mt.transmission = 0; mt.transparent = true; mt.opacity = 0.55; }
-          if (mt.emissive && (mt.emissive.r + mt.emissive.g + mt.emissive.b) > 0.05) { o.castShadow = false; }
-          if (mt.transparent || (mt.opacity !== undefined && mt.opacity < 1)) mt.depthWrite = false;
-          mt.envMapIntensity = 0.5;
-                    mt.needsUpdate = true;
-        }
-        if (id) { (this.groups[id] = this.groups[id] || { meshes: [] }).meshes.push(o); o.userData.gid = id; this.pickables.push(o); }
-      });
-      // the baked ground is unlit, so lay a see-through shadow catcher on it for live shadows from buildings and props
-      { const bx = new T.Box3(); root.traverse((o) => { if (!o.isMesh || !o.castShadow) return; bx.setFromObject(o); if (bx.max.y - bx.min.y < 0.3 && bx.min.y < 0.25) o.castShadow = false; }); }
-      if (0) catchers.forEach((o) => { const sm = new T.ShadowMaterial({ color: 0x2a1428, opacity: 0.85, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1, depthWrite: false });
-        sm.blending = T.CustomBlending; sm.blendSrc = T.SrcAlphaFactor; sm.blendDst = T.OneMinusSrcAlphaFactor; sm.blendSrcAlpha = T.ZeroFactor; sm.blendDstAlpha = T.OneFactor;
-        const sh = new T.Mesh(o.geometry, sm); sh.receiveShadow = true; sh.renderOrder = 1; sh.raycast = () => {}; o.add(sh); });
-      // play every loop (clouds, notes, chimney smoke); the record turn is done here so it can pause
-      this.mixer = new T.AnimationMixer(root);
-      (gltf.animations || []).forEach((clip) => {
-        clip.tracks = clip.tracks.filter((tr) => tr.name.indexOf('ML_Island.') !== 0);
-        if (!clip.tracks.length) return;
-        const act = this.mixer.clipAction(clip); act.setLoop(T.LoopRepeat, Infinity); act.play();
-      });
-      root.updateMatrixWorld(true);
-      const box = new T.Box3(), wp = new T.Vector3();
-      Object.keys(this.groups).forEach((id) => {
-        const g = this.groups[id], n = this.nodes[id]; box.makeEmpty(); g.meshes.forEach((m) => { if (!/Smoke/.test(m.name)) box.expandByObject(m); });
-        if (n && !box.isEmpty()) { n.getWorldPosition(wp); g.top = box.max.y - wp.y + 0.35; g.size = Math.max(1.2, box.getSize(new T.Vector3()).length()); }
-      });
+      this.installRecord(root);
       const mk = () => { try { this.makeLabels(); } catch (e) {} };
       try { (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(mk, mk); } catch (e) { mk(); }
       this.setState({ loading: false });
+      this.hintTimer=setTimeout(()=>{if(!this.dead)this.setState({touched:true})},4800);
     }, (x) => { if (x && x.total) { const p = Math.round(100 * x.loaded / x.total); if (p !== this.state.pct) this.setState({ pct: p }); } },
     () => { this.setState({ failed: true, loading: false }); });
     const ray = new T.Raycaster(), ndc = new T.Vector2();
@@ -320,7 +280,7 @@ class Component extends DCLogic {
       ray.setFromCamera(ndc, cam);
       const objs = this.pickables.concat(Object.values(this.pins).filter((p) => p.visible), Object.values(this.labels).filter((l) => l.visible));
       const h = ray.intersectObjects(objs, false)[0];
-      return h ? h.object.userData.gid : null;
+      this.hitPart=h?.object.isMesh?h.object:null;return h ? h.object.userData.gid : null;
     };
     let down = null;
     cv.addEventListener('pointerdown', (e) => { down = { x: e.clientX, y: e.clientY }; if (!this.state.sound && !this.userMuted && !this.triedSound) { this.triedSound = true; this.setSound(true); } });
@@ -329,21 +289,28 @@ class Component extends DCLogic {
       if (moved > 7) return; const id = hit(e); if (id) this.pick(id, true);
     });
     cv.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; const id = hit(e); this.hoverId = id; cv.style.cursor = id ? 'pointer' : 'grab'; });
-    const clock = new T.Clock(); let spin = 0;
+    ctr.addEventListener('start',()=>{this.handOnDisc=true});
+    ctr.addEventListener('end',()=>{this.handOnDisc=false;this.holdUntil=performance.now()+750});
+    cv.addEventListener('pointerleave',()=>{this.hoverId=null});
+    cv.addEventListener('pointermove',()=>{if(this.hoverId)this.holdUntil=performance.now()+950});
+    const clock = new T.Clock();
     const wp = new T.Vector3();
     const loop = () => {
       if (this.dead) return;
       this.raf = requestAnimationFrame(loop);
       const dt = Math.min(0.05, clock.getDelta()), play = this.state.playing;
       if (this.mixer && play) this.mixer.update(dt);
-      // the record turns once every two minutes, and holds still while a building is open
-      if (this.island && play && !this.state.picked) { spin += dt * Math.PI * 2 / 120; this.island.rotation.y = spin; }
+      this.advanceRecord(dt,play);
       if (this.fly) {
         const f = this.fly, k = Math.min(1, (performance.now() - f.t0) / f.dur), e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
         cam.position.lerpVectors(f.p0, f.p1, e); ctr.target.lerpVectors(f.q0, f.q1, e); if (k >= 1) this.fly = null;
       }
-      ctr.update();
-      const picked = this.state.picked, hv = this.hoverId, t = clock.elapsedTime;
+      if (!this.walking) ctr.update();
+      // Keep nearby grooves, paper and inlays separated on 16-bit depth buffers.
+      const near=Math.max(.24,cam.position.distanceTo(ctr.target)*.19);
+      if(Math.abs(near-cam.near)>.002){cam.near=near;cam.far=118;cam.updateProjectionMatrix();}
+
+      const picked = this.state.picked, hv = this.hoverId, t = this.recordTime||0;
       Object.keys(this.labels).forEach((id, i) => {
         const l = this.labels[id], pn = this.pins[id], n = this.nodes[id], g = this.groups[id]; if (!n || !g) return;
         n.getWorldPosition(wp);
@@ -351,10 +318,131 @@ class Component extends DCLogic {
         l.visible = id === picked || id === hv;
         if (pn) { pn.position.copy(l.position); pn.visible = !l.visible; }
       });
+      if(this.reflectRecord)this.reflectRecord();
+      window.WhyoWalk?.step(this);
       if (this.post) { try { this.post.render(scene, cam); } catch (e) { this.post = null; renderer.setRenderTarget(null); renderer.render(scene, cam); } } else renderer.render(scene, cam);
     };
     loop();
   }
+  installRecord(root) {
+    const T=window.THREE, renderer=this.renderer, cam=this.cam;
+    const mirror=this.mirror=new T.WebGLRenderTarget(512,320,{minFilter:T.LinearFilter,magFilter:T.LinearFilter});
+    const common=`
+      varying vec3 pos; varying vec3 N; varying vec3 eye; varying vec4 clip;
+      varying float finishId; varying vec2 discAxis;
+    `;
+    const vertexShader=common+`
+      attribute vec4 color;attribute float _finish; varying vec3 daylight;
+      void main(){
+        daylight=color.rgb;finishId=_finish;
+        pos=position;N=normalMatrix*normal;discAxis=(modelViewMatrix*vec4(position.x,0.,position.z,0.)).xy;
+        vec4 p=modelViewMatrix*vec4(position,1.);
+        eye=-p.xyz;clip=projectionMatrix*p;gl_Position=clip;
+      }`;
+    const shader=body=>new T.ShaderMaterial({side:T.DoubleSide,uniforms:{echo:{value:mirror.texture}},
+      vertexShader,fragmentShader:common+`
+      varying vec3 daylight;uniform sampler2D echo;
+      void main(){
+        vec3 rgb=daylight;
+        vec3 n=normalize(N),v=normalize(eye),r=reflect(-v,n);
+        float facing=abs(dot(n,v));
+        `+body+`
+        gl_FragColor=vec4(rgb,1.);
+        #include <encodings_fragment>
+      }`});
+    const body=shader(`
+      if(rgb.g>rgb.r*1.35&&rgb.b>rgb.r*1.35)rgb*=vec3(.76,.90,.87);
+      float key=pow(max(dot(r,normalize(vec3(.69,.59,.42))),0.),29.);
+      float soft=pow(max(dot(r,normalize(vec3(-.88,.42,.34))),0.),14.);
+      float edge=pow(1.-clamp(facing,0.,1.),3.);
+      if(finishId>.5 && finishId<2.5){
+        vec3 alloy=finishId<1.5?vec3(1.,.63,.23):vec3(.78,.82,1.);
+        float strip=pow(max(0.,cos(r.x*5.+r.y*.8-1.8)),10.);
+        rgb=rgb*(.52+.35*abs(r.y))+alloy*(.095+.58*strip+.21*edge+.19*soft);
+        rgb+=vec3(1.,.84,.63)*key*.97;
+      }else if(finishId>2.5 && finishId<3.5){
+        float across=pos.y+.13*pos.z+.012*sin(4.*pos.x);
+        float grain=sin(108.*across+.75*sin(32.*across)+sin(8.*pos.x))*.027+.019*sin(38.*across);
+        rgb*=1.+grain*(1.-smoothstep(.016,.058,fwidth(across)));
+        rgb+=vec3(.16,.086,.036)*(key+.45*soft+.24*edge);
+      }else if(finishId>3.5){
+        rgb=rgb*.82+vec3(.128,.089,.106)*(.45*key+.27*soft+.33*edge);
+      }else{rgb+=vec3(.026,.018,.017)*(key+soft+.44*edge);}
+    `);
+    const lamps=shader('rgb=vec3(1.,.79,.41)+daylight*.25;');
+    const vinyl=shader(`
+      float radius=length(pos.xz);
+      
+      vec2 direction=normalize(discAxis);
+      float sheen=pow(abs(dot(direction,normalize(vec2(.96,.28)))),9.);
+      float fine=sin(radius*182.)*(1.-smoothstep(.009,.033,fwidth(radius)));
+      float tracks=abs(fract((radius-7.69)*1.57)-.5);
+      float notch=1.-smoothstep(.009,.012+fwidth(radius),tracks);
+      float top=smoothstep(-.12,-.008,pos.y);
+      vec2 uv=.5+.5*clip.xy/clip.w;
+      vec2 spread=vec2(.0009,.0029);
+      vec3 reflection=texture2D(echo,uv).rgb*.42;
+      reflection+=.2*(texture2D(echo,uv+spread).rgb+texture2D(echo,uv-spread).rgb);
+      reflection+=.09*(texture2D(echo,uv+spread*2.).rgb+texture2D(echo,uv-spread*2.).rgb);
+      rgb=rgb*vec3(.94,.97,.91)+vec3(.007,.005,.006);
+      rgb+=top*(reflection*.115+vec3(.077,.043,.022)*sheen*(.85+.16*fine));
+      rgb*=.56+top*(.44-.46*notch+.082*fine);
+      float a=atan(pos.z,pos.x)-turn;
+      float band=smoothstep(3.60,3.66,radius)*(1.-smoothstep(4.36,4.42,radius));
+      float gleam=pow(.5+.5*cos(3.*a+.5*radius),7.);
+      rgb+=top*band*vec3(.11,.053,.036)*(.13+.87*gleam);
+      float dash=smoothstep(.48,.69,cos(36.*a));
+      rgb+=top*band*dash*vec3(1.,.61,.23)*(.19+.77*gleam)*(1.-smoothstep(.018,.042+fwidth(radius),abs(radius-4.08)));
+      rgb+=top*vec3(.082,.055,.046)*pow(.5+.5*cos(2.*a+radius*.24),14.)*smoothstep(8.3,11.8,radius);
+      rgb+=.027*vec3(.89,.64,.57)*exp(-abs(radius-11.944)*93.);
+    `);
+    // A narrow run-out band keeps rotating under the promenade when an
+    // instrument is selected. Its highlights are independent of the camera.
+    vinyl.uniforms.turn={value:0};
+    vinyl.fragmentShader='uniform float turn;\n'+vinyl.fragmentShader;
+    this.vinylTurn=vinyl.uniforms.turn;
+    this.island=root;
+    const ids=new Set(this.P().map(row=>row[0]));
+    for(const part of root.children){
+      const [key,kind]=part.userData.part.split('~');
+      part.geometry.computeVertexNormals();
+      part.material=key==='Vinyl'?vinyl:kind==='lamp'?lamps:body;
+      if(key!=='Vinyl')part.layers.enable(1);
+      const id=({guitar_flat:'guitar_house',drum_high:'drum_stage'})[key]||key;
+      if(!ids.has(id))continue;
+      part.userData.gid=id;
+      this.pickables.push(part);
+      if(kind||key!==id)continue;
+      const box=new T.Box3().setFromObject(part);
+      this.nodes[id]=part;
+      this.groups[id]={top:box.max.y+.16,size:box.getSize(new T.Vector3()).length(),meshes:[part]};
+    }
+    // Reflect the instruments about the record plane. The vinyl and UI never
+    // enter this pass, so the reflection texture cannot sample itself.
+    this.reflectRecord=()=>{
+      const mask=cam.layers.mask;
+      const w=Math.min(800,Math.ceil(this.canvas.clientWidth*.62)),h=Math.max(1,Math.round(w/cam.aspect));
+      mirror.setSize(w,h);
+      try{
+        cam.layers.set(1);root.scale.y=-1;
+        renderer.setRenderTarget(mirror);renderer.clear();renderer.render(this.scene,cam);
+      }finally{
+        renderer.setRenderTarget(null);root.scale.y=1;cam.layers.mask=mask;
+        root.updateMatrixWorld(true);
+      }
+    };
+  }
+  advanceRecord(dt,play){
+    if(!this.island||!play)return;
+    this.recordTime=(this.recordTime||0)+dt;
+    const idle=!this.walking&&!this.state.picked&&!this.fly&&!this.handOnDisc&&performance.now()>=(this.holdUntil||0);
+    if(this.hoverId&&idle)this.hoverId=null;
+    const rate=2*Math.PI/56;
+    this.recordSpeed=idle?rate+((this.recordSpeed||0)-rate)*Math.exp(-dt*3):0;
+    this.island.rotation.y-=dt*this.recordSpeed;
+    this.vinylTurn.value=(this.recordTime*2*Math.PI/15)%(Math.PI*2);
+  }
+
   makePost(renderer) {
     const T = window.THREE, pr = renderer.getPixelRatio();
     const opt = { minFilter: T.LinearFilter, magFilter: T.LinearFilter, format: T.RGBAFormat };
@@ -374,8 +462,8 @@ class Component extends DCLogic {
     const comp = new T.ShaderMaterial({ uniforms: { tSharp: { value: rtA.texture }, tBlur: { value: rtC.texture }, focus: { value: 0.5 }, band: { value: 0.22 } }, vertexShader: vs, depthTest: false, depthWrite: false, transparent: true,
       fragmentShader: 'uniform sampler2D tSharp; uniform sampler2D tBlur; uniform float focus; uniform float band; varying vec2 vUv;' +
       'void main(){ vec4 s = texture2D(tSharp, vUv); vec4 b = texture2D(tBlur, vUv); float d = smoothstep(band, band + 0.38, abs(vUv.y - focus));' +
-      ' vec4 c = mix(s, b, d * 0.75); vec3 col = clamp(c.rgb, 0.0, 1.0); col = mix(col * 12.92, 1.055 * pow(col, vec3(1.0 / 2.4)) - 0.055, step(vec3(0.0031308), col));' +
-      ' float l = dot(col, vec3(0.299, 0.587, 0.114)); col = mix(vec3(l), col, 1.1); col = (col - 0.5) * 1.02 + 0.5; col = 1.0 - (1.0 - col) * 0.9;' +
+      ' vec4 c = mix(s, b, d * 0.44); vec3 col = clamp(c.rgb, 0.0, 1.0); col = mix(col * 12.92, 1.055 * pow(col, vec3(1.0 / 2.4)) - 0.055, step(vec3(0.0031308), col));' +
+      ' float l = dot(col, vec3(0.299, 0.587, 0.114)); col = mix(vec3(l), col, 1.025); col = (col - 0.5) * 1.0 + 0.5; col = 1.0 - (1.0 - col) * 0.997;' +
       ' vec2 q = vUv - 0.5; col *= mix(1.0, 0.96, smoothstep(0.35, 0.85, length(q * vec2(1.1, 1.3))));' +
       ' gl_FragColor = vec4(clamp(col, 0.0, 1.0), c.a); }' });
     const pass = (mat, target) => { quad.material = mat; renderer.setRenderTarget(target); renderer.clear(); renderer.render(qs, qc); };
@@ -400,7 +488,7 @@ class Component extends DCLogic {
     Object.values(this.labels).forEach((s) => { this.scene.remove(s); s.material.map.dispose(); s.material.dispose(); });
     Object.values(this.pins).forEach((s) => { this.scene.remove(s); s.material.map.dispose(); s.material.dispose(); });
     this.labels = {}; this.pins = {};
-    const LH = this.canvas && this.canvas.clientWidth < 700 ? 0.05 : 0.042;
+    const LH=2*Math.tan(this.cam.fov*Math.PI/360)*Math.min(.044,.049*this.cam.aspect);
     this.P().forEach((p) => {
       const id = p[0], open = !!p[1], name = uk ? p[3] : p[2], g = this.groups[id]; if (!g || !g.meshes.length) return;
       const cv = document.createElement('canvas'), x = cv.getContext('2d'), fs = 46, font = '600 ' + fs + 'px Fredoka, Nunito, sans-serif'; x.font = font;
@@ -418,24 +506,26 @@ class Component extends DCLogic {
       s.scale.set(LH * cv.width / cv.height, LH, 1); s.center.set(0.5, 0); s.userData = { gid: id }; s.renderOrder = 10; s.visible = false;
       this.scene.add(s); this.labels[id] = s;
       const pc = document.createElement('canvas'); pc.width = 64; pc.height = 64; const px = pc.getContext('2d');
-      px.beginPath(); px.arc(32, 32, 26, 0, Math.PI * 2); px.fillStyle = 'rgba(255,255,255,0.92)'; px.fill();
-      px.fillStyle = open ? '#EE8A45' : '#B9A7D8';
-      px.beginPath(); px.ellipse(27, 40, 9, 7, -0.4, 0, Math.PI * 2); px.fill(); px.fillRect(33, 16, 4.5, 25);
+      px.shadowColor='#FB9B54';px.shadowBlur=10;px.fillStyle=['#FFF1A3','#BBFFF2','#FFDD9B'][this.P().findIndex(a=>a[0]===id)%3];
+      px.beginPath();px.ellipse(23,43,12,8,-.42,0,2*Math.PI);px.fill();
+      px.fillRect(29,10,5.5,33);px.beginPath();px.moveTo(33,10);px.quadraticCurveTo(57,16,49,34);px.quadraticCurveTo(47,24,33,21);px.fill();
       const ptex = new T.CanvasTexture(pc); ptex.encoding = T.sRGBEncoding;
       const pin = new T.Sprite(new T.SpriteMaterial({ map: ptex, depthTest: false, transparent: true, sizeAttenuation: false }));
-      pin.scale.set(0.026, 0.026, 1); pin.center.set(0.5, 0); pin.userData = { gid: id }; pin.renderOrder = 9;
+      pin.scale.set(LH*.67,LH*.67,1); pin.center.set(0.5, 0); pin.userData = { gid: id }; pin.renderOrder = 9;
       this.scene.add(pin); this.pins[id] = pin;
     });
   }
   pick(id, fly) {
     if (id && !this.userMuted) { try { if (!this.selSfx) { this.selSfx = new Audio('./assets/4460e8ec39a494b5e7ca28ac787b228d.webm'); this.selSfx.volume = 0.7; } this.selSfx.currentTime = 0; const q = this.selSfx.play(); if (q && q.catch) q.catch(() => {}); } catch (e) {} }
     this.setState({ picked: id });
-    const T = window.THREE, n = this.nodes && this.nodes[id], g = this.groups && this.groups[id];
+    const T=window.THREE, alt=this.hitPart;
+    const n=alt?.userData.gid===id?alt:this.nodes?.[id],g=this.groups?.[id];this.hitPart=null;
     if (fly && T && n && this.cam) {
-      const c = new T.Vector3(); n.getWorldPosition(c); c.y += (g && g.top ? g.top * 0.4 : 1);
+      const c=new T.Vector3();n.getWorldPosition(c);c.y+=n.geometry.boundingBox.max.y*.42;
       const ctr = this.controls, dir = new T.Vector3().subVectors(this.cam.position, ctr.target).normalize();
       if (dir.y < 0.5) { dir.y = 0.5; dir.normalize(); }
-      const d = id === 'concert_hall' ? 11 : Math.min(16, Math.max(7, (g && g.size ? g.size : 3) * 2.2));
+      let d = id === 'concert_hall' ? 11 : Math.min(16, Math.max(7, (g && g.size ? g.size : 3) * 2.2));
+      d*=Math.max(1,Math.min(1.68,this.cam.aspect*1.16));
       this.fly = { p0: this.cam.position.clone(), q0: ctr.target.clone(), p1: c.clone().add(dir.multiplyScalar(d)), q1: c.clone(), t0: performance.now(), dur: 1000 };
     }
   }

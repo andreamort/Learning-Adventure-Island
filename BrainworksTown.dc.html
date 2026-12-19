@@ -14,6 +14,12 @@
 <script src="./assets/8368cef67b5cb2009c4e4164fdfb6777.js"></script>
 <script src="./assets/f29a4733abbdd36badc741e40633cb92.js"></script>
 <script src="./assets/b69151966dad1cc480dd43e860b44a09.js"></script>
+<link rel="stylesheet" href="./_runtime/walk.css?v=9bbb9d550d">
+<script src="./_runtime/hero.js?v=9bbb9d550d"></script>
+<script src="./_runtime/buddy.js?v=9bbb9d550d"></script>
+<script src="./_runtime/adrian.js?v=9bbb9d550d"></script>
+<script src="./_runtime/terrain.js?v=9bbb9d550d"></script>
+<script src="./_runtime/walk.js?v=9bbb9d550d"></script>
 </head>
 <body>
 <x-dc>
@@ -177,7 +183,7 @@ class Component extends DCLogic {
   constructor(props) {
     super(props);
     let seen = false; try { seen = window.localStorage.getItem('lai_bw_intro') === '1'; } catch (e) {}
-    this.state = { picked: null, hood: null, loading: true, failed: false, hover: null, touched: false, sound: false, intro: 'play' };
+    this.state = { picked: null, hood: null, loading: true, failed: false, hover: null, touched: false, sound: false, intro: new URLSearchParams(location.search).get('walk')==='1'?'off':'play' };
     this.canvasRef = (el) => { this.canvas = el; };
     this.skyRef = (el) => { this.sky = el; };
     this.introRef = (el) => { if (el && el !== this.introEl) { this.introEl = el; el.addEventListener('ended', () => this.introClose()); } };
@@ -225,6 +231,7 @@ class Component extends DCLogic {
   }
   componentDidUpdate() { try { this.lightUp(); } catch (e) {} }
   componentWillUnmount() {
+    this.heroControl?.destroy();
     this.dead = true; clearTimeout(this.wait);
     try { if (this.audio) { this.audio.pause(); this.audio.src = ''; } } catch (e) {}
     if (this.raf) cancelAnimationFrame(this.raf); if (this.skyRaf) cancelAnimationFrame(this.skyRaf);
@@ -330,7 +337,7 @@ class Component extends DCLogic {
         cam.position.lerpVectors(f.p0, f.p1, e); ctr.target.lerpVectors(f.q0, f.q1, e);
         if (k >= 1) this.fly = null;
       }
-      ctr.update(); try { this.gemTick(t, cam); } catch (e) {}
+      if (!this.walking) ctr.update(); try { this.gemTick(t, cam); } catch (e) {}
       const St = this.state, hv = St.hover && St.hover.id;
       Object.keys(this.labels).forEach((id, i) => { const s = this.labels[id]; s.position.y = s.userData.y0 + Math.sin(t * 2 + i) * 0.15;
         s.visible = !!(id === St.picked || id === hv || (St.hood && s.userData.hood === St.hood));
@@ -341,6 +348,7 @@ class Component extends DCLogic {
         if (h && h.id) { if (!cur || cur.id !== h.id || Math.abs(cur.x - h.x) > 4 || Math.abs(cur.y - h.y) > 4) { this.setState({ hover: h }); } }
         else if (cur) { this.setState({ hover: null }); }
       }
+      window.WhyoWalk?.step(this);
       if (this.post) { try { this.post.render(scene, cam); } catch (e) { this.post = null; renderer.setRenderTarget(null); renderer.render(scene, cam); } }
       else renderer.render(scene, cam);
     };

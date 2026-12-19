@@ -6,217 +6,38 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<title>Create your hero</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>My hero · Whyo Islands</title>
+<link rel="stylesheet" href="./_runtime/wardrobe.css?v=9bbb9d550d">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Nunito:wght@600;700;800;900&amp;display=swap">
 <script src="./_runtime/react.js"></script>
 <script src="./_runtime/react-dom.js"></script>
 <script src="./_runtime/support.js"></script>
 <script src="./_runtime/lai-knowledge.js"></script>
+<script src="./assets/8368cef67b5cb2009c4e4164fdfb6777.js"></script>
+<script src="./_runtime/hero.js?v=9bbb9d550d"></script>
+<script src="./assets/f29a4733abbdd36badc741e40633cb92.js"></script>
+<script src="./_runtime/adrian.js?v=9bbb9d550d"></script>
+<script src="./_runtime/buddy.js?v=9bbb9d550d"></script>
 </head>
 <body>
-<x-dc>
-<helmet>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;family=Nunito:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
-<style>
-body{margin:0;background:#76C0F0}
-a{color:#1E3A5F}
-.cr-root{position:relative;height:100vh;min-height:600px;overflow:hidden;background:#76C0F0;font-family:Nunito,system-ui,sans-serif;color:#1E3A5F}
-.cr-b{transition:transform .15s ease}.cr-b:hover{transform:translateY(-3px)}
-.cr-b:focus-visible{outline:3px solid #FFC94A;outline-offset:3px}
-@keyframes crbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-.cr-bob{animation:crbob 3s ease-in-out infinite}
-@keyframes crpop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
-.cr-pop{animation:crpop .45s cubic-bezier(.2,1.4,.4,1) both}
-@keyframes crhat{0%{transform:translateY(-60%);opacity:0}100%{transform:none;opacity:1}}
-.cr-hat{animation:crhat .45s cubic-bezier(.2,1.4,.4,1) both}
-@keyframes crspin{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(360deg)}}
-.cr-rays{animation:crspin 30s linear infinite}
-.cr-tray{position:absolute;left:max(2vw,12px);right:max(2vw,12px);bottom:max(2vh,12px)}
-.cr-stage{position:absolute;left:50%;bottom:calc(max(2vh,12px) + 118px);height:calc(100vh - 330px);max-height:520px;transform:translateX(-50%);display:flex;align-items:flex-end}
-@media (prefers-reduced-motion:reduce){.cr-bob,.cr-pop,.cr-hat,.cr-rays{animation:none}.cr-b{transition:none}}
-@media (max-width:760px){.cr-stage{height:calc(100vh - 360px);bottom:220px}}
-</style>
-</helmet>
-<div class="cr-root">
-<img src="{{bgImg}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%">
-<div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(118,192,240,0) 55%, rgba(30,58,95,.25))"></div>
-
-<div style="position: absolute; top: 0; left: 0; right: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 124px 14px max(2vw, 12px); z-index: 5">
-<a href="Main.dc.html" style="display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 999px; background: rgba(255,255,255,.94); text-decoration: none; font-weight: 700; box-shadow: 0 4px 12px rgba(30,58,95,.15)">
-<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="#1E3A5F" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>{{t.back}}</a>
-<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(26px, 3.4vw, 44px); color: #FFFFFF; text-shadow: 0 3px 0 #B07AE0, 0 8px 18px rgba(30,58,95,.35)">{{title}}</div>
-<div style="display: flex; gap: 6px" aria-label="{{t.steps}}">
-<sc-for list="{{dots}}" as="st" hint-placeholder-count="5">
-<button class="cr-b" onClick="{{st.go}}" aria-label="{{st.label}}" style="width: 18px; height: 18px; padding: 0; border-radius: 50%; border: 3px solid #FFFFFF; background: {{st.bg}}; cursor: pointer; box-shadow: 0 2px 6px rgba(30,58,95,.25)"></button>
-</sc-for>
-</div>
-</div>
-
-<sc-if value="{{isDone}}" hint-placeholder-val="{{ false }}">
-<img class="cr-rays" src="./assets/52a7f2e34f3253b7d58301d45ea1b54d.webp" alt="" aria-hidden="true" style="position: absolute; left: 50%; top: 44%; width: min(80vh, 80vw); height: auto; pointer-events: none; opacity: .9">
-</sc-if>
-
-<div class="cr-stage">
-<div style="position: absolute; left: 50%; bottom: -14px; width: 120%; height: 40px; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(ellipse, rgba(30,58,95,.35), rgba(30,58,95,0) 70%)"></div>
-<div class="cr-bob" style="position: relative; height: 100%; aspect-ratio: {{heroAR}}">
-<img class="cr-pop" src="{{heroImg}}" alt="{{heroAlt}}" style="display: block; width: 100%; height: 100%; filter: drop-shadow(0 10px 14px rgba(30,58,95,.3))">
-<sc-if value="{{hasHat}}" hint-placeholder-val="{{ false }}"><img class="cr-hat" src="{{hatImg}}" alt="" style="{{hatCss}}"></sc-if>
-</div>
-<sc-if value="{{hasPet}}" hint-placeholder-val="{{ false }}">
-<img class="cr-pop" src="{{petImg}}" alt="{{petName}}" style="height: 40%; width: auto; margin-left: -2%; filter: drop-shadow(0 8px 10px rgba(30,58,95,.3))">
-</sc-if>
-</div>
-
-<sc-if value="{{isDone}}" hint-placeholder-val="{{ false }}">
-<div class="cr-pop" style="position: absolute; left: 50%; top: 92px; transform: translateX(-50%); padding: 10px 26px; border-radius: 999px; background: #FFFFFF; font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(24px, 3vw, 36px); box-shadow: 0 8px 20px rgba(30,58,95,.25); white-space: nowrap">{{hello}}</div>
-</sc-if>
-
-<div class="cr-tray" style="background: #FFFFFF; border-radius: 28px; padding: 12px 14px; box-shadow: 0 14px 40px rgba(30,58,95,.25); display: flex; flex-wrap: wrap; gap: 12px; align-items: center; z-index: 6">
-
-<div style="display: flex; align-items: center; gap: 8px">
-<button class="cr-b" onClick="{{sayIt}}" aria-label="{{t.sayIt}}" style="width: 52px; height: 52px; flex: 0 0 auto; border-radius: 50%; border: 0; background: #FFF6E8; cursor: pointer; display: flex; align-items: center; justify-content: center">
-<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#1E3A5F"></path><path d="M16 8.5a4.5 4.5 0 010 7M18.5 6a8 8 0 010 12" stroke="#1E3A5F" stroke-width="2" fill="none" stroke-linecap="round"></path></svg></button>
-</div>
-
-<sc-if value="{{isHero}}" hint-placeholder-val="{{ true }}">
-<div style="flex: 1 1 400px; min-width: 0; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center">
-<sc-for list="{{heroes}}" as="o" hint-placeholder-count="12">
-<button class="cr-b" onClick="{{o.pick}}" aria-label="{{o.label}}" aria-pressed="{{o.on}}" style="width: 64px; height: 64px; padding: 0; border-radius: 50%; cursor: pointer; border: 4px solid {{o.ring}}; background-color: #EAF5FD; background-image: {{o.bgi}}; background-size: {{o.bgs}}; background-position: {{o.bgp}}; background-repeat: no-repeat; box-shadow: {{o.glow}}"></button>
-</sc-for>
-<a class="cr-b" href="DressUp.dc.html" aria-label="{{t.makeOwn}}" style="height: 64px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 8px; padding: 0 18px 0 8px; border-radius: 999px; text-decoration: none; background: linear-gradient(135deg, #C9B6FF, #FFB8D9); border: 4px solid #FFFFFF; box-shadow: 0 4px 12px rgba(120,80,200,.3); font-family: Fredoka, sans-serif; font-weight: 600; font-size: 18px; color: #3A2470"><span style="width: 44px; height: 44px; border-radius: 50%; background: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; font-size: 24px" aria-hidden="true">👗</span>{{t.makeOwn}}</a>
-</div>
-</sc-if>
-
-<sc-if value="{{isHat}}" hint-placeholder-val="{{ false }}">
-<div style="flex: 1 1 400px; min-width: 0; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center">
-<sc-for list="{{hats}}" as="o" hint-placeholder-count="7">
-<button class="cr-b" onClick="{{o.pick}}" aria-label="{{o.label}}" aria-pressed="{{o.on}}" style="width: 86px; height: 86px; padding: 8px; border-radius: 22px; cursor: pointer; border: 4px solid {{o.ring}}; background: #F4F9FE; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; color: #6A7FA0">
-<sc-if value="{{o.hasImg}}" hint-placeholder-val="{{ true }}"><img src="{{o.img}}" alt="" style="max-width: 100%; max-height: 100%; object-fit: contain"></sc-if>
-<sc-if value="{{o.none}}" hint-placeholder-val="{{ false }}"><span>{{o.label}}</span></sc-if>
-</button>
-</sc-for>
-</div>
-</sc-if>
-
-<sc-if value="{{isPet}}" hint-placeholder-val="{{ false }}">
-<div style="flex: 1 1 400px; min-width: 0; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center">
-<sc-for list="{{pets}}" as="o" hint-placeholder-count="6">
-<button class="cr-b" onClick="{{o.pick}}" aria-label="{{o.label}}" aria-pressed="{{o.on}}" style="width: 96px; padding: 6px 6px 4px; border-radius: 22px; cursor: pointer; border: 4px solid {{o.ring}}; background: #F4F9FE; display: flex; flex-direction: column; align-items: center; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 15px; color: #1E3A5F">
-<img src="{{o.img}}" alt="" style="height: 72px; width: auto; max-width: 100%; object-fit: contain"><span>{{o.label}}</span></button>
-</sc-for>
-</div>
-</sc-if>
-
-<sc-if value="{{isName}}" hint-placeholder-val="{{ false }}">
-<div style="flex: 1 1 420px; min-width: 0; display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
-<div style="display: flex; flex-wrap: wrap; gap: 8px; flex: 1 1 300px; min-width: 0">
-<sc-for list="{{names}}" as="n" hint-placeholder-count="8">
-<button class="cr-b" onClick="{{n.pick}}" aria-pressed="{{n.on}}" style="padding: 10px 17px; min-height: 48px; border-radius: 999px; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 18px; background: {{n.bg}}; color: {{n.ink}}; border: 0; box-shadow: inset 0 -4px 0 rgba(30,58,95,.12)">{{n.label}}</button>
-</sc-for>
-</div>
-<div style="flex: 1 1 220px; min-width: 0; background: #FFF4D6; border-radius: 18px; padding: 10px 12px">
-<label for="own-name" style="display: block; font-weight: 700; font-size: 14px; margin-bottom: 6px">{{t.typeLabel}}</label>
-<input id="own-name" type="text" maxlength="14" value="{{typed}}" onInput="{{type}}" placeholder="{{t.typePh}}" style="width: 100%; box-sizing: border-box; padding: 11px 12px; border-radius: 12px; border: 2px solid #F0D58A; font: inherit; font-size: 16px">
-<div style="margin-top: 4px; font-size: 12px; color: #6B5A20">{{t.privacy}}</div>
-</div>
-</div>
-</sc-if>
-
-<sc-if value="{{isDone}}" hint-placeholder-val="{{ false }}">
-<div style="flex: 1 1 300px; min-width: 0; font-size: 17px; font-weight: 700; color: #3D5A7A">{{doneText}}</div>
-</sc-if>
-
-<div style="display: flex; gap: 10px; align-items: center; margin-left: auto">
-<sc-if value="{{showSurprise}}" hint-placeholder-val="{{ true }}">
-<button class="cr-b" onClick="{{surprise}}" aria-label="{{t.surprise}}" title="{{t.surprise}}" style="width: 60px; height: 60px; border-radius: 20px; border: 0; background: #F3ECFF; cursor: pointer; padding: 6px"><img src="./assets/2667ddbd7be233d3d3d412c5b8cff724.webp" alt="" style="width: 100%; height: 100%; object-fit: contain"></button>
-</sc-if>
-<sc-if value="{{canBack}}" hint-placeholder-val="{{ false }}">
-<button class="cr-b" onClick="{{back}}" style="padding: 15px 20px; border-radius: 999px; border: 0; background: #EEF6FC; cursor: pointer; font: inherit; font-weight: 700; font-size: 16px; color: #1E3A5F">{{t.backStep}}</button>
-</sc-if>
-<sc-if value="{{showNext}}" hint-placeholder-val="{{ true }}">
-<button class="cr-b" onClick="{{next}}" style="padding: 15px 30px; border-radius: 999px; border: 0; background: #6EC1F2; cursor: pointer; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 21px; color: #0F2A47; box-shadow: 0 5px 0 #4E9FD0">{{nextLabel}}</button>
-</sc-if>
-<sc-if value="{{isDone}}" hint-placeholder-val="{{ false }}">
-<a class="cr-b" href="Main.dc.html" style="display: inline-flex; align-items: center; padding: 15px 28px; border-radius: 999px; background: #FF8A7A; color: #FFFFFF; text-decoration: none; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 21px; box-shadow: 0 5px 0 #D9675A">{{t.explore}}</a>
-</sc-if>
-</div>
-</div>
-<div style="position: fixed; right: 14px; top: 12px; width: 84px; height: 110px; z-index: 40; pointer-events: none"><dc-import name="PlaytimeSun"></dc-import></div>
-</div>
-</x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":900}}'>
-class Component extends DCLogic {
-  L() { try { return window.localStorage.getItem('lai_lang') === 'uk' ? 'uk' : 'en'; } catch (e) { return 'en'; } }
-  HEROES() { return ['hero_b0', 'hero_g0', 'hero_b1', 'hero_g1', 'hero_b2', 'hero_g2', 'hero_b3', 'hero_g3', 'hero_b4', 'hero_g4', 'hero_b5', 'hero_g5']; }
-  HATS() { return [[null, 'No hat', 'Без'], ['hat_cap', 'Cap', 'Кепка'], ['hat_crown', 'Crown', 'Корона'], ['hat_flowers', 'Flower crown', 'Віночок'], ['hat_explorer', 'Explorer hat', 'Капелюх дослідника'], ['hat_beanie', 'Beanie', 'Шапка'], ['hat_wizard', 'Wizard hat', 'Капелюх чарівника']]; }
-  PETS() { return [['pet_puppy', 'Puppy', 'Цуценя'], ['pet_kitten', 'Kitten', 'Кошеня'], ['pet_bunny', 'Bunny', 'Зайчик'], ['pet_dino', 'Dino', 'Динозаврик'], ['pet_owl', 'Owl', 'Совеня'], ['pet_robot', 'Robot', 'Робот']]; }
-  NAMES(uk) { return uk ? ['Сонечко', 'Зірочка', 'Ромашка', 'Котик', 'Бджілка', 'Іскорка', 'Вітрик', 'Ясочка'] : ['Sunny', 'Pip', 'Juniper', 'Milo', 'Kiki', 'Bo', 'Ziggy', 'Luna']; }
-  TXT(uk) { return uk ? {
-    back: 'До мапи', makeOwn: 'Створи свого!', steps: 'Кроки', sayIt: 'Скажи ще раз', surprise: 'Сюрприз!', backStep: 'Назад', next: 'Далі', done: 'Готово!', explore: 'Досліджувати!',
-    titles: ['Обери героя', 'Друг', 'Ім’я', 'Усе готово!'], stepNames: ['Герой', 'Друг', 'Ім’я', 'Готово'],
-    typeLabel: 'Для дорослих: введіть ім’я (необов’язково)', typePh: 'Ім’я або прізвисько', privacy: 'Ім’я зберігається лише на цьому пристрої.',
-    hello: 'Привіт, ', heroN: 'Герой ', doneWith: ' іде з тобою. Куди вирушимо спершу?'
-  } : {
-    back: 'Back to the map', makeOwn: 'Make your own!', steps: 'Steps', sayIt: 'Say it again', surprise: 'Surprise me', backStep: 'Back', next: 'Next', done: 'Done!', explore: 'Go explore!',
-    titles: ['Pick your hero', 'Pick a buddy', 'Pick a name', "You're ready!"], stepNames: ['Hero', 'Buddy', 'Name', 'Ready'],
-    typeLabel: 'Grown-ups: type a name (optional)', typePh: 'First name or nickname', privacy: 'The name stays on this device only.',
-    hello: 'Hi, ', heroN: 'Hero ', doneWith: ' is coming too. Where will you go first?'
-  }; }
-  constructor(props) {
-    super(props);
-    let h = null; try { h = JSON.parse(localStorage.getItem('lai_hero') || 'null'); } catch (e) {}
-    this.state = { step: (function () { try { return (window.location.hash === '#hat' || window.location.hash === '#buddy') ? 1 : 0; } catch (e) { return 0; } })(), hero: (h && h.h) || 'hero_b0', hat: h ? (h.hat || null) : null, pet: (h && h.pet) || 'pet_puppy', name: (h && h.preset) || '', typed: (h && h.typed) || '', tick: 0 };
-  }
-  K() { return window.LAIK; }
-  VOKEY(step) { return ['h_who', 'h_buddy', 'h_name', 'h_ready'][step]; }
-  componentDidMount() {
-    this.onSt = (e) => { if (!e || e.key === 'lai_lang') this.setState({ tick: this.state.tick + 1 }); };
-    try { window.addEventListener('storage', this.onSt); } catch (e) {}
-    const go = () => { if (!this.K()) { this.w = setTimeout(go, 100); return; } this.setState({ tick: 1 }); this.t0 = setTimeout(() => this.K().say(this.VOKEY(this.state.step)), 600); };
-    go();
-  }
-  componentWillUnmount() { clearTimeout(this.w); clearTimeout(this.t0); try { window.removeEventListener('storage', this.onSt); } catch (e) {} try { this.K() && this.K().stop(); } catch (e) {} }
-  persist(o) {
-    const S = Object.assign({}, this.state, o || {}), uk = this.L() === 'uk';
-    const name = (S.typed || '').trim() || S.name || this.NAMES(uk)[0];
-    try { localStorage.setItem('lai_hero', JSON.stringify({ h: S.hero, hat: null, pet: S.pet, name, preset: S.name, typed: S.typed })); } catch (e) {}
-    try { this.K() && this.K().refresh(); } catch (e) {}
-  }
-  set(o) { this.setState(o, () => this.persist()); }
-  goStep(n) { n = Math.max(0, Math.min(3, n)); this.setState({ step: n }, () => { this.persist(); try { const K = this.K(); if (K) { K.say(this.VOKEY(n)); if (n === 3) K.chime(true); } } catch (e) {} }); }
-  renderVals() {
-    const S = this.state, uk = this.L() === 'uk', t = this.TXT(uk), K = this.K();
-    const a = (k) => (K && k ? K.asset(k) : '');
-    const names = this.NAMES(uk), r = (n) => Math.floor(Math.random() * n);
-    const name = (S.typed || '').trim() || S.name || names[0];
-    const pet = this.PETS().find((p) => p[0] === S.pet) || this.PETS()[0];
-    const ring = (on) => (on ? '#FFB020' : '#E1EEF7');
-    const bgs = ['./assets/54ee95b4bd9ecf6168f94250a575268a', './assets/d036e375d31982f1df75ef554eac8f48', './assets/8ecaccb5e6329fe5abeb070335d978c3'];
-    return {
-      t, title: t.titles[S.step], bgImg: S.step === 0 || S.step === 3 ? bgs[0] : (S.hero.indexOf('_g') > 0 ? bgs[1] : bgs[2]),
-      dots: t.stepNames.map((label, i) => ({ label, bg: i <= S.step ? '#FF8A7A' : 'rgba(255,255,255,.55)', go: () => this.goStep(i) })),
-      heroImg: a(S.hero), heroAlt: t.heroN, heroAR: K ? String(K.heroAR(S.hero)) : '.37',
-      hasHat: false, hatImg: a(S.hat), hatCss: K && S.hat ? K.hatStyle(S.hero, S.hat) : 'display:none',
-      hasPet: S.step >= 1 && !!K, petImg: a(S.pet), petName: uk ? pet[2] : pet[1],
-      isHero: S.step === 0, isHat: false, isPet: S.step === 1, isName: S.step === 2, isDone: S.step === 3,
-      heroes: ((K && K.A.hero_custom) ? ['hero_custom'] : []).concat(this.HEROES()).map((h, i) => ({ img: a(h), bgi: 'url(' + (K && K.face ? K.face(h) : a(h)) + ')', bgs: 'cover', bgp: '50% 50%', label: h === 'hero_custom' ? t.makeOwn : t.heroN + (i + 1), on: S.hero === h ? 'true' : 'false', ring: ring(S.hero === h), glow: S.hero === h ? '0 0 0 4px #FFF1C9, 0 6px 14px rgba(240,170,30,.45)' : 'none', pick: () => this.set({ hero: h }) })),
-      hats: this.HATS().map((h) => ({ img: a(h[0]), hasImg: !!h[0], none: !h[0], label: uk ? h[2] : h[1], on: S.hat === h[0] ? 'true' : 'false', ring: ring(S.hat === h[0]), pick: () => this.set({ hat: h[0] }) })),
-      pets: this.PETS().map((p) => ({ img: a(p[0]), label: uk ? p[2] : p[1], on: S.pet === p[0] ? 'true' : 'false', ring: ring(S.pet === p[0]), pick: () => this.set({ pet: p[0] }) })),
-      names: names.map((n) => { const on = (S.name || names[0]) === n && !S.typed; return { label: n, on: on ? 'true' : 'false', bg: on ? '#1E3A5F' : '#EEF6FC', ink: on ? '#FFFFFF' : '#1E3A5F', pick: () => this.set({ name: n, typed: '' }) }; }),
-      typed: S.typed, type: (e) => this.set({ typed: e && e.target ? String(e.target.value).slice(0, 14) : '' }),
-      hello: t.hello + name + '!', doneText: (uk ? pet[2] : pet[1]) + t.doneWith,
-      showSurprise: S.step < 3, canBack: S.step > 0 && S.step < 3, showNext: S.step < 3, nextLabel: S.step === 2 ? t.done : t.next,
-      next: () => this.goStep(S.step + 1), back: () => this.goStep(S.step - 1),
-      sayIt: () => { try { K && K.say(this.VOKEY(S.step)); } catch (e) {} },
-      surprise: () => {
-        const H = this.HEROES(), HT = this.HATS(), P = this.PETS();
-        if (S.step === 0) return this.set({ hero: H[r(H.length)] });
-        if (S.step === 1) return this.set({ pet: P[r(P.length)][0] });
-        if (S.step === 2) return this.set({ name: names[r(names.length)], typed: '' });
-      }
-    };
-  }
-}
-</script>
-</body>
-</html>
+<x-dc><div id="sun"><dc-import name="PlaytimeSun"></dc-import></div></x-dc>
+<script type="text/x-dc" data-dc-script>class Component extends DCLogic {renderVals(){return {}}}</script>
+<header><a id="back" href="Main.dc.html"></a><h1 id="title"></h1><div id="tools"><button id="undo" disabled></button><button id="shuffle"></button></div></header>
+<main>
+<section id="stage">
+<canvas id="doll" tabindex="0"></canvas>
+<div id="style"><button id="quest"></button><button id="mini"></button></div>
+<button id="zoom"></button>
+<div id="poses"><button id="left"></button><button id="wave"></button><button id="walk" aria-pressed="false"></button><button id="right"></button></div>
+</section>
+<section id="panel">
+<nav id="tabs"></nav>
+<section id="options"></section>
+<form id="save"><label id="label" for="name"></label><div id="namebox"><input id="name" autocomplete="off" maxlength="14" spellcheck="false"><button type="button" id="suggest"></button></div><button id="done"></button></form>
+</section>
+</main>
+<dialog id="places"><button id="close"></button><h2></h2><p></p><div id="islands"></div></dialog>
+<div role="status" id="status"></div>
+<script src="./_runtime/wardrobe.js?v=9bbb9d550d"></script>
+</body></html>

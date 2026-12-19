@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="en">
 <head>
+<head>
 <meta charset="utf-8">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="manifest" href="site.webmanifest">
 <title>Sprout 3D nature island</title>
 <script src="./_runtime/react.js"></script>
 <script src="./_runtime/react-dom.js"></script>
@@ -14,6 +14,12 @@
 <script src="./assets/8368cef67b5cb2009c4e4164fdfb6777.js"></script>
 <script src="./assets/f29a4733abbdd36badc741e40633cb92.js"></script>
 <script src="./assets/b69151966dad1cc480dd43e860b44a09.js"></script>
+<link rel="stylesheet" href="./_runtime/walk.css?v=9bbb9d550d">
+<script src="./_runtime/hero.js?v=9bbb9d550d"></script>
+<script src="./_runtime/buddy.js?v=9bbb9d550d"></script>
+<script src="./_runtime/adrian.js?v=9bbb9d550d"></script>
+<script src="./_runtime/terrain.js?v=9bbb9d550d"></script>
+<script src="./_runtime/walk.js?v=9bbb9d550d"></script>
 </head>
 <body>
 <x-dc>
@@ -30,6 +36,36 @@ a{color:#1E3A5F}a:hover{color:#E8665A}
 @media (prefers-reduced-motion:reduce){.spin{animation:none}}
 .la-sky{background:linear-gradient(#8E97E8,#B7B3F0 55%,#D9CDF5)}
 @media (max-width:640px){.la-sheet{left:10px !important;right:10px !important;bottom:10px !important;width:auto !important}.la-chips{display:none !important}}
+.la-bar{padding:12px 76px 12px 15px!important;gap:7px!important}
+.la-bar>div:last-child{align-items:center;gap:6px!important}
+.la-bar a,.la-bar button,.la-chips button{font:700 14px Nunito,system-ui,sans-serif!important;white-space:nowrap;justify-content:center;padding:8px 13px!important;min-height:40px!important;box-sizing:border-box;transition:transform .18s ease}
+.la-bar a:hover,.la-bar button:hover,.la-chips button:hover{transform:translateY(-2px)}
+.la-bar .la-audio{width:40px;padding:6px!important}
+.la-chips{flex-wrap:nowrap!important;max-width:calc(100% - 170px)!important;overflow-x:auto;scrollbar-width:thin;padding:6px 3px;bottom:10px!important}
+.la-chips button{flex:0 0 auto!important;padding:5px 9px!important;border-width:2px!important;min-height:36px!important;box-shadow:none!important}
+.la-sheet{width:min(350px,38vw)!important;max-height:72vh;overflow:auto}
+@media(max-width:1040px){.la-bar a,.la-bar button{font-size:13px!important;padding:7px 10px!important}.la-bar>div:first-of-type{font-size:27px!important}}
+@media(max-width:789px){
+.la-bar{padding-right:65px!important}.la-bar>div:last-child{position:absolute;top:106px;left:10px;right:8px;gap:4px!important}
+.la-bar a,.la-bar button{min-height:34px!important;font-size:12px!important;padding:6px 8px!important}
+.la-bar .la-audio{width:33px}.la-bar>div:last-child a{position:absolute;right:55px;top:-45px}
+.la-sheet{width:auto!important;left:10px!important;right:10px!important;bottom:10px!important;max-height:35vh;padding:12px 16px!important}
+.la-sheet>div{font-size:14px!important;margin-bottom:3px!important}.la-sheet>div:nth-child(2){font-size:21px!important}
+.la-chips{display:flex!important;max-width:calc(100% - 95px)!important}
+.la-hint{font-size:11px!important;bottom:72px!important;left:12px!important;transform:none!important;
+ max-width:calc(100% - 132px);white-space:normal!important;text-align:center;padding:7px 10px!important}
+}
+.la-chips{width:max-content!important}
+
+@media(max-width:400px){
+.la-bar a,.la-bar button{padding-inline:6px!important;gap:4px!important}
+.la-bar>div:last-child{justify-content:center!important}
+}
+
+body:has(.la-sheet) .laik-house,body:has(.la-sheet) .la-chips{display:none!important}
+.la-bar>div:first-of-type{text-shadow:0 3px 0 #247956,0 5px 15px #114e6855!important}
+@media(max-width:789px){.la-bar>div:last-child{justify-content:center}.la-hint{font-size:11px!important}}
+.la-chips button svg{width:20px;height:17px;transform:rotate(25deg)}
 </style>
 </helmet>
 <div style="font-family: Nunito, system-ui, sans-serif; color: #1E3A5F">
@@ -50,14 +86,14 @@ a{color:#1E3A5F}a:hover{color:#E8665A}
 </div>
 </sc-if>
 
-<div style="position: absolute; top: 0; left: 0; right: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 124px 14px max(2vw, 12px); pointer-events: none">
+<div class="la-bar" style="position: absolute; top: 0; left: 0; right: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 124px 14px max(2vw, 12px); pointer-events: none">
 <a href="Main.dc.html" style="pointer-events: auto; display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 999px; background: rgba(255,255,255,.95); text-decoration: none; font-weight: 700; box-shadow: 0 4px 12px rgba(60,40,20,.2)">
 <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="#1E3A5F" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>{{t.back}}</a>
 <div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(30px, 3.6vw, 48px); color: #FFFFFF; text-shadow: 0 3px 0 #6BAE5A, 0 8px 18px rgba(60,40,20,.35)">{{t.title}}</div>
 <div style="display: flex; gap: 8px; flex-wrap: wrap; pointer-events: auto">
 <button onClick="{{home}}" style="display: inline-flex; align-items: center; gap: 6px; padding: 11px 16px; min-height: 44px; border-radius: 999px; border: 0; background: rgba(255,255,255,.95); cursor: pointer; font: inherit; font-weight: 700; color: #1E3A5F; box-shadow: 0 4px 12px rgba(60,40,20,.2)">
 <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18c3-8 13-8 16 0" fill="none" stroke="#1E3A5F" stroke-width="2"></path><circle cx="12" cy="9" r="3" fill="#1E3A5F"></circle></svg>{{t.whole}}</button>
-<button onClick="{{toggleSound}}" aria-pressed="{{soundOn}}" style="display: inline-flex; align-items: center; gap: 6px; padding: 11px 16px; min-height: 44px; border-radius: 999px; border: 0; background: rgba(255,255,255,.95); cursor: pointer; font: inherit; font-weight: 700; color: #1E3A5F; box-shadow: 0 4px 12px rgba(60,40,20,.2)"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#1E3A5F"></path><path d="M16 8c1.5 1.2 1.5 6.8 0 8M19 5c3 2.6 3 11.4 0 14" stroke="#1E3A5F" stroke-width="2" fill="none" stroke-linecap="round" opacity="{{soundWaves}}"></path></svg>{{soundLabel}}</button>
+<button class="la-audio" title="{{soundLabel}}" aria-label="{{soundLabel}}" onClick="{{toggleSound}}" aria-pressed="{{soundOn}}" style="display: inline-flex; align-items: center; gap: 6px; padding: 11px 16px; min-height: 44px; border-radius: 999px; border: 0; background: rgba(255,255,255,.95); cursor: pointer; font: inherit; font-weight: 700; color: #1E3A5F; box-shadow: 0 4px 12px rgba(60,40,20,.2)"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#1E3A5F"></path><path d="M16 8c1.5 1.2 1.5 6.8 0 8M19 5c3 2.6 3 11.4 0 14" stroke="#1E3A5F" stroke-width="2" fill="none" stroke-linecap="round" opacity="{{soundWaves}}"></path></svg></button>
 <button onClick="{{toggleMotion}}" aria-pressed="{{playing}}" style="display: inline-flex; align-items: center; padding: 11px 16px; min-height: 44px; border-radius: 999px; border: 0; background: rgba(255,255,255,.95); cursor: pointer; font: inherit; font-weight: 700; color: #1E3A5F; box-shadow: 0 4px 12px rgba(60,40,20,.2)">{{motionLabel}}</button>
 <a href="Create.dc.html" style="display: inline-flex; align-items: center; padding: 11px 18px; border-radius: 999px; background: #FFD66B; color: #5A4300; text-decoration: none; font-weight: 700; box-shadow: 0 4px 12px rgba(200,150,30,.3)">{{t.hero}}</a>
 </div>
@@ -71,12 +107,12 @@ a{color:#1E3A5F}a:hover{color:#E8665A}
 
 <div class="la-chips" style="position: absolute; left: max(2vw, 12px); bottom: 18px; display: flex; flex-wrap: wrap; gap: 8px; max-width: min(56%, 760px)">
 <sc-for list="{{chips}}" as="c" hint-placeholder-count="4">
-<button onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="display: inline-flex; align-items: center; gap: 7px; padding: 8px 12px; min-height: 40px; border-radius: 999px; border: 3px solid {{c.ring}}; background: rgba(255,255,255,.94); cursor: pointer; font: inherit; font-weight: 700; font-size: 14px; color: #1E3A5F; box-shadow: 0 4px 12px rgba(60,40,20,.2)"><svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M8 0.5C13.5 3 13.5 8.5 8 11.5C2.5 8.5 2.5 3 8 0.5Z" fill="#3FB066"></path><path d="M8 2.5V11.5" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round" opacity="0.8"></path><path d="M6.3 3.5C5.4 4.6 5.3 6 5.6 6.8" stroke="#FFFFFF" stroke-width="1" fill="none" stroke-linecap="round" opacity="0.7"></path></svg>{{c.name}}</button>
+<button onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="display: inline-flex; align-items: center; gap: 7px; padding: 8px 12px; min-height: 40px; border-radius: 999px; border: 3px solid {{c.ring}}; background: rgba(255,255,255,.94); cursor: pointer; font: inherit; font-weight: 700; font-size: 14px; color: #1E3A5F; box-shadow: 0 4px 12px rgba(60,40,20,.2)"><svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M8 0.5C13.5 3 13.5 8.5 8 11.5C2.5 8.5 2.5 3 8 0.5Z" fill="{{c.dot}}"></path><path d="M8 2.5V11.5" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round" opacity="0.8"></path><path d="M6.3 3.5C5.4 4.6 5.3 6 5.6 6.8" stroke="#FFFFFF" stroke-width="1" fill="none" stroke-linecap="round" opacity="0.7"></path></svg>{{c.name}}</button>
 </sc-for>
 </div>
 
 <sc-if value="{{showHint}}" hint-placeholder-val="{{ false }}">
-<div style="position: absolute; left: 50%; top: 84px; transform: translateX(-50%); padding: 9px 16px; border-radius: 999px; background: rgba(255,255,255,.92); font-weight: 700; font-size: 14px; pointer-events: none; white-space: nowrap; box-shadow: 0 4px 12px rgba(60,40,20,.2)">{{t.hint}}</div>
+<div class="la-hint" style="position: absolute; left: 50%; bottom: 70px; transform: translateX(-50%); padding: 9px 16px; border-radius: 999px; background: rgba(255,255,255,.92); font-weight: 700; font-size: 14px; pointer-events: none; white-space: nowrap; box-shadow: 0 4px 12px rgba(60,40,20,.2)">{{t.hint}}</div>
 </sc-if>
 
 <sc-if value="{{hasSel}}" hint-placeholder-val="{{ false }}">
@@ -121,13 +157,13 @@ class Component extends DCLogic {
   TXT(uk) { return uk ? {
     sOn: 'Звуки джунглів', sOff: 'Без звуку', title: 'Паросток', back: 'Усі острови', hero: 'Мій герой', whole: 'Увесь острів', game: 'Гра', learn: 'Чого навчимося',
     prev: '← Назад', next: 'Далі →', close: 'Закрити', pause: 'Зупинити рух', play: 'Увімкнути рух', loading: 'Вирощуємо острів...',
-    fail: 'Цей пристрій не зміг завантажити 3D-острів', hint: 'Тягни, щоб крутити · Зводь пальці, щоб наблизити · Торкнися місця · Звук увімкнеться, коли торкнешся острова',
+    fail: 'Цей пристрій не зміг завантажити 3D-острів', hint: 'Тягни, щоб крутити · Зводь пальці, щоб наблизити · Торкнися місця',
     soon: 'Скоро',
     canvas: '3D-острів Паросток: велетенське дерево з будиночками, теплиця, вулик, ставок із жабами, припливна заводь, сніжна тундра, пустеля та сад чотирьох пір року.'
   } : {
     sOn: 'Jungle sounds', sOff: 'Sound off', title: 'Sprout', back: 'All islands', hero: 'My hero', whole: 'Whole island', game: 'Game', learn: "What you'll learn",
     prev: '← Back', next: 'Next →', close: 'Close', pause: 'Pause motion', play: 'Play motion', loading: 'Growing the island...',
-    fail: "The 3D island couldn't load on this device", hint: 'Drag to spin · Pinch to zoom · Tap a place · Sound starts when you touch the island',
+    fail: "The 3D island couldn't load on this device", hint: 'Drag to spin · Pinch to zoom · Tap a place',
     soon: 'Coming soon',
     canvas: 'The Sprout island in 3D: a giant tree with treehouses, a greenhouse, a beehive, a frog pond, a tide pool, snowy tundra, a desert and a four seasons garden. Drag to spin, pinch or scroll to zoom, tap a place.'
   }; }
@@ -139,14 +175,14 @@ class Component extends DCLogic {
     ['tower', ['HF_BirdTower'], 'Birdwatching Tower', 'Вежа для спостереження за птахами', 'Building', 'Будинок', 'Bird Spotter', 'Шукач птахів', 'Spot birds by their shape, colour and song.', 'Впізнавай птахів за формою, кольором і співом.', '#B5582E'],
     ['pond', ['Pond_Water', 'HF_FrogPad'], 'Frog Pond', 'Жаб’ячий ставок', 'Place', 'Місце', 'Pond Detective', 'Детектив ставка', 'From egg to tadpole to frog, and who else lives in a pond.', 'Від ікринки до пуголовка й жаби, і хто ще живе у ставку.', '#4FA3C7'],
     ['tide', ['Tide_Water', 'HF_TidePool'], 'Tide Pool', 'Припливна заводь', 'Place', 'Місце', 'Rock Pool Rescue', 'Порятунок у заводі', 'Coral, starfish and the sea creatures that live where the ocean meets the shore.', 'Корали, морські зірки та мешканці місця, де море зустрічає берег.', '#E8788A'],
-    ['snow', ['SnowBlock0', 'SnowBlock1', 'SnowBlock2', 'SnowBlock3', 'SnowBlock4', 'SnowBlock5', 'SnowBlock6', 'SnowBlock7', 'HF_Igloo'], 'Snowy Tundra', 'Сніжна тундра', 'Biome', 'Природна зона', 'Who Lives in the Cold?', 'Хто живе в холоді?', 'How animals stay warm with fur, fat and snowy hideouts.', 'Як тварини зігріваються хутром, жиром і сніговими сховками.', '#8EB8E0'],
+    ['snow', ['SnowBlock0', 'SnowBlock1', 'SnowBlock2', 'SnowBlock4', 'SnowBlock5', 'SnowBlock7', 'SnowBlock8', 'SnowBlock9', 'SnowBlock10', 'SnowBlock12', 'SnowBlock13', 'SnowBlock14', 'SnowBlock15', 'HF_Igloo'], 'Snowy Tundra', 'Сніжна тундра', 'Biome', 'Природна зона', 'Who Lives in the Cold?', 'Хто живе в холоді?', 'How animals stay warm with fur, fat and snowy hideouts.', 'Як тварини зігріваються хутром, жиром і сніговими сховками.', '#8EB8E0'],
     ['desert', ['HF_Desert'], 'Desert', 'Пустеля', 'Biome', 'Природна зона', 'Cactus Camp', 'Кактусовий табір', 'How cacti and desert animals live with very little water.', 'Як кактуси й тварини пустелі живуть майже без води.', '#D9A35B'],
     ['well', ['HF_Well'], 'Rain Well', 'Дощова криниця', 'Place', 'Місце', 'Water Cycle', 'Кругообіг води', 'Water rises as vapour, makes clouds, falls as rain and flows back again.', 'Вода піднімається парою, утворює хмари, падає дощем і знову стікає назад.', '#5FA0D8'],
     ['seasons', ['HF_SeasonsGarden', 'HF_Scarecrow'], 'Four Seasons Garden', 'Сад чотирьох пір року', 'Place', 'Місце', 'Farmer\'s Year', 'Рік фермера', 'What farmers plant and harvest in spring, summer, fall and winter.', 'Що відбувається з рослинами навесні, влітку, восени та взимку.', '#F08A4B'],
     ['safari', [], 'Safari Island', 'Острів Сафарі', 'Floating island', 'Летючий острів', 'Safari Games', 'Ігри сафарі', 'Riddles, who eats what, and baby animals of the African savanna.', 'Загадки, хто що їсть і малюки тварин африканської савани.', '#E9A23B'],
     ['worms', ['HF_CompostBin'], 'Worm Tunnels', 'Тунелі черв’яків', 'Place', 'Місце', 'Compost Crew', 'Команда компосту', 'Worms turn old leaves into rich soil that helps plants grow.', 'Черв’яки перетворюють старе листя на поживний ґрунт для рослин.', '#E27C7C']
   ]; }
-  SAFPOS() { return [34, 5, -36, 15]; } // x, y, z, width
+  SAFPOS() { return [30, 6.9, -25.5, 15]; } // x, y, z, width
   SAFA() { return {"isle": "85268f3d0f242d9542e3f8bd31ea3a17.glb", "elephant": "c35e975f367324423195883013078048.glb", "giraffe": "23fdb787262f59e06dabdc11235d3fe9.glb", "lion": "ceb2a65f953e96e551be92d37a0709cd.glb", "zebra": "08b62916a320de343537884025103d63.glb"}; }
   addSafari(T, scene, loader) {
     loader = new T.GLTFLoader(); const A = this.SAFA(), P = this.SAFPOS(), grp = new T.Group(); grp.position.set(P[0], P[1], P[2]); scene.add(grp);
@@ -161,13 +197,15 @@ class Component extends DCLogic {
       const meshes = [];
       isle.traverse((o) => { if (!o.isMesh) return; o.castShadow = true; o.receiveShadow = true; o.userData.gid = 'safari'; meshes.push(o); if (o.material) { o.material.metalness = 0; o.material.roughness = Math.max(0.6, o.material.roughness || 0.7); } });
       const wb = new T.Box3().setFromObject(isle), top = wb.max.y, rc = new T.Raycaster();
-      const groundAt = (x, z) => { rc.set(new T.Vector3(x, top + 6, z), new T.Vector3(0, -1, 0)); const hs = rc.intersectObjects(meshes, false).filter((h) => h.face && h.face.normal && h.face.normal.clone().transformDirection(h.object.matrixWorld).y > 0.5 && h.point.y > wb.min.y + (top - wb.min.y) * 0.45); if (!hs.length) return null; let lo = hs[0]; hs.forEach((h) => { if (h.point.y < lo.point.y) lo = h; }); return lo.point.y; };
+      const surface=meshes.slice(); const groundAt = (x, z) => { rc.set(new T.Vector3(x, top + 6, z), new T.Vector3(0, -1, 0)); const hs = rc.intersectObjects(surface, false).filter((h) => h.face && h.face.normal && h.face.normal.clone().transformDirection(h.object.matrixWorld).y > 0.5 && h.point.y > wb.min.y + (top - wb.min.y) * 0.45); if (!hs.length) return null; let lo = hs[0]; hs.forEach((h) => { if (h.point.y < lo.point.y) lo = h; }); return lo.point.y; };
       const gc = wb.getCenter(new T.Vector3());
       this.groups.safari = { meshes, center: gc, topPos: new T.Vector3(gc.x, top + 4.2, gc.z), size: P[3] * 1.2 };
       this.pickables = this.pickables.concat(meshes);
-      // animals: [key, local x, local z (fraction of width), height, facing, walker]
-      const W = P[3];
-      [['giraffe', -0.16, 0.06, 3.4, 0.6, 0], ['elephant', 0.14, 0.12, 2.3, -0.4, 0], ['lion', -0.26, -0.12, 1.5, 0.9, 0], ['zebra', 0.24, -0.2, 1.6, 2.2, 1]].forEach((d) => {
+      const W=P[3];
+      // Sample all four landing sites before the island starts moving.
+      [['giraffe',-.206,.012,3.64,.6],['elephant',.294,.073,2.48,-.66],
+       ['lion',-.22,.258,1.68,.73],['zebra',.097,-.13,1.89,-.67]].forEach((d) => {
+        const gy=groundAt(P[0]+d[1]*W,P[2]+d[2]*W);
         loader.load('./assets/' + A[d[0]], (ga) => {
           if (this.dead) return;
           const m = ga.scene; m.updateMatrixWorld(true);
@@ -175,25 +213,27 @@ class Component extends DCLogic {
           const inner = new T.Group(); m.position.set(-(bb.min.x + bb.max.x) / 2, -bb.min.y, -(bb.min.z + bb.max.z) / 2); inner.add(m); inner.scale.setScalar(k);
           const holder = new T.Group(); holder.add(inner);
           m.traverse((o) => { if (!o.isMesh) return; o.castShadow = true; o.userData.gid = 'safari'; meshes.push(o); this.pickables.push(o); if (o.material) { o.material.metalness = 0; o.material.roughness = Math.max(0.5, o.material.roughness || 0.7); } });
-          const wx = grp.position.x + d[1] * W, wz = grp.position.z + d[2] * W; const gy = groundAt(wx, wz);
-          holder.position.set(d[1] * W, (gy == null ? top : gy) - grp.position.y - 0.03, d[2] * W); holder.rotation.y = d[4];
+          holder.position.set(d[1] * W, (gy == null ? top : gy) - P[1] - 0.03, d[2] * W); holder.rotation.y = d[4];
           grp.add(holder);
-          this.safari.animals.push({ holder, inner, walker: !!d[5], hx: d[1] * W, hz: d[2] * W, a: Math.random() * 6, ph: Math.random() * 6, groundAt, W });
+          this.safari.animals.push({inner, ph:d[1]*14, kind:d[0]});
         });
       });
-      try { this.makeLabels(); } catch (e) {}
+      this.prepareSafari();try { this.makeLabels(); } catch (e) {}
     } catch (err) { console.error('safari', err && err.stack); } });
   }
-  tickSafari(t, dt) {
-    const S = this.safari; if (!S) return;
+  tickSafari(t) {
+    const S = this.safari; if (!S||!this.groups.safari) return;
     const bob = Math.sin(t * 0.6) * 0.45; S.grp.position.y = S.y0 + bob; S.grp.rotation.z = Math.sin(t * 0.4) * 0.015; S.grp.rotation.x = Math.cos(t * 0.33) * 0.012;
     const g = this.groups.safari; if (g && g.topPos) { if (g.ty0 === undefined) g.ty0 = g.topPos.y - bob; g.topPos.y = g.ty0 + bob; }
-    S.animals.forEach((an) => {
-      if (an.walker && this.state.playing) { an.a += dt * 0.25; const r = an.W * 0.07, x = an.hx + Math.cos(an.a) * r, z = an.hz + Math.sin(an.a) * r; an.holder.position.x = x; an.holder.position.z = z; an.holder.rotation.y = -an.a + Math.PI; an.inner.position.y = Math.abs(Math.sin(t * 7)) * 0.04; }
-      else { an.inner.rotation.y = Math.sin(t * 0.5 + an.ph) * 0.12; an.inner.position.y = Math.sin(t * 1.3 + an.ph) * 0.01; }
+    // Small weight shifts keep the unrigged animals on the ground.
+    S.animals.forEach(({inner,ph,kind})=>{
+      const breathe=.5+.5*Math.sin(t*1.89+ph);
+      inner.rotation.y=.085*Math.sin(t*.47+ph);
+      inner.scale.y=inner.scale.x*(1+.012*breathe);
+      inner.rotation.x=(kind==='zebra'?.055:.019)*Math.sin(t*.86+ph);
     });
   }
-  CHIPS() { return ['safari', 'tree', 'green', 'bees', 'tower', 'pond']; }
+  CHIPS() { return ['tree','green','bees','pond','safari','tower','seasons','snow','well','tide','desert','worms']; }
   componentDidMount() {
     this.i18nInit();
     try { if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) this.setState({ playing: false }); } catch (e) {}
@@ -208,7 +248,8 @@ class Component extends DCLogic {
   }
   componentDidUpdate() { if (this.labelLang && this.labelLang !== this.L()) { try { this.makeLabels(); } catch (e) {} } }
   componentWillUnmount() {
-    this.dead = true; clearTimeout(this.wait);
+    this.heroControl?.destroy();
+    this.dead = true; clearTimeout(this.wait);clearTimeout(this.hintTimer);
     if (this.raf) cancelAnimationFrame(this.raf);
     try { this.ro && this.ro.disconnect(); } catch (e) {}
     try { this.controls && this.controls.dispose(); } catch (e) {}
@@ -222,6 +263,408 @@ class Component extends DCLogic {
       if (on) { const p = this.audio.play(); if (p && p.catch) p.catch(() => this.setState({ sound: false })); } else this.audio.pause();
     } catch (e) {}
     this.setState({ sound: on });
+  }
+  // One tile of seeded noise supplies both meadow flecks and curly fibres.
+  grain(T){
+    if(this.cloudTile)return this.cloudTile;
+    let seed=571;const rnd=()=>((seed=seed*16807%2147483647)-1)/2147483646;
+    const n=256,px=new Uint8Array(n*n*4);
+    for(let i=0;i<n*n;i++)px.set([rnd()*255,128,rnd()*255,255],i*4);
+    for(let j=0;j<4400;j++){
+      let x=rnd()*n,y=rnd()*n,a=rnd()*6.28;
+      const curl=(rnd()-.5)*.55,value=rnd()>.5?238:19;
+      for(let k=0;k<24;k++){
+        x+=.81*Math.cos(a);y+=.81*Math.sin(a);a+=curl+.36*(rnd()-.5);
+        const i=4*((Math.floor(x)&255)+256*(Math.floor(y)&255))+1;
+        px[i]=px[i]*.2+value*.8;
+      }
+    }
+    const tex=new T.DataTexture(px,n,n,T.RGBAFormat);
+    tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.generateMipmaps=true;
+    tex.minFilter=T.LinearMipMapLinearFilter;tex.magFilter=T.LinearFilter;tex.needsUpdate=true;
+    return this.cloudTile=tex;
+  }
+  finishMeadow(T,root,time){
+    const tile=this.grain(T),done=new Set();
+    const palette={FeltGreen:0x39b971,FeltLight:0x78d982,FeltDark:0x138668,Trunk:0xad643b,
+      FernDark:0x12834e,PalmLeaf:0x3ebb71,LilyPad:0x46b971,FlowerPetal0:0xff686c,FlowerPetal1:0xffac48,
+      FlowerPetal2:0xf75991,FlowerPetal3:0xffeff8,FlowerPetal4:0x9274ef,FlowerPetal5:0x5dafff,
+      SpringPink:0xff71a7,FlowerCentre:0xffbd26,FlowerCentreW:0xffae27,Snow:0xd6efff};
+    root.traverse(o=>{
+      if(!o.isMesh||!o.material)return;
+      const m=o.material,name=m.name;
+      if(done.has(m))return;done.add(m);
+      if(o.name==='SkyDome'){
+        m.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <map_fragment>',`
+          #include <map_fragment>
+          float light=smoothstep(.29,.88,diffuseColor.b);
+          diffuseColor.rgb=mix(diffuseColor.rgb*vec3(.86,1.09,1.16),vec3(.26,.74,1.),.21*light);
+        `)};
+        return;
+      }
+      if(!m.isMeshStandardMaterial)return;
+      if(name==='Water'||name==='TidePool'){
+        m.transparent=false;m.opacity=1;m.roughness=.25;o.castShadow=false;
+        m.color.setRGB(1,1,1);
+        m.customProgramCacheKey=()=>name;
+        m.onBeforeCompile=s=>{
+          s.uniforms.tide=time;
+          s.vertexShader='varying vec3 lake;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n lake=position;');
+          s.fragmentShader='varying vec3 lake; uniform float tide;\n'+s.fragmentShader.replace('#include <map_fragment>',`
+            vec2 p=lake.xz;float r=length(p);
+            float wave=sin(14.*p.y+2.*sin(6.*p.x+tide)+1.3*tide);
+            float ring=cos(44.*r-3.*tide+.45*wave);
+            float ripple=smoothstep(.91,1.,ring)*(.5+.5*sin(8.*p.x+2.*tide));
+            vec3 c=mix(${name==='Water'?'vec3(.016,.372,.52)':'vec3(.027,.31,.65)'},vec3(.14,.72,.72),smoothstep(.15,1.,r));
+            diffuseColor=vec4(c+.08*wave*c+.15*ripple+.32*smoothstep(.89,.99,r+.014*wave),1.);
+          `);
+        };
+        return;
+      }
+      if(palette[name])m.color.setHex(palette[name]).convertSRGBToLinear();
+      const rim=name==='Material_0.004',ground=name==='GroundBlend',felt=/^Felt/.test(name),tree=name==='Material_0.001',
+        building=!!m.map&&(/^Material_0(?:\.(002|003))?$/.test(name)||!name),
+        bloom=/^HTBloom/.test(o.name),hive=name==='Material_0.002',glass=name==='Material_0';
+      if(!rim&&!ground&&!felt&&!tree&&!building&&!bloom)return;
+      const key=[rim,ground,felt,tree,building,bloom,hive,glass].join('-');
+      m.customProgramCacheKey=()=>key;
+      m.roughness=glass?.27:hive?.48:.92;
+      m.onBeforeCompile=s=>{
+        s.uniforms.wool={value:tile};s.uniforms.wind=time;
+        s.vertexShader='varying vec3 fibrePos,fibreNormal;uniform float wind;\n'+s.vertexShader.replace('#include <begin_vertex>',`
+          #include <begin_vertex>
+          fibrePos=${rim?'(modelMatrix*vec4(position,1.)).xyz':'position'};fibreNormal=normal;
+          #ifdef USE_INSTANCING
+            vec3 origin=instanceMatrix[3].xyz;
+            transformed.x+=.091*max(position.y,0.)*sin(1.67*wind+origin.x*.52+origin.z*.29);
+          #endif
+        `);
+        s.fragmentShader='varying vec3 fibrePos,fibreNormal;uniform sampler2D wool;\n'+s.fragmentShader.replace('#include <color_fragment>',`
+          #include <color_fragment>
+          vec3 p=fibrePos*${tree?'4.3':ground||rim?'.55':felt?'1.33':'2.1'};
+          vec3 w=fibreNormal*fibreNormal;w*=w;w/=max(.001,dot(w,vec3(1.)));
+          vec2 fleck=texture2D(wool,p.xz).rg*w.y+texture2D(wool,p.xy).rg*w.z+texture2D(wool,p.yz).rg*w.x;
+          float tuft=(fleck.g-.5)*.69+(fleck.r-.5)*.37;
+          vec3 c=diffuseColor.rgb;
+          float lum=dot(c,vec3(.27,.65,.08));
+          ${ground||rim?`
+            float meadow=${rim?'smoothstep(-2.45,-1.06,fibrePos.y)*smoothstep(-.072,.015,c.g-c.r)':'smoothstep(.01,.11,c.g-c.r)'};
+            float patchTone=.5+.25*sin(.71*p.x+sin(p.z))+.25*cos(.86*p.z-.23*p.x);
+            vec3 grass=mix(vec3(.038,.335,.116),vec3(.192,.568,.151),patchTone)*(.78+lum);
+            c=mix(c*vec3(1.06,.97,.80),grass,meadow);
+            ${rim?'':'c=mix(c,vec3(.094,.39,.115),.51*smoothstep(17.,23.,length(fibrePos.xz-vec2(1.,-3.5))));'}
+            c*=1.+tuft*.69;
+          `:felt?`
+            c*=1.+tuft*.91;
+          `:tree?`
+            float leaf=smoothstep(-.015,.028,c.g-c.r)*smoothstep(.01,.05,c.g-c.b);
+            vec3 wood=vec3(1.13,.91,.78)*c;
+            if(c.r>c.g*1.65&&p.y>-.6)wood*=vec3(1.05,.89,.84);
+            c=mix(wood,vec3(.021,.116,.053)+vec3(.19,1.27,.34)*lum,leaf);
+            // The two cabins share one baked mesh with the branches.
+            // Tint the pitched surfaces, preserving the underlying plank grain.
+            vec3 house=(fibrePos+vec3(.000587,.8925,.0074))*5.706;
+            float top=1.-smoothstep(.0,.09,abs(house.y-(5.94-.79*abs(house.z+.20))));
+            float roof=smoothstep(.22,.53,abs(fibreNormal.y))*(1.-leaf);
+            if(house.x<-.43&&house.x>-2.3&&house.y>4.83&&abs(house.z)<1.2)
+              c=mix(c,vec3(.85,.115,.06)*(.56+lum),roof*top);
+            if(house.x>.29&&house.x<2.1&&house.z>.10&&house.y>4.43&&house.y<5.38){
+              float tilt=1.-smoothstep(.68,.96,abs(fibreNormal.y));
+              c=mix(c,vec3(.042,.405,.477)*(.58+lum),tilt*roof*.91);
+            }
+            c*=1.+tuft*(.26+.59*leaf);
+          `:hive?`c=mix(vec3(lum),c,1.32)*vec3(1.6,1.09,.55);`:
+          glass?`c=mix(vec3(lum),c,1.22);if(c.b>.08&&abs(c.b-c.r)<.13)c=mix(c,vec3(.14,.77,.91),.31);`:
+          `c=mix(vec3(lum),c,1.25)*vec3(1.19,1.1,1.06);`}
+          diffuseColor.rgb=max(c,vec3(.005));
+        `).replace('#include <output_fragment>',`
+          float edge=pow(1.-clamp(dot(normal,normalize(vViewPosition)),0.,1.),2.8);
+          outgoingLight+=edge*vec3(.093,.13,.106)*${felt||tree?'1.':'.28'};
+          #include <output_fragment>`);
+      };
+    });
+  }
+  grow(T,root){
+    const time={value:0},V=T.Vector3,pi=Math.PI;
+    const find=n=>root.getObjectByName(n);
+    // Make the treehouse the main landmark, with a clear lower canopy.
+    find('HF_GiantTree').scale.multiplyScalar(1.14);
+    find('HF_Greenhouse').scale.multiplyScalar(1.14);
+    find('HF_Beehive').scale.multiplyScalar(1.1);
+    find('HF_BirdTower').scale.multiplyScalar(1.09);
+    find('Tree49').position.set(16.51,-.14,8.04);
+    find('Rock15').position.z+=1.54;
+    find('Rock2').position.z-=.82;
+    find('HF_Islet4').position.x-=10;
+    root.updateMatrixWorld(true);
+    this.finishMeadow(T,root,time);
+    const ground=find('Ground'),ray=new T.Raycaster(),down=new V(0,-1,0);
+    const height=(x,z)=>{
+      ray.set(new V(x,2,z),down);
+      return ray.intersectObject(ground,false)[0]?.point.y??0;
+    };
+    const garden=new T.Group();garden.name='Sprout garden';this.scene.add(garden);
+    const color=h=>new T.Color(h).convertSRGBToLinear();
+    function paint(h,roughness=.68){
+      return new T.MeshStandardMaterial({color:color(h),roughness});
+    }
+    const wood=paint(0xa75c38),milk=paint(0xffedc1),teal=paint(0x188564),rose=paint(0xff5c77,.37),gold=paint(0xffaf20,.33);
+    const beam=paint(0xffeb9b,.4);beam.emissive.setRGB(.66,.31,.06);
+    function part(parent,geo,material,x,y,z){
+      const o=new T.Mesh(geo,material);o.position.set(x,y,z);parent.add(o);o.castShadow=o.receiveShadow=true;return o;
+    }
+    const ball=new T.SphereGeometry(1,18,12);
+    function oval(parent,m,x,y,z,w,h,d){
+      const o=part(parent,ball,m,x,y,z);o.scale.set(w,h,d);return o;
+    }
+    function cord(parent,m,points,r){
+      const curve=new T.CatmullRomCurve3(points.map(p=>new V(...p)));
+      return part(parent,new T.TubeGeometry(curve,32,r,9,false),m,0,0,0);
+    }
+    // Use the actual terrain for the treads. The eastern crossing rises over the tide pool.
+    for(let k=0;k<8;k++)find('Path_'+k).visible=false;
+    const routes=[
+      [[-3,16.1],[-1.8,12],[-1,9],[.6,5],[2,1.4],[1,-1.25]],
+      [[-13.25,-2.75],[-13.5,-1.87],[-11,-.36],[-7,-.35],[-4,-1.1],[1,-1.25],[4,-2.5],[7,-3],[11,-3.9],[14,-4.1],[16.7,-3.2]],
+      [[-12.1,8.7],[-10.9,6.4],[-10.45,3.4],[-11,-.36]],
+      [[-10.45,3.4],[-11.33,4.62],[-12.6,5.37]],
+      [[2,1.4],[6,.45],[10,.35],[13.6,1.05]],
+      [[-1,9],[4,10.7],[10.5,10.1],[13.5,7.5],[13.6,4.65]],
+      [[7,-3],[5.3,-7],[5.1,-11.5],[6.85,-14.2],[10.4,-14.55],[14.4,-13.1]],
+      [[4,10.7],[6.9,9.4],[7.7,7.5],[8,6.42]],
+      [[-1,9],[-4.2,10.5],[-7.65,10.85],[-10.75,10.15]],
+      [[-10.45,3.4],[-9.4,4.9],[-7.5,5.7]]
+    ];
+    const shape=new T.Shape();
+    shape.moveTo(-.43,-.24);shape.lineTo(.43,-.24);shape.quadraticCurveTo(.59,-.24,.59,-.08);
+    shape.lineTo(.59,.08);shape.quadraticCurveTo(.59,.24,.43,.24);
+    shape.lineTo(-.43,.24);shape.quadraticCurveTo(-.59,.24,-.59,.08);
+    shape.lineTo(-.59,-.08);shape.quadraticCurveTo(-.59,-.24,-.43,-.24);
+    const tile=new T.ExtrudeGeometry(shape,{depth:.115,bevelThickness:.035,bevelSize:.031,bevelSegments:2,curveSegments:4});
+    tile.rotateX(-pi/2);tile.translate(0,-.12,0);
+    const points=[],rails=[[],[]];
+    for(const [route,coords] of routes.entries()){
+      const curve=new T.CatmullRomCurve3(coords.map(([x,z])=>new V(x,0,z)));
+      const count=Math.ceil(curve.getLength()/.568);
+      for(let k=0;k<=count;k++){
+        const p=curve.getPointAt(k/count),f=curve.getTangentAt(k/count);
+        if(points.some(q=>(q.x-p.x)**2+(q.z-p.z)**2<.16))continue;
+        const bridge=route===1&&p.x>=8&&p.x<=15;
+        const dock=route===7&&p.z<8.9;
+        p.y=bridge?.18+.48*Math.sin(pi*(p.x-8)/7):dock?.16:Math.max(.05,height(p.x,p.z)+.067);
+        const heading=Math.atan2(f.x,f.z);
+        points.push({x:p.x,y:p.y,z:p.z,heading,timber:bridge||dock});
+        if(bridge&&(k%3===0)){
+          for(const [j,side] of [-1,1].entries()){
+            const x=p.x+side*.646*f.z,z=p.z-side*.646*f.x;
+            part(garden,new T.CylinderGeometry(.062,.09,1.67,10),wood,x,p.y-.25,z);
+            oval(garden,milk,x,p.y+.58,z,.1,.062,.1);
+            rails[j].push([x,p.y+.49,z]);
+          }
+        }
+      }
+    }
+    rails.forEach(row=>cord(garden,wood,row,.038));
+    const treads=new T.InstancedMesh(tile,paint(0xffffff),points.length),stamp=new T.Object3D();
+    treads.name='Walking paths';treads.castShadow=treads.receiveShadow=true;garden.add(treads);
+    points.forEach(({x,y,z,heading,timber},i)=>{
+      stamp.position.set(x,y,z);stamp.rotation.y=heading;stamp.scale.set(timber?1.2:1+.05*Math.sin(i*37),1,.97);
+      stamp.updateMatrix();treads.setMatrixAt(i,stamp.matrix);
+      treads.setColorAt(i,color((timber?[0xd27e42,0xe59e60,0xbc6237]:[0xe5ae78,0xf1c089,0xe9af77,0xf0b87c])[i%(timber?3:4)]));
+    });
+    const inPath=(x,z)=>points.some(p=>(x-p.x)**2+(z-p.z)**2<.95);
+    // Batch the original static flowers by geometry. Keep animated birds,
+    // butterflies and bees on their individual skeletons.
+    const bins=new Map(),cut=[];
+    root.traverse(o=>{
+      if(!/^HT(?:Bloom|Flower)/.test(o.name)||/^HT(?:Bloom|Flower)/.test(o.parent.name))return;
+      cut.push(o);
+      const {x,z}=o.position;
+      if(inPath(x,z)||x*x+(z+5)**2<12)return;
+      o.traverse(m=>{
+        if(!m.isMesh)return;
+        if(!bins.has(m.geometry))bins.set(m.geometry,[]);
+        bins.get(m.geometry).push(m);
+      });
+    });
+    for(const list of bins.values()){
+      const mesh=new T.InstancedMesh(list[0].geometry,list[0].material,list.length);
+      mesh.name='Wildflowers';mesh.receiveShadow=true;mesh.castShadow=true;mesh.frustumCulled=false;
+      list.forEach((m,i)=>mesh.setMatrixAt(i,m.matrixWorld));garden.add(mesh);
+    }
+    cut.forEach(o=>o.removeFromParent());
+    // Timber pilings support the jetty and the raised crossing.
+    for(const [i,p] of points.entries())if(p.timber&&i%2===0){
+      for(const sign of [-1,1]){
+        const post=part(garden,new T.CylinderGeometry(.074,.106,1.12,10),wood,
+          p.x+sign*.54*Math.cos(p.heading),p.y-.61,p.z-sign*.54*Math.sin(p.heading));
+        post.name='Pier foot';
+      }
+    }
+    const lift=this.makeLift(T,garden,{part,oval,cord,paint,wood,gold,teal,milk,beam,rose});
+    this.wildlife(T,root,{oval,paint,ball,milk});
+    const wheels=[];
+    // Bent stems, a bud at each joint and two wind-driven daisies frame the trailhead.
+    const gate=new T.Group();garden.add(gate);gate.position.set(-2.86,.02,15.52);gate.rotation.y=-.3;
+    for(const side of [-1,1]){
+      const h=side===1?2.61:2.09;
+      cord(gate,teal,[[side*1.09,-.22,0],[side*1.1,.81,0],[side*1.36,h*.64,0],[side*1.31,h,0]],.095);
+      for(const sign of [-1,1]){
+        const leaf=oval(gate,teal,side*1.16+sign*.26,.65+sign*.21,0,.37,.136,.16);
+        leaf.rotation.z=sign*.54;
+      }
+      const wheel=new T.Group();gate.add(wheel);wheel.position.set(side*1.31,h,.06);wheel.rotation.x=-.34;
+      wheels.push(wheel);
+      for(let i=0;i<8;i++){
+        const a=i*pi/4;
+        const petal=oval(wheel,side===1?milk:rose,.445*Math.sin(a),.445*Math.cos(a),0,.165,.328,.11);
+        petal.rotation.z=-a;petal.rotateY(.39);
+      }
+      oval(wheel,gold,0,0,.1,.268,.268,.186);
+    }
+    cord(gate,wood,[[-1.3,2.17,-.065],[-.7,1.89,-.065],[.18,1.89,-.065],[1.3,2.57,-.065]],.037);
+    for(let i=0;i<5;i++){
+      const x=-.73+i*.365;
+      oval(gate,beam,x,1.76+.32*(x+.35)**2,-.065,.078,.097,.078);
+    }
+    const pads=root.children.filter(o=>o.name.startsWith('LilyPad')).map(o=>[o,o.position.y]);
+    this.gardenTick=t=>{
+      time.value=t;lift(t);
+      wheels.forEach((wheel,i)=>wheel.rotation.z=(i?1:-1)*(.43*t+.23*Math.sin(t*.8+i)));
+      pads.forEach(([o,y],i)=>o.position.y=y+.024*Math.sin(t*1.72+i));
+    };
+    this.gardenTick(0);
+  }
+  makeLift(T,garden,{part,oval,cord,paint,wood,gold,teal,milk,beam,rose}){
+    const pi=Math.PI,stand=new T.Group();garden.add(stand);stand.name='Acorn lift';
+    stand.position.set(3.33,0,-3.26);
+    const basket=new T.Group();stand.add(basket);
+    const cocoa=paint(0x73402f),lacquer=paint(0xd64b32,.31),leaf=paint(0x80cf55),ink=paint(0x301e32,.32);
+    const ring=(p,m,y,r,w)=>{
+      const o=part(p,new T.TorusGeometry(r,w,10,42),m,0,y,0);o.rotation.x=pi/2;return o;
+    };
+    // Two cables drop from a branch to the little seedling's acorn car.
+    cord(stand,wood,[[-3,4.9,-1.42],[-1.9,5.74,-1.13],[-.84,6.31,-.36],[.64,6.45,0]],.136);
+    const lines=[];
+    for(const sign of [-1,1]){
+      const x=sign*.32;
+      lines.push(part(stand,new T.CylinderGeometry(.026,.026,1,8),cocoa,x,0,0));
+      part(stand,new T.CylinderGeometry(.138,.138,.11,18),gold,x,6.39,0).rotation.x=pi/2;
+      part(basket,new T.CylinderGeometry(.037,.045,.83,10),wood,sign*.49,.63,0);
+    }
+    // Open car, fluted canopy and a bright rim.
+    oval(basket,lacquer,0,.045,0,.61,.38,.61);
+    ring(basket,gold,.214,.549,.066);
+    for(let i=0;i<12;i++){
+      const a=pi*i/6;
+      oval(basket,i%2?teal:leaf,Math.cos(a)*.337,1.05,Math.sin(a)*.337,.328,.154,.328);
+    }
+    oval(basket,teal,0,1.13,0,.545,.21,.545);
+    ring(basket,milk,.987,.622,.043);
+    cord(basket,wood,[[0,1.29,0],[.04,1.46,0],[.18,1.53,0]],.055);
+    oval(basket,leaf,-.153,1.456,0,.236,.085,.114).rotation.z=-.39;
+    oval(basket,gold,0,.46,.11,.277,.334,.245);
+    oval(basket,milk,0,.57,.225,.239,.217,.173);
+    for(const side of [-1,1]){
+      oval(basket,ink,.092*side,.59,.387,.023,.035,.025);
+      oval(basket,rose,.15*side,.537,.354,.039,.023,.017);
+      oval(basket,milk,.192*side,.276,.458,.089,.077,.081);
+    }
+    part(stand,new T.CylinderGeometry(.83,.9,.17,36),wood,0,.47,0);
+    ring(stand,gold,.548,.80,.035);
+    for(let k=0;k<2;k++)oval(stand,leaf,.54+k*.33,6.49+k*.13,0,.42,.145,.23).rotation.z=.42-k*.89;
+    const lights=new T.Group();stand.add(lights);
+    const string=[[-6.05,5.76,-1.15],[-5.33,5.39,-.47],[-4.54,5.52,-.23],[-3.79,5.98,-.43]];
+    const cable=cord(lights,cocoa,string,.024);
+    for(let k=0;k<7;k++){
+      const p=cable.geometry.parameters.path.getPointAt((k+.5)/7);
+      oval(lights,k%2?beam:gold,p.x,p.y-.094,p.z,.078,.118,.078);
+    }
+    stand.traverse(o=>{if(o.isMesh){o.userData.gid='tree';this.pickables.push(o);}});
+    return t=>{
+      const progress=T.MathUtils.smoothstep(.5-.5*Math.cos(t*.56),.075,.925);
+      basket.position.y=.897+progress*3.05;
+      for(const o of lines){
+        const bottom=basket.position.y+1.18;
+        o.position.y=(6.38+bottom)/2;o.scale.y=6.38-bottom;
+      }
+    };
+  }
+  wildlife(T,root,{oval,paint,ball,milk}){
+    // Leave the original animated pivots intact. Round each pair of flat
+    // wings about its own hinge so the two sides can still flap separately.
+    const eyes=paint(0x331e39,.3),orange=paint(0xff8538),wingGlass=paint(0xdbf6ff,.22);
+    wingGlass.transparent=true;wingGlass.opacity=.72;wingGlass.depthWrite=false;
+    const wings=[],birds=[];
+    root.traverse(o=>{
+      if(/^(Bird|Bfly|Bee)\d+_Wing/.test(o.name))wings.push(o);
+      if(/^Bird\d+$/.test(o.name))birds.push(o);
+    });
+    for(const bird of birds){
+      for(const sign of [-1,1]){
+        oval(bird,eyes,.459,.137,.129*sign,.031,.035,.026);
+        oval(bird,milk,.47,.15,.151*sign,.009,.009,.008);
+        const tail=oval(bird,bird.getObjectByName(bird.name+'_Body').material,-.406,.036,.061*sign,.197,.043,.071);
+        tail.rotation.y=sign*.32;tail.rotation.z=-.19;
+      }
+      bird.getObjectByName(bird.name+'_Beak').material=orange;
+      oval(bird,milk,.147,-.094,0,.255,.121,.159);
+    }
+    for(const o of wings){
+      const sign=o.name.endsWith('-1')?1:-1;
+      const m=o.material;
+      let shape;
+      if(o.name.startsWith('Bird')){
+        shape=ball.clone().scale(.212,.059,.416).translate(-.03,.032,sign*.432);
+        for(let j=0;j<3;j++){
+          const tip=oval(o,m,-.192+.11*j,.036,sign*(.681+.061*j),.071,.045,.19);
+          tip.rotation.y=-sign*(.38-.11*j);
+        }
+      }else if(o.name.startsWith('Bfly')){
+        shape=ball.clone().scale(.116,.026,.173).rotateY(.27*sign).translate(.072,0,sign*.166);
+        oval(o,m,-.084,0,sign*.128,.092,.023,.122).rotation.y=-sign*.4;
+        oval(o,milk,.103,.019,sign*.226,.031,.012,.043);
+      }else{
+        shape=ball.clone().scale(.078,.019,.113).rotateY(.28*sign).translate(.033,.027,sign*.098);
+        o.material=wingGlass;o.castShadow=false;
+      }
+      o.geometry=shape;
+    }
+  }
+  fitMeadow(){
+    const cam=this.cam,ratio=cam.aspect;
+    // Leave space above the crown and below the front rim for the controls.
+    const tan=Math.max(.345,.52/ratio);
+    cam.fov=Math.atan(tan)*360/Math.PI;cam.updateProjectionMatrix();
+    const h=this.home0;
+    h.pos.set(6.5,35,54);h.tgt.set(3,-.55,-2);
+    if(this.state.picked&&this.groups?.[this.state.picked])this.focusMeadow(this.state.picked,true);
+    else if(this.atHome!==false){this.fly=null;cam.position.copy(h.pos);this.controls.target.copy(h.tgt);}
+  }
+  prepareSafari(){
+    const g=this.groups.safari;
+    g.center.set(...this.SAFPOS().slice(0,3));g.topPos.copy(g.center);g.topPos.y+=.26;
+    g.center.y-=5.45;
+    // Safari loads independently. Respect a selection made before the island arrived.
+    if(this.state.picked==='safari')this.focusMeadow('safari',false);
+    else if(window.location.hash==='#safari'&&!this.state.touched)this.pick('safari',true,true);
+  }
+  focusMeadow(id,instant){
+    const T=window.THREE,cam=this.cam,place=this.groups[id];
+    if(!place?.center)return;
+    const center=place.center.clone(),portrait=this.canvas.clientWidth<790;
+    const span={tree:7.7,green:4.5,bees:4.6,tower:5.3,pond:5.35,tide:5.7,snow:6.8,
+      desert:4.36,well:4.5,seasons:5.15,safari:9.3,worms:3.2}[id];
+    const direction=new T.Vector3(...({tree:[.26,.48,1],green:[-.34,.48,1],bees:[.45,.48,1],
+      tower:[-.64,.48,1],pond:[-.32,1.17,1],tide:[.19,1.35,1],safari:[.26,.52,1],
+      seasons:[-.23,.94,1],snow:[.43,.6,1]}[id]||[.29,.68,1])).normalize();
+    const field=Math.tan(cam.fov*Math.PI/360);
+    const d=Math.max(6.5,span/field*(portrait?Math.max(1.84,1.23/cam.aspect):Math.max(1,1.57/cam.aspect)));
+    if(portrait)center.y-=d*field*.27;
+    else center.addScaledVector(new T.Vector3(direction.z,0,-direction.x).normalize(),d*field*Math.min(.58,.31*cam.aspect));
+    const eye=center.clone().addScaledVector(direction,d);
+    if(instant){this.fly=null;cam.position.copy(eye);this.controls.target.copy(center);return;}
+    this.fly={p0:cam.position.clone(),q0:this.controls.target.clone(),p1:eye,q1:center,t0:performance.now(),dur:1240};
   }
   init3d() {
     const T = window.THREE, cv = this.canvas;
@@ -237,14 +680,14 @@ class Component extends DCLogic {
     const cam = new T.PerspectiveCamera(36, 1, 0.3, 600); this.cam = cam;
     this.home0 = { pos: new T.Vector3(4, 9, 46), tgt: new T.Vector3(1, -3, -4) };
     cam.position.copy(this.home0.pos);
-    scene.fog = new T.Fog(0xc9c6f2, 120, 280);
-    scene.add(new T.HemisphereLight(0xcdc8ff, 0x6c6a9c, 0.5 * LI));
-    scene.add(new T.AmbientLight(0xffffff, 0.08 * LI));
-    const sun = new T.DirectionalLight(0xfff1f4, 0.85 * LI); sun.position.set(-18, 26, -14); sun.castShadow = true;
+    scene.fog = new T.Fog(0xbddff6, 87, 196);
+    scene.add(new T.HemisphereLight(0xfff6ee, 0x9390c7, .56 * LI));
+    scene.add(new T.AmbientLight(0xffded5, .046 * LI));
+    const sun = new T.DirectionalLight(0xfff0d7, .92 * LI); sun.position.set(-27, 39, 22); sun.castShadow = true;
     sun.shadow.mapSize.set(2048, 2048);
-    const sc = sun.shadow.camera; sc.left = -30; sc.right = 30; sc.top = 30; sc.bottom = -30; sc.near = 5; sc.far = 90; sun.shadow.bias = -0.0006; if ('normalBias' in sun.shadow) sun.shadow.normalBias = 0.03;
+    const sc = sun.shadow.camera; sc.left = -30; sc.right = 30; sc.top = 30; sc.bottom = -30; sc.near=8;sc.far=108; sun.shadow.bias = -0.0006; if ('normalBias' in sun.shadow) sun.shadow.normalBias = 0.03;
     scene.add(sun);
-    const fill = new T.DirectionalLight(0x9ea6ff, 0.38 * LI);
+    const fill = new T.DirectionalLight(0xaddfff, .43 * LI);
     {
       const N = 900, pos = new Float32Array(N * 3), ph = new Float32Array(N), sz = new Float32Array(N);
       for (let i = 0; i < N; i++) {
@@ -258,15 +701,15 @@ class Component extends DCLogic {
         vertexShader: 'attribute float ph; attribute float sz; uniform float t; uniform float pr; varying float vA; void main(){ float tw = 0.5 + 0.5 * sin(t * (1.2 + fract(ph * 7.0) * 2.5) + ph); vA = 0.25 + 0.75 * pow(tw, 3.0); gl_PointSize = (3.0 + sz * 4.0 * (0.6 + 0.4 * tw)) * pr; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
         fragmentShader: 'varying float vA; void main(){ vec2 q = gl_PointCoord - 0.5; float d = length(q); float core = smoothstep(0.5, 0.0, d); float cross = max(smoothstep(0.06, 0.0, abs(q.x)) * smoothstep(0.5, 0.0, abs(q.y)), smoothstep(0.06, 0.0, abs(q.y)) * smoothstep(0.5, 0.0, abs(q.x))); float a = (pow(core, 3.0) + cross * 0.6) * vA; gl_FragColor = vec4(vec3(1.0, 0.97, 0.88) * a, a); }' });
       this.stars = new T.Points(geo, smat); this.stars.renderOrder = 2; this.stars.frustumCulled = false; scene.add(this.stars);
-    } fill.position.set(15, 12, 20); scene.add(fill);
+    } fill.position.set(16, 18, -20); scene.add(fill);
     const ctr = new T.OrbitControls(cam, cv); this.controls = ctr;
     ctr.target.copy(this.home0.tgt); ctr.enableDamping = true; ctr.dampingFactor = 0.08;
-    ctr.minDistance = 6; ctr.maxDistance = 95; ctr.minPolarAngle = 0.15; ctr.maxPolarAngle = Math.PI * 0.64;
+    ctr.minDistance = 6; ctr.maxDistance = 165; ctr.minPolarAngle = 0.15; ctr.maxPolarAngle = Math.PI * 0.64;
     ctr.screenSpacePanning = false; ctr.autoRotate = false;
-    ctr.addEventListener('start', () => { this.fly = null; if (!this.state.touched) this.setState({ touched: true }); });
+    ctr.addEventListener('start', () => { this.atHome=false; this.fly = null; if (!this.state.touched) this.setState({ touched: true }); });
     const resize = () => {
-      const w = cv.clientWidth || 1, h = cv.clientHeight || 29440388;
-      renderer.setSize(w, h, false); cam.aspect = w / h; cam.fov = w / h < 1 ? 58 : 36; cam.updateProjectionMatrix();
+      const w = cv.clientWidth || 1, h = cv.clientHeight || 1;
+      renderer.setSize(w, h, false); cam.aspect = w / h; this.fitMeadow();
     };
     resize();
     try { this.ro = new ResizeObserver(resize); this.ro.observe(cv); } catch (e) { window.addEventListener('resize', resize); }
@@ -277,19 +720,6 @@ class Component extends DCLogic {
       if (this.dead) return;
       const root = gltf.scene; scene.add(root); this.root = root; window.__laiTown = this; this.scene = scene; this.cam = cam; this.addSafari(T, scene, loader);
       const aniso = renderer.capabilities.getMaxAnisotropy ? Math.min(8, renderer.capabilities.getMaxAnisotropy()) : 1;
-      if (!this.fogs) {
-        const fc = document.createElement('canvas'); fc.width = 256; fc.height = 128; const fx = fc.getContext('2d');
-        for (let k = 0; k < 14; k++) { const x0 = 40 + Math.random() * 176, y0 = 50 + Math.random() * 30, r0 = 26 + Math.random() * 30; const gg = fx.createRadialGradient(x0, y0, 0, x0, y0, r0); gg.addColorStop(0, 'rgba(255,255,255,0.55)'); gg.addColorStop(1, 'rgba(255,255,255,0)'); fx.fillStyle = gg; fx.fillRect(0, 0, 256, 128); }
-        const ftex = new T.CanvasTexture(fc); if (T.SRGBColorSpace) ftex.colorSpace = T.SRGBColorSpace;
-        this.fogs = [];
-        for (let k = 0; k < 16; k++) {
-          const near = k < 6, ang = Math.random() * Math.PI * 2, rad = near ? 30 + Math.random() * 10 : 42 + Math.random() * 40;
-          const y = near ? -14 + Math.random() * 6 : -10 + Math.random() * 16, w = near ? 26 + Math.random() * 14 : 36 + Math.random() * 34;
-          const m = new T.SpriteMaterial({ map: ftex, transparent: true, depthWrite: false, opacity: near ? 0.5 : 0.35 + Math.random() * 0.25, color: 0xf2eeff });
-          const s = new T.Sprite(m); s.scale.set(w, w * 0.42, 1); s.renderOrder = 3; scene.add(s);
-          this.fogs.push({ s, ang, rad, y, sp: (0.012 + Math.random() * 0.02) * (Math.random() < 0.5 ? -1 : 1), ph: Math.random() * 6 });
-        }
-      }
       root.traverse((o) => {
         if (byNode[o.name] && !this.anchors[byNode[o.name]]) this.anchors[byNode[o.name]] = o;
         if (!o.isMesh) return;
@@ -323,6 +753,7 @@ class Component extends DCLogic {
         let a = o, id = null; while (a && !id) { id = byNode[a.name] || null; a = a.parent; }
         if (id) { (this.groups[id] = this.groups[id] || { meshes: [] }).meshes.push(o); o.userData.gid = id; this.pickables.push(o); }
       });
+      this.grow(T,root);
       this.mixer = new T.AnimationMixer(root);
       (gltf.animations || []).forEach((clip) => { const act = this.mixer.clipAction(clip); act.setLoop(T.LoopRepeat, Infinity); act.play(); });
       root.updateMatrixWorld(true);
@@ -334,6 +765,9 @@ class Component extends DCLogic {
       const mk = () => { try { this.makeLabels(); } catch (e) {} };
       try { (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(mk, mk); } catch (e) { mk(); }
       this.setState({ loading: false });
+      this.hintTimer=setTimeout(()=>this.setState({hintHidden:true}),4200);
+      const spot=window.location.hash.slice(1);
+      if(this.P().some(p=>p[0]===spot)&&this.groups[spot]?.center)this.pick(spot,true,true);
     }, (x) => { const tot = (x && x.total) || 29440388; const p = Math.min(99, Math.round(100 * x.loaded / tot)); if (p !== this.state.pct) this.setState({ pct: p }); },
     () => { this.setState({ failed: true, loading: false }); });
     const ray = new T.Raycaster(), ndc = new T.Vector2();
@@ -352,29 +786,33 @@ class Component extends DCLogic {
       if (moved > 7) return; const id = hit(e); if (id) this.pick(id, true);
     });
     cv.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; const id = hit(e); this.hoverId = id; cv.style.cursor = id ? 'pointer' : 'grab'; });
-    const clock = new T.Clock();
+    cv.addEventListener('pointerleave',()=>{this.hoverId=null});
+    const clock = new T.Clock();let elapsed=0;
     const loop = () => {
       if (this.dead) return;
       this.raf = requestAnimationFrame(loop);
       const dt = Math.min(0.05, clock.getDelta());
-      if (this.stars) this.stars.material.uniforms.t.value = clock.elapsedTime;
-      if (this.wfMat) this.wfMat.uniforms.t.value = clock.elapsedTime;
-      if (this.fogs) this.fogs.forEach((f) => { const a = f.ang + clock.elapsedTime * f.sp; f.s.position.set(1 + Math.cos(a) * f.rad, f.y + Math.sin(clock.elapsedTime * 0.3 + f.ph) * 0.8, -3.5 + Math.sin(a) * f.rad); });
-      if (this.mists) this.mists.forEach((m, k) => { const q = 1 + 0.09 * Math.sin(clock.elapsedTime * 2.4 + k * 1.7); m.o.scale.set(m.s.x * q, m.s.y * (2 - q), m.s.z * q); m.o.position.y = m.y + 0.12 * Math.sin(clock.elapsedTime * 1.6 + k); });
-      if (this.mixer && this.state.playing) this.mixer.update(dt);
-      this.tickSafari(clock.elapsedTime, dt);
+      if(this.state.playing){
+        elapsed+=dt;
+        if(this.mixer)this.mixer.update(dt);
+        this.tickSafari(elapsed);
+        if(this.gardenTick)this.gardenTick(elapsed);
+        if(this.stars)this.stars.material.uniforms.t.value=elapsed;
+        if(this.wfMat)this.wfMat.uniforms.t.value=elapsed;
+      }
       if (this.fly) {
         const f = this.fly, k = Math.min(1, (performance.now() - f.t0) / f.dur), e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
         cam.position.lerpVectors(f.p0, f.p1, e); ctr.target.lerpVectors(f.q0, f.q1, e); if (k >= 1) this.fly = null;
       }
-      ctr.update();
-      const picked = this.state.picked, hv = this.hoverId, t = clock.elapsedTime;
+      if (!this.walking) ctr.update();
+      const picked = this.state.picked, hv = this.hoverId, t = elapsed;
       Object.keys(this.labels).forEach((id, i) => {
         const l = this.labels[id], pn = this.pins[id], g = this.groups[id]; if (!g || !g.topPos) return;
         l.position.set(g.topPos.x, g.topPos.y + Math.sin(t * 2 + i) * 0.06, g.topPos.z);
-        l.visible = id === picked || id === hv;
-        if (pn) { pn.position.copy(l.position); pn.visible = !l.visible; const u = pn.userData, sp = Math.cos(t * 1.8 + i * 0.9); pn.scale.x = 0.036 * Math.max(0.05, Math.abs(sp)); const mp = sp >= 0 ? u.front : u.back; if (pn.material.map !== mp) { pn.material.map = mp; pn.material.needsUpdate = true; } const flash = Math.pow(Math.max(0, sp), 10); pn.material.color.setScalar(1 + 0.7 * flash); if (u.glow) { const gsz = 0.058 * (1 + 0.1 * Math.sin(t * 3 + i) + 0.35 * flash); u.glow.position.copy(l.position); u.glow.visible = pn.visible; u.glow.scale.set(gsz, gsz, 1); u.glow.center.set(0.5, 0.5 - 0.017 / gsz); u.glow.material.opacity = 0.5 + 0.5 * flash; } }
+        l.visible = !picked && id === hv;
+        if (pn) { pn.position.copy(l.position); pn.visible = !picked && !l.visible; const u = pn.userData, sp = Math.cos(t * 1.8 + i * 0.9); pn.scale.x = 0.028 * (.59+.41*Math.abs(sp)); const mp = sp >= 0 ? u.front : u.back; if (pn.material.map !== mp) { pn.material.map = mp; pn.material.needsUpdate = true; } const flash = Math.pow(Math.max(0, sp), 10); pn.material.color.setScalar(1 + 0.7 * flash); if (u.glow) { const gsz = 0.041 * (1 + 0.1 * Math.sin(t * 3 + i) + 0.35 * flash); u.glow.position.copy(l.position); u.glow.visible = pn.visible; u.glow.scale.set(gsz, gsz, 1); u.glow.center.set(0.5, 0.5 - 0.017 / gsz); u.glow.material.opacity = 0.5 + 0.5 * flash; } }
       });
+      window.WhyoWalk?.step(this);
       renderer.render(scene, cam);
     };
     loop();
@@ -410,20 +848,14 @@ class Component extends DCLogic {
       const gs = new T.Sprite(new T.SpriteMaterial({ map: enc(new T.CanvasTexture(gc)), depthTest: false, transparent: true, depthWrite: false, sizeAttenuation: false }));
       gs.scale.set(0.06, 0.06, 1); gs.renderOrder = 8; this.scene.add(gs);
       const pin = new T.Sprite(new T.SpriteMaterial({ map: enc(new T.CanvasTexture(pc)), depthTest: false, transparent: true, sizeAttenuation: false }));
-      pin.scale.set(0.036, 0.036, 1); pin.center.set(0.5, 0); pin.userData = { gid: id, front: pin.material.map, back: enc(new T.CanvasTexture(bc)), glow: gs }; pin.renderOrder = 9;
+      pin.scale.set(0.028, 0.028, 1); pin.center.set(0.5, 0); pin.userData = { gid: id, front: pin.material.map, back: enc(new T.CanvasTexture(bc)), glow: gs }; pin.renderOrder = 9;
       this.scene.add(pin); this.pins[id] = pin;
     });
   }
-  pick(id, fly) {
-    if (id && !this.userMuted) { try { if (!this.selSfx) { this.selSfx = new Audio('./assets/7f03dd2af1bf1bb80910b84b480ef2fc.webm'); this.selSfx.volume = 0.7; } this.selSfx.currentTime = 0; const q = this.selSfx.play(); if (q && q.catch) q.catch(() => {}); } catch (e) {} }
-    this.setState({ picked: id });
-    const T = window.THREE, g = this.groups && this.groups[id];
-    if (fly && T && g && g.center && this.cam) {
-      const c = g.center.clone(), ctr = this.controls, dir = new T.Vector3().subVectors(this.cam.position, ctr.target).normalize();
-      if (dir.y < 0.45) { dir.y = 0.45; dir.normalize(); }
-      const d = Math.min(18, Math.max(7, g.size * 1.8));
-      this.fly = { p0: this.cam.position.clone(), q0: ctr.target.clone(), p1: c.clone().add(dir.multiplyScalar(d)), q1: c.clone(), t0: performance.now(), dur: 1000 };
-    }
+  pick(id, fly, quiet=false) {
+    if (id && !quiet && !this.userMuted) { try { if (!this.selSfx) { this.selSfx = new Audio('./assets/7f03dd2af1bf1bb80910b84b480ef2fc.webm'); this.selSfx.volume = 0.7; } this.selSfx.currentTime = 0; const q = this.selSfx.play(); if (q && q.catch) q.catch(() => {}); } catch (e) {} }
+    this.setState({picked:id,touched:true});this.atHome=false;
+    if(fly)this.focusMeadow(id,quiet);
   }
   renderVals() {
     const S = this.state, uk = this.L() === 'uk', t = this.TXT(uk), list = this.P();
@@ -437,14 +869,14 @@ class Component extends DCLogic {
     return {
       t, places, chips, sel, hasSel: !!s, canvasRef: this.canvasRef, selPlay: !!s && !!{ green: 'SeedToFlower.dc.html', bees: 'BusyBees.dc.html', worms: 'CompostCrew.dc.html', well: 'WaterCycle.dc.html', seasons: 'FarmersYear.dc.html', tree: 'RootsToFruits.dc.html', safari: 'SafariPark.dc.html', pond: 'PondDetective.dc.html', snow: 'ColdTundra.dc.html' }[s[0]], notPlay: !(s && { green: 'SeedToFlower.dc.html', bees: 'BusyBees.dc.html', worms: 'CompostCrew.dc.html', well: 'WaterCycle.dc.html', seasons: 'FarmersYear.dc.html', tree: 'RootsToFruits.dc.html', safari: 'SafariPark.dc.html', pond: 'PondDetective.dc.html', snow: 'ColdTundra.dc.html' }[s[0]]), playHref: (s && { green: 'SeedToFlower.dc.html', bees: 'BusyBees.dc.html', worms: 'CompostCrew.dc.html', well: 'WaterCycle.dc.html', seasons: 'FarmersYear.dc.html', tree: 'RootsToFruits.dc.html', safari: 'SafariPark.dc.html', pond: 'PondDetective.dc.html', snow: 'ColdTundra.dc.html' }[s[0]]) || 'Main.dc.html', playOpen: (this.L() === 'uk') ? 'Можна грати' : 'Play now', playLabel: ((this.L() === 'uk') ? 'Грати: ' : 'Play: ') + sel.game,
       loading: S.loading, failed: S.failed, pct: S.pct ? S.pct + '%' : '',
-      showHint: !S.loading && !S.failed && !S.touched && !s,
+      showHint: !S.loading && !S.failed && !S.touched && !S.hintHidden && !s,
       soundOn: S.sound ? 'true' : 'false', soundLabel: S.sound ? t.sOn : t.sOff, soundWaves: S.sound ? '1' : '0.25',
       toggleSound: () => { const on = !S.sound; this.userMuted = !on; this.triedSound = true; this.setSound(on); },
       playing: S.playing ? 'true' : 'false', motionLabel: S.playing ? t.pause : t.play,
       toggleMotion: () => this.setState({ playing: !S.playing }),
       prev: step(-1), next: step(1),
       close: () => this.setState({ picked: null }),
-      home: () => { this.setState({ picked: null }); if (this.cam && this.home0) { this.fly = { p0: this.cam.position.clone(), q0: this.controls.target.clone(), p1: this.home0.pos.clone(), q1: this.home0.tgt.clone(), t0: performance.now(), dur: 1100 }; } }
+      home: () => { this.atHome=true; this.setState({ picked: null,touched:true }); if (this.cam && this.home0) { this.fly = { p0: this.cam.position.clone(), q0: this.controls.target.clone(), p1: this.home0.pos.clone(), q1: this.home0.tgt.clone(), t0: performance.now(), dur: 1100 }; } }
     };
   }
 }
