@@ -8,7 +8,7 @@
   var asset = function (k) { return './assets/' + A[k]; };
   var ISL = [
     { id: 'hometown', en: 'Hometown', uk: 'Рідне містечко', town: 'HometownTown', games: ['FirehouseRescue', 'Shopkeeper', 'MorningRoutine', 'SortItOut', 'BikeSafety'], house: 1, w: ['w_piggy', 'w_can', 'w_bike'] },
-    { id: 'heartbeat', en: 'Heartbeat', uk: 'Серцебиття', town: 'HeartbeatTown', games: ['BalloonLungs', 'BodyGuards', 'BrushBattle', 'HeartbeatDrummer', 'RainbowPlateGarden', 'SneezeShield', 'GermDetectives', 'DoctorDetective', 'RedCellRush', 'XRayLab'], house: 1, w: ['w_heart', 'w_bone', 'w_cell'] },
+    { id: 'heartbeat', en: 'Heartbeat', uk: 'Серцебиття', town: 'HeartbeatTown', games: ['BalloonLungs', 'BodyGuards', 'BrushBattle', 'HeartbeatDrummer', 'RainbowPlateGarden', 'SneezeShield', 'GermDetectives', 'DoctorDetective', 'RedCellRush', 'XRayLab', 'PupilPeekaboo', 'BlinkPinball', 'HormonePost', 'ValveRally', 'AntibodyPop', 'BubbleBandit', 'ShadeBuilders', 'SkinStack', 'TootOrchestra', 'PoopExpress', 'CellFactory', 'BendyBeats', 'GreatFoodSlide'], house: 1, w: ['w_heart', 'w_bone', 'w_cell'] },
     { id: 'brainworks', en: 'Brainworks', uk: 'Думківці', town: 'BrainworksTown', alt: ['Brainworks'], games: ['AngerGym', 'BoredHouse', 'BrainBuilder', 'Coaster', 'DragonTell', 'FaceMaker', 'FearHouse', 'HabitTrain', 'JoyHouse', 'PressureCooker', 'SadHouse', 'WhosDriving', 'WordWorkshop', 'WorryHouse'], house: 1, w: ['w_brain', 'w_neuron', 'w_moonpillow'] },
     { id: 'stargazer', en: 'Stargazer', uk: 'Зорегляд', town: 'StargazerCity', games: ['RaceSunbeam', 'MarsRover'], house: 1, w: ['w_footprint', 'w_saturnbath', 'w_sunearths'] },
     { id: 'compass', en: 'Compass', uk: 'Компас', town: 'CompassTown', games: ['CompassSail'], house: 1, w: ['w_globe', 'w_everest', 'w_compass'] },
@@ -143,7 +143,7 @@
     var gotKey = after > before;
     chime(gotKey);
     var label = '+' + n + ' ' + (uk() ? (n === 1 ? 'жетон знань' : (n < 5 ? 'жетони знань' : 'жетонів знань')) : (n === 1 ? 'knowledge token' : 'knowledge tokens'));
-    toast(asset('token'), label);
+    toast(asset('token'), label + pinNotice(s.tokens,n));
     if (opts.voice) setTimeout(function () { say(opts.voice); }, 300);
     if (gotKey) setTimeout(function () { toast(asset('key'), tr('You earned a Knowledge Key!', 'У тебе новий Ключ знань!')); chime(true); if (opts.keyVoice !== false) say('k_key'); }, 3900);
     fire(); return gotKey;
@@ -184,7 +184,7 @@
   function hudHtml() {
     var s = load(), k = keysFree(s), prog = (s.tokens % PER_KEY) / PER_KEY, h = hero(), face = '';
     if (h && A[h.h]) face = '<span class="laik-face" style="' + faceCss(h.h) + '"></span>';
-    return face + '<img alt="" src="' + asset('token') + '"><span>' + s.tokens + '</span><img alt="" src="' + asset('key') + '" style="margin-left:6px"><span>' + k + '</span><span class="laik-bar"><i style="width:' + Math.round(prog * 100) + '%"></i></span>';
+    return face + pinArt(wornPin(s),22) + '<img alt="" src="' + asset('token') + '"><span>' + s.tokens + '</span><img alt="" src="' + asset('key') + '" style="margin-left:6px"><span>' + k + '</span><span class="laik-bar"><i style="width:' + Math.round(prog * 100) + '%"></i></span>';
   }
   function hud() {
     addCss(); if (!hudEl) { hudEl = el('button', 'laik laik-hud'); hudEl.type = 'button'; hudEl.onclick = passport; document.body.appendChild(hudEl); }
@@ -197,24 +197,157 @@
   function islandName(i) { return uk() ? i.uk : i.en; }
   function closeOv(ov) { try { stop(); ov.remove(); } catch (e) {} }
   function passport() {
-    addCss(); var s = load(), ov = el('div', 'laik laik-ov'), card = el('div', 'laik-card');
-    ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', tr('Knowledge passport', 'Паспорт знань'));
-    var rows = ISL.map(function (i) {
-      var done = i.games.filter(function (g) { return s.games[g]; }).length, been = s.islands[i.id] || done > 0;
-      var hs = '<span class="laik-isl"><img alt="" src="' + asset('isl_' + i.id) + '">' + (i.house ? '<img class="hb" alt="" src="' + asset(s.open[i.id] ? 'house_open' : 'house_locked') + '">' : '') + '</span>';
-      var g = i.games.length ? (done + ' / ' + i.games.length + tr(' games', ' ігор')) : tr('Explore it!', 'Досліджуй!');
-      return '<div class="laik-row' + (been ? '' : ' new') + '">' + hs + '<span class="n">' + esc(islandName(i)) + (been ? '' : ' <small style="font-size:12px;color:#B07A00">' + tr('· new!', '· нове!') + '</small>') + '</span><span class="g">' + g + '</span></div>';
-    }).join('');
-    card.innerHTML = '<button class="laik-x" aria-label="' + tr('Close', 'Закрити') + '">✕</button>' +
-      '<h2><img alt="" src="' + asset('passport') + '">' + tr('Knowledge Passport', 'Паспорт знань') + '</h2>' +
-      '<div class="laik-big"><div><img alt="" src="' + asset('token') + '">' + s.tokens + '</div><div><img alt="" src="' + asset('key') + '">' + keysFree(s) + '</div></div>' +
-      '<p>' + tr('Play games to earn knowledge tokens. Every 10 tokens makes a Knowledge Key. Keys open the Wonder House on each island. New games give the most tokens!', 'Грай в ігри й заробляй жетони знань. Кожні 10 жетонів стають Ключем знань. Ключі відчиняють Дім чудес на кожному острові. Нові ігри дають найбільше жетонів!') + '</p>' + rows;
-    ov.appendChild(card); document.body.appendChild(ov);
-    card.querySelector('.laik-x').onclick = function () { closeOv(ov); };
-    ov.onclick = function (e) { if (e.target === ov) closeOv(ov); };
-    say('k_passport');
+    addCss();
+    if(document.querySelector('dialog.kbook')) return;
+    const s=load(),book=el('dialog','laik kbook'),n=s.tokens%PER_KEY,need=PER_KEY-n;
+    const stamps={
+      hometown:['#ffedd0','#b3521e','#ff7956','M8 28L32 8 56 28V33H51V55H38V39H26V55H13V33H8Z'],
+      stargazer:['#e9e3ff','#5549aa','#8770ef','M10 33A22 22 0 0 1 52 23Q60 21 62 26Q66 34 36 45Q10 55 3 46Q0 40 10 33M14 43Q41 38 56 28Q55 27 53 28Q35 39 14 43M16 50Q41 46 54 36Q49 59 22 54Z'],
+      heartbeat:['#ffe1e6','#ae385d','#ff5274','M32 56C-11 30 10 -3 32 17C54 -3 75 30 32 56Z'],
+      brainworks:['#cef4ee','#10746f','#10b6ae','M30 15C30 4 16 6 16 17Q6 18 9 30Q1 40 14 46Q15 60 30 54ZM34 15C34 4 48 6 48 17Q58 18 55 30Q63 40 50 46Q49 60 34 54Z'],
+      melody:['#ffebca','#a04413','#f89624','M19 40V19Q19 16 23 15L52 8Q56 7 56 11V42C56 54 36 56 36 46Q36 37 49 37V22L26 28V48C26 59 6 61 6 50Q6 41 19 40Z']
+    };
+    function stamp([id,[paper,ink,color,path]],idx){
+      const i=ISL.find(o=>o.id===id);if(!i)return '';
+      const total=i.games.length,done=i.games.filter(g=>s.games[g]).length;
+      const fresh=!done&&!s.islands[id];
+      const detail={
+        hometown:'M27 27H37M32 22V32',brainworks:'M16 18Q24 18 23 25M14 45Q14 36 22 36M48 18Q40 18 41 25M50 45Q50 36 42 36',
+        heartbeat:'M11 32H23L29 23 35 41 41 31H52',
+        stargazer:'M9 41Q37 37 55 25',melody:'M24 20L49 14'
+      }[id];
+      return `<a class="kstamp" href="./${i.town}.dc.html" style="--paper:${paper};--ink:${ink};--tone:${color};--wait:${idx*50}ms">
+        <div class="kseal"><svg aria-hidden="true" viewBox="0 0 64 64"><path fill="currentColor" d="${path}"/><path d="${detail}" stroke="white" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></div>
+        <strong>${esc(islandName(i))}</strong>
+        <span class="kgames">${done} / ${total} ${tr('games','ігор')}</span>
+        <span class="ktrack"><b style="width:${100*done/Math.max(total,1)}%"></b></span>
+        ${fresh?'<small>'+tr('New','Нове')+'</small>':''}</a>`;
+    }
+    book.setAttribute('aria-labelledby','k-title');
+    book.innerHTML=`<style>
+    .kbook{box-sizing:border-box;width:min(94vw,580px);max-width:none;max-height:92dvh;padding:clamp(12px,3vw,24px);border:4px solid white;border-radius:30px;background:#fffcf3;color:#243859;box-shadow:0 7px #dad6ed,0 20px 55px #20275050;text-align:left;overscroll-behavior:contain}
+    .kbook::backdrop{background:#19234373;backdrop-filter:blur(6px)}
+    .kbook *{box-sizing:border-box}
+    .kbook h2{display:flex;align-items:center;gap:8px;margin:0;font:600 clamp(17px,4.8vw,28px)/1.1 Fredoka,system-ui}
+    .kbook h2 img{width:1.7em}
+    .kbook button{margin-left:auto;background:#ebeefe;border:none;border-radius:50%;width:38px;height:38px;flex:none;color:inherit;font:500 27px/1 sans-serif;cursor:pointer}
+    .kcount,.kmeters,.kprizes,.kstats{display:flex;align-items:center}
+    .kprizes{background:#ede9ff;border-radius:20px;margin:14px 0;padding:12px;gap:14px}
+    .kstats{flex:1;display:block;min-width:0}
+    .kcount{font-size:clamp(14px,3.5vw,18px);gap:6px;font-weight:600}
+    .kcount img{width:30px}
+    .kmeters{gap:3px;margin:6px 0}
+    .kmeters b{flex:1;height:13px;background:white;border-radius:6px;box-shadow:inset 0 2px #39296316}
+    .kmeters b.on{background:linear-gradient(#ffe278,#ffb327);box-shadow:inset 0 -2px #ee9323}
+    .kbook .kmore{font:700 clamp(12px,2.8vw,14px) Nunito,system-ui;color:#574793}
+    .kkeys{font-size:21px;display:flex;align-items:center;gap:4px}
+    .kkeys img{width:clamp(32px,9vw,51px)}
+    .kstamps{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 3%;padding-top:13px;border-top:2px dashed #ded7c6}
+    .kstamp{position:relative;text-decoration:none;color:var(--ink);background:var(--paper);width:31%;padding:10px 2px 12px;display:flex;flex-direction:column;align-items:center;border-radius:17px;gap:3px;box-shadow:0 3px color-mix(in srgb,var(--tone) 33%,white);font:600 clamp(13px,3.3vw,18px)/1.2 Fredoka,system-ui}
+    .kstamp strong{font-weight:600;overflow-wrap:anywhere;max-width:100%}
+    .kseal{position:relative;width:58%;max-width:74px;aspect-ratio:1;border-radius:50%;border:2px dashed color-mix(in srgb,var(--tone) 50%,white);background:#ffffff9c;display:grid;place-items:center}
+    .kseal svg{width:85%;height:85%;color:var(--tone);filter:drop-shadow(0 2px 0 #53295027)}
+    .kstamp small{position:absolute;top:6px;left:4px;background:white;color:var(--ink);padding:2px 5px;border-radius:12px;font-size:11px;transform:rotate(-7deg)}
+    .kgames{font:700 clamp(11px,2.6vw,14px) Nunito,system-ui}
+    .ktrack{width:73%;height:6px;background:#fff;border-radius:8px;margin-top:3px}
+    .ktrack b{display:block;height:100%;background:var(--tone);border-radius:inherit}
+    .kbook p{font:700 clamp(12px,2.8vw,15px)/1.35 Nunito,system-ui;text-align:center;margin:17px 0 0;color:#445677}
+    .kbook :focus-visible{outline:3px solid #5339aa;outline-offset:3px}
+    @media(prefers-reduced-motion:no-preference){
+    .kstamp{animation:karrive .34s ease-out var(--wait) backwards}
+    .kseal svg{transition:transform .25s}
+    .kstamp:is(:hover,:focus-visible) svg{transform:translateY(-3px) rotate(-7deg)}
+    .kkeys img{animation:keyrock 5s infinite}
+    @keyframes karrive{from{opacity:0;transform:translateY(6px)}}
+    @keyframes keyrock{0%,85%,100%{transform:none}92%{transform:rotate(9deg)}}}
+    .kcover{position:relative;display:flex}
+    .kbadge{position:absolute;bottom:-3px;right:-5px;display:flex}
+    .kpins{display:flex;justify-content:space-evenly;margin:8px 0 14px}
+    .kbook .kpin{position:relative;margin:0;width:clamp(44px,12vw,56px);height:auto;aspect-ratio:1;display:grid;place-items:center;padding:0;background:#fff3da;box-shadow:inset 0 2px 3px #78422822}
+    .kpin small{position:absolute;bottom:-4px;background:#fff;border-radius:10px;padding:1px 6px;font:700 12px Nunito,system-ui}
+    .kpin:has(small) svg{opacity:.55}
+    .kpin[aria-pressed=true]{outline:3px solid #7354ce;background:#efeaff}
+    .kpin[aria-pressed=true]:after{content:'✓';position:absolute;right:-3px;bottom:-3px;color:white;background:#7354ce;border-radius:50%;font: bold 13px/18px system-ui;width:18px}
+    .kbook .khint{margin:0;font-size:13px}
+    @media(prefers-reduced-motion:no-preference){.kpin svg{transition:transform .2s}.kpin:hover svg{transform:rotate(-10deg) scale(1.12)}}
+    </style>
+    <h2 id="k-title"><span class="kcover"><img alt="" src="${asset('passport')}"><span class="kbadge">${pinArt(wornPin(s),24)}</span></span>${tr('Knowledge Passport','Паспорт знань')}<button aria-label="${tr('Close','Закрити')}">×</button></h2>
+    <div class="kprizes"><div class="kstats"><div class="kcount"><img alt="" src="${asset('token')}">${s.tokens} ${tr(s.tokens===1?'token':'tokens','жетонів')}</div>
+    <div class="kmeters" aria-hidden="true">${Array.from({length:PER_KEY},(_,j)=>'<b class="'+(j<n?'on':'')+'"></b>').join('')}</div>
+    <div class="kmore">${tr(need+' more for a key','До ключа залишилось '+need)}</div></div>
+    <div class="kkeys"><img alt="${tr('Available keys','Доступні ключі')}" src="${asset('key')}">${keysFree(s)}</div></div>
+    <p class="khint" role="status"></p><div class="kpins" role="group" aria-label="${tr('My pins','Мої значки')}"></div>
+    <nav class="kstamps">${Object.entries(stamps).map(stamp).join('')}</nav>
+    <p>${tr('Play games to earn tokens. Use a key to open a Wonder House!','Грай, щоб заробляти жетони. Відкрий ключем Дім чудес!')}</p>`;
+    const pins=pinSet(),next=pins.find(p=>p[0]>s.tokens);
+    const tray=book.querySelector('.kpins'),hint=book.querySelector('.khint');
+    function goal(pin){
+      const left=pin[0]-s.tokens;
+      hint.textContent=tr(left+' more for the '+pin[1]+' pin','До значка «'+pin[1]+'» ще '+left);
+    }
+    if(next)goal(next);
+    else hint.textContent=tr('You found every pin!','Усі значки зібрано!');
+    pins.forEach(pin=>{
+      const button=el('button','kpin'),locked=pin[0]>s.tokens;
+      button.setAttribute('aria-label',pin[1]+(locked?tr(' — tokens needed: ',' — потрібно жетонів: ')+(pin[0]-s.tokens):''));
+      button.setAttribute('aria-pressed',String(wornPin(s)[0]===pin[0]));
+      button.innerHTML=pinArt(pin,36)+(locked?'<small>'+pin[0]+'</small>':'');
+      button.onclick=()=>{
+        if(locked){goal(pin);return}
+        const latest=load();
+        latest.pin=pin[0];save(latest);fire();
+        for(const b of tray.children)b.setAttribute('aria-pressed',String(b===button));
+        book.querySelector('.kbadge').innerHTML=pinArt(pin,24);
+        hint.textContent=tr('Wearing the '+pin[1]+' pin','Обрано значок «'+pin[1]+'»');
+      };
+      tray.appendChild(button);
+    });
+    document.body.appendChild(book);
+    book.querySelector('button').onclick=()=>book.close();
+    book.onclick=e=>{if(e.target===book&&!book.matches(':hover'))book.close()};
+    book.onclose=()=>closeOv(book);
+    book.showModal(); say('k_passport');
   }
-
+  function pinSet(){
+    return [
+      [0,tr('Star','Зірка'),'#ffb51c','M32 7L40 23 58 26 45 39 48 56 32 48 16 56 19 39 6 26 24 23Z'],
+      [3,tr('Lightning','Блискавка'),'#26bedd','M35 6H49L37 25H53L20 58 27 35H12Z'],
+      [6,tr('Butterfly','Метелик'),'#f6639b','M32 31C6 -8 -3 27 16 35C2 53 23 61 32 41C41 61 62 53 48 35C67 27 58 -8 32 31Z'],
+      [12,tr('Moon','Місяць'),'#9471ee','M42 8A25 25 0 1 0 56 44A22 22 0 0 1 42 8Z'],
+      [24,tr('Crown','Корона'),'#ff8537','M13 49L6 17 22 29 32 9 42 29 58 17 51 49Z']
+    ];
+  }
+  function pinArt(pin,size){
+    return `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 64 64" style="flex:none;filter:drop-shadow(0 2px 0 #45226630)"><path d="${pin[3]}" fill="${pin[2]}" stroke="${pin[2]}" stroke-width="5" stroke-linejoin="round"/><path d="${pin[3]}" fill="none" stroke="white" stroke-opacity=".42" stroke-width="2" stroke-linejoin="round"/><path fill="white" d="M29 23Q30 31 37 32Q30 33 29 40Q28 33 21 32Q28 31 29 23"/></svg>`;
+  }
+  function wornPin(s){
+    return pinSet().find(p=>p[0]===s.pin && p[0]<=s.tokens)||pinSet()[0];
+  }
+  function pinNotice(total,n){
+    const pin=pinSet().find(p=>p[0]>total-n&&p[0]<=total);
+    return pin?tr(' · New pin! '+pin[1],' · Новий значок! '+pin[1]):'';
+  }
+  function wonderArt(id,open){
+    const themes={
+      hometown:['#ff9360','#dd4340','#168b83','M10 58 Q6 51 18 42 L53 14 Q60 8 67 14 L102 42 Q114 51 110 58Z','M60 40C40 28 55 21 60 28C65 21 80 28 60 40'],
+      stargazer:['#9686ff','#5036b4','#273777','M9 58Q8 47 15 46A45 38 0 0 1 105 46Q112 47 111 58Z','M65 17A12 12 0 1 0 74 35A13 13 0 0 1 65 17'],
+      heartbeat:['#ff899e','#e03060','#883663','M10 58Q4 28 26 18Q43 9 60 24Q77 9 94 18Q116 28 110 58Z','M34 39H50L56 31L62 45L68 37H86'],
+      brainworks:['#58e0cc','#009699','#245279','M10 58Q-1 35 22 30Q20 14 42 15Q60 -1 78 15Q100 14 98 30Q121 35 110 58Z','M57 34A10 10 0 1 1 63 34V37H57ZM57 42H63'],
+      melody:['#d394ff','#9140c6','#52449c','M8 58Q5 43 22 39Q46 35 66 18Q95 0 101 38Q115 42 112 58Z','M55 38V24L74 19V34A5 4 0 1 1 71 31V25L58 29V39A5 4 0 1 1 55 38']
+    };
+    const [a,b,c,roof,mark]=themes[id]||themes.hometown;
+    const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 112">
+    <defs>${[['r',a,b],['w','#ffdc9e','#fff5da'],['g','#fff68a','#ffac12'],['d','#283257','#ffbd48']].map(([k,x,y])=>`<linearGradient id="${k}" x2="0" y2="1"><stop stop-color="${x}"/><stop offset="1" stop-color="${y}"/></linearGradient>`).join('')}</defs>
+    <ellipse cx="60" cy="102" rx="47" ry="6" fill="#302550" opacity=".18"/>
+    <rect x="16" y="42" width="88" height="60" rx="16" fill="url(#w)" stroke="#edb579" stroke-width="3"/>
+    <path d="${roof}" fill="url(#r)" stroke="${b}" stroke-width="7" stroke-linejoin="round"/>
+    <path d="${mark}" stroke="#fff9ce" stroke-width="${id==='heartbeat'?4:1.5}" fill="${id==='heartbeat'?'none':'#fff9ce'}" stroke-linecap="round" stroke-linejoin="round"/>
+    ${[29,91].map(x=>`<rect x="${x-6}" y="68" width="12" height="18" rx="6" fill="url(#g)" stroke="#dd8941" stroke-width="2"/><path d="M${x-5} 77h10" stroke="#fff9c6" stroke-width="3"/>`).join('')}
+    <path d="M39 102V79A21 21 0 0 1 81 79V102Z" fill="${open?'url(#d)':c}" stroke="#ffca80" stroke-width="4"/>
+    ${open?'<path fill="#fffbc2" d="M60 64Q62 78 74 79Q62 80 60 94Q58 80 46 79Q58 78 60 64"/><path fill="#ffe980" d="M41 101H79L90 107H30Z"/>':'<path d="M52 81V75A8 8 0 0 1 68 75V81" fill="none" stroke="#fff1a5" stroke-width="5"/><rect x="46" y="77" width="28" height="20" rx="6" fill="url(#g)"/><path fill="#6e381d" d="M58 87a4 4 0 1 1 4 0l1 6h-6Z"/>'}
+    <path fill="#fff6ac" d="M14 9Q15 20 25 21Q15 22 14 33Q13 22 3 21Q13 20 14 9M105 3Q106 11 113 12Q106 13 105 21Q104 13 97 12Q104 11 105 3"/></svg>`;
+    return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+  }
   // ---------- Wonder House door on island towns ----------
   var houseEl = null;
   function house() {
@@ -222,7 +355,7 @@
     if (!houseEl) { houseEl = el('button', 'laik laik-house'); houseEl.type = 'button'; houseEl.onclick = houseTap; document.body.appendChild(houseEl); }
     var s = load(), open = !!s.open[townIsland.id], k = keysFree(s);
     houseEl.setAttribute('aria-label', tr('Wonder House', 'Дім чудес') + (open ? '' : tr(' (locked)', ' (зачинено)')));
-    houseEl.innerHTML = '<img alt="" src="' + asset(open ? 'house_open' : 'house_locked') + '"><span>' + tr('Wonder House', 'Дім чудес') + '</span>' + (!open && k > 0 ? '<b>' + tr('Use a key!', 'Є ключ!') + '</b>' : '');
+    houseEl.innerHTML = '<img alt="" src="' + wonderArt(townIsland.id,open) + '"><span>' + tr('Wonder House', 'Дім чудес') + '</span>' + (!open && k > 0 ? '<b>' + tr('Use a key!', 'Є ключ!') + '</b>' : '');
   }
   function go() { location.href = 'WonderHouse.dc.html?island=' + townIsland.id; }
   function houseTap() {
@@ -232,7 +365,7 @@
     ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true');
     card.style.textAlign = 'center';
     if (keysFree(s) > 0) {
-      card.innerHTML = '<h2 style="justify-content:center">' + tr('Wonder House', 'Дім чудес') + '</h2><div class="laik-unlock" style="margin:0 auto"><img class="h0" alt="" src="' + asset('house_locked') + '"><img class="h1" alt="" style="opacity:0" src="' + asset('house_open') + '"><img class="k" alt="" src="' + asset('key') + '"></div>';
+      card.innerHTML = '<h2 style="justify-content:center">' + tr('Wonder House', 'Дім чудес') + '</h2><div class="laik-unlock" style="margin:0 auto"><img class="h0" alt="" src="' + wonderArt(townIsland.id,false) + '"><img class="h1" alt="" style="opacity:0" src="' + wonderArt(townIsland.id,true) + '"><img class="k" alt="" src="' + asset('key') + '"></div>';
       ov.appendChild(card); document.body.appendChild(ov);
       s.open[id] = Date.now(); save(s); fire();
       setTimeout(function () {
@@ -244,7 +377,7 @@
     } else {
       var need = PER_KEY - (s.tokens % PER_KEY);
       card.innerHTML = '<button class="laik-x" aria-label="' + tr('Close', 'Закрити') + '">✕</button><h2 style="justify-content:center">' + tr('Wonder House', 'Дім чудес') + '</h2>' +
-        '<img alt="" src="' + asset('house_locked') + '" style="width:min(220px,50vw);height:auto">' +
+        '<img alt="" src="' + wonderArt(townIsland.id,false) + '" style="width:min(220px,50vw);height:auto">' +
         '<p style="font-size:18px">' + tr('This Wonder House is locked. Collect ' + need + ' more knowledge ' + (need === 1 ? 'token' : 'tokens') + ' to earn a key!', 'Дім чудес зачинено. Збери ще ' + need + ' ' + (need === 1 ? 'жетон' : need < 5 ? 'жетони' : 'жетонів') + ' знань, щоб отримати ключ!') + '</p>' +
         '<div class="laik-big"><div><img alt="" src="' + asset('token') + '">' + (s.tokens % PER_KEY) + ' / ' + PER_KEY + '</div></div>' +
         '<button class="laik-btn">' + tr('OK, let’s play!', 'Гаразд, граймо!') + '</button>';

@@ -1,25 +1,29 @@
 <!doctype html>
 <html lang="en">
 <head>
-<head>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta charset="utf-8">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
 <title>Heartbeat 3D town</title>
 <script src="./_runtime/react.js"></script>
 <script src="./_runtime/react-dom.js"></script>
 <script src="./_runtime/support.js"></script>
-<script src="./_runtime/lai-knowledge.js"></script>
+<script src="./_runtime/lai-knowledge.js?v=2d1eead639"></script>
 <script src="./assets/8368cef67b5cb2009c4e4164fdfb6777.js"></script>
 <script src="./assets/f29a4733abbdd36badc741e40633cb92.js"></script>
 <script src="./assets/b69151966dad1cc480dd43e860b44a09.js"></script>
-<link rel="stylesheet" href="./_runtime/walk.css?v=9bbb9d550d">
-<script src="./_runtime/hero.js?v=9bbb9d550d"></script>
-<script src="./_runtime/buddy.js?v=9bbb9d550d"></script>
-<script src="./_runtime/adrian.js?v=9bbb9d550d"></script>
-<script src="./_runtime/terrain.js?v=9bbb9d550d"></script>
-<script src="./_runtime/walk.js?v=9bbb9d550d"></script>
+<link rel="stylesheet" href="./_runtime/walk.css?v=8e628308d0">
+<script src="./_runtime/hero.js?v=8e628308d0"></script>
+<script src="./_runtime/buddy.js?v=8e628308d0"></script>
+<script src="./_runtime/hair.js?v=8e628308d0"></script>
+<script src="./_runtime/plush.js?v=8e628308d0"></script>
+<script src="./_runtime/adrian.js?v=8e628308d0"></script>
+<script src="./_runtime/terrain.js?v=8e628308d0"></script>
+<script src="./_runtime/explore.js?v=8e628308d0"></script>
+<script src="./_runtime/walk.js?v=8e628308d0"></script>
 </head>
 <body>
 <x-dc>
@@ -41,9 +45,9 @@ a{color:#1E3A5F}a:hover{color:#E8665A}
 @media (prefers-reduced-motion:reduce){.spin{animation:none}}
 @media (max-width:640px){.legend{display:none !important}.sheet{left:10px !important;right:10px !important;bottom:10px !important;width:auto !important}}
 
-.view-button{position:absolute;right:14px;bottom:62px;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:0;background:#fff9f2db;color:#884154;box-shadow:0 4px 16px #79354522;cursor:pointer}
+.view-button{position:absolute;right:14px;bottom:10px;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:0;background:#fff9f2db;color:#884154;box-shadow:0 4px 16px #79354522;cursor:pointer}
 .view-button:hover,.view-button:focus-visible{background:white;opacity:1!important}
-.sheet~.view-button{display:none}.eye-line{display:none}
+.eye-line{display:none}
 [data-quiet=yes] .townnav,[data-quiet=yes] .legend,[data-quiet=yes]+div{display:none!important}
 [data-quiet=yes] .view-button{opacity:.35}
 [data-quiet=yes] .eye-line{display:block}
@@ -53,10 +57,41 @@ a{color:#1E3A5F}a:hover{color:#E8665A}
 .townnav div:last-child{flex-wrap:wrap;gap:5px!important}
 .sheet{padding:12px!important}
 }
-</style>
+
+.sheet{z-index:60;max-height:calc(100% - 32px);box-sizing:border-box;overflow:auto}
+.sheet .new-game{font-size:17px;line-height:1.38;margin:10px 0 12px;font-weight:600}
+.body-fact{padding:10px 14px;font-size:15px;line-height:1.35;font-weight:700;border-radius:16px}
+body:has(.sheet) .laik-house,section:has(.sheet) .legend,section:has(.sheet) .view-button{display:none!important}
+.sr:focus-within{max-height:70vh;overflow:auto}
+.legend{flex-wrap:nowrap!important;align-items:center;overflow-x:auto;scrollbar-width:none;padding:10px 10px 12px;bottom:6px!important;max-width:calc(100% - 166px)!important}
+.legend::-webkit-scrollbar{display:none}
+.legend button{flex-shrink:0;white-space:nowrap}
+.districts{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;border-radius:30px;padding:8px 16px;min-height:42px;font:700 14px Nunito,system-ui,sans-serif;background:#a53c56;color:#fff;cursor:pointer;box-shadow:0 4px 12px #9c384233}
+.districts:hover,.districts:focus-visible{background:#872c48}
+@media(max-width:900px){
+  .legend{display:flex!important;max-width:calc(100% - 102px)!important;left:0!important;bottom:1px!important;gap:6px!important}
+  .legend button{font-size:13px!important;min-height:40px!important}
+  .townnav>div:nth-child(2){font-size:24px!important}
+}
+@media(max-width:640px){
+  .sheet{max-height:46%}
+  .sheet .new-game{font-size:15px}
+  .body-fact{font-size:14px}
+  .townnav{padding-right:10px!important}
+  .townnav>div:last-child{flex-basis:100%;justify-content:center}
+  .townnav>div:nth-child(2){margin-right:8px}
+  body .laik-hud.laik{top:104px}
+}
+@media(max-height:530px){
+  .sheet{max-height:73%;left:auto!important;right:10px!important;width:41%!important}
+  .townnav>div:nth-child(2){display:none}
+  .townnav>div:last-child{flex-basis:auto}
+  .sheet .new-game,.body-fact{font-size:14px}
+}
+.legend .game-shelf{background:#fff6d9;color:#823647;text-decoration:none;white-space:nowrap;flex-shrink:0}.legend .game-shelf:hover{background:#fff}</style>
 </helmet>
 <div style="font-family: Nunito, system-ui, sans-serif; color: #1E3A5F">
-<section aria-label="Heartbeat 3D town" data-quiet="{{simpleMode}}" style="position: relative; height: 100vh; min-height: 560px; overflow: hidden; background: #F7D3D6">
+<section aria-label="Heartbeat 3D town" data-quiet="{{simpleMode}}" style="position: relative; height: 100vh; height: 100dvh; min-height: 320px; overflow: hidden; background: #F7D3D6">
 <canvas ref="{{canvasRef}}" aria-label="A 3D town where every building is a part of the body. Drag to spin, pinch or scroll to zoom, tap a glowing cell or building to see its game." style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: {{cursor}}"></canvas>
 
 <sc-if value="{{hoverOn}}" hint-placeholder-val="{{ false }}">
@@ -95,7 +130,11 @@ a{color:#1E3A5F}a:hover{color:#E8665A}
 </sc-for>
 </div>
 
-<div class="legend" style="position: absolute; left: max(2vw, 12px); bottom: 18px; display: flex; flex-wrap: wrap; gap: 8px; max-width: calc(100% - 104px)">
+<div class="legend" aria-label="Neighborhoods" style="position: absolute; left: max(2vw, 12px); bottom: 18px; display: flex; flex-wrap: wrap; gap: 8px; max-width: calc(100% - 104px)">
+<button type="button" class="districts" onClick="{{toggleOuter}}">
+<svg height="18" width="18" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2 4L7 2L13 4L18 2V16L13 18L7 16L2 18Z M7 2V16 M13 4V18"/></svg>{{outerLabel}}</button>
+<a href="HeartbeatArcade.html" class="districts game-shelf">
+<svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true" fill="currentColor"><path d="M5 2L18 10 5 18Z"/></svg>13 games</a>
 <sc-for list="{{hoods}}" as="h" hint-placeholder-count="5">
 <button onClick="{{h.pick}}" aria-pressed="{{h.on}}" style="display: inline-flex; align-items: center; gap: 8px; padding: 8px 11px; min-height: 42px; border-radius: 999px; border: 3px solid {{h.ring}}; background: rgba(255,255,255,.95); cursor: pointer; font: inherit; font-weight: 700; font-size: 14px; color: #1E3A5F; box-shadow: 0 4px 12px rgba(30,58,95,.15)"><span style="width: 16px; height: 16px; border-radius: 50%; background: {{h.color}}"></span>{{h.name}}</button>
 </sc-for>
@@ -108,8 +147,14 @@ a{color:#1E3A5F}a:hover{color:#E8665A}
 <span style="padding: 4px 11px; border-radius: 999px; font-size: 13px; font-weight: 700; background: {{sel.badgeBg}}; color: {{sel.badgeInk}}">{{sel.status}}</span>
 </div>
 <div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 26px; line-height: 1.1; margin-bottom: 8px">{{sel.name}}</div>
+<sc-if value="{{isPreview}}" hint-placeholder-val="{{ false }}">
+<div class="new-game">{{sel.quote}}</div>
+<div class="body-fact" style="background: {{sel.soft}}">{{sel.skill}}</div>
+</sc-if>
+<sc-if value="{{isOriginal}}" hint-placeholder-val="{{ false }}">
 <div style="font-size: 17px; font-style: italic; margin-bottom: 8px">“{{sel.quote}}”</div>
 <div style="font-size: 15px; color: #3D5A7A"><span style="font-weight: 700; color: #1E3A5F">Practices: </span>{{sel.skill}}</div>
+</sc-if>
 <sc-if value="{{selPlayable}}" hint-placeholder-val="{{ false }}"><a href="{{selHref}}" style="display: inline-block; margin-top: 12px; padding: 12px 22px; border-radius: 999px; background: #FF8A7A; color: #FFFFFF; text-decoration: none; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 19px; box-shadow: 0 5px 0 #D9675A">Play now</a></sc-if>
 <button onClick="{{close}}" aria-label="Close" style="position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: #EEF6FC; cursor: pointer">
 <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="#1E3A5F" stroke-width="2.2" stroke-linecap="round"></path></svg>
@@ -118,7 +163,7 @@ a{color:#1E3A5F}a:hover{color:#E8665A}
 </sc-if>
 
 <sc-if value="{{showHint}}" hint-placeholder-val="{{ false }}">
-<div style="position: absolute; left: 50%; bottom: 128px; transform: translateX(-50%); padding: 9px 16px; border-radius: 999px; background: rgba(30,58,95,.82); color: #FFFFFF; font-weight: 700; font-size: 14px; pointer-events: none; white-space: nowrap">Drag to spin · Pinch to zoom · Tap a glowing cell</div>
+<div style="position: absolute; left: 50%; bottom: 74px; transform: translateX(-50%); padding: 9px 16px; border-radius: 999px; background: rgba(30,58,95,.82); color: #FFFFFF; font-weight: 700; font-size: 14px; pointer-events: none; white-space: nowrap">Drag to spin · Pinch to zoom · Tap a glowing cell</div>
 </sc-if>
 <button type="button" class="view-button" aria-label="{{viewLabel}}" title="{{viewLabel}}" onClick="{{toggleView}}">
 <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 12 Q12 -2 22 12 Q12 26 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="eye-line" d="M4 4 L20 20"/></svg></button>
@@ -191,15 +236,23 @@ class Component extends DCLogic {
 
   constructor(props) {
     super(props);
-    this.state = { quiet:false, picked: null, hood: null, loading: true, pct: 0, failed: false, hover: null, touched: false, sound: false };
+    this.state = { outer:false, quiet:false, picked: null, hood: null, loading: true, pct: 0, failed: false, hover: null, touched: false, sound: false };
     this.canvasRef = (el) => { this.canvas = el; };
   }
-  H() { return {
+  H() { const town = {
     red: { name: 'Pump Plaza', color: '#E2505C', soft: '#FBDDE0' },
     blue: { name: 'Breeze Bay', color: '#5FA8E3', soft: '#DDEFFB' },
     yellow: { name: 'Munch Market', color: '#F29A4E', soft: '#FFE9D3' },
     green: { name: 'Move Yard', color: '#BA7186', soft: '#FFEBE8' },
-    purple: { name: 'Germ Fort', color: '#9473D6', soft: '#ECE4FA' } }; }
+    purple: { name: 'Germ Fort', color: '#9473D6', soft: '#ECE4FA' } };
+    return { ...town,
+      SensePier: { ...town.blue, name:"Sense Pier", outer:true },
+      SignalStation: { ...town.red, name:"Signal Station", outer:true },
+      SkinBeach: { ...town.purple, name:"Skin Beach", outer:true },
+      BellyPark: { ...town.yellow, name:"Belly Park", outer:true },
+      MarrowWorks: { ...town.green, name:"Marrow Works", outer:true }
+    };
+  }
   G() { return [
     ['drum', 'HeartbeatDrummer', 'Heartbeat Drummer', 'red', 'I made the heart go fast when I ran!', 'Your heart is a pump that speeds up and slows down', 'play', 'HeartbeatDrummer.dc.html'],
     ['delivery', 'RedCellDelivery', 'Red Cell Rush', 'red', 'I delivered oxygen and dodged the viruses!', 'How blood carries oxygen in and carbon dioxide out', 'play', 'RedCellRush.dc.html'],
@@ -207,7 +260,7 @@ class Component extends DCLogic {
     ['lungs', 'BalloonLungs', 'Balloon Lungs', 'blue', 'My breaths floated the boat!', 'How breathing works', 'play', 'BalloonLungs.dc.html'],
     ['sneeze', 'SneezeShield', 'Sneeze Shield', 'blue', 'I caught the sneeze in my elbow!', 'How your nose and airways keep germs out', 'play', 'SneezeShield.dc.html'],
     ['hiccup', 'HiccupHop', 'Hiccup Hop', 'blue', 'The frog hiccuped right off the lily pad!', 'What hiccups are', false],
-    ['slide', 'GreatFoodSlide', 'The Great Food Slide', 'yellow', 'I rode a bite of food all the way down!', 'The journey of food through your body', false],
+    ['slide', 'GreatFoodSlide', 'The Great Food Slide', 'yellow', 'I flew inside a giant mouth!', 'Follow a Brussels sprout. Deliver vitamins or take the poop tunnel!', 'play', 'GreatFoodSlide.dc.html'],
     ['kidney', 'KidneyCarWash', 'Kidney Car Wash', 'yellow', 'I washed the blood clean!', 'Kidneys filter your blood, and water helps', false],
     ['garden', 'RainbowPlateGarden', 'Rainbow Plate Garden', 'yellow', 'I grew a rainbow plate!', 'Different foods help different parts of you', 'play', 'RainbowPlateGarden.dc.html'],
     ['bones', 'XRayBoneBuilder', 'X-Ray Lab', 'green', 'I built a skeleton and found the broken bones!', 'Your bones: names, jobs and how a cast helps them heal', 'play', 'XRayLab.dc.html'],
@@ -215,7 +268,19 @@ class Component extends DCLogic {
     ['teeth', 'BrushBattle', 'Brush Battle', 'green', 'I swept away the sugar castles!', 'Why we brush our teeth', 'play', 'BrushBattle.dc.html'],
     ['guards', 'BodyGuards', 'Body Guards', 'purple', 'My guard cells beat the germs!', 'How your immune system fights germs, and what a fever does', 'play', 'BodyGuards.dc.html'],
     ['bugs', 'GoodBugGarden', 'Germ Detectives', 'purple', 'I found the clues and caught the germ!', 'How germs spread: sneezes, dirty hands and shared cups', 'play', 'GermDetectives.dc.html'],
-    ['memory', 'MemoryHall', 'Doctor Detective', 'purple', 'I found out why my friend felt bad and helped!', 'Why we feel sick: sweets, screens before bed and hot days', 'play', 'DoctorDetective.dc.html']
+    ['memory', 'MemoryHall', 'Doctor Detective', 'purple', 'I found out why my friend felt bad and helped!', 'Why we feel sick: sweets, screens before bed and hot days', 'play', 'DoctorDetective.dc.html'],
+    ["pupil", "PupilPeekaboo", "Pupil Peekaboo", "SensePier", "Race a tiny kart out of a dark tunnel and into the sunshine. Can you shrink the pupil in time to spot the next ramp?", "A small pupil lets in less light. A big pupil lets in more.", "play", "PupilPeekaboo.dc.html", [-41, 10.8, 0.43, 4.7]],
+    ["blink", "BlinkPinball", "Blink Pinball", "SensePier", "Flip the eyelid to bounce a tiny tear. Try a bank shot to sweep up two dust specks in one blink!", "Blinking spreads tears across your eye and helps wash dust away.", "play", "BlinkPinball.dc.html", [-34, -7.3, 0.42, 4.4]],
+    ["post", "HormonePost", "Hormone Post", "SignalStation", "Zip down three lanes with an insulin delivery. Find the matching mailbox on a muscle cell and watch sugar go inside.", "Insulin is a message that helps muscle cells take in sugar from the blood.", "play", "HormonePost.dc.html", [5.8, 30.6, -0.23, 4.6]],
+    ["valve", "ValveRally", "Valve Rally", "SignalStation", "Drive a blood drop through the right side of the heart to the lungs. Race back through the left side and out to the body. Watch the gates!", "Heart valves open one way and close to keep blood from flowing backward.", "play", "ValveRally.dc.html", [-7.2, 30.2, 0.17, 5.9]],
+    ["antibody", "AntibodyPop", "Antibody Pop", "SignalStation", "Aim a Y-shaped antibody at the matching spot on a germ. Bounce it off the wall to tag the one hiding in the back.", "Antibodies stick to matching targets and can help white blood cells find germs.", "play", "AntibodyPop.dc.html", [27.7, 22.8, -0.35, 4.5]],
+    ["bandit", "BubbleBandit", "Bubble Bandit", "SkinBeach", "Chase the blue germ with a growing trail of soap. He’s hiding between the fingers! Scrub through the song, then rinse and dry.", "Scrub with soap for at least 20 seconds, including between fingers and under nails.", "play", "BubbleBandit.dc.html", [34.7, 4.6, -0.34, 4.5]],
+    ["shade", "ShadeBuilders", "Shade Builders", "SkinBeach", "Turn the big beach sail and pin it down. Can you get everyone into the shadow before the sun moves again?", "Shade helps protect skin from the sun. The shadow moves as the sun crosses the sky.", "play", "ShadeBuilders.dc.html", [39, 15, -0.39, 5.0]],
+    ["stack", "SkinStack", "Skin Stack", "SkinBeach", "Spin falling pieces of skin into place. Fill the last gap, then watch a wave of splashes roll right off!", "The outer layer of skin forms a barrier that helps keep germs out.", "play", "SkinStack.dc.html", [39, -9.4, -0.43, 4.4]],
+    ["toot", "TootOrchestra", "Toot Orchestra", "BellyPark", "Swap bites of food to line up three and feed the tiny bugs in your belly. Chain a few matches to hear the whole band toot!", "Helpful microbes in your gut can make gas as they break down fiber.", "play", "TootOrchestra.dc.html", [15.9, -24.2, 0.23, 4.6]],
+    ["express", "PoopExpress", "Poop Express", "BellyPark", "Tap just behind the poop train to squeeze it around each bend. Time three pushes in a row for a turbo flush!", "Muscles squeeze behind poop and relax in front to move it through your gut.", "play", "PoopExpress.dc.html", [27.5, -22.7, -0.18, 5.2]],
+    ["factory", "CellFactory", "Cell Factory", "MarrowWorks", "Flip the train switches inside a bone. Send red cells to carry oxygen, white cells to fight germs and platelets to plug a leak.", "The soft marrow inside bones makes blood cells and platelets.", "play", "CellFactory.dc.html", [-11.9, -23.6, 0.28, 5.0]],
+    ["bendy", "BendyBeats", "Bendy Beats", "MarrowWorks", "Copy the skeleton’s dance. Bend your elbows, roll your shoulders, then try the moves in reverse to win a dance for your hero.", "Elbows bend like hinges. Shoulders can move in many directions.", "play", "BendyBeats.dc.html", [-24.3, -23, 0.31, 4.8]]
   ]; }
   componentDidMount() { this.i18nInit();
     let tries = 0;
@@ -254,7 +319,7 @@ class Component extends DCLogic {
     renderer.shadowMap.enabled = false; renderer.shadowMap.type = T.PCFSoftShadowMap;
     const scene = new T.Scene(); this.scene = scene; scene.fog = new T.Fog(0xF7D0D4, 85, 170);
     const cam = new T.PerspectiveCamera(36, 1, 0.5, 600); this.cam = cam;
-    this.home0 = { pos: new T.Vector3(0, 41, 70), tgt: new T.Vector3(0, 3.4, -2) };
+    this.home0 = { pos: new T.Vector3(0, 78, 87), tgt: new T.Vector3(0, 2, -2) };
     cam.position.copy(this.home0.pos);
     scene.background=new T.Color(.89,.52,.49);
     const ctr = new T.OrbitControls(cam, cv); this.controls = ctr;
@@ -265,11 +330,11 @@ class Component extends DCLogic {
     const resize = () => {
       const w = cv.clientWidth || 1, h = cv.clientHeight || 1;
       renderer.setSize(w, h, false); cam.aspect = w / h;
-      cam.fov=2*Math.atan(.493/Math.max(.89,cam.aspect))*180/Math.PI;
-      const fit=Math.max(1,.89/cam.aspect);
-      this.home0.pos.copy(this.home0.tgt).addScaledVector(new T.Vector3(0,37.6,72),Math.min(fit,1.76));
-      if(!this.state.touched&&!this.fly&&!this.state.picked&&!this.state.hood)cam.position.copy(this.home0.tgt).addScaledVector(new T.Vector3(0,37.6,72),Math.min(1.13,fit));
-      ctr.maxDistance=Math.max(143,Math.min(191,fit*90));cam.far=480;cam.updateProjectionMatrix();
+      cam.fov=2*Math.atan(Math.max(.298,.482/Math.max(.65,cam.aspect)))*180/Math.PI;
+      const fit=Math.min(2.1,Math.max(1,.65/cam.aspect));
+      this.home0.pos.copy(this.home0.tgt).addScaledVector(new T.Vector3(0,76,89),fit);
+      if(!this.state.touched&&!this.fly&&!this.state.picked&&!this.state.hood)cam.position.copy(this.home0.pos);
+      ctr.maxDistance=153*fit;cam.far=480;cam.updateProjectionMatrix();
       try { this.post && this.post.size(w, h); } catch (e) { this.post = null; }
     };
     try { this.post = this.makePost(renderer); } catch (e) { this.post = null; }
@@ -277,11 +342,16 @@ class Component extends DCLogic {
     try { this.ro = new ResizeObserver(resize); this.ro.observe(cv); } catch (e) { window.addEventListener('resize', resize); }
     this.groups = {}; this.pickables = []; this.labels = {};
     const loader = new T.GLTFLoader();
-    loader.load('./assets/HeartbeatTown.glb', (gltf) => {
+    loader.load('./assets/HeartbeatTown.glb?v=356d8abe43', (gltf) => {
       if (this.dead) return;
       const root = gltf.scene; scene.add(root);
       try { this.installTown(root); } catch(error) { console.error(error); this.setState({loading:false,failed:true});return; }
-      const mk = () => this.makeLabels();
+      const mk = () => {
+        if(this.dead)return;
+        this.makeLabels();
+        const stop=new URLSearchParams(window.location.search).get('stop');
+        if(stop&&this.groups[stop]?.center)this.pick(stop,true);
+      };
       try { (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(mk, mk); } catch (e) { mk(); }
       this.setState({ loading: false });
     }, (x) => { if (x && x.total) { const p = Math.min(99,Math.round(100 * x.loaded / x.total)); if (p !== this.state.pct) this.setState({ pct: p }); } },
@@ -318,7 +388,7 @@ class Component extends DCLogic {
         if (k >= 1) this.fly = null;
       }
       if (!this.walking) ctr.update();
-      const limit=5+36*Math.min(1,Math.max(0,(ctr.maxDistance-cam.position.distanceTo(ctr.target))/37));
+      const limit=5+48*Math.min(1,Math.max(0,(ctr.maxDistance-cam.position.distanceTo(ctr.target))/37));
       const shift=ctr.target.clone().clampLength(0,limit).sub(ctr.target);
       cam.position.add(shift);ctr.target.add(shift);
       if(this.tickTown)this.tickTown(t);
@@ -326,6 +396,7 @@ class Component extends DCLogic {
       Object.keys(this.labels).forEach((id, i) => { const s = this.labels[id]; s.position.y = s.userData.y0 + Math.sin((this.cellClock||0) * 1.75 + i) * 0.14;
         s.visible = !St.quiet && !!(id === St.picked || id === hv || (St.hood && s.userData.hood === St.hood));
         const pn = this.pins && this.pins[id]; if (pn) { this.updateCell(pn,s,i); pn.visible = !St.quiet && !s.visible; } });
+      this.spaceCells();
       if (this.lastMove) {
         const h = hit(this.lastMove); this.lastMove = null;
         const cur = this.state.hover;
@@ -380,7 +451,7 @@ class Component extends DCLogic {
 // Mesh colours carry diffuse light, bounced colour and contact shadows from Cycles.
 // Only the moving specular, transparent and current effects need real-time shading.
 installTown(root) {
-  const T=window.THREE,V=T.Vector3, routes={"currents":[[[-81.499,-34.367],[-80.935,-34.163],[-80.371,-33.959],[-79.806,-33.755],[-79.242,-33.551],[-78.677,-33.347],[-78.113,-33.144],[-77.549,-32.94],[-76.984,-32.737],[-76.419,-32.533],[-75.855,-32.33],[-75.29,-32.127],[-74.725,-31.924],[-74.161,-31.721],[-73.596,-31.518],[-73.031,-31.316],[-72.466,-31.113],[-71.901,-30.911],[-71.336,-30.709],[-70.771,-30.507],[-70.206,-30.305],[-69.641,-30.104],[-69.075,-29.903],[-68.51,-29.701],[-67.945,-29.5],[-67.379,-29.3],[-66.813,-29.099],[-66.248,-28.899],[-65.682,-28.699],[-65.116,-28.499],[-64.55,-28.3],[-63.984,-28.1],[-63.418,-27.902],[-62.852,-27.703],[-62.285,-27.505],[-61.719,-27.307],[-61.152,-27.109],[-60.585,-26.912],[-60.019,-26.715],[-59.451,-26.519],[-58.884,-26.323],[-58.317,-26.128],[-57.749,-25.933],[-57.181,-25.739],[-56.613,-25.546],[-56.045,-25.353],[-55.477,-25.161],[-54.908,-24.969],[-54.339,-24.779],[-53.769,-24.59],[-53.2,-24.401],[-52.629,-24.215],[-52.059,-24.029],[-51.487,-23.845],[-50.916,-23.663],[-50.344,-23.481],[-49.771,-23.302],[-49.198,-23.124],[-48.624,-22.948],[-48.05,-22.774],[-47.475,-22.601],[-46.9,-22.431],[-46.324,-22.263],[-45.747,-22.097],[-45.17,-21.933],[-44.592,-21.772],[-44.013,-21.614],[-43.434,-21.458],[-42.853,-21.306],[-42.272,-21.156],[-41.69,-21.01],[-41.107,-20.867],[-40.524,-20.728],[-39.939,-20.592],[-39.354,-20.46],[-38.767,-20.332],[-38.18,-20.208],[-37.593,-20.087],[-37.004,-19.969],[-36.415,-19.854],[-35.826,-19.74],[-35.237,-19.627],[-34.648,-19.513],[-34.059,-19.396],[-33.471,-19.275],[-32.885,-19.149],[-32.3,-19.015],[-31.717,-18.873],[-31.136,-18.722],[-30.557,-18.563],[-29.981,-18.394],[-29.407,-18.219],[-28.835,-18.04],[-28.264,-17.854],[-27.695,-17.664],[-27.128,-17.467],[-26.563,-17.264],[-26.001,-17.055],[-25.441,-16.839],[-24.884,-16.616],[-24.33,-16.386],[-23.777,-16.151],[-23.227,-15.912],[-22.678,-15.67],[-22.129,-15.427],[-21.579,-15.187],[-21.027,-14.954],[-20.47,-14.729],[-19.909,-14.515],[-19.344,-14.315],[-18.774,-14.128],[-18.198,-13.96],[-17.617,-13.808],[-17.033,-13.67],[-16.446,-13.544],[-15.858,-13.426],[-15.269,-13.313],[-14.678,-13.205],[-14.088,-13.097],[-13.498,-12.987],[-12.91,-12.87],[-12.323,-12.742],[-11.741,-12.597],[-11.166,-12.426],[-10.604,-12.215],[-10.07,-11.944],[-9.586,-11.59],[-9.182,-11.148],[-8.898,-10.621],[-8.741,-10.043],[-8.676,-9.447],[-8.656,-8.847],[-8.64,-8.247],[-8.598,-7.649],[-8.535,-7.052],[-8.506,-6.453],[-8.502,-5.853],[-8.515,-5.253],[-8.538,-4.653],[-8.566,-4.054],[-8.594,-3.455],[-8.618,-2.855],[-8.632,-2.255],[-8.631,-1.655],[-8.612,-1.055],[-8.61,-0.455],[-8.623,0.145],[-8.64,0.745],[-8.652,1.345],[-8.648,1.945],[-8.615,2.544],[-8.539,3.139],[-8.401,3.722],[-8.185,4.282],[-7.881,4.798],[-7.509,5.268],[-7.086,5.694],[-6.627,6.08],[-6.142,6.433],[-5.64,6.762],[-5.125,7.07],[-4.603,7.366],[-4.076,7.653],[-3.546,7.935],[-3.016,8.215],[-2.472,8.47],[-1.918,8.7],[-1.357,8.912],[-0.792,9.113],[-0.224,9.307],[0.346,9.497],[0.915,9.687],[1.483,9.881],[2.048,10.082],[2.609,10.296],[3.162,10.529],[3.703,10.788],[4.226,11.082],[4.741,11.389],[5.249,11.71],[5.744,12.049],[6.221,12.413],[6.672,12.808],[7.089,13.24],[7.463,13.708],[7.79,14.211],[8.069,14.742],[8.314,15.29],[8.523,15.852],[8.695,16.427],[8.827,17.012],[8.924,17.604],[8.988,18.201],[9.026,18.8],[9.041,19.4],[9.038,20.0],[9.019,20.599],[8.987,21.199],[8.918,21.795],[8.812,22.385],[8.679,22.97],[8.527,23.551],[8.363,24.128],[8.196,24.704],[8.03,25.281],[7.869,25.859],[7.718,26.44],[7.578,27.023],[7.451,27.61],[7.339,28.199],[7.243,28.792],[7.162,29.386],[7.097,29.983],[7.048,30.581],[7.014,31.18],[6.995,31.78],[6.99,32.38],[6.999,32.98],[7.012,33.58],[7.015,34.18],[7.012,34.78],[7.002,35.38],[6.988,35.98],[6.971,36.58],[6.955,37.179],[6.94,37.779],[6.929,38.379],[6.924,38.979],[6.925,39.579],[6.935,40.179],[6.953,40.779],[6.979,41.379],[7.014,41.978],[7.058,42.576],[7.109,43.174],[7.168,43.771],[7.235,44.368],[7.308,44.963],[7.387,45.558],[7.472,46.152],[7.563,46.745],[7.659,47.338],[7.76,47.929],[7.865,48.52],[7.974,49.11],[8.087,49.699],[8.204,50.288],[8.324,50.876],[8.448,51.463],[8.574,52.05],[8.704,52.636],[8.835,53.221],[8.97,53.806],[9.107,54.39],[9.246,54.974],[9.387,55.557],[9.53,56.14],[9.675,56.722],[9.822,57.304],[9.97,57.885],[10.121,58.466],[10.273,59.047],[10.426,59.627],[10.582,60.207],[10.738,60.786],[10.896,61.365],[11.055,61.944],[11.215,62.522],[11.376,63.1],[11.537,63.678],[11.7,64.255],[11.864,64.833],[12.029,65.41],[12.194,65.987],[12.36,66.563],[12.526,67.14],[12.694,67.716],[12.862,68.292],[13.03,68.868],[13.199,69.444],[13.369,70.019],[13.539,70.595],[13.71,71.17],[13.881,71.745],[14.052,72.321],[14.224,72.895],[14.396,73.47],[14.569,74.045],[14.742,74.62],[14.915,75.194],[15.089,75.768],[15.263,76.343],[15.438,76.917],[15.612,77.491],[15.787,78.065],[15.963,78.639],[16.138,79.213],[16.314,79.786],[16.49,80.36],[16.666,80.934],[16.843,81.507]],[[-3.13,81.566],[-3.179,80.968],[-3.228,80.369],[-3.277,79.771],[-3.326,79.173],[-3.374,78.575],[-3.422,77.977],[-3.47,77.379],[-3.518,76.78],[-3.565,76.182],[-3.612,75.584],[-3.659,74.986],[-3.706,74.387],[-3.752,73.789],[-3.798,73.19],[-3.843,72.592],[-3.888,71.994],[-3.933,71.395],[-3.978,70.797],[-4.022,70.198],[-4.065,69.6],[-4.109,69.001],[-4.151,68.403],[-4.194,67.804],[-4.236,67.205],[-4.277,66.607],[-4.318,66.008],[-4.358,65.409],[-4.397,64.81],[-4.437,64.211],[-4.475,63.612],[-4.513,63.013],[-4.55,62.415],[-4.586,61.815],[-4.621,61.216],[-4.656,60.617],[-4.69,60.018],[-4.723,59.419],[-4.755,58.82],[-4.786,58.22],[-4.816,57.621],[-4.844,57.021],[-4.872,56.422],[-4.898,55.822],[-4.923,55.223],[-4.946,54.623],[-4.967,54.023],[-4.987,53.424],[-5.005,52.824],[-5.021,52.224],[-5.034,51.624],[-5.045,51.024],[-5.053,50.424],[-5.059,49.824],[-5.062,49.223],[-5.062,48.623],[-5.058,48.023],[-5.052,47.423],[-5.042,46.823],[-5.029,46.223],[-5.012,45.623],[-4.991,45.023],[-4.967,44.424],[-4.937,43.824],[-4.904,43.225],[-4.865,42.626],[-4.822,42.028],[-4.773,41.43],[-4.719,40.832],[-4.659,40.235],[-4.593,39.638],[-4.52,39.043],[-4.441,38.448],[-4.355,37.854],[-4.261,37.261],[-4.16,36.67],[-4.052,36.079],[-3.936,35.491],[-3.812,34.903],[-3.681,34.318],[-3.544,33.733],[-3.401,33.151],[-3.253,32.569],[-3.102,31.988],[-2.95,31.408],[-2.799,30.827],[-2.651,30.245],[-2.509,29.662],[-2.376,29.077],[-2.253,28.49],[-2.142,27.9],[-2.045,27.308],[-1.96,26.714],[-1.875,26.119],[-1.788,25.526],[-1.698,24.932],[-1.605,24.339],[-1.509,23.747],[-1.408,23.155],[-1.302,22.565],[-1.191,21.975],[-1.073,21.387],[-0.948,20.8],[-0.816,20.214],[-0.676,19.631],[-0.529,19.049],[-0.379,18.468],[-0.227,17.887],[-0.077,17.306],[0.068,16.724],[0.21,16.141],[0.349,15.557],[0.489,14.973],[0.635,14.391],[0.794,13.813],[0.973,13.24],[1.179,12.676],[1.414,12.124],[1.677,11.585],[1.966,11.059],[2.287,10.552],[2.645,10.071],[3.029,9.609],[3.429,9.162],[3.841,8.725],[4.257,8.294],[4.676,7.863],[5.092,7.431],[5.501,6.992],[5.899,6.542],[6.279,6.078],[6.634,5.594],[6.952,5.086],[7.228,4.553],[7.468,4.003],[7.676,3.44],[7.856,2.868],[8.012,2.288],[8.148,1.704],[8.271,1.116],[8.386,0.527],[8.498,-0.062],[8.614,-0.651],[8.739,-1.238],[8.874,-1.823],[8.997,-2.41],[9.108,-3.0],[9.211,-3.591],[9.31,-4.183],[9.407,-4.775],[9.507,-5.367],[9.614,-5.958],[9.73,-6.546],[9.862,-7.132],[10.014,-7.712],[10.197,-8.284],[10.431,-8.836],[10.712,-9.366],[11.021,-9.881],[11.339,-10.389],[11.647,-10.905],[11.922,-11.437],[12.149,-11.993],[12.317,-12.569],[12.422,-13.159],[12.458,-13.758],[12.442,-14.358],[12.393,-14.956],[12.323,-15.552],[12.243,-16.147],[12.16,-16.741],[12.081,-17.336],[12.013,-17.932],[11.962,-18.53],[11.935,-19.13],[11.941,-19.73],[11.987,-20.328],[12.083,-20.92],[12.193,-21.51],[12.24,-22.108],[12.233,-22.708],[12.28,-23.305],[12.456,-23.877],[12.715,-24.418],[13.017,-24.937],[13.342,-25.442],[13.681,-25.937],[14.03,-26.425],[14.385,-26.909],[14.746,-27.388],[15.111,-27.864],[15.479,-28.338],[15.85,-28.81],[16.222,-29.281],[16.593,-29.753],[16.962,-30.226],[17.329,-30.701],[17.696,-31.176],[18.062,-31.652],[18.428,-32.127],[18.793,-32.604],[19.158,-33.08],[19.524,-33.555],[19.89,-34.031],[20.257,-34.506],[20.624,-34.98],[20.993,-35.454],[21.362,-35.927],[21.732,-36.399],[22.104,-36.871],[22.477,-37.341],[22.851,-37.81],[23.226,-38.279],[23.603,-38.746],[23.981,-39.212],[24.36,-39.677],[24.741,-40.141],[25.123,-40.604],[25.506,-41.066],[25.891,-41.526],[26.277,-41.986],[26.664,-42.444],[27.053,-42.901],[27.443,-43.357],[27.834,-43.812],[28.227,-44.266],[28.62,-44.719],[29.015,-45.171],[29.412,-45.622],[29.809,-46.072],[30.207,-46.52],[30.607,-46.968],[31.008,-47.415],[31.409,-47.861],[31.812,-48.306],[32.216,-48.75],[32.621,-49.193],[33.027,-49.635],[33.433,-50.076],[33.841,-50.516],[34.25,-50.956],[34.659,-51.395],[35.07,-51.832],[35.481,-52.269],[35.893,-52.706],[36.306,-53.141],[36.72,-53.576],[37.134,-54.01],[37.55,-54.443],[37.966,-54.875],[38.382,-55.307],[38.8,-55.738],[39.218,-56.169],[39.637,-56.598],[40.057,-57.027],[40.477,-57.456],[40.898,-57.883],[41.32,-58.31],[41.742,-58.737],[42.165,-59.163],[42.588,-59.588],[43.012,-60.012],[43.437,-60.437],[43.862,-60.86],[44.288,-61.283],[44.714,-61.705],[45.141,-62.127],[45.568,-62.549],[45.996,-62.97],[46.424,-63.391],[46.852,-63.811],[47.281,-64.231],[47.71,-64.65],[48.14,-65.07],[48.569,-65.488],[48.999,-65.907],[49.43,-66.325],[49.861,-66.743],[50.292,-67.161],[50.723,-67.578],[51.154,-67.995],[51.586,-68.412],[52.018,-68.828],[52.45,-69.245],[52.883,-69.661],[53.316,-70.077],[53.748,-70.492],[54.182,-70.908],[54.615,-71.323],[55.048,-71.738],[55.482,-72.153],[55.916,-72.567],[56.35,-72.982],[56.784,-73.396],[57.218,-73.81],[57.653,-74.224],[58.088,-74.638],[58.522,-75.052],[58.957,-75.465],[59.392,-75.878],[59.828,-76.292],[60.263,-76.705],[60.698,-77.118],[61.134,-77.53],[61.57,-77.943],[62.006,-78.356],[62.442,-78.768],[62.878,-79.18],[63.314,-79.593],[63.75,-80.005],[64.186,-80.417],[64.623,-80.829],[65.059,-81.24],[65.496,-81.652]]],"crossings":[[-6.523,0.301],[-7.205,0.453],[-7.899,0.542],[-8.597,0.561],[-9.296,0.537],[-9.994,0.494],[-10.692,0.448],[5.84,-0.4],[6.526,-0.475],[7.212,-0.555],[7.899,-0.629],[8.587,-0.686],[9.276,-0.73],[9.965,-0.773],[10.655,-0.799],[-2.129,-6.134],[-2.4,-6.751],[-2.68,-7.365],[-2.996,-7.96],[-3.354,-8.531],[-3.829,-8.999],[-4.45,-9.256],[-5.111,-9.388],[-5.779,-9.476]],"slide":[[27.99,6.33,9.201],[27.661,6.282,9.015],[27.336,6.235,8.866],[27.019,6.187,8.751],[26.713,6.139,8.667],[26.419,6.092,8.611],[26.139,6.044,8.578],[25.874,5.996,8.565],[25.624,5.948,8.57],[25.389,5.901,8.589],[25.169,5.853,8.619],[24.963,5.805,8.658],[24.769,5.758,8.704],[24.586,5.71,8.754],[24.412,5.662,8.807],[24.246,5.615,8.863],[24.085,5.567,8.92],[23.927,5.519,8.979],[23.772,5.472,9.042],[23.622,5.424,9.117],[23.48,5.376,9.205],[23.345,5.328,9.306],[23.22,5.281,9.417],[23.105,5.233,9.539],[23.001,5.185,9.67],[22.908,5.138,9.809],[22.828,5.09,9.957],[22.761,5.042,10.11],[22.707,4.995,10.269],[22.667,4.947,10.432],[22.642,4.899,10.597],[22.631,4.852,10.764],[22.634,4.804,10.932],[22.652,4.756,11.098],[22.684,4.708,11.263],[22.73,4.661,11.424],[22.79,4.613,11.58],[22.863,4.565,11.731],[22.949,4.518,11.875],[23.046,4.47,12.011],[23.156,4.422,12.138],[23.276,4.375,12.255],[23.405,4.327,12.361],[23.543,4.279,12.456],[23.689,4.232,12.539],[23.842,4.184,12.608],[24.0,4.136,12.664],[24.162,4.088,12.707],[24.327,4.041,12.735],[24.494,3.993,12.749],[24.661,3.945,12.748],[24.828,3.898,12.733],[24.993,3.85,12.703],[25.155,3.802,12.66],[25.312,3.755,12.602],[25.464,3.707,12.532],[25.61,3.659,12.448],[25.747,3.612,12.352],[25.876,3.564,12.245],[25.995,3.516,12.127],[26.103,3.468,11.999],[26.2,3.421,11.862],[26.285,3.373,11.718],[26.356,3.325,11.566],[26.415,3.278,11.409],[26.46,3.23,11.248],[26.491,3.182,11.083],[26.507,3.135,10.917],[26.509,3.087,10.749],[26.497,3.039,10.582],[26.47,2.992,10.417],[26.429,2.944,10.254],[26.374,2.896,10.096],[26.305,2.848,9.943],[26.224,2.801,9.796],[26.13,2.753,9.657],[26.025,2.705,9.527],[25.909,2.658,9.406],[25.783,2.61,9.296],[25.648,2.562,9.197],[25.505,2.515,9.11],[25.354,2.467,9.036],[25.198,2.419,8.975],[25.038,2.372,8.927],[24.873,2.324,8.894],[24.707,2.276,8.875],[24.54,2.228,8.87],[24.372,2.181,8.88],[24.206,2.133,8.904],[24.043,2.085,8.943],[23.884,2.038,8.995],[23.73,1.99,9.061],[23.582,1.942,9.14],[23.442,1.895,9.232],[23.31,1.847,9.335],[23.187,1.799,9.449],[23.075,1.752,9.573],[22.974,1.704,9.707],[22.885,1.656,9.849],[22.808,1.608,9.998],[22.745,1.561,10.153],[22.695,1.513,10.313],[22.659,1.465,10.476],[22.637,1.418,10.643],[22.63,1.37,10.81],[22.624,1.314,11.022],[22.605,1.26,11.222],[22.574,1.208,11.408],[22.532,1.158,11.582],[22.48,1.111,11.744],[22.417,1.066,11.894],[22.344,1.023,12.033],[22.263,0.982,12.161],[22.172,0.944,12.277],[22.074,0.909,12.384],[21.968,0.876,12.48],[21.855,0.845,12.567],[21.736,0.817,12.645],[21.611,0.791,12.713],[21.48,0.768,12.773],[21.345,0.748,12.824],[21.206,0.73,12.868],[21.063,0.715,12.903],[20.916,0.702,12.932],[20.767,0.693,12.953],[20.616,0.686,12.968],[20.464,0.681,12.977],[20.31,0.68,12.98]]};
+  const T=window.THREE,V=T.Vector3, routes={"currents":[[[-81.499,-34.367],[-80.935,-34.163],[-80.371,-33.959],[-79.806,-33.755],[-79.242,-33.551],[-78.677,-33.347],[-78.113,-33.144],[-77.549,-32.94],[-76.984,-32.737],[-76.419,-32.533],[-75.855,-32.33],[-75.29,-32.127],[-74.725,-31.924],[-74.161,-31.721],[-73.596,-31.518],[-73.031,-31.316],[-72.466,-31.113],[-71.901,-30.911],[-71.336,-30.709],[-70.771,-30.507],[-70.206,-30.305],[-69.641,-30.104],[-69.075,-29.903],[-68.51,-29.701],[-67.945,-29.5],[-67.379,-29.3],[-66.813,-29.099],[-66.248,-28.899],[-65.682,-28.699],[-65.116,-28.499],[-64.55,-28.3],[-63.984,-28.1],[-63.418,-27.902],[-62.852,-27.703],[-62.285,-27.505],[-61.719,-27.307],[-61.152,-27.109],[-60.585,-26.912],[-60.019,-26.715],[-59.451,-26.519],[-58.884,-26.323],[-58.317,-26.128],[-57.749,-25.933],[-57.181,-25.739],[-56.613,-25.546],[-56.045,-25.353],[-55.477,-25.161],[-54.908,-24.969],[-54.339,-24.779],[-53.769,-24.59],[-53.2,-24.401],[-52.629,-24.215],[-52.059,-24.029],[-51.487,-23.845],[-50.916,-23.663],[-50.344,-23.481],[-49.771,-23.302],[-49.198,-23.124],[-48.624,-22.948],[-48.05,-22.774],[-47.475,-22.601],[-46.9,-22.431],[-46.324,-22.263],[-45.747,-22.097],[-45.17,-21.933],[-44.592,-21.772],[-44.013,-21.614],[-43.434,-21.458],[-42.853,-21.306],[-42.272,-21.156],[-41.69,-21.01],[-41.107,-20.867],[-40.524,-20.728],[-39.939,-20.592],[-39.354,-20.46],[-38.767,-20.332],[-38.18,-20.208],[-37.593,-20.087],[-37.004,-19.969],[-36.415,-19.854],[-35.826,-19.74],[-35.237,-19.627],[-34.648,-19.513],[-34.059,-19.396],[-33.471,-19.275],[-32.885,-19.149],[-32.3,-19.015],[-31.717,-18.873],[-31.136,-18.722],[-30.557,-18.563],[-29.981,-18.394],[-29.407,-18.219],[-28.835,-18.04],[-28.264,-17.854],[-27.695,-17.664],[-27.128,-17.467],[-26.563,-17.264],[-26.001,-17.055],[-25.441,-16.839],[-24.884,-16.616],[-24.33,-16.386],[-23.777,-16.151],[-23.227,-15.912],[-22.678,-15.67],[-22.129,-15.427],[-21.579,-15.187],[-21.027,-14.954],[-20.47,-14.729],[-19.909,-14.515],[-19.344,-14.315],[-18.774,-14.128],[-18.198,-13.96],[-17.617,-13.808],[-17.033,-13.67],[-16.446,-13.544],[-15.858,-13.426],[-15.269,-13.313],[-14.678,-13.205],[-14.088,-13.097],[-13.498,-12.987],[-12.91,-12.87],[-12.323,-12.742],[-11.741,-12.597],[-11.166,-12.426],[-10.604,-12.215],[-10.07,-11.944],[-9.586,-11.59],[-9.182,-11.148],[-8.898,-10.621],[-8.741,-10.043],[-8.676,-9.447],[-8.656,-8.847],[-8.64,-8.247],[-8.598,-7.649],[-8.535,-7.052],[-8.506,-6.453],[-8.502,-5.853],[-8.515,-5.253],[-8.538,-4.653],[-8.566,-4.054],[-8.594,-3.455],[-8.618,-2.855],[-8.632,-2.255],[-8.631,-1.655],[-8.612,-1.055],[-8.61,-0.455],[-8.623,0.145],[-8.64,0.745],[-8.652,1.345],[-8.648,1.945],[-8.615,2.544],[-8.539,3.139],[-8.401,3.722],[-8.185,4.282],[-7.881,4.798],[-7.509,5.268],[-7.086,5.694],[-6.627,6.08],[-6.142,6.433],[-5.64,6.762],[-5.125,7.07],[-4.603,7.366],[-4.076,7.653],[-3.546,7.935],[-3.016,8.215],[-2.472,8.47],[-1.918,8.7],[-1.357,8.912],[-0.792,9.113],[-0.224,9.307],[0.346,9.497],[0.915,9.687],[1.483,9.881],[2.048,10.082],[2.609,10.296],[3.162,10.529],[3.703,10.788],[4.226,11.082],[4.741,11.389],[5.249,11.71],[5.744,12.049],[6.221,12.413],[6.672,12.808],[7.089,13.24],[7.463,13.708],[7.79,14.211],[8.069,14.742],[8.314,15.29],[8.523,15.852],[8.695,16.427],[8.827,17.012],[8.924,17.604],[8.988,18.201],[9.026,18.8],[9.041,19.4],[9.038,20.0],[9.019,20.599],[8.987,21.199],[8.918,21.795],[8.812,22.385],[8.679,22.97],[8.527,23.551],[8.363,24.128],[8.196,24.704],[8.03,25.281],[7.869,25.859],[7.718,26.44],[7.578,27.023],[7.451,27.61],[7.339,28.199],[7.243,28.792],[7.162,29.386],[7.097,29.983],[7.048,30.581],[7.014,31.18],[6.995,31.78],[6.99,32.38],[6.999,32.98],[7.012,33.58],[7.015,34.18],[7.012,34.78],[7.002,35.38],[6.988,35.98],[6.971,36.58],[6.955,37.179],[6.94,37.779],[6.929,38.379],[6.924,38.979],[6.925,39.579],[6.935,40.179],[6.953,40.779],[6.979,41.379],[7.014,41.978],[7.058,42.576],[7.109,43.174],[7.168,43.771],[7.235,44.368],[7.308,44.963],[7.387,45.558],[7.472,46.152],[7.563,46.745],[7.659,47.338],[7.76,47.929],[7.865,48.52],[7.974,49.11],[8.087,49.699],[8.204,50.288],[8.324,50.876],[8.448,51.463],[8.574,52.05],[8.704,52.636],[8.835,53.221],[8.97,53.806],[9.107,54.39],[9.246,54.974],[9.387,55.557],[9.53,56.14],[9.675,56.722],[9.822,57.304],[9.97,57.885],[10.121,58.466],[10.273,59.047],[10.426,59.627],[10.582,60.207],[10.738,60.786],[10.896,61.365],[11.055,61.944],[11.215,62.522],[11.376,63.1],[11.537,63.678],[11.7,64.255],[11.864,64.833],[12.029,65.41],[12.194,65.987],[12.36,66.563],[12.526,67.14],[12.694,67.716],[12.862,68.292],[13.03,68.868],[13.199,69.444],[13.369,70.019],[13.539,70.595],[13.71,71.17],[13.881,71.745],[14.052,72.321],[14.224,72.895],[14.396,73.47],[14.569,74.045],[14.742,74.62],[14.915,75.194],[15.089,75.768],[15.263,76.343],[15.438,76.917],[15.612,77.491],[15.787,78.065],[15.963,78.639],[16.138,79.213],[16.314,79.786],[16.49,80.36],[16.666,80.934],[16.843,81.507]],[[-3.13,81.566],[-3.179,80.968],[-3.228,80.369],[-3.277,79.771],[-3.326,79.173],[-3.374,78.575],[-3.422,77.977],[-3.47,77.379],[-3.518,76.78],[-3.565,76.182],[-3.612,75.584],[-3.659,74.986],[-3.706,74.387],[-3.752,73.789],[-3.798,73.19],[-3.843,72.592],[-3.888,71.994],[-3.933,71.395],[-3.978,70.797],[-4.022,70.198],[-4.065,69.6],[-4.109,69.001],[-4.151,68.403],[-4.194,67.804],[-4.236,67.205],[-4.277,66.607],[-4.318,66.008],[-4.358,65.409],[-4.397,64.81],[-4.437,64.211],[-4.475,63.612],[-4.513,63.013],[-4.55,62.415],[-4.586,61.815],[-4.621,61.216],[-4.656,60.617],[-4.69,60.018],[-4.723,59.419],[-4.755,58.82],[-4.786,58.22],[-4.816,57.621],[-4.844,57.021],[-4.872,56.422],[-4.898,55.822],[-4.923,55.223],[-4.946,54.623],[-4.967,54.023],[-4.987,53.424],[-5.005,52.824],[-5.021,52.224],[-5.034,51.624],[-5.045,51.024],[-5.053,50.424],[-5.059,49.824],[-5.062,49.223],[-5.062,48.623],[-5.058,48.023],[-5.052,47.423],[-5.042,46.823],[-5.029,46.223],[-5.012,45.623],[-4.991,45.023],[-4.967,44.424],[-4.937,43.824],[-4.904,43.225],[-4.865,42.626],[-4.822,42.028],[-4.773,41.43],[-4.719,40.832],[-4.659,40.235],[-4.593,39.638],[-4.52,39.043],[-4.441,38.448],[-4.355,37.854],[-4.261,37.261],[-4.16,36.67],[-4.052,36.079],[-3.936,35.491],[-3.812,34.903],[-3.681,34.318],[-3.544,33.733],[-3.401,33.151],[-3.253,32.569],[-3.102,31.988],[-2.95,31.408],[-2.799,30.827],[-2.651,30.245],[-2.509,29.662],[-2.376,29.077],[-2.253,28.49],[-2.142,27.9],[-2.045,27.308],[-1.96,26.714],[-1.875,26.119],[-1.788,25.526],[-1.698,24.932],[-1.605,24.339],[-1.509,23.747],[-1.408,23.155],[-1.302,22.565],[-1.191,21.975],[-1.073,21.387],[-0.948,20.8],[-0.816,20.214],[-0.676,19.631],[-0.529,19.049],[-0.379,18.468],[-0.227,17.887],[-0.077,17.306],[0.068,16.724],[0.21,16.141],[0.349,15.557],[0.489,14.973],[0.635,14.391],[0.794,13.813],[0.973,13.24],[1.179,12.676],[1.414,12.124],[1.677,11.585],[1.966,11.059],[2.287,10.552],[2.645,10.071],[3.029,9.609],[3.429,9.162],[3.841,8.725],[4.257,8.294],[4.676,7.863],[5.092,7.431],[5.501,6.992],[5.899,6.542],[6.279,6.078],[6.634,5.594],[6.952,5.086],[7.228,4.553],[7.468,4.003],[7.676,3.44],[7.856,2.868],[8.012,2.288],[8.148,1.704],[8.271,1.116],[8.386,0.527],[8.498,-0.062],[8.614,-0.651],[8.739,-1.238],[8.874,-1.823],[8.997,-2.41],[9.108,-3.0],[9.211,-3.591],[9.31,-4.183],[9.407,-4.775],[9.507,-5.367],[9.614,-5.958],[9.73,-6.546],[9.862,-7.132],[10.014,-7.712],[10.197,-8.284],[10.431,-8.836],[10.712,-9.366],[11.021,-9.881],[11.339,-10.389],[11.647,-10.905],[11.922,-11.437],[12.149,-11.993],[12.317,-12.569],[12.422,-13.159],[12.458,-13.758],[12.442,-14.358],[12.393,-14.956],[12.323,-15.552],[12.243,-16.147],[12.16,-16.741],[12.081,-17.336],[12.013,-17.932],[11.962,-18.53],[11.935,-19.13],[11.941,-19.73],[11.987,-20.328],[12.083,-20.92],[12.193,-21.51],[12.24,-22.108],[12.233,-22.708],[12.28,-23.305],[12.456,-23.877],[12.715,-24.418],[13.017,-24.937],[13.342,-25.442],[13.681,-25.937],[14.03,-26.425],[14.385,-26.909],[14.746,-27.388],[15.111,-27.864],[15.479,-28.338],[15.85,-28.81],[16.222,-29.281],[16.593,-29.753],[16.962,-30.226],[17.329,-30.701],[17.696,-31.176],[18.062,-31.652],[18.428,-32.127],[18.793,-32.604],[19.158,-33.08],[19.524,-33.555],[19.89,-34.031],[20.257,-34.506],[20.624,-34.98],[20.993,-35.454],[21.362,-35.927],[21.732,-36.399],[22.104,-36.871],[22.477,-37.341],[22.851,-37.81],[23.226,-38.279],[23.603,-38.746],[23.981,-39.212],[24.36,-39.677],[24.741,-40.141],[25.123,-40.604],[25.506,-41.066],[25.891,-41.526],[26.277,-41.986],[26.664,-42.444],[27.053,-42.901],[27.443,-43.357],[27.834,-43.812],[28.227,-44.266],[28.62,-44.719],[29.015,-45.171],[29.412,-45.622],[29.809,-46.072],[30.207,-46.52],[30.607,-46.968],[31.008,-47.415],[31.409,-47.861],[31.812,-48.306],[32.216,-48.75],[32.621,-49.193],[33.027,-49.635],[33.433,-50.076],[33.841,-50.516],[34.25,-50.956],[34.659,-51.395],[35.07,-51.832],[35.481,-52.269],[35.893,-52.706],[36.306,-53.141],[36.72,-53.576],[37.134,-54.01],[37.55,-54.443],[37.966,-54.875],[38.382,-55.307],[38.8,-55.738],[39.218,-56.169],[39.637,-56.598],[40.057,-57.027],[40.477,-57.456],[40.898,-57.883],[41.32,-58.31],[41.742,-58.737],[42.165,-59.163],[42.588,-59.588],[43.012,-60.012],[43.437,-60.437],[43.862,-60.86],[44.288,-61.283],[44.714,-61.705],[45.141,-62.127],[45.568,-62.549],[45.996,-62.97],[46.424,-63.391],[46.852,-63.811],[47.281,-64.231],[47.71,-64.65],[48.14,-65.07],[48.569,-65.488],[48.999,-65.907],[49.43,-66.325],[49.861,-66.743],[50.292,-67.161],[50.723,-67.578],[51.154,-67.995],[51.586,-68.412],[52.018,-68.828],[52.45,-69.245],[52.883,-69.661],[53.316,-70.077],[53.748,-70.492],[54.182,-70.908],[54.615,-71.323],[55.048,-71.738],[55.482,-72.153],[55.916,-72.567],[56.35,-72.982],[56.784,-73.396],[57.218,-73.81],[57.653,-74.224],[58.088,-74.638],[58.522,-75.052],[58.957,-75.465],[59.392,-75.878],[59.828,-76.292],[60.263,-76.705],[60.698,-77.118],[61.134,-77.53],[61.57,-77.943],[62.006,-78.356],[62.442,-78.768],[62.878,-79.18],[63.314,-79.593],[63.75,-80.005],[64.186,-80.417],[64.623,-80.829],[65.059,-81.24],[65.496,-81.652]]],"crossings":[[-6.523,0.301],[-7.205,0.453],[-7.899,0.542],[-8.597,0.561],[-9.296,0.537],[-9.994,0.494],[-10.692,0.448],[5.84,-0.4],[6.526,-0.475],[7.212,-0.555],[7.899,-0.629],[8.587,-0.686],[9.276,-0.73],[9.965,-0.773],[10.655,-0.799],[-2.129,-6.134],[-2.4,-6.751],[-2.68,-7.365],[-2.996,-7.96],[-3.354,-8.531],[-3.829,-8.999],[-4.45,-9.256],[-5.111,-9.388],[-5.779,-9.476],[12.028,27.559],[12.654,27.256],[13.267,26.926],[13.866,26.573],[14.453,26.199],[15.02,25.798],[15.57,25.372],[14.61,16.995],[14.383,16.357],[14.277,15.687],[14.293,15.009],[14.462,14.354],[14.865,13.812]],"slide":[[27.99,6.33,9.201],[27.661,6.282,9.015],[27.336,6.235,8.866],[27.019,6.187,8.751],[26.713,6.139,8.667],[26.419,6.092,8.611],[26.139,6.044,8.578],[25.874,5.996,8.565],[25.624,5.948,8.57],[25.389,5.901,8.589],[25.169,5.853,8.619],[24.963,5.805,8.658],[24.769,5.758,8.704],[24.586,5.71,8.754],[24.412,5.662,8.807],[24.246,5.615,8.863],[24.085,5.567,8.92],[23.927,5.519,8.979],[23.772,5.472,9.042],[23.622,5.424,9.117],[23.48,5.376,9.205],[23.345,5.328,9.306],[23.22,5.281,9.417],[23.105,5.233,9.539],[23.001,5.185,9.67],[22.908,5.138,9.809],[22.828,5.09,9.957],[22.761,5.042,10.11],[22.707,4.995,10.269],[22.667,4.947,10.432],[22.642,4.899,10.597],[22.631,4.852,10.764],[22.634,4.804,10.932],[22.652,4.756,11.098],[22.684,4.708,11.263],[22.73,4.661,11.424],[22.79,4.613,11.58],[22.863,4.565,11.731],[22.949,4.518,11.875],[23.046,4.47,12.011],[23.156,4.422,12.138],[23.276,4.375,12.255],[23.405,4.327,12.361],[23.543,4.279,12.456],[23.689,4.232,12.539],[23.842,4.184,12.608],[24.0,4.136,12.664],[24.162,4.088,12.707],[24.327,4.041,12.735],[24.494,3.993,12.749],[24.661,3.945,12.748],[24.828,3.898,12.733],[24.993,3.85,12.703],[25.155,3.802,12.66],[25.312,3.755,12.602],[25.464,3.707,12.532],[25.61,3.659,12.448],[25.747,3.612,12.352],[25.876,3.564,12.245],[25.995,3.516,12.127],[26.103,3.468,11.999],[26.2,3.421,11.862],[26.285,3.373,11.718],[26.356,3.325,11.566],[26.415,3.278,11.409],[26.46,3.23,11.248],[26.491,3.182,11.083],[26.507,3.135,10.917],[26.509,3.087,10.749],[26.497,3.039,10.582],[26.47,2.992,10.417],[26.429,2.944,10.254],[26.374,2.896,10.096],[26.305,2.848,9.943],[26.224,2.801,9.796],[26.13,2.753,9.657],[26.025,2.705,9.527],[25.909,2.658,9.406],[25.783,2.61,9.296],[25.648,2.562,9.197],[25.505,2.515,9.11],[25.354,2.467,9.036],[25.198,2.419,8.975],[25.038,2.372,8.927],[24.873,2.324,8.894],[24.707,2.276,8.875],[24.54,2.228,8.87],[24.372,2.181,8.88],[24.206,2.133,8.904],[24.043,2.085,8.943],[23.884,2.038,8.995],[23.73,1.99,9.061],[23.582,1.942,9.14],[23.442,1.895,9.232],[23.31,1.847,9.335],[23.187,1.799,9.449],[23.075,1.752,9.573],[22.974,1.704,9.707],[22.885,1.656,9.849],[22.808,1.608,9.998],[22.745,1.561,10.153],[22.695,1.513,10.313],[22.659,1.465,10.476],[22.637,1.418,10.643],[22.63,1.37,10.81],[22.624,1.314,11.022],[22.605,1.26,11.222],[22.574,1.208,11.408],[22.532,1.158,11.582],[22.48,1.111,11.744],[22.417,1.066,11.894],[22.344,1.023,12.033],[22.263,0.982,12.161],[22.172,0.944,12.277],[22.074,0.909,12.384],[21.968,0.876,12.48],[21.855,0.845,12.567],[21.736,0.817,12.645],[21.611,0.791,12.713],[21.48,0.768,12.773],[21.345,0.748,12.824],[21.206,0.73,12.868],[21.063,0.715,12.903],[20.916,0.702,12.932],[20.767,0.693,12.953],[20.616,0.686,12.968],[20.464,0.681,12.977],[20.31,0.68,12.98]]};
   const motion=[],boats=[],time={value:0},heading={value:new T.Vector2(0,-1)},reach={value:0};
   const sky=new T.Group(), ids=new Set(this.G().map(g=>g[0]));
   this.scene.add(sky);
@@ -400,8 +471,8 @@ installTown(root) {
   };
   const horizon=`
     float farSide=dot(scenePoint.xz,heading);
-    float haze=smoothstep(21.+reach,37.+reach,farSide);
-    vec3 dusk=mix(vec3(1.,.713,.604),vec3(.89,.52,.49),smoothstep(35.+reach,87.+reach,farSide));
+    float haze=smoothstep(34.+reach,52.+reach,farSide);
+    vec3 dusk=mix(vec3(1.,.713,.604),vec3(.89,.52,.49),smoothstep(48.+reach,100.+reach,farSide));
     outgoingLight=mix(outgoingLight,vec3(.932,.566,.547),smoothstep(79.,120.,length(scenePoint.xz)));
     outgoingLight=mix(outgoingLight,dusk,haze);`;
   const candy=`
@@ -436,6 +507,106 @@ installTown(root) {
     vec3 n=normalize(N), v=normalize(eye), r=reflect(-v,n);
     float spec=pow(max(dot(r,normalize(vec3(.72,.56,.42))),0.),32.);
     outgoingLight+=vec3(.51,.39,.35)*spec+vec3(.045,.018,.02)*pow(1.-max(0.,dot(v,n)),3.);`;
+  // Share one vertex-shaded mesh per resident type, independent of the map lights.
+  const residents=new Map();
+  function residentShape(kind){
+    if(residents.has(kind))return residents.get(kind);
+    const xyz=[],rgb=[],indices=[],light=new V(-.5,.85,.48).normalize();
+    function part(g,color,x,y,z,w,h,d,turn=0){
+      g.scale(w,h,d);g.rotateZ(turn);g.translate(x,y,z);
+      const base=xyz.length/3,c=new T.Color(color).convertSRGBToLinear(),normal=new V();
+      xyz.push(...g.attributes.position.array);
+      for(let i=0;i<g.attributes.normal.count;i++){
+        normal.fromBufferAttribute(g.attributes.normal,i);
+        const k=.41+.45*Math.max(0,normal.dot(light))+.12*normal.y;
+        rgb.push(c.r*k,c.g*k,c.b*k);
+      }
+      for(const i of g.index.array)indices.push(base+i);
+      g.dispose();
+    }
+    const ball=(...args)=>part(new T.SphereGeometry(1,16,12),...args);
+    const germ=kind==='germ',mail=kind==='hormone';
+    const coat=germ?0x3982c9:mail?0x9365cf:0xf7f3ee;
+    if(germ){
+      for(let j=0;j<9;j++){
+        const a=j*Math.PI*2/9,x=Math.cos(a),y=Math.sin(a);
+        ball(0x2754a5,.48*x,.64+.48*y,0,.065,.16,.065,a-1.57);
+        ball(0x6dc2de,.61*x,.64+.61*y,0,.09,.09,.09);
+      }
+    }else if(!mail){
+      for(let j=0;j<10;j++){
+        const a=j*Math.PI/5;
+        ball(coat,.35*Math.cos(a),.59+.35*Math.sin(a),-.02,.235,.24,.24);
+      }
+    }else{
+      for(const s of [-1,1]){
+        ball(0x7ee7fc,.52*s,.67,0,.29,.125,.1,s*.6);
+        ball(0xc1f9ff,.51*s,.51,0,.21,.09,.09,s*.3);
+      }
+      part(new T.TorusGeometry(.23,.036,8,32).rotateX(1.27),0xffcd49,0,1.18,0,1,1,1);
+    }
+    ball(coat,0,.59,0,.48,.48,.46);
+    for(const s of [-1,1]){
+      if(!mail)ball(germ?0x253d8d:0xb2dff6,s*.21,.108,.09,.155,.112,.18);
+      if(germ){
+        ball(0xfff0be,s*.164,.669,.429,.108,.099,.04);
+        ball(0x1a2047,s*.173,.757,.477,.145,.033,.023,s*.41);
+        ball(0xfff3d8,s*.068,.489,.466,.024,.047,.016);
+      }
+      ball(0x282040,s*.164,.672,germ?.469:.432,.052,.077,.04);
+      ball(0xffffff,s*.164-.012,.7,germ?.506:.467,.017,.018,.012);
+      ball(germ?0x679ee6:0xff9abe,s*.277,.563,.375,.071,.038,.03);
+    }
+    part(new T.TorusGeometry(germ?.134:.078,.021,6,14,Math.PI),0x36203e,0,.56,.461,1,.72,1,germ?3.38:Math.PI);
+    if(mail){
+      part(new T.BoxGeometry(),0xffca45,0,.295,.432,.49,.29,.09);
+      for(const s of [-1,1])ball(0xfff7d7,.106*s,.366,.484,.148,.02,.018,s*.55);
+      ball(0xff597b,0,.304,.487,.048,.048,.025);
+    }
+    const geo=new T.BufferGeometry();
+    geo.setAttribute('position',new T.Float32BufferAttribute(xyz,3));
+    geo.setAttribute('color',new T.Float32BufferAttribute(rgb,3));
+    geo.setIndex(indices);geo.computeVertexNormals();residents.set(kind,geo);return geo;
+  }
+  const populate=(obj,i,p,phase)=>{
+    const kind=i===4?'germ':[7,26].includes(i)?'hormone':
+      [0,2,3,6,10,16,22,24].includes(i)?'white-cell':null;
+    if(!kind){root.remove(obj);return}
+    obj.geometry=residentShape(kind);obj.name=kind;
+    obj.material.side=T.FrontSide;
+    obj.material.onBeforeCompile=shader=>{
+      shader.vertexShader='varying vec3 napPos,napN;\n'+shader.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n napPos=position;napN=normalMatrix*normal;');
+      shader.fragmentShader='varying vec3 napPos,napN;\n'+shader.fragmentShader.replace('#include <color_fragment>',`
+        #include <color_fragment>
+        vec3 q=fract(floor(napPos*165.)*vec3(.1031,.11369,.13787));
+        q+=dot(q,q.yzx+19.19);
+        float grain=fract((q.x+q.y)*q.z)-.5;
+        float fuzz=pow(1.-abs(normalize(napN).z),3.);
+        diffuseColor.rgb*=1.+.105*grain;
+        diffuseColor.rgb+=vec3(.078,.064,.084)*fuzz;
+      `);
+    };
+    if(kind==='germ'){
+      // Pause behind the heart, peek, scamper around the rim and retreat.
+      motion.push(t=>{
+        const u=t%11, ease=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)};
+        const angle=-1.52+.72*ease((u-1)/1.5)+1.68*ease((u-3.4)/3)-2.4*ease((u-7.6)/3.1);
+        const run=Math.abs(Math.cos(angle))*((u>3.4&&u<6.4)||(u>7.6&&u<10.7)?1:0);
+        obj.position.set(5.98*Math.cos(angle),.145+run*.16*Math.abs(Math.sin(t*11)),5.98*Math.sin(angle));
+        obj.rotation.y=Math.atan2(this.cam.position.x-obj.position.x,this.cam.position.z-obj.position.z)+.38*Math.sin(t*4);
+        obj.rotation.z=.14*Math.sin(t*3)+run*.22*Math.sin(t*11);
+      });
+      return;
+    }
+    const speed=1.85;
+    motion.push(t=>{
+      const a=t*speed+phase,drift=Math.sin(a*.55);
+      obj.rotation.y=Math.atan2(this.cam.position.x-p.x,this.cam.position.z-p.z)+.34*drift;
+      obj.rotation.z=.11*Math.sin(a);
+      obj.position.x=p.x+.24*drift;
+      obj.position.y=p.y+(kind==='hormone'?.56+.17*Math.sin(a):.046*Math.abs(Math.sin(a)));
+    });
+  }
   let boatModel;
   for(const obj of [...root.children]){
     if(!obj.isMesh)continue;
@@ -457,7 +628,7 @@ installTown(root) {
         const tint=floor?[.932,.566,.547]:bank?[.912,.475,.455]:id==='artery'?[.567,.041,.097]:[.382,.548,.84];
         for(let i=0;i<pos.count;i++){
           const x=p.x+pos.getX(i),z=p.z+pos.getZ(i);
-          const f=T.MathUtils.smoothstep(Math.hypot(x,z),38,44);
+          const f=T.MathUtils.smoothstep(Math.hypot(x,z),49,55);
           if(!f)continue;
           const level=pos.getY(i)+p.y;
           const end=floor?Math.min(level,0):bank?level+.39:.124;
@@ -523,7 +694,7 @@ installTown(root) {
     else if(action==='snack'){
       const path=new T.CatmullRomCurve3(routes.slide.map(a=>new V(...a)));
       motion.push(t=>{const u=(t/9)%1;path.getPointAt(u,obj.position);obj.scale.setScalar(Math.min(1,30*u,20*(1-u)))});
-    } else if(id.startsWith('Citizen'))motion.push(t=>{obj.rotation.z=.023*Math.sin(t*1.58+phase);obj.rotation.y=.19*Math.sin(t*.63+phase)});
+    } else if(id.startsWith('Citizen'))populate(obj,Number(id.slice(7)),p,phase);
   }
   if(boatModel){
     const shade=new T.Mesh(new T.PlaneGeometry(2.53,2.95),new T.ShaderMaterial({
@@ -561,7 +732,7 @@ installTown(root) {
     for(const {o,path,j,length,offset} of boats){
       const u=(offset+t*1.3/length)%1;
       const p=path.getPointAt(u,o.position);
-      let d=Math.min(40-Math.hypot(p.x,p.z),27+reach.value-p.x*heading.value.x-p.z*heading.value.y,j?Math.hypot(p.x-2.51,p.z-10.23)-1.53:10);
+      let d=Math.min(52-Math.hypot(p.x,p.z),37+reach.value-p.x*heading.value.x-p.z*heading.value.y,j?Math.hypot(p.x-2.51,p.z-10.23)-1.53:10);
       for(const [x,y] of routes.crossings)d=Math.min(d,Math.hypot(p.x-x,p.z+y));
       o.visible=d>.16;
       if(!o.visible)continue;
@@ -615,7 +786,7 @@ makeSky() {
   const horizon=new T.Vector3(),forward=new T.Vector3();
   return (t,reach,heading)=>{
     const target=this.controls.target,angle=this.controls.getPolarAngle();
-    const span=35+reach-target.x*heading.x-target.z*heading.y;
+    const span=47+reach-target.x*heading.x-target.z*heading.y;
     horizon.set(target.x+span*heading.x,0,target.z+span*heading.y);
     cam.updateMatrixWorld();
     horizon.applyMatrix4(cam.matrixWorldInverse);
@@ -728,6 +899,39 @@ cellAt(x,y) {
   return closest;
 }
 
+// In the zoomed-out phone view, keep neighbouring cells individually tappable.
+// Start with the true anchors each frame. Never displace the buildings themselves.
+spaceCells() {
+  const {clientWidth:w,clientHeight:h}=this.canvas;
+  if(w>640||!w||!h||!this.pins||this.walking||this.state.quiet)return;
+  const list=this.cellLayout||(this.cellLayout=[]);
+  let n=0;
+  for(const pin of Object.values(this.pins)){
+    if(!pin.visible)continue;
+    const pt=list[n]||(list[n]={pos:new window.THREE.Vector3()});
+    const p=pt.pos.copy(pin.position).project(this.cam);
+    if(Math.abs(p.z)>1||Math.abs(p.x)>1.1||Math.abs(p.y)>1.1)continue;
+    pt.pin=pin;pt.x0=p.x*=w*.5;pt.y0=p.y*=h*.5;n++;
+  }
+  for(let pass=0;pass<4;pass++){
+    for(let i=0;i<n;i++)for(let j=0;j<i;j++){
+      const a=list[i].pos,b=list[j].pos,dx=a.x-b.x,dy=a.y-b.y,d2=dx*dx+dy*dy;
+      if(d2>=900||d2<.01)continue;
+      const k=.5*(30/Math.sqrt(d2)-1);
+      a.x+=dx*k;a.y+=dy*k;b.x-=dx*k;b.y-=dy*k;
+    }
+  }
+  for(let i=0;i<n;i++){
+    const {pin,pos,x0,y0}=list[i];
+    const dx=pos.x-x0,dy=pos.y-y0,d=Math.hypot(dx,dy);
+    if(d<.01)continue;
+    const f=Math.min(1,11/d);
+    pos.x=(x0+dx*f)*2/w;pos.y=(y0+dy*f)*2/h;
+    pin.position.copy(pos.unproject(this.cam));
+    pin.updateMatrixWorld();
+  }
+}
+
   makeLabels() {
     const T = window.THREE, H = this.H();
     this.G().forEach(([id, key, name, hood, , , proto]) => {
@@ -780,31 +984,50 @@ cellAt(x,y) {
   }
   pick(id, fly) {
     if (id && !this.userMuted) { try { if (!this.selSfx) { this.selSfx = new Audio('./assets/f81ee08717351f9cc000dc8b992dddac.webm'); this.selSfx.volume = 0.7; } this.selSfx.currentTime = 0; const q = this.selSfx.play(); if (q && q.catch) q.catch(() => {}); } catch (e) {} }
-    this.setState({ picked: id, quiet:false });
+    const game=this.G().find(g=>g[0]===id);
+    this.setState({ picked:id, quiet:false, hover:null, hood:null, touched:true, outer:!!game?.[8] });
     const g = this.groups && this.groups[id];
-    if (fly && g && g.center) this.flyTo(g.center.clone().add(new window.THREE.Vector3(0, id==="lungs"?3.5:id==="guards"||id==="teeth"?2.2:1.1, 0)), (id==="lungs"?34:id==="guards"||id==="teeth"?30:id==="drum"?26:22)*Math.max(1,this.cam.aspect/1.38));
+    if(fly && g && g.center && game?.[8]){
+      const [x,y,yaw,r]=game[8],cam=this.cam;
+      const halfH=Math.tan(cam.fov*Math.PI/360), aspect=cam.aspect;
+      const dist=Math.max(14, Math.max(6.52,r*1.35)/halfH, (r+1.6)/(halfH*aspect));
+      const target=new window.THREE.Vector3(x,2.26,-y);
+      const direction=new window.THREE.Vector3(Math.sin(yaw+.13),.58,Math.cos(yaw+.13)).normalize();
+      const w=this.canvas.clientWidth,h=this.canvas.clientHeight;
+      if(w<=640&&h>530)target.y-=.32*dist*halfH;
+      else {
+        const dx=Math.max(0,Math.min(.45,(Math.min(440,w*.47)*2/w-.35)))*dist*halfH*aspect;
+        target.x+=dx*Math.cos(yaw+.13);target.z-=dx*Math.sin(yaw+.13);
+      }
+      this.flyTo(target,dist);
+      this.fly.p1.copy(target).addScaledVector(direction,dist);
+      return;
+    }
+    if (fly && g && g.center) this.flyTo(g.center.clone().add(new window.THREE.Vector3(0, id==="lungs"?3.5:id==="guards"||id==="teeth"?2.2:1.1, 0)), (id==="lungs"?34:id==="guards"||id==="teeth"?30:id==="drum"?26:22)*Math.max(.87,Math.min(1.2,this.cam.aspect/1.38)));
   }
   renderVals() {
     const S = this.state, H = this.H();
     const games = this.G().map(([id, key, name, hood, quote, skill, proto, href]) => ({
       id, name, quote, skill, href, hood: H[hood].name, color: H[hood].color, soft: H[hood].soft,
       status: proto === 'play' ? 'Play now' : proto ? 'Prototype first' : 'Coming soon',
-      badgeBg: proto === 'play' ? '#8ED9A8' : proto ? '#FFD66B' : '#EEF2F6', badgeInk: proto === 'play' ? '#14532D' : proto ? '#5A4300' : '#1E3A5F',
+      preview: !!H[hood].outer, badgeBg: proto === 'play' ? '#8ED9A8' : proto ? '#FFD66B' : '#EEF2F6', badgeInk: proto === 'play' ? '#14532D' : proto ? '#5A4300' : '#1E3A5F',
       playable: proto === 'play', hoodKey: hood,
       pick: () => this.pick(id, true) }));
-    const hoods = Object.keys(H).map((k) => ({ name: H[k].name, color: H[k].color, on: S.hood === k ? 'true' : 'false', ring: S.hood === k ? H[k].color : '#FFFFFF',
+    const hoods = Object.keys(H).filter(k=>!!H[k].outer===S.outer).map((k) => ({ name: H[k].name, color: H[k].color, on: S.hood === k ? 'true' : 'false', ring: S.hood === k ? H[k].color : '#FFFFFF',
       pick: () => {
         const nk = S.hood === k ? null : k;
-        this.setState({ hood: nk });
+        this.setState({ hood: nk, touched:true, picked:null, hover:null });
         const T = window.THREE; if (!nk || !T || !this.groups) return;
         const pts = games.filter((g) => g.hoodKey === nk).map((g) => this.groups[g.id] && this.groups[g.id].center).filter(Boolean);
         if (!pts.length) return; const c = new T.Vector3(); pts.forEach((p) => c.add(p)); c.divideScalar(pts.length);
-        const span=Math.max(...pts.map(p=>p.distanceTo(c)))+6; this.flyTo(c, Math.max(33,span*2.48/Math.min(1,this.cam.aspect)));
+        const span=Math.max(...pts.map(p=>p.distanceTo(c)))+6; this.flyTo(c, Math.max(33,span*2.66/Math.min(1,this.cam.aspect)));
       } }));
     const sel = games.find((g) => g.id === S.picked);
     const hv = S.hover && games.find((g) => g.id === S.hover.id);
     return {
       canvasRef: this.canvasRef, games, hoods,
+      outerLabel:S.outer?'Town center':'New places',
+      toggleOuter:()=>this.setState({outer:!S.outer,hood:null,hover:null,touched:true}),
       simpleMode:S.quiet?'yes':'no',viewLabel:S.quiet?'Show game controls':'Hide game controls',
       toggleView:()=>this.setState({quiet:!S.quiet,picked:null,hover:null,touched:true}),
       soundOn: S.sound ? 'true' : 'false', soundLabel: S.sound ? ((this.L() === 'uk') ? 'Море і серцебиття' : 'Sea and heartbeat') : ((this.L() === 'uk') ? 'Без звуку' : 'Sound off'), soundWaves: S.sound ? '1' : '0.25',
@@ -814,7 +1037,7 @@ cellAt(x,y) {
       cursor: hv ? 'pointer' : 'grab',
       hoverOn: false, hoverName: hv ? hv.name : '', hoverColor: hv ? hv.color : '#FFFFFF',
       hoverX: S.hover ? S.hover.x + 'px' : '0px', hoverY: S.hover ? S.hover.y + 'px' : '0px',
-      hasSel: !!sel, selPlayable: !!sel && sel.playable, selHref: sel && sel.href ? sel.href : 'HeartbeatTown.dc.html',
+      hasSel: !!sel, isPreview:!!sel?.preview, isOriginal:!!sel&&!sel.preview, selPlayable: !!sel && sel.playable, selHref: sel && sel.href ? sel.href : 'HeartbeatTown.dc.html',
       sel: sel || { name: '', quote: '', skill: '', hood: '', color: '#FFFFFF', soft: '#FFFFFF', status: '', badgeBg: '#FFFFFF', badgeInk: '#1E3A5F' },
       close: () => { this.setState({ picked: null }); },
       home: () => { this.setState({ picked: null, hood: null }); if (this.cam && this.home0) { this.fly = { p0: this.cam.position.clone(), q0: this.controls.target.clone(), p1: this.home0.pos.clone(), q1: this.home0.tgt.clone(), t0: performance.now(), dur: 1000 }; } }

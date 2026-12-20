@@ -7,37 +7,59 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>My hero · Whyo Islands</title>
-<link rel="stylesheet" href="./_runtime/wardrobe.css?v=9bbb9d550d">
+<title>Build My Hero · whyo</title>
+<link rel="stylesheet" href="./_runtime/wardrobe.css?v=8e628308d0">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Nunito:wght@600;700;800;900&amp;display=swap">
 <script src="./_runtime/react.js"></script>
 <script src="./_runtime/react-dom.js"></script>
 <script src="./_runtime/support.js"></script>
-<script src="./_runtime/lai-knowledge.js"></script>
+<script src="./_runtime/lai-knowledge.js?v=2d1eead639"></script>
 <script src="./assets/8368cef67b5cb2009c4e4164fdfb6777.js"></script>
-<script src="./_runtime/hero.js?v=9bbb9d550d"></script>
+<script src="./_runtime/hero.js?v=8e628308d0"></script>
 <script src="./assets/f29a4733abbdd36badc741e40633cb92.js"></script>
-<script src="./_runtime/adrian.js?v=9bbb9d550d"></script>
-<script src="./_runtime/buddy.js?v=9bbb9d550d"></script>
+<script src="./_runtime/hair.js?v=8e628308d0"></script>
+<script src="./_runtime/plush.js?v=8e628308d0"></script>
+<script src="./_runtime/adrian.js?v=8e628308d0"></script>
+<script src="./_runtime/buddy.js?v=8e628308d0"></script>
+<script src="./_runtime/flight.js?v=236cd22f7f"></script>
 </head>
 <body>
 <x-dc><div id="sun"><dc-import name="PlaytimeSun"></dc-import></div></x-dc>
 <script type="text/x-dc" data-dc-script>class Component extends DCLogic {renderVals(){return {}}}</script>
+<!-- The supplied artwork stays intact. Trace the lilac silhouette in its
+     638 × 420 coordinate system, then scale with the two responsive badges. -->
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+<clipPath id="hero-cut" clipPathUnits="objectBoundingBox">
+<path transform="scale(.001567398 .002380952)" d="M39 344 C15 312 17 170 42 139 C60 112 106 118 127 153 Q133 162 140 153 L126 119 C100 57 180 38 218 74 Q232 62 250 75 Q258 63 275 64 C280 23 310 16 332 38 Q373 31 384 79 Q389 89 395 80 C436 25 484 79 461 119 L451 136 Q448 147 465 145 C535 139 592 229 553 299 C520 357 442 362 395 324 Q388 317 385 327 C384 354 335 367 315 341 Q313 338 307 343 Q264 371 215 341 Q210 338 206 343 C187 362 153 358 136 341 Q131 336 127 342 C111 377 59 377 39 344 Z"/>
+</clipPath></defs></svg>
 <header><a id="back" href="Main.dc.html"></a><h1 id="title"></h1><div id="tools"><button id="undo" disabled></button><button id="shuffle"></button></div></header>
 <main>
+<nav id="tabs"></nav>
 <section id="stage">
 <canvas id="doll" tabindex="0"></canvas>
-<div id="style"><button id="quest"></button><button id="mini"></button></div>
 <button id="zoom"></button>
 <div id="poses"><button id="left"></button><button id="wave"></button><button id="walk" aria-pressed="false"></button><button id="right"></button></div>
 </section>
 <section id="panel">
-<nav id="tabs"></nav>
+
 <section id="options"></section>
 <form id="save"><label id="label" for="name"></label><div id="namebox"><input id="name" autocomplete="off" maxlength="14" spellcheck="false"><button type="button" id="suggest"></button></div><button id="done"></button></form>
 </section>
 </main>
-<dialog id="places"><button id="close"></button><h2></h2><p></p><div id="islands"></div></dialog>
+<dialog id="party" aria-labelledby="greeting heroTitle">
+<div id="heroBadge"><span id="greeting"></span><h2 id="heroTitle"></h2></div>
+<button id="editHero"></button><button id="explore"></button>
+</dialog>
+<dialog id="places" aria-labelledby="destination" aria-describedby="saveNote">
+ <button id="close"></button>
+ <div id="airspace">
+  <h2 id="destination" tabindex="-1"><span></span> <bdi></bdi></h2>
+  <p id="mapHelp"></p>
+  <span id="saveNote" hidden></span>
+  <button id="pilot"></button>
+  <nav id="islands"></nav>
+ </div>
+</dialog>
 <div role="status" id="status"></div>
-<script src="./_runtime/wardrobe.js?v=9bbb9d550d"></script>
+<script src="./_runtime/wardrobe.js?v=8e628308d0"></script>
 </body></html>

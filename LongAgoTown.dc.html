@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<head>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta charset="utf-8">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -10,16 +10,19 @@
 <script src="./_runtime/react.js"></script>
 <script src="./_runtime/react-dom.js"></script>
 <script src="./_runtime/support.js"></script>
-<script src="./_runtime/lai-knowledge.js"></script>
+<script src="./_runtime/lai-knowledge.js?v=2d1eead639"></script>
 <script src="./assets/8368cef67b5cb2009c4e4164fdfb6777.js"></script>
 <script src="./assets/f29a4733abbdd36badc741e40633cb92.js"></script>
 <script src="./assets/b69151966dad1cc480dd43e860b44a09.js"></script>
-<link rel="stylesheet" href="./_runtime/walk.css?v=9bbb9d550d">
-<script src="./_runtime/hero.js?v=9bbb9d550d"></script>
-<script src="./_runtime/buddy.js?v=9bbb9d550d"></script>
-<script src="./_runtime/adrian.js?v=9bbb9d550d"></script>
-<script src="./_runtime/terrain.js?v=9bbb9d550d"></script>
-<script src="./_runtime/walk.js?v=9bbb9d550d"></script>
+<link rel="stylesheet" href="./_runtime/walk.css?v=8e628308d0">
+<script src="./_runtime/hero.js?v=8e628308d0"></script>
+<script src="./_runtime/buddy.js?v=8e628308d0"></script>
+<script src="./_runtime/hair.js?v=8e628308d0"></script>
+<script src="./_runtime/plush.js?v=8e628308d0"></script>
+<script src="./_runtime/adrian.js?v=8e628308d0"></script>
+<script src="./_runtime/terrain.js?v=8e628308d0"></script>
+<script src="./_runtime/explore.js?v=8e628308d0"></script>
+<script src="./_runtime/walk.js?v=8e628308d0"></script>
 </head>
 <body>
 <x-dc>
@@ -56,7 +59,7 @@ a{color:#1E3A5F}a:hover{color:#E8665A}
 </div>
 </sc-if>
 
-<div style="position: absolute; top: 0; left: 0; right: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 124px 14px max(2vw, 12px); pointer-events: none">
+<div class="hw-nav" style="position: absolute; top: 0; left: 0; right: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 124px 14px max(2vw, 12px); pointer-events: none">
 <a href="Main.dc.html" style="pointer-events: auto; display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border-radius: 999px; background: rgba(255,255,255,.95); text-decoration: none; font-weight: 700; box-shadow: 0 4px 12px rgba(60,40,20,.2)">
 <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5" stroke="#1E3A5F" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>{{t.back}}</a>
 <div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: clamp(30px, 3.6vw, 48px); color: #FFFFFF; text-shadow: 0 3px 0 #C9783E, 0 8px 18px rgba(60,40,20,.35)">{{t.title}}</div>
@@ -82,7 +85,7 @@ a{color:#1E3A5F}a:hover{color:#E8665A}
 </div>
 
 <sc-if value="{{showHint}}" hint-placeholder-val="{{ false }}">
-<div style="position: absolute; left: 50%; top: 84px; transform: translateX(-50%); padding: 9px 16px; border-radius: 999px; background: rgba(255,255,255,.92); font-weight: 700; font-size: 14px; pointer-events: none; white-space: nowrap; box-shadow: 0 4px 12px rgba(60,40,20,.2)">{{t.hint}}</div>
+<div class="hw-tip" style="position: absolute; left: 50%; top: 84px; transform: translateX(-50%); padding: 9px 16px; border-radius: 999px; background: rgba(255,255,255,.92); font-weight: 700; font-size: 14px; pointer-events: none; white-space: nowrap; box-shadow: 0 4px 12px rgba(60,40,20,.2)">{{t.hint}}</div>
 </sc-if>
 
 <sc-if value="{{hasSel}}" hint-placeholder-val="{{ false }}">

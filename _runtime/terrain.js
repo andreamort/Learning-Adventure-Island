@@ -3,11 +3,11 @@
 (function(T){
 const maps={
   hometown:{r:54,scale:.93,x:6.7,z:36.8,low:-.15,high:1.15},
-  heartbeat:{r:40,scale:.82,x:0,z:8,low:-.12,high:1},
+  heartbeat:{r:48,scale:.82,x:0,z:8,low:-.12,high:1},
   sprout:{r:24,scale:.65,x:-.86,z:8.63,low:-.7,high:.735},
   melody:{r:11.83,scale:.365,x:0,z:8.53,low:-.02,high:.39},
   stargazer:{r:1.45,scale:.177,x:-.26,z:1.13,low:.14,high:.21},
-  brainworks:{r:25,scale:.64,x:1.8,z:3.3,low:-.06,high:.35},
+  brainworks:{r:25,scale:.45,x:1.8,z:3.3,low:-.06,high:.35},
   longago:{r:16,scale:.48,x:0,z:4.5,low:-.2,high:.31},
   compass:{r:13.75,scale:.44,x:0,z:7,low:.18,high:.48},
   gearworks:{r:25,scale:.72,x:0,z:22.8,low:-.02,high:11}
@@ -68,7 +68,9 @@ function bake(app,id){
    const y=height[i];
    const limit=gear?app.tierTop(dist)+.29:high;
    invalid[i]=+(dist>r||y<low||y>limit||water[i]>=y-.013||
-     (id==='brainworks'&&Math.hypot(x/24,z/16)>1)||
+     // GroundFill extends farther west than east. Follow its offset so the
+     // western park remains open with the larger town hall and fairground.
+     (id==='brainworks'&&Math.hypot((x+.62)/24.15,z/16.27)>1)||
      (id==='sprout'&&Math.hypot(x/21,z/18.6)>1)||
      (id==='hometown'&&Math.abs(z)>43)||
      (space&&Math.hypot(x+.25,z+.05)<.81));
@@ -89,13 +91,34 @@ function bake(app,id){
     }
    return best;
  }
+ function clear(a,b){
+   const count=Math.ceil(a.distanceTo(b)/(step*.36));
+   let from=toCell(a.x,a.z);
+   for(let j=1;j<=count;j++){
+     const to=toCell(a.x+(b.x-a.x)*j/count,a.z+(b.z-a.z)*j/count);
+     if(!can(from,to))return false;
+     if(to!==from&&Math.abs(to-from)!==1&&Math.abs(to-from)!==n){
+       const row=Math.sign(to-from)*n;
+       if(!can(from,from+row)||!can(from,to-row))return false;
+     }
+     from=to;
+   }
+   return true;
+ }
  // Breadth-first search with diagonal corner checks. Compress straight runs.
- function path(start,end){
-   if(!valid(start)||!valid(end))return [];
+ function path(start,end,approach){
+   if(!valid(start)||(!valid(end)&&!approach))return [];
    const prev=new Int32Array(total).fill(-1),queue=new Int32Array(total);
    queue[0]=start;prev[start]=start;let head=0,tail=1;
-   while(head<tail&&prev[end]<0){
+   let best=start,score=Infinity;
+   while(head<tail&&(approach||prev[end]<0)){
      const i=queue[head++];
+     if(approach){
+       const x=(i%n-half)*step,z=(Math.floor(i/n)-half)*step;
+       const d=(x-approach.x)**2+(z-approach.z)**2;
+       if(d<score){best=i;score=d}
+       if(score<step*step*.49)break;
+     }
      for(const d of dirs){
        const j=i+d;
        if(prev[j]!==-1||!can(i,j))continue;
@@ -106,12 +129,20 @@ function bake(app,id){
        prev[j]=i;queue[tail++]=j;
      }
    }
+   if(approach)end=best;
    if(prev[end]<0)return [];
    const out=[];let last=0;
    for(let i=end;i!==start;i=prev[i]){
      if(i-prev[i]!==last)out.push(point(i));last=i-prev[i];
    }
-   return out.reverse();
+   // Remove stair steps wherever the entire straight segment is walkable.
+   const nodes=[point(start),...out.reverse()],smooth=[];
+   for(let i=0;i<nodes.length-1;){
+     let j=nodes.length-1;
+     while(j>i+1&&!clear(nodes[i],nodes[j]))j--;
+     smooth.push(nodes[j]);i=j;
+   }
+   return smooth;
  }
  // A shoe spans more than one grid sample. Bridge tiny seams between pavers.
  const original=height.slice();
@@ -120,7 +151,7 @@ function bake(app,id){
      height[i]=Math.max(height[i],original[i+d]);
  }
  const spawn=nearest(cfg.x,cfg.z,r);
- return {cfg,spawn,point,nearest,path,toCell,valid,can,height,n,step,parent};
+ return {cfg,spawn,point,nearest,path,clear,toCell,valid,can,height,n,step,parent};
 }
 window.WhyoTerrain={bake,maps};
 })(window.THREE);

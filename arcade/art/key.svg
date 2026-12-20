@@ -1,0 +1,5 @@
+<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg"><g transform="rotate(28 40 40)" stroke-linecap="round" fill="none">
+<path d="M40 26V72M41 55H29M41 68H26" stroke="#c56918" stroke-width="13"/>
+<path d="M40 24V70M41 53H29M41 66H26" stroke="#ffcd43" stroke-width="10"/>
+<path d="M40 4L48 15 60 19 52 28 53 41 40 36 27 41 28 28 20 19 32 15Z" stroke="#ef9c22" stroke-width="6" fill="#ffdc4a" stroke-linejoin="round"/>
+<circle cx="40" cy="24" r="7" fill="#fff6b0"/><path d="M30 43H51" stroke="#3bbfb2" stroke-width="9"/></g></svg>

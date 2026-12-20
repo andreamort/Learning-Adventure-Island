@@ -2,15 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<title>Island hub homepage</title>
+<title>whyo</title>
 <script src="./_runtime/react.js"></script>
 <script src="./_runtime/react-dom.js"></script>
 <script src="./_runtime/support.js"></script>
-<script src="./_runtime/lai-knowledge.js"></script>
+<script src="./_runtime/lai-knowledge.js?v=2d1eead639"></script>
 </head>
 <body>
 <x-dc>
@@ -27,21 +28,81 @@ a{color:#1E3A5F}a:hover{color:#E8665A}
 .stage{position:absolute;left:50%;top:50%;width:max(100vw,calc(100vh * 2.357));aspect-ratio:3168/1344;transform:translate(-50%,-50%);transform-origin:0 0;will-change:transform;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
 .stage>img{-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(180deg,transparent,#000 4%,#000 96%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent),linear-gradient(180deg,transparent,#000 4%,#000 96%,transparent);mask-composite:intersect;-webkit-user-drag:none;pointer-events:none}
 .clouds{position:absolute;inset:0;pointer-events:none;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
-.zoomctl{position:absolute;right:18px;bottom:22px;z-index:6;display:flex;flex-direction:column;gap:8px}
-.zoomctl button{width:48px;height:48px;border-radius:50%;border:3px solid #fff;background:rgba(255,255,255,.94);color:#1E3A5F;font:700 24px/1 Fredoka,sans-serif;box-shadow:0 5px 0 rgba(30,58,95,.18),0 8px 18px rgba(30,58,95,.2);cursor:pointer;display:grid;place-items:center;padding:0}
+.zoomctl{position:absolute;right:18px;bottom:56px;z-index:6;display:flex;flex-direction:column;gap:8px}
+.zoomctl button{width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:#1E3A5F;font:700 24px/1 Fredoka,sans-serif;box-shadow:0 4px 12px #2244731a;cursor:pointer;display:grid;place-items:center;padding:0}
 .zoomctl button:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(30,58,95,.18)}
 .zoomctl button svg{width:22px;height:22px}
 .cloud{position:absolute;left:0;pointer-events:none;animation:drift linear infinite;will-change:transform}
 @keyframes drift{from{transform:translateX(-30vw)}to{transform:translateX(110vw)}}
 .spot{position:absolute;transform:translate(-50%,-50%);border:0;padding:0;cursor:pointer;border-radius:50%;background:transparent;transition:background .2s ease}
-.spot:hover,.spot:focus-visible,.spot.on{background:radial-gradient(closest-side,rgba(255,255,255,.35),rgba(255,255,255,0))}
+.spot:hover,.spot:focus-visible,.spot.on{background:#ffffff1a}
 .spot:focus-visible{outline:none}
 .tag{position:absolute;left:50%;top:4%;pointer-events:none;opacity:0;transform:translate(-50%,-30%) scale(.85);transition:opacity .2s ease,transform .2s ease;filter:drop-shadow(0 6px 10px rgba(30,58,95,.3))}
 .spot:hover .tag,.spot:focus-visible .tag,.spot.on .tag{opacity:1;transform:translate(-50%,-60%) scale(1)}
 @media (hover:none){.tag{opacity:1;transform:translate(-50%,-60%) scale(1)}}
 @media (prefers-reduced-motion:reduce){.cloud{animation:none}.tag,.spot{transition:none}}
-@media (max-width:900px){.hint{display:none !important}}
-@media (max-width:640px){.navlinks{display:none !important}.sheet{left:12px !important;right:12px !important;bottom:12px !important;max-width:none !important}}
+
+
+.home-nav{position:absolute;z-index:56;inset:0 0 auto;pointer-events:none;padding:10px 0 0 16px}
+.home-brand{position:relative;isolation:isolate;width:clamp(180px,18vw,235px);aspect-ratio:360/160;margin:0}
+.home-brand svg{display:block;width:100%;height:100%}
+.home-brand img{position:absolute;left:15%;top:18%;width:70%;height:66%;object-fit:cover;clip-path:polygon(0 16%,16% 0,87% 0,90% 25%,100% 37%,100% 100%,0 100%);mix-blend-mode:multiply}
+.home-tools{display:flex;align-items:center;gap:12px;pointer-events:auto;font:600 17px/1.15 Fredoka,Nunito,system-ui,sans-serif}
+.home-tools a,.home-tools summary,.home-list button{display:flex;align-items:center}
+.utilities{position:absolute;right:85px;top:16px}
+.home-tools summary{background:#fff;border:0;box-shadow:0 4px 12px #2244731a;min-height:48px}
+.home-list{background:white;box-shadow:0 8px 22px #15517e21}
+.home-tools a,.home-tools summary,.home-list button{gap:7px;min-height:44px;border-radius:24px;padding:0 15px;color:#203e64;cursor:pointer;text-decoration:none;white-space:nowrap;list-style:none}
+.home-tools summary::-webkit-details-marker{display:none}
+.home-tools svg{width:21px;height:21px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.home-tools summary:after{content:'';width:6px;height:6px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);margin-left:2px}
+.home-tools details[open] summary:after{transform:translateY(2px) rotate(225deg)}
+.home-tools a:hover,.home-tools summary:hover,.home-tools details[open] summary,.home-list button:hover{background:#e3f4fe}
+.home-tools :focus-visible{outline:3px solid #175fbc;outline-offset:2px}
+.play-dock{position:absolute;z-index:8;bottom:max(26px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);gap:18px;font-size:22px}
+.play-dock a{min-height:58px;padding:0 26px;gap:11px;border-radius:32px;color:#183b61;background:#88e5c8;box-shadow:0 5px 14px #21447622;transition:transform .16s ease}
+.play-dock .hero-link{background:#ffdb66}
+.play-dock a:hover{transform:translateY(-2px)}
+.play-dock a:active{transform:translateY(3px)}
+.play-dock svg{width:27px;height:27px;stroke:none;fill:currentColor}
+.home-tools details{position:relative}
+.home-list{position:absolute;top:calc(100% + 14px);right:-6px;padding:6px;border-radius:24px;min-width:176px}
+.home-list button{width:100%;background:none;border:0;font:inherit;justify-content:space-between}
+.home-list button[aria-pressed=true]{background:#dcf5ed;color:#14604b}
+.home-list button[aria-pressed=true]:after{content:'✓'}
+body:has(.home-nav) .laik.laik-hud{display:none}
+.home-sun div:has(>svg[width="84"]){transform:scale(.57);transform-origin:top right}
+.home-sun div:has(>svg[width="84"]) + div[aria-hidden]{left:auto!important;right:0;top:44px!important;transform:scale(.85)!important;transform-origin:top right}
+.sheet{z-index:10;box-sizing:border-box}
+@media(max-width:1080px){
+ .home-parent summary span,.home-parent summary:after{display:none}
+ .home-parent summary{justify-content:center;width:44px;padding:0}
+ .home-parent .home-list{right:-66px}
+ .utilities{gap:8px}
+}
+@media(max-width:720px){
+ .home-nav{padding:8px 0 0 6px}
+ .home-brand{width:min(34vw,175px)}
+ .utilities{right:68px;top:10px;gap:6px;font-size:15px}
+ .home-tools summary{padding:0 8px;gap:5px}
+ .home-parent summary{padding:0}
+ .play-dock{font-size:18px;gap:12px}
+ .play-dock a{min-height:48px;padding:0 16px;gap:7px;border-radius:22px}
+ .play-dock svg{width:24px;height:24px}
+ .zoomctl{bottom:102px;right:10px}
+ .zoomctl button{width:42px;height:42px}
+}
+@media(max-width:400px){
+ .play-dock a{padding:0 11px;font-size:16px}
+ .utilities{right:64px}
+}
+@media(max-height:510px){
+ .home-brand{max-width:155px}
+ .play-dock{bottom:14px;font-size:16px}
+ .play-dock a{min-height:44px}
+}
+@media(max-width:640px){.sheet{bottom:12px!important;box-sizing:border-box;max-height:65%;overflow:auto;z-index:9}}
+
 </style>
 </helmet>
 <div style="font-family: Nunito, system-ui, sans-serif; color: #1E3A5F">
@@ -52,7 +113,7 @@ a{color:#1E3A5F}a:hover{color:#E8665A}
 <img src="./assets/cc8a579e96d6b3c9c2bc80477a40276d.webp" alt="Floating islands around a little town in a bright blue sky" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block">
 <sc-for list="{{pins}}" as="item" hint-placeholder-count="10">
 <button class="{{item.spotClass}}" onClick="{{item.pick}}" aria-label="Open {{item.name}}" style="left: {{item.left}}; top: {{item.top}}; width: {{item.hw}}; height: {{item.hh}}">
-<img class="tag" src="{{item.banner}}" alt="" style="width: {{item.tagW}}">
+<img class="tag" ref="{{setBanner}}" data-banner="{{item.banner}}" alt="" style="width: {{item.tagW}}">
 </button>
 </sc-for>
 </div>
@@ -66,36 +127,45 @@ a{color:#1E3A5F}a:hover{color:#E8665A}
 <img class="cloud" src="./assets/405e8e553e14e9057bbc1f68fc5842cf.webp" alt="" aria-hidden="true" style="top: 3%; width: clamp(100px, 10vw, 190px); opacity: .85; animation-duration: 140s; animation-delay: -100s">
 </div>
 
-<header style="position: absolute; top: 0; left: 0; right: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 124px 16px max(3vw, 14px)">
-<div style="display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,.92); padding: 8px 16px 8px 10px; border-radius: 999px; box-shadow: 0 4px 14px rgba(30,58,95,.15)">
-<svg width="30" height="30" viewBox="0 0 34 34" aria-hidden="true"><ellipse cx="17" cy="20" rx="14" ry="8" fill="#8ED9A8"></ellipse><path d="M5 21c2 7 22 7 24 0" fill="#B07A4F"></path><circle cx="17" cy="13" r="6" fill="#FFD66B"></circle></svg>
-<div style="font-family: Fredoka, sans-serif; font-weight: 600; font-size: 18px; line-height: 1.1">Learning Adventure Island</div>
-</div>
-<nav style="display: flex; gap: 8px; align-items: center">
-<a class="navlinks" href="#islands" style="display: inline-block; padding: 11px 16px; border-radius: 999px; text-decoration: none; font-weight: 700; background: rgba(255,255,255,.92)">Islands</a>
-<a class="navlinks" href="#parents" style="display: inline-block; padding: 11px 16px; border-radius: 999px; text-decoration: none; font-weight: 700; background: rgba(255,255,255,.92)">For parents</a>
-<button onClick="{{toggleLang}}" aria-label="{{langAria}}" style="display: inline-flex; align-items: center; gap: 1px; padding: 3px; border-radius: 999px; border: 0; background: rgba(255,255,255,.5); cursor: pointer; font: inherit; font-size: 12px; font-weight: 800; letter-spacing: .03em"><span style="padding: 4px 8px; border-radius: 999px; background: {{enBg}}; color: {{enInk}}">EN</span><span style="padding: 4px 8px; border-radius: 999px; background: {{ukBg}}; color: {{ukInk}}">УКР</span><span style="padding: 4px 8px; border-radius: 999px; background: {{sqBg}}; color: {{sqInk}}">SHQ</span></button>
-<a href="GrownUps.dc.html" style="display: inline-flex; align-items: center; gap: 6px; padding: 11px 16px; border-radius: 999px; text-decoration: none; font-weight: 700; color: #8A5A00; background: rgba(255,255,255,.92)"><svg width="13" height="15" viewBox="0 0 16 18" aria-hidden="true"><rect x="1" y="8" width="14" height="10" rx="2.5" fill="#8A5A00"></rect><path d="M4 8V5.5a4 4 0 0 1 8 0V8" fill="none" stroke="#8A5A00" stroke-width="2.2"></path></svg>Grown-ups</a>
-<a href="Create.dc.html" style="display: inline-flex; align-items: center; gap: 6px; padding: 11px 18px; border-radius: 999px; text-decoration: none; font-weight: 700; background: #FFD66B; color: #5A4300; box-shadow: 0 4px 14px rgba(200,150,30,.3)"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5l1.9 4 4.4.5-3.3 3 .9 4.3L8 11.2l-3.9 2.1.9-4.3-3.3-3 4.4-.5z" fill="#5A4300"></path></svg>Create your hero</a>
-<a href="#waitlist" style="display: none !important; display: inline-block; padding: 11px 18px; border-radius: 999px; text-decoration: none; font-weight: 700; background: #FF8A7A; color: #FFFFFF; box-shadow: 0 4px 14px rgba(232,102,90,.35)">Join the waitlist</a>
-</nav>
+<header class="home-nav">
+  <h1 class="home-brand">
+    <svg viewBox="0 0 360 160" aria-hidden="true"><path fill="#fff" d="M48 127C-12 126 -12 60 37 57C43 24 80 11 112 27C136 -8 197 -8 222 26C258 5 304 21 311 57C365 49 376 122 320 127C298 151 265 148 242 137C213 165 144 166 116 137C95 151 63 148 48 127Z"></path></svg>
+    <img src="./whyo-flat.png" width="1024" height="1024" alt="whyo" fetchpriority="high">
+  </h1>
+  <nav class="home-tools utilities" aria-label="{{settingsLabel}}">
+
+    <details class="home-parent">
+      <summary aria-label="{{adultLabel}}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="4" style="fill:#dfd7ff"></rect><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"></path></svg><span>{{adultLabel}}</span></summary>
+      <div class="home-list"><a href="#parents">{{infoLabel}}</a><a href="GrownUps.dc.html">{{controlsLabel}}</a></div>
+    </details>
+    <details>
+      <summary aria-label="{{langAria}}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" style="fill:#c2eaff"></circle><ellipse cx="12" cy="12" rx="4" ry="10"></ellipse><path d="M2 12h20"></path></svg>{{langCode}}</summary>
+      <div class="home-list">
+        <button lang="en" aria-pressed="{{enOn}}" onClick="{{setEn}}">English</button>
+        <button lang="uk" aria-pressed="{{ukOn}}" onClick="{{setUk}}">Українська</button>
+        <button lang="sq" aria-pressed="{{sqOn}}" onClick="{{setSq}}">Shqip</button>
+      </div>
+    </details>
+  </nav>
 </header>
 
-<a href="Create.dc.html" aria-label="Create your hero" style="display: none !important; position: absolute; left: max(3vw, 14px); bottom: 22px; display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px 14px 16px; border-radius: 999px; background: #FFD66B; color: #5A4300; text-decoration: none; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 20px; box-shadow: 0 6px 0 #D9AE3C, 0 10px 24px rgba(30,58,95,.2)"><span style="width: 34px; height: 34px; border-radius: 50%; background: #FFFFFF; display: inline-flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5l1.9 4 4.4.5-3.3 3 .9 4.3L8 11.2l-3.9 2.1.9-4.3-3.3-3 4.4-.5z" fill="#F2B632"></path></svg></span>Create your hero</a>
 <sc-if value="{{noSel}}" hint-placeholder-val="{{ true }}">
-<div class="hint" style="position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); background: rgba(255,255,255,.94); padding: 12px 20px; border-radius: 999px; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 18px; white-space: nowrap; box-shadow: 0 6px 18px rgba(30,58,95,.18)">Point at an island to see its name</div>
+<nav class="home-tools play-dock" aria-label="{{navName}}">
+    <a href="#islands"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6l6-3v15l-6 3zM10 3l5 3v15l-5-3zM17 6l5-3v15l-5 3z"></path></svg>{{islandLabel}}</a>
+    <a class="hero-link" href="Create.dc.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.3 7 1-5 5 .9 7-5.9-3.2-6.2 3.2 1.2-7-5-5 7-1z"></path></svg>{{heroLabel}}</a>
+</nav>
 </sc-if>
 
 <sc-if value="{{hasSel}}" hint-placeholder-val="{{ false }}">
 <div class="sheet" role="dialog" aria-label="{{sel.name}}" style="position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); width: min(720px, calc(100% - 24px)); background: #FFFFFF; border-radius: 24px; padding: 18px 20px; box-shadow: 0 14px 40px rgba(30,58,95,.28); display: flex; flex-wrap: wrap; gap: 18px; align-items: center">
-<img src="{{sel.banner}}" alt="" style="width: 170px; height: auto; flex: 0 0 auto">
+<img ref="{{setBanner}}" data-banner="{{sel.banner}}" alt="" style="width: 170px; height: auto; flex: 0 0 auto">
 <div style="flex: 1 1 260px; min-width: 0">
 <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 4px">
 <span style="font-weight: 700; color: #3D5A7A">{{sel.subject}}</span>
 <span style="padding: 3px 10px; border-radius: 999px; font-size: 13px; font-weight: 700; background: {{sel.badgeBg}}; color: {{sel.badgeInk}}">{{sel.status}}</span>
 </div>
 <p style="margin: 0 0 10px; font-size: 16px; line-height: 1.5">{{sel.blurb}}</p>
-<sc-if value="{{selHasGame}}" hint-placeholder-val="{{ false }}"><a href="{{selGameHref}}" style="display: inline-block; margin: 0 8px 10px 0; padding: 11px 18px; border-radius: 999px; background: #FFD66B; color: #5A4300; text-decoration: none; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 17px; box-shadow: 0 4px 0 #D9AE3C">{{selGameLabel}}</a></sc-if><sc-if value="{{selHasPage}}" hint-placeholder-val="{{ false }}"><a href="{{selPage}}" style="display: inline-block; margin: 0 0 10px; padding: 11px 18px; border-radius: 999px; background: #FF8A7A; color: #FFFFFF; text-decoration: none; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 17px; box-shadow: 0 4px 0 #D9675A">Visit {{sel.name}}</a></sc-if>
+<sc-if value="{{selHasGame}}" hint-placeholder-val="{{ false }}"><a href="{{selGameHref}}" style="display: inline-block; margin: 0 8px 10px 0; padding: 11px 18px; border-radius: 999px; background: #FFD66B; color: #5A4300; text-decoration: none; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 17px">{{selGameLabel}}</a></sc-if><sc-if value="{{selHasPage}}" hint-placeholder-val="{{ false }}"><a href="{{selPage}}" style="display: inline-block; margin: 0 0 10px; padding: 11px 18px; border-radius: 999px; background: #FF8A7A; color: #FFFFFF; text-decoration: none; font-family: Fredoka, sans-serif; font-weight: 600; font-size: 17px">Visit {{sel.name}}</a></sc-if>
 <div style="display: flex; flex-wrap: wrap; gap: 6px">
 <sc-for list="{{sel.activities}}" as="act" hint-placeholder-count="3">
 <span style="padding: 6px 12px; border-radius: 999px; background: #F2F9FE; font-weight: 600; font-size: 14px">{{act}}</span>
@@ -115,8 +185,8 @@ a{color:#1E3A5F}a:hover{color:#E8665A}
 <p style="margin: 0 0 22px; font-size: 17px; max-width: 640px; color: #3D5A7A">Each island is a place to walk around and play, full of games about big ideas.</p>
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px">
 <sc-for list="{{islands}}" as="item" hint-placeholder-count="11">
-<button onClick="{{item.pickTop}}" style="text-align: left; cursor: pointer; font: inherit; color: inherit; background: #FFFFFF; border: 2px solid {{item.cardBorder}}; border-radius: 20px; padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px">
-<img src="{{item.banner}}" alt="{{item.name}}" style="width: 100%; height: 110px; object-fit: contain">
+<button onClick="{{item.pickTop}}" style="text-align: left; cursor: pointer; font: inherit; color: inherit; background: #FFFFFF; border: 0; border-radius: 20px; padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px">
+<img ref="{{setBanner}}" data-banner="{{item.banner}}" alt="{{item.name}}" style="width: 100%; height: 110px; object-fit: contain">
 <span style="font-weight: 700; color: #3D5A7A; font-size: 15px">{{item.subject}}</span>
 <span style="font-size: 13px; color: #5A7593">{{item.mapNote}}</span>
 </button>
@@ -151,8 +221,8 @@ a{color:#1E3A5F}a:hover{color:#E8665A}
 </div>
 </section>
 
-<footer style="padding: 22px max(4vw, 16px); text-align: center; font-size: 14px; color: #1E3A5F; background: #5AB4EA">Draft concept · Learning Adventure Island · Big ideas for little minds</footer>
-<div style="position: fixed; right: 14px; top: 12px; width: 84px; height: 110px; z-index: 40; pointer-events: none"><dc-import name="PlaytimeSun"></dc-import></div>
+<footer style="padding: 22px max(4vw, 16px); text-align: center; font-size: 14px; color: #1E3A5F; background: #5AB4EA">whyo · Big ideas for little minds</footer>
+<div class="home-sun" style="position: fixed; right: 14px; top: 12px; width: 84px; height: 110px; z-index: 40; pointer-events: none"><dc-import name="PlaytimeSun"></dc-import></div>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":2400}}'>
@@ -193,8 +263,8 @@ class Component extends DCLogic {
     let out = t, hit = false; for (const [en, uk] of D.f) { if (out.indexOf(en) >= 0) { out = out.split(en).join(uk); hit = true; } }
     return hit ? s.replace(t, out) : null;
   }
-  i18nNode(n) { if (!this.i18nOn || !n || n.nodeType !== 3) return; const p = n.parentNode; if (p && /^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)) return; const o = n.nodeValue; const v = this.i18nTx(o); if (v !== null && v !== o) { this.i18nOrig.set(n, { en: o, uk: v }); n.nodeValue = v; } }
-  i18nAttr(el) { if (!this.i18nOn || !el || el.nodeType !== 1) return; ['aria-label', 'placeholder', 'alt', 'title'].forEach((a) => { const o = el.getAttribute && el.getAttribute(a); if (o) { const v = this.i18nTx(o); if (v !== null && v !== o) { const r = this.i18nOrig.get(el) || {}; r[a] = { en: o, uk: v }; this.i18nOrig.set(el, r); el.setAttribute(a, v); } } }); if (el.nodeName === 'IMG' && this.i18nD && this.i18nD.img) { const o = el.getAttribute('src'); const m = o && o.match(/[0-9a-f]{32}/); if (m && this.i18nD.img[m[0]]) { const v = o.replace(m[0], this.i18nD.img[m[0]]); const r = this.i18nOrig.get(el) || {}; r.src = { en: o, uk: v }; this.i18nOrig.set(el, r); el.setAttribute('src', v); } } }
+  i18nNode(n) { if (!this.i18nOn || !n || n.nodeType !== 3) return; const p = n.parentNode; if (p && p.closest(".home-tools")) return; if (p && /^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)) return; const o = n.nodeValue; const v = this.i18nTx(o); if (v !== null && v !== o) { this.i18nOrig.set(n, { en: o, uk: v }); n.nodeValue = v; } }
+  i18nAttr(el) { if (!this.i18nOn || !el || el.nodeType !== 1 || el.closest('.home-tools')) return; ['aria-label', 'placeholder', 'alt', 'title'].forEach((a) => { const o = el.getAttribute && el.getAttribute(a); if (o) { const v = this.i18nTx(o); if (v !== null && v !== o) { const r = this.i18nOrig.get(el) || {}; r[a] = { en: o, uk: v }; this.i18nOrig.set(el, r); el.setAttribute(a, v); } } }); if (el.nodeName === 'IMG' && this.i18nD && this.i18nD.img) { const o = el.getAttribute('src'); const m = o && o.match(/[0-9a-f]{32}/); if (m && this.i18nD.img[m[0]]) { const v = o.replace(m[0], this.i18nD.img[m[0]]); const r = this.i18nOrig.get(el) || {}; r.src = { en: o, uk: v }; this.i18nOrig.set(el, r); el.setAttribute('src', v); } } }
   i18nWalk(root) {
     if (!root) return; if (root.nodeType === 3) { this.i18nNode(root); return; } if (root.nodeType !== 1) return;
     this.i18nAttr(root); const w = document.createTreeWalker(root, 5); let n = w.nextNode(); while (n) { if (n.nodeType === 3) this.i18nNode(n); else this.i18nAttr(n); n = w.nextNode(); }
@@ -219,13 +289,14 @@ class Component extends DCLogic {
 
   /*LAI_LANGUI*/ langVals() {
     let cur = 'en'; try { const v = window.localStorage.getItem('lai_lang'); if (v === 'uk' || v === 'sq') cur = v; } catch (e) {}
-    const setL = (l) => { try { window.localStorage.setItem('lai_lang', l); } catch (e) {} this.i18nApply(); try { this.setState({}); } catch (e) {} };
-    const next = cur === 'en' ? 'uk' : cur === 'uk' ? 'sq' : 'en';
-    const on = 'rgba(255,255,255,.95)', offInk = 'rgba(30,58,95,.55)';
-    const pill = (l) => ({ bg: cur === l ? on : 'transparent', ink: cur === l ? '#1E3A5F' : offInk });
-    const A = { en: 'Language: English. Tap for Ukrainian', uk: 'Мова: українська. Натисни, щоб перейти на албанську', sq: 'Gjuha: shqip. Prek për anglisht' };
-    return { langAria: A[cur], toggleLang: () => setL(next), setEn: () => setL('en'), setUk: () => setL('uk'), setSq: () => setL('sq'),
-      enBg: pill('en').bg, enInk: pill('en').ink, ukBg: pill('uk').bg, ukInk: pill('uk').ink, sqBg: pill('sq').bg, sqInk: pill('sq').ink,
+    const setL = (l) => { try { window.localStorage.setItem('lai_lang', l); } catch (e) {} this.i18nApply(); };
+    const [navName,islandLabel,heroLabel,adultLabel,infoLabel,controlsLabel,langCode,langAria] = {
+      en:['Main navigation','Islands','My hero','Grown-ups','For parents','Parent controls','EN','Language, English'],
+      uk:['Головне меню','Острови','Мій герой','Дорослим','Для батьків','Налаштування','УКР','Мова, українська'],
+      sq:['Menuja kryesore','Ishujt','Heroi im','Të rriturit','Për prindërit','Kontrollet prindërore','SQ','Gjuha, shqip']
+    }[cur];
+    return { settingsLabel: {en:"Settings",uk:"Налаштування",sq:"Cilësimet"}[cur], navName,islandLabel,heroLabel,adultLabel,infoLabel,controlsLabel,langCode,langAria,
+      setEn: () => setL('en'), setUk: () => setL('uk'), setSq: () => setL('sq'),
       enOn: cur === 'en' ? 'true' : 'false', ukOn: cur === 'uk' ? 'true' : 'false', sqOn: cur === 'sq' ? 'true' : 'false' };
   }
   renderVals() { const uk = this.L() === 'uk'; return Object.assign({}, this.renderVals0(), this.langVals(), {
@@ -234,18 +305,31 @@ class Component extends DCLogic {
 
   constructor(props) { super(props); this.state = { picked: null, joined: false }; }
   componentDidMount() { this.i18nInit();
+    this.dismissNav = (e) => {
+      const escape = e.type === 'keydown' && e.key === 'Escape';
+      if (e.type === 'keydown' && !escape) return;
+      document.querySelectorAll('.home-tools details[open]').forEach(menu => {
+        const picked = e.type === 'click' && e.target.closest('a,button');
+        if (!escape && !picked && menu.contains(e.target)) return;
+        menu.open = false;
+        if (escape || (picked && menu.contains(e.target))) menu.querySelector('summary').focus();
+      });
+    };
+    for (const event of ['click','focusin','keydown']) document.addEventListener(event,this.dismissNav);
     this.cam = { z: 1, cx: 0.5, cy: 0.5, px: 0, py: 0 };
     this.fitMap = () => this.camApply();
     try { window.addEventListener('resize', this.fitMap); document.addEventListener('fullscreenchange', this.fitMap); document.addEventListener('webkitfullscreenchange', this.fitMap); } catch (e) {}
     this.camApply(true); setTimeout(this.fitMap, 300);
   }
-  componentWillUnmount() { try { window.removeEventListener('resize', this.fitMap); document.removeEventListener('fullscreenchange', this.fitMap); document.removeEventListener('webkitfullscreenchange', this.fitMap); if (this.camOff) this.camOff(); } catch (e) {} }
+  componentWillUnmount() {
+    for (const event of ['click','focusin','keydown']) document.removeEventListener(event,this.dismissNav);
+    try { window.removeEventListener('resize', this.fitMap); document.removeEventListener('fullscreenchange', this.fitMap); document.removeEventListener('webkitfullscreenchange', this.fitMap); if (this.camOff) this.camOff(); } catch (e) {} }
   /* Map camera: the whole island map fits under the header at zoom 1 (with room for the island name tags),
      then children can drag to shift it, pinch / ctrl+wheel / +− buttons to zoom, and the map drifts a little with the pointer (parallax). */
   camGeo() {
     const hero = document.querySelector('.hero'); if (!hero) return null; const vw = hero.clientWidth, vh = hero.clientHeight, R = 3168 / 1344;
     const hd = document.querySelector('.hero header'); const hdr = hd ? Math.min(vh * 0.25, hd.getBoundingClientRect().height) : 0;
-    const top = hdr + Math.min(46, vh * 0.06), bot = 8, avH = vh - top - bot;
+    const top = Math.min(hdr + 8, 82), bot = 68, avH = vh - top - bot;
     const W0 = Math.max((avH / 0.9) * R, Math.min(vw * 1.02, (vh / 0.9) * R)), H0 = W0 / R;
     return { vw, vh, top, avH, W0, H0, ty: top + avH / 2 };
   }
@@ -300,35 +384,40 @@ class Component extends DCLogic {
   centerHometown() { this.camApply(); }
   renderVals0() {
     const B = (id) => 'assets/' + id;
+    // Wait until the template is bound before requesting each banner.
+    const setBanner = img => {
+      if (img && img.getAttribute('src') !== img.dataset.banner) img.src = img.dataset.banner;
+    };
+    const playStatus = (this.L() === 'uk' ? 'Грати' : this.langVals().sqOn === 'true' ? 'Luaj tani' : 'Play now');
     const data = [
       { id: 'town', name: 'Hometown', subject: 'Reading, languages and life skills', spot: [50, 58.1, 24.3, 45.5], tw: 12, banner: B('9f65f169a43dfabaf0ac86a3de02c436'), status: 'First to open',
         blurb: 'The cozy town at the center of everything. Read at the library, chat with friends from around the world at the café, and cook, shop and help out at home.',
         activities: ['Build sentences at the library', 'Say hello in new languages', 'Bake, shop and tidy up'] },
-      { id: 'body', name: 'Heartbeat', subject: 'The human body and immune system', spot: [27.1, 36.2, 12.9, 32], banner: B('7b2b71e1bf1b6734d764bfdf6011962b'), status: 'Coming soon',
+      { id: 'body', name: 'Heartbeat', subject: 'The human body and immune system', spot: [27.1, 36.2, 12.9, 32], banner: B('7b2b71e1bf1b6734d764bfdf6011962b'), status: playStatus,
         blurb: 'Shrink down and tour the body: ride the bloodstream, follow your lunch through the tummy, see what bones and muscles do and meet the defender cells that fight germs.',
         activities: ['Ride the bloodstream', 'Follow a sandwich', 'Germ defenders'] },
-      { id: 'brain', name: 'Brainworks', subject: 'The brain, feelings and habits', spot: [26.9, 64.3, 11.8, 27.8], banner: B('ed5a214341004ae03e0e393f11faf4e7'), status: (this.L() === 'uk' ? 'Грати' : this.langVals().sqOn === 'true' ? 'Luaj tani' : 'Play now'),
+      { id: 'brain', name: 'Brainworks', subject: 'The brain, feelings and habits', spot: [26.9, 64.3, 11.8, 27.8], banner: B('ed5a214341004ae03e0e393f11faf4e7'), status: playStatus,
         blurb: 'A friendly town inside your head. Find out how the brain learns and remembers, why we feel big feelings, why screens need breaks and how little habits grow into big ones.',
         activities: ['Name that feeling', 'How memory works', 'Build a good habit'] },
-      { id: 'space', name: 'Stargazer', subject: 'Space and astronomy', spot: [40.1, 26.6, 10.4, 19.4], banner: B('783b6a505618def448ff473d7557b5ae'), status: 'Coming soon',
+      { id: 'space', name: 'Stargazer', subject: 'Space and astronomy', spot: [40.1, 26.6, 10.4, 19.4], banner: B('783b6a505618def448ff473d7557b5ae'), status: playStatus,
         blurb: 'A little observatory among the planets. Line up the planets, watch the moon change shape and connect the stars.',
         activities: ['Planets in order', 'Moon phase match', 'Connect the stars'] },
-      { id: 'geo', name: 'Compass', subject: 'Geography and world cultures', spot: [35.7, 77.8, 7.1, 22.7], banner: B('aea8bb1088de9c3effef8dd640d9bd62'), status: 'Coming soon',
+      { id: 'geo', name: 'Compass', subject: 'Geography and world cultures', spot: [35.7, 77.8, 7.1, 22.7], banner: B('aea8bb1088de9c3effef8dd640d9bd62'), status: playStatus,
         blurb: 'Set sail from the lighthouse to visit countries, landmarks, foods, music and clothes from all over the world.',
         activities: ['Sail to a new country', 'Flag memory match', 'Cook a faraway dish'] },
       { id: 'lab', game: ['SinkFloat.dc.html', 'Sink or Float?', 'Тоне чи плаває?'], name: 'Fizzle', subject: 'Physics and chemistry', banner: B('233a1e168d93a0918dc9e7017ba94799'), status: 'Coming soon',
         blurb: 'Bubbling jars and a round little lab. Mix, pour, push and roll to see what happens and why.',
         activities: ['Mix new colors', 'Sink or float?', 'Ramps and rolling balls'] },
-      { id: 'music', name: 'Melody', subject: 'Music and instruments', spot: [58.7, 23.2, 10.4, 27.8], banner: B('b53c76aec32b048b5380a70b4f9ff89b'), status: 'Coming soon',
+      { id: 'music', name: 'Melody', subject: 'Music and instruments', spot: [58.7, 23.2, 10.4, 27.8], banner: B('b53c76aec32b048b5380a70b4f9ff89b'), status: playStatus,
         blurb: 'A stage built from instruments. Play piano, drums, violin and more while learning rhythm, notes and melody.',
         activities: ['Piano notes', 'Drum the rhythm', 'Meet the orchestra'] },
-      { id: 'ancient', name: 'Long Ago', subject: 'Dinosaurs and ancient history', spot: [70, 29.5, 9.3, 21.9], banner: B('0ef0e44d6ee301b0de00624a9a7acfb8'), status: 'Coming soon',
+      { id: 'ancient', name: 'Long Ago', subject: 'Dinosaurs and ancient history', spot: [70, 29.5, 9.3, 21.9], banner: B('0ef0e44d6ee301b0de00624a9a7acfb8'), status: playStatus,
         blurb: 'Dig up dinosaur bones, then travel forward in time to pyramids and the people who built them.',
         activities: ['Dig for fossils', 'Rebuild the skeleton', 'Build a pyramid'] },
-      { id: 'nature', name: 'Sprout', subject: 'Nature and ecosystems', spot: [71.4, 51.9, 10, 24.4], banner: B('5f74d164f89f34d1ebc1d9ebf88294d7'), status: 'Coming soon',
+      { id: 'nature', name: 'Sprout', subject: 'Nature and ecosystems', spot: [71.4, 51.9, 10, 24.4], banner: B('5f74d164f89f34d1ebc1d9ebf88294d7'), status: playStatus,
         blurb: 'A greenhouse and a little pond. Grow plants, follow the food chain and meet the creatures that share a home.',
         activities: ['Seed to flower', 'Who eats what?', 'Pond detective'] },
-      { id: 'build', game: ['GearUp.dc.html', 'Gear Up!', 'Крути шестірні!'], name: 'Gearworks', subject: 'Technology, robots and AI', spot: [65.7, 72.4, 7.9, 23.6], banner: B('3e1a0ec96e7aaaea4fba05ce0320a1d2'), status: 'Coming soon',
+      { id: 'build', game: ['GearUp.dc.html', 'Gear Up!', 'Крути шестірні!'], name: 'Gearworks', subject: 'Technology, robots and AI', spot: [65.7, 72.4, 7.9, 23.6], banner: B('3e1a0ec96e7aaaea4fba05ce0320a1d2'), status: playStatus,
         blurb: 'A futuristic mountain of labs where a glowing energy orb races through glass tubes. Magnets, circuits, robots, coding and AI.',
         activities: ['Code the Bot', 'Teach the AI', 'Light It Up'] },
       { id: 'math', game: ['CountBot.dc.html', 'Count with Block Bot', 'Рахуймо з Кубоботом'], name: 'Numbers', subject: 'Mathematics', spot: [76.4, 70.7, 7.1, 26.9], banner: B('456750a3b3ba7310c637544d4b11e44e'), status: 'Coming soon',
@@ -350,7 +439,7 @@ class Component extends DCLogic {
       badgeBg: s.status === 'First to open' ? '#FFD66B' : '#E1EEF7',
       badgeInk: s.status === 'First to open' ? '#5A4300' : '#1E3A5F' } : { name: '', subject: '', blurb: '', activities: [], banner: '', status: '' };
     const ukL = this.L() === 'uk';
-    return { islands, pins: islands.filter((d) => d.left), sel, hasSel: !!s, noSel: !s, selHasGame: !!s && !!s.game, selGameHref: s && s.game ? s.game[0] : 'Main.dc.html', selGameLabel: s && s.game ? (ukL ? 'Грати: ' + s.game[2] : 'Play: ' + s.game[1]) : '', selHasPage: !!s && (s.id === 'geo' || s.id === 'brain' || s.id === 'body' || s.id === 'space' || s.id === 'music' || s.id === 'town' || s.id === 'ancient' || s.id === 'nature' || s.id === 'build'), selPage: s && s.id === 'geo' ? 'CompassTown.dc.html' : s && s.id === 'build' ? 'GearworksTown.dc.html' : s && s.id === 'nature' ? 'SproutTown.dc.html' : s && s.id === 'ancient' ? 'LongAgoTown.dc.html' : s && s.id === 'town' ? 'HometownTown.dc.html' : s && s.id === 'body' ? 'HeartbeatTown.dc.html' : s && s.id === 'space' ? 'StargazerCity.dc.html' : s && s.id === 'music' ? 'MelodyTown.dc.html' : 'BrainworksTown.dc.html', joined: this.state.joined,
+    return { setBanner, islands, pins: islands.filter((d) => d.left), sel, hasSel: !!s, noSel: !s, selHasGame: !!s && !!s.game, selGameHref: s && s.game ? s.game[0] : 'Main.dc.html', selGameLabel: s && s.game ? (ukL ? 'Грати: ' + s.game[2] : 'Play: ' + s.game[1]) : '', selHasPage: !!s && (s.id === 'geo' || s.id === 'brain' || s.id === 'body' || s.id === 'space' || s.id === 'music' || s.id === 'town' || s.id === 'ancient' || s.id === 'nature' || s.id === 'build'), selPage: s && s.id === 'geo' ? 'CompassTown.dc.html' : s && s.id === 'build' ? 'GearworksTown.dc.html' : s && s.id === 'nature' ? 'SproutTown.dc.html' : s && s.id === 'ancient' ? 'LongAgoTown.dc.html' : s && s.id === 'town' ? 'HometownTown.dc.html' : s && s.id === 'body' ? 'HeartbeatTown.dc.html' : s && s.id === 'space' ? 'StargazerCity.dc.html' : s && s.id === 'music' ? 'MelodyTown.dc.html' : 'BrainworksTown.dc.html', joined: this.state.joined,
       close: () => this.setState({ picked: null }),
       join: (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ joined: true }); } };
   }

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+ <meta name="theme-color" content="#ef9d5a">
+ <title>The Great Food Slide · Heartbeat</title>
+ <link rel="stylesheet" href="./arcade/slide/flight.css">
+</head>
+<body>
+ <main id="flight" data-stage="menu">
+  <canvas id="flightView" tabindex="0" aria-label="Fly your pod. Tap a target, drag or steer with the arrow keys. Dodge Zig or press S to shield."></canvas>
+  <div id="cinema" aria-hidden="true">
+   <canvas id="glow" width="48" height="27"></canvas>
+   <div id="reel"><video id="intro" src="./arcade/slide/intro.mp4" preload="metadata" playsinline disablepictureinpicture></video></div>
+  </div>
+  <div id="wipe"></div>
+  <nav>
+   <a href="./HeartbeatTown.dc.html?stop=slide" aria-label="Return to Heartbeat"><svg viewBox="0 0 28 28"><path d="M24 14H4m9-9-9 9 9 9"/></svg></a>
+   <div id="health" role="img" aria-label="3 hearts" hidden><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28C13 26 2 18 2 11A7.6 7.6 0 0 1 16 7A7.6 7.6 0 0 1 30 11C30 18 19 26 16 28Z"/><path d="M6 12q0-5 5-5"/></svg><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28C13 26 2 18 2 11A7.6 7.6 0 0 1 16 7A7.6 7.6 0 0 1 30 11C30 18 19 26 16 28Z"/><path d="M6 12q0-5 5-5"/></svg><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28C13 26 2 18 2 11A7.6 7.6 0 0 1 16 7A7.6 7.6 0 0 1 30 11C30 18 19 26 16 28Z"/><path d="M6 12q0-5 5-5"/></svg></div>
+   <div id="score" hidden></div>
+   <button id="sound" aria-label="Sound on"><svg viewBox="0 0 28 28"><path d="M4 10h5l6-5v18l-6-5H4z"/><path id="waves" d="M19 10q4 4 0 8m3-12q8 8 0 16"/></svg></button>
+   <button id="pause" aria-label="Pause" hidden><svg viewBox="0 0 28 28"><path d="M9 6v16m10-16v16"/></svg></button>
+  </nav>
+  <h1 id="title"><span>The Great</span> <b>Food</b> <b>Slide</b></h1>
+  <button id="launch" class="gold"><svg viewBox="0 0 28 28"><path d="M7 5l15 9L7 23Z" fill="currentColor"/></svg>Blast off!</button>
+  <div id="cue" hidden><button id="listen" aria-label="Hear this again"><svg viewBox="0 0 28 28"><path d="M4 10h5l6-5v18l-6-5H4zM19 10q4 4 0 8m3-12q8 8 0 16"/></svg></button><span id="copy" role="status"></span></div>
+  <div id="markers"></div>
+  <div id="inFlight" hidden>
+   <div id="pace" aria-hidden="true"><svg viewBox="0 0 75 30"><path d="M6 5l9 10-9 10"/><path d="M23 5l9 10-9 10"/><path d="M40 5l9 10-9 10"/><path d="M57 5l9 10-9 10"/></svg></div>
+   <div id="pathDots" aria-hidden="true"></div>
+   <div id="pulls" hidden role="status"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M8 8v11a10 10 0 0 0 20 0V8" stroke="#ff5386" stroke-width="8"/><path d="M8 7v5m20-5v5" stroke="#fff9cd" stroke-linecap="butt" stroke-width="8"/></svg><span></span></div>
+   <button id="shield" aria-label="Bubble shield" aria-keyshortcuts="S Space" aria-pressed="false">
+    <svg viewBox="0 0 54 54" aria-hidden="true">
+     <path d="M27 5Q35 11 45 12V25Q44 41 27 49Q10 41 9 25V12Q19 11 27 5Z" fill="#72ecff" stroke="#f6fffc" stroke-width="4"/>
+     <path d="M27 11Q35 16 40 16V26Q39 37 27 43Z" fill="#21b6ed" stroke="none"/>
+     <path d="M27 16L30 23L38 24L32 29L34 37L27 33L20 37L22 29L16 24L24 23Z" fill="#fffad0" stroke="none"/>
+    </svg>
+    <span aria-hidden="true"><i></i><i></i><i></i></span>
+   </button>
+   <div id="reaction" aria-hidden="true"></div>
+  </div>
+  <section id="sick" aria-labelledby="sickTitle" hidden>
+   <h2 id="sickTitle">Your pilot feels <span>sick!</span></h2>
+   <div id="recover">
+    <div class="lesson">
+     <span><svg viewBox="0 0 32 32" stroke="#63ffeb" stroke-width="5"><path d="M5 6l9 10-9 10m12-20 9 10-9 10"/></svg>Dodge Zig</span>
+     <small>or</small>
+     <span><svg viewBox="0 0 32 32"><path d="M16 2L29 7Q30 24 16 30Q2 24 3 7Z" stroke="#fff" fill="#119ee7" stroke-width="2"/><path d="M9 15l5 5 8-10" stroke="white"/></svg>Tap the shield</span>
+    </div>
+    <button id="retry" class="gold"><svg viewBox="0 0 28 28"><path d="M5 12a10 10 0 1 1 2 9M4 5v8h8" /></svg>Try again</button>
+   </div>
+  </section>
+  <div id="actions" hidden></div>
+  <div id="pauseScreen" hidden><section role="dialog" aria-modal="true" aria-labelledby="pauseLabel">
+   <h2 id="pauseLabel">Pit stop</h2>
+   <div id="tips" hidden>Steer away from Zig!<br>Catch 3 to charge your shield.<br>Tap it or press S to block a hit.<br>3 hits make your pilot sick.</div>
+   <button id="resume" class="gold">Keep flying</button>
+   <button id="again">Start over</button>
+   <a href="./HeartbeatArcade.html">More games</a>
+  </section></div>
+  <aside id="failure" hidden><h2>Your pod needs WebGL</h2><a href="./HeartbeatTown.dc.html">Back to Heartbeat</a></aside>
+ </main>
+ <script src="./assets/8368cef67b5cb2009c4e4164fdfb6777.js"></script>
+ <script>if(!document.getElementById('flightView').getContext('webgl2',{antialias:true,powerPreference:'high-performance'})&&!document.getElementById('flightView').getContext('webgl'))document.getElementById('failure').hidden=false</script>
+ <script src="./arcade/slide/stage.js"></script>
+ <script src="./arcade/slide/crew.js"></script>
+ <script src="./arcade/slide/breakfast.js"></script>
+ <script src="./arcade/slide/belly.js"></script>
+ <script src="./arcade/slide/routes.js"></script>
+ <script src="./arcade/slide/tunnels.js"></script>
+ <script src="./arcade/slide/radio.js"></script>
+ <script src="./arcade/slide/flight.js"></script>
+</body>
+</html>

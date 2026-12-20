@@ -6,15 +6,19 @@ const tones=['#ffe0bf','#ffbd8b','#e5986b','#bb714d','#8c4c34','#593128'];
 const hair=['#2e1c2b','#693223','#ba4f25','#efac4a','#f9dbae','#f07e99','#7957c4','#237b91'];
 const dyes=['#ffb118','#ff6055','#fa81ac','#995be7','#417bef','#13b7b1','#53b756','#fff5dc','#323767'];
 const eyes=['#452635','#99512b','#396d54','#326eab','#7549a7'];
-const defaults={bring:0,style:1,skin:0,hair:3,cut:0,eye:0,face:0,shirt:4,pants:8,look:0,extra:0,pet:0};
-const limits={bring:2,style:2,skin:tones.length,hair:hair.length,cut:6,eye:eyes.length,face:3,shirt:dyes.length,pants:dyes.length,look:6,extra:6,pet:6};
+const defaults={bring:0,style:1,skin:0,hair:3,cut:0,eye:0,face:0,shirt:4,pants:8,look:0,extra:0,cap:0,pet:0};
+const limits={bring:2,style:3,skin:tones.length,hair:hair.length,cut:15,eye:eyes.length,face:3,shirt:dyes.length,pants:dyes.length,look:14,extra:6,cap:7,pet:6};
 function isAdrian(name){
   return /^(adrian|адріан|адріян)$/iu.test(String(name||'').trim());
 }
 function normalize(saved){
   const h={...defaults};
   for(const k in limits)if(Number.isInteger(saved?.[k])&&saved[k]>=0&&saved[k]<limits[k])h[k]=saved[k];
-  if(h.style&&h.look>3)h.look=0;
+  if(h.style!==2&&h.cap>=3)h.cap=0;
+  if(h.style===2&&h.cap>=4&&h.extra>=3)h.extra=0;
+  if(!h.style&&h.cut>5)h.cut=0;
+  if(h.style===1&&h.look>=9)h.look=0;
+  if(!h.style&&h.look>5)h.look=0;
   h.adrian=saved?.adrian===true;
   return h;
 }
@@ -30,7 +34,12 @@ function paint(hex,finish=0){
       vertexShader:`#include <common>
       #include <logdepthbuf_pars_vertex>
       varying vec3 n,p,v;
-      void main(){n=normalMatrix*normal;p=position;vec4 a=modelViewMatrix*vec4(position,1.);v=-a.xyz;gl_Position=projectionMatrix*a;
+      void main(){n=normalMatrix*normal;p=position;
+        #ifdef USE_INSTANCING
+          p=(instanceMatrix*vec4(position,1.)).xyz;
+          n=normalMatrix*mat3(instanceMatrix)*normal;
+        #endif
+        vec4 a=modelViewMatrix*vec4(p,1.);v=-a.xyz;gl_Position=projectionMatrix*a;
         #include <logdepthbuf_vertex>
       }`,
       fragmentShader:`#include <common>
@@ -39,16 +48,76 @@ function paint(hex,finish=0){
       void main(){
         #include <logdepthbuf_fragment>
         vec3 N=normalize(n),V=normalize(v),L=normalize(vec3(-.59,.82,.63));
-        float a=clamp(.43+.62*dot(N,L),0.,1.);
+        float a=smoothstep(-.84,1.,dot(N,L));
         float edge=pow(1.-max(0.,dot(N,V)),3.);
         float rim=pow(max(dot(N,normalize(vec3(.84,.6,-.23))),0.),4.);
         float spec=pow(max(0.,dot(normalize(V+L),N)),finish==1.?38.:12.);
-        vec3 col=dye*mix(vec3(.46,.38,.52),vec3(1.17,1.10,1.04),a);
+        vec3 col=dye*mix(vec3(.32,.26,.43),vec3(1.22,1.13,1.07),a);
         col+=vec3(.99,.81,.74)*spec*(finish==1.?.36:.023);
         col+=vec3(1.,.78,.59)*rim*.26+vec3(.6,.76,1.)*edge*.092;
+        if(finish==6.){
+          float weave=sin(1270.*(p.x+p.y))*cos(900.*(p.y-p.x));
+          float grain=fract(sin(dot(floor(p*970.),vec3(12.79,78.23,37.71)))*43758.32);
+          col=col*(.76+.29*grain+.115*weave)+vec3(.055,.066,.085)*edge;
+        }
+        if(finish==7.){
+          col*=.42+.64*smoothstep(-.1,.8,N.y);
+          col+=vec3(.36,.65,.98)*smoothstep(.5,.58,N.y)*.32;
+          col+=vec3(.9,.96,1.)*pow(max(0.,dot(normalize(vec3(-.4,.46,1.)),N)),60.);
+        }
+        if(finish==10.||finish==8.){
+          float lid=length(vec2((abs(p.x)-.068)/.044,(p.y+.005)/.042));
+          col*=1.-vec3(.18,.24,.26)*smoothstep(.64,1.04,lid);
+          col*=1.-.18*smoothstep(.005,.04,p.y);
+        }
+        if(finish==8.){
+          col*=.38+1.22*smoothstep(-.015,.026,-p.y);
+          col+=vec3(.06,.15,.16)*smoothstep(.006,.032,-p.y);
+        }
         if(finish==2.){
           float grain=fract(sin(dot(floor(p*265.),vec3(12.79,78.23,37.71)))*43758.32);
           col*=.955+.09*grain;
+        }
+        if(finish==4.){
+          float blush=1.-smoothstep(.0,.063,length((abs(p.xy)-vec2(.106,.056))*vec2(1.,1.4)));
+          col=mix(col,col*vec3(1.12,.57,.59),blush*step(.08,p.z)*step(p.y,0.)*.72);
+          col+=dye*vec3(.16,.06,.025)*(1.-a);
+          float front=smoothstep(.055,.12,p.z);
+          col*=1.-.28*smoothstep(.044,.132,p.y)*front;
+          float nose=1.-smoothstep(.004,.027,length(vec2(p.x,(p.y+.049)*1.42)));
+          col=mix(col,col*vec3(1.18,.48,.48),nose*front*.88);
+          col+=vec3(.07,.032,.02)*nose*front*spec;
+          float k=p.x/.061;
+          float mouth=length(vec2(k,(p.y+.105-.016*k*k)/.029));
+          col*=1.-vec3(.25,.42,.38)*(1.-smoothstep(.88,1.26,mouth))*front;
+          vec2 uv=vec2(abs(p.x),p.y);
+          float eyeShade=1.-smoothstep(.042,.061,length((uv-vec2(.068,-.003))*vec2(.9,1.)));
+          float noseShade=1.-smoothstep(.004,.034,length((uv-vec2(0.,-.06))*vec2(.85,1.5)));
+          col*=1.-vec3(.22,.29,.27)*max(eyeShade,noseShade)*step(.07,p.z);
+          col+=vec3(.083,.022,.01)*blush*step(.08,p.z)*step(p.y,0.);
+          col+=vec3(.1,.046,.027)*pow(max(0.,dot(N,normalize(vec3(.77,.4,-.3)))),3.);
+        }
+        if(finish==9.){
+          float grain=fract(sin(dot(floor(p*940.),vec3(12.79,78.23,37.71)))*43758.32);
+          col*=.94+.12*grain;
+          col*=.72+.28*smoothstep(-.12,.16,p.y);
+          col+=vec3(.095,.064,.042)*spec+vec3(.14,.10,.08)*rim;
+        }
+        if(finish==5.){
+          float grain=fract(sin(dot(floor(p*1250.),vec3(12.79,78.23,37.71)))*43758.32);
+          float fibers=sin(2130.*p.x+21.*sin(113.*p.y+16.*p.z)+7.*sin(137.*p.z));
+          col*=.8+.38*grain+.077*fibers;
+          col+=dye*.16*edge;
+        }
+        // Broad light on the garden and a cool sky bounce under clouds.
+        // Omit the high-frequency fleece used for small toy accessories.
+        if(finish==11.){
+          col=dye*mix(vec3(.48,.65,.87),vec3(1.18,1.05,.95),a);
+          col+=vec3(.72,.85,1.)*(.021*edge+.016*rim);
+        }
+        if(finish==12.){
+          float sky=smoothstep(-.92,.71,.64*N.y+.36*dot(N,L));
+          col=dye*mix(vec3(.706,.798,.974),vec3(1.,.996,.983),sky);
         }
         if(finish==3.)col=dye;
         gl_FragColor=vec4(col,1.);
