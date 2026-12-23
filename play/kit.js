@@ -32,6 +32,12 @@ const K=window.K={uk,T,$,sfx,speak,hush,vo:{},
  say(who,en,u,tag){K.last=[who,en,u,tag];const t=T(en,u),vk=(tag?tag+':':'')+en;K.sayEl.style.display='flex';K.sayEl.innerHTML=`<button class="k-btn" aria-label="${T('Hear it again','Послухати ще раз')}">${ICON.ear}</button><div>${who?`<small>${who}</small>`:''}${t}</div>`;K.sayEl.querySelector('button').onclick=()=>speak(vk);speak(vk)},
  quiet(){K.sayEl.style.display='none';hush()},
  card(o){return new Promise(res=>{const c=$(`<div class="k-card"><div>${o.art||''}<h1>${o.title}</h1>${o.stars!=null?`<div class="k-stars">${'★'.repeat(o.stars)}${'☆'.repeat(3-o.stars)}</div>`:''}<p>${o.text||''}</p><button class="k-go">${o.go}</button>${o.alt?`<div style="margin-top:1.6cqw"><a class="k-btn" style="display:inline-flex" href="${o.alt.href}">${o.alt.label}</a></div>`:''}</div></div>`);K.wrap.appendChild(c);c.querySelector('.k-go').onclick=()=>{sfx.pop();hush();c.remove();res()}})},
+ // a short film before the first round: silent picture, recorded voice on top, always skippable
+ intro(o){return new Promise(res=>{const v=$(`<div class="k-intro"><video playsinline muted preload="auto" src="${o.src}"${o.poster?` poster="${o.poster}"`:''}></video><button class="k-btn k-skip">${T('Skip','Пропустити')} ›</button></div>`);K.wrap.appendChild(v);const vid=v.querySelector('video');let done=false,t0=performance.now();
+   const end=()=>{if(done)return;done=true;v.classList.add('out');K.quiet();setTimeout(()=>{v.remove();res()},350)};
+   v.querySelector('.k-skip').onclick=()=>{sfx.pop();end()};vid.onerror=end;
+   const p=vid.play();if(p&&p.catch)p.catch(()=>{});setTimeout(()=>K.say(o.who,o.en,o.uk),500);
+   vid.onended=()=>{(function f(){if(performance.now()>=voUntil+400||performance.now()-t0>14000)end();else setTimeout(f,100)})()};setTimeout(end,16000)})},
  confetti(){const c=$('<div class="k-conf"></div>');const cols=['#3fa0f0','#ffc23d','#ff6b5b','#3ccf9a','#8b6cf0'];for(let i=0;i<46;i++){const b=document.createElement('i');b.style.left=Math.random()*100+'%';b.style.background=cols[i%5];b.style.animationDelay=Math.random()*.5+'s';c.appendChild(b)}K.wrap.appendChild(c);setTimeout(()=>c.remove(),2600)},
  done(){try{window.LAIK&&LAIK.gameDone&&LAIK.gameDone()}catch(e){}},
  pt(e){const r=K.wrap.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*100,y:(e.clientY-r.top)/r.height*100}},

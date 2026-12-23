@@ -98,6 +98,7 @@ async function run(){
 
 for(;;){
  await K.card({title:T('Hiccup Hop','Гикавка-стрибавка'),text:T(`Pond ${level}. Freddie the frog has the hiccups. Help him cross the pond between hics.`,`Ставок ${level}. У жабеняти Фредді гикавка. Допоможи йому перейти ставок між «гиками».`),go:T('Play','Грати')});
+ if(!window.__intro){window.__intro=1;await K.intro({src:'./play/intro/frog.mp4',who:FR,en:'Oh no. I have the hiccups! Help me hop across the pond.',uk:'Ой лишенько. У мене гикавка! Допоможи мені перестрибати ставок.'})}
  const sp=await run();K.quiet();const stars=sp===0?3:sp<=2?2:1;level++;K.store.set('hiccup_level',level);K.done();K.confetti();sfx.win();
  await K.card({title:T('You crossed the pond!','Ти перейшов ставок!'),stars,text:T('A hiccup is your breathing muscle, the diaphragm, jumping by surprise. Slow, calm breaths help it settle.','Гикавка — це коли твій дихальний м’яз, діафрагма, раптово смикається. Повільне спокійне дихання допомагає йому заспокоїтися.'),go:T('Next pond','Наступний ставок'),alt:{href:'HeartbeatTown.dc.html',label:T('Back to town','До містечка')}});
 }

@@ -34,3 +34,8 @@ html,body{margin:0;height:100%;background:#10142b;overflow:hidden;font-family:Nu
 @media (orientation:portrait) and (max-width:700px){.k-rot{display:flex;position:fixed;left:0;right:0;bottom:4vh;justify-content:center;z-index:99;pointer-events:none}.k-rot span{padding:10px 16px;border-radius:999px;background:#fff;font:800 15px Nunito,sans-serif}}
 .k-pass{pointer-events:none}.k-pass>*{pointer-events:auto}
 .k-steps:empty{display:none}
+.k-intro{position:absolute;inset:0;z-index:24;background:#10142b;transition:opacity .35s}.k-intro.out{opacity:0}
+.k-intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.k-skip{position:absolute;right:2cqw;bottom:2cqw;z-index:26}
+.k-intro~.k-say,.k-wrap:has(.k-intro) .k-say{top:auto;bottom:3cqw;z-index:25}
+.k-wrap:has(.k-intro) .k-steps,.k-wrap:has(.k-intro) .k-pass>*{visibility:hidden}

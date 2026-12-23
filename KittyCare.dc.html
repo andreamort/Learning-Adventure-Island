@@ -151,6 +151,7 @@ const TASKS=[food,water,brush,play,read];
 while(true){
  pose('sit');K.steps(ICONS,-1);
  await K.card({title:T('Kitty Care','Догляд за котиком'),text:T(`Day ${day}. Vincent needs five things today. Can you give him all five?`,`День ${day}. Сьогодні Вінсентові потрібні п’ять речей. Впораєшся?`),go:T('Play','Грати'),say:T('Vincent needs five things today. Can you give him all five?','Сьогодні Вінсентові потрібні п’ять речей. Впораєшся?')});
+ if(!window.__intro){window.__intro=1;await K.intro({src:'./play/intro/kitty.mp4',who:V,en:'I am Vincent. I need five things, every single day. Do try to keep up.',uk:'Я Вінсент. Мені щодня потрібні п’ять речей. Постарайся встигати.'})}
  slips=0;
  for(let i=0;i<TASKS.length;i++){K.steps(ICONS,i);await TASKS[i]();K.quiet()}
  K.steps(ICONS,5);pose('sleep',{h:36});sfx.win();K.confetti();K.done();

@@ -1138,5 +1138,25 @@
 "LemonadeStand_c4_18.mp3",
 3.38,
 5.81
+],
+"KittyCare|I am Vincent. I need five things, every single day. Do try to keep up.": [
+"KittyCare_vincent_19.mp3",
+0.0,
+5.84
+],
+"LemonadeStand|Welcome to my lemonade stand! Today, we learn how to run a business.": [
+"LemonadeStand_adrian_20.mp3",
+0.0,
+4.71
+],
+"HiccupHop|Oh no. I have the hiccups! Help me hop across the pond.": [
+"HiccupHop_freddie_21.mp3",
+0.04,
+4.69
+],
+"ScabSquad|Uh oh, a scrape! Squad, let's patch it up!": [
+"ScabSquad_ruby_22.mp3",
+0.01,
+3.7
 ]
 }

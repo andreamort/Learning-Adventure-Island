@@ -126,6 +126,7 @@ async function shop(){
 for(;;){
  setJar();deco();dayEl.textContent=T('Day ','День ')+st.day;sign.innerHTML='';
  await K.card({title:T('First Business','Моя перша справа'),text:T(`Day ${st.day} at Adrian's lemonade stand. Set a price, sell, and count your profit.`,`День ${st.day} у лимонадному кіоску Адріана. Признач ціну, продавай і рахуй прибуток.`),go:T('Play','Грати')});
+ if(!window.__intro){window.__intro=1;await K.intro({src:'./play/intro/lemon.mp4',who:AD,en:'Welcome to my lemonade stand! Today, we learn how to run a business.',uk:'Ласкаво прошу до мого лимонадного кіоску! Сьогодні вчимося вести справу.'})}
  K.steps(ICONS,0);const price=await setPrice();
  K.steps(ICONS,1);const r=await sell(price);
  K.steps(ICONS,2);K.quiet();const pr=await profit(r,price);
