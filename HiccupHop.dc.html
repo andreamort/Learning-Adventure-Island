@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Hiccup Hop · Heartbeat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./play/kit.css">
+<script src="./_runtime/lai-knowledge.js"></script>
+<style>
+.world{position:absolute;left:0;top:0;width:100%;height:100%;transition:transform .7s cubic-bezier(.4,.1,.3,1)}
+.pad{position:absolute;top:74%;width:17cqw;margin-left:-8.5cqw;animation:bobp 3s ease-in-out infinite}
+.pad.dip{animation:dip .5s}@keyframes dip{40%{transform:translateY(1.2cqw) scale(1.04,.94)}}
+@keyframes bobp{50%{transform:translateY(.5cqw)}}
+.pad.calm:after{content:'';position:absolute;left:50%;top:-5.2cqw;width:5cqw;height:5cqw;margin-left:-2.5cqw;border-radius:50%;background:radial-gradient(circle,#fff 20%,#ffd1e6 60%,rgba(255,170,210,0) 72%);animation:kbob 1.6s infinite}
+.bank{position:absolute;top:66%;width:40cqw;height:40cqw;border-radius:50% 50% 0 0;background:linear-gradient(#7fd36e,#4fae5c);box-shadow:inset 0 1cqw 0 rgba(255,255,255,.3)}
+.flag{position:absolute;top:44%;font-size:7cqw;animation:kbob 1.4s infinite}
+.frog{position:absolute;top:74%;height:17cqw;margin:-13.2cqw 0 0 -7cqw;pointer-events:none;filter:drop-shadow(0 .8cqw .5cqw rgba(0,60,60,.25));z-index:3}
+.frog.hop{animation:hop .7s cubic-bezier(.3,.6,.6,1)}@keyframes hop{50%{transform:translateY(-13cqw) rotate(-6deg)}}
+.frog.hic{animation:hicj .32s}@keyframes hicj{40%{transform:translateY(-3.4cqw) scale(.94,1.1)}}
+.frog.sink{animation:sink .9s forwards}@keyframes sink{30%{transform:translateY(-9cqw) rotate(30deg)}100%{transform:translateY(9cqw) rotate(60deg);opacity:0}}
+.hic{position:absolute;font:700 4.6cqw Fredoka;color:#fff;-webkit-text-stroke:.25cqw #d9661a;animation:hicup .8s forwards;pointer-events:none;z-index:4}@keyframes hicup{to{transform:translateY(-7cqw) rotate(-8deg) scale(1.3);opacity:0}}
+.splash{position:absolute;width:12cqw;height:4cqw;margin:-2cqw -6cqw;border-radius:50%;border:.6cqw solid #fff;animation:spl .7s forwards;pointer-events:none}@keyframes spl{to{transform:scale(2.2);opacity:0}}
+.meter{position:absolute;right:2.5cqw;top:20cqw;width:17cqw;background:#fff;border-radius:2.6cqw;padding:.8cqw 1cqw 1cqw;box-shadow:0 .6cqw 0 rgba(29,43,100,.22);text-align:center;font:900 1.25cqw Nunito;color:#5b6aa3;text-transform:uppercase;letter-spacing:.04em;z-index:20}
+.meter svg{width:100%;display:block}
+.beat{position:absolute;left:50%;bottom:3%;width:46cqw;margin-left:-23cqw;height:6cqw;background:rgba(255,255,255,.9);border-radius:3cqw;overflow:hidden;box-shadow:0 .5cqw 0 rgba(29,43,100,.2)}
+.beat .now{position:absolute;left:18%;top:0;bottom:0;width:.6cqw;background:#1d2b64;border-radius:.3cqw;z-index:2}
+.beat i{position:absolute;top:50%;width:4.6cqw;height:4.6cqw;margin:-2.3cqw;border-radius:50%;background:#ff8a5b;display:grid;place-items:center;font:700 1.5cqw Fredoka;color:#fff;font-style:normal}
+.beat .safe{position:absolute;top:0;bottom:0;background:rgba(63,207,122,.35)}
+.hopbtn{position:absolute;right:3cqw;bottom:14%;width:15cqw;height:15cqw;border:0;border-radius:50%;background:#3fcf7a;box-shadow:0 .9cqw 0 #249a53;font:700 3cqw Fredoka,Nunito;color:#063d1d;cursor:pointer;z-index:20}
+.hopbtn:active{transform:translateY(.5cqw);box-shadow:0 .4cqw 0 #249a53}
+.breath{position:absolute;inset:0;background:rgba(16,40,70,.45);display:grid;place-items:center;z-index:22}
+.breath .ring{width:30cqw;height:30cqw;border-radius:50%;border:1cqw dashed rgba(255,255,255,.7);display:grid;place-items:center}
+.breath .ball{width:8cqw;height:8cqw;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#9fe0ff);display:grid;place-items:center;font:700 2.4cqw Fredoka;color:#1d2b64;text-align:center;line-height:1.05}
+.breath .dots{position:absolute;bottom:14%;display:flex;gap:1.4cqw}.breath .dots i{width:3cqw;height:3cqw;border-radius:50%;background:rgba(255,255,255,.4)}.breath .dots i.on{background:#ffc23d}
+.prog{position:absolute;left:3cqw;bottom:3.4%;background:#fff;border-radius:3cqw;padding:.8cqw 1.6cqw;font:700 2.2cqw Fredoka;box-shadow:0 .5cqw 0 rgba(29,43,100,.2)}
+</style></head>
+<body>
+<script src="./play/kit.js"></script>
+<script>
+(async function(){
+const {T,$,sfx,wait,rnd}=K,A='./play/pond/';
+K.init({id:'HiccupHop',title:'Hiccup Hop',titleUk:'Гикавка-стрибавка',bg:A+'pond.jpg',back:'HeartbeatTown.dc.html'});
+const S=K.stage,FR=T('Freddie','Фредді');new Image().src=A+'frog_jump.webp';
+const STEP=24; // cqw between pads
+let level=K.store.get('hiccup_level',1);
+const meter=$(`<div class="meter">${T('breathing muscle','дихальний м’яз')}<svg viewBox="0 0 120 92"><ellipse id="lu1" cx="40" cy="38" rx="20" ry="27" fill="#ff9fb5"/><ellipse id="lu2" cx="80" cy="38" rx="20" ry="27" fill="#ff9fb5"/><rect x="57" y="4" width="6" height="26" rx="3" fill="#e2708d"/><path id="dia" d="M8 76 Q60 56 112 76" fill="none" stroke="#e0563f" stroke-width="7" stroke-linecap="round"/></svg></div>`);
+K.wrap.appendChild(meter);const dia=meter.querySelector('#dia'),lu=[meter.querySelector('#lu1'),meter.querySelector('#lu2')];
+
+async function run(){
+ S.innerHTML='';const N=7+Math.min(5,level)*2,calmAt=new Set();for(let i=3;i<N;i+=4)calmAt.add(i);
+ const world=$('<div class="world"></div>');S.appendChild(world);
+ for(let i=0;i<=N;i++){const p=$(`<img class="pad ${calmAt.has(i)?'calm':''}" src="${A}pad.webp" alt="">`);p.style.left=(20+i*STEP)+'cqw';p.style.animationDelay=(-i*.4)+'s';world.appendChild(p)}
+ const bank=$('<div class="bank"></div>');bank.style.left=(20+(N+1)*STEP-10)+'cqw';world.appendChild(bank);
+ const flag=$('<div class="flag">🏁</div>');flag.style.left=(20+(N+1)*STEP+2)+'cqw';world.appendChild(flag);
+ const frog=$(`<img class="frog" src="${A}frog_sit.webp" alt="">`);world.appendChild(frog);
+ const beat=$('<div class="beat"><div class="now"></div></div>');S.appendChild(beat);
+ const btn=$(`<button class="hopbtn">${T('Hop!','Стриб!')}</button>`);S.appendChild(btn);
+ const prog=$('<div class="prog"></div>');S.appendChild(prog);
+ let at=0,busy=false,calm=0,splashes=0,done=false,paused=true;
+ const base=()=>Math.max(1.35,2.5-level*.14),period=()=>base()*(calm>0?1.7:1);
+ const place=()=>{frog.style.left=(20+at*STEP)+'cqw';world.style.transform=`translateX(${-Math.max(0,at-1)*STEP}cqw)`;prog.textContent=`🐸 ${at} / ${N+1}`};place();
+ // hiccups: a queue of upcoming times (seconds on the game clock)
+ let clock=0,next=[],lastHic=-9;const fill=()=>{let t=next.length?next[next.length-1]:clock+1.6;while(next.length<6){t+=period()*(level>=3&&next.length%2?0.72:1);next.push(t)}};fill();
+ const SPEED=9; // cqw per second on the beat bar
+ function draw(){beat.querySelectorAll('i,.safe').forEach(e=>e.remove());next.forEach(t=>{const x=18+(t-clock)*SPEED/46*100;if(x<104){const d=$(`<i>${T('hic','гик')}</i>`);d.style.left=x+'%';beat.appendChild(d)}})}
+ let last=performance.now(),hopEnd=-1;
+ function tick(now){if(done)return;requestAnimationFrame(tick);const dt=Math.min(.05,(now-last)/1000);last=now;if(paused)return;clock+=dt;
+  // breathing muscle picture
+  const since=clock-lastHic,b=Math.sin(clock*1.7)*5,jerk=since<.25?16*(1-since/.25):0,y=58+b+jerk;dia.setAttribute('d',`M8 76 Q60 ${y} 112 76`);const sc=1+(y-58)/90;lu.forEach(l=>l.setAttribute('ry',27*sc));
+  if(next[0]<=clock){next.shift();lastHic=clock;fill();hiccup()}draw()}
+ function hiccup(){sfx.boing();const h=$(`<div class="hic">${T('HIC!','ГИК!')}</div>`);h.style.left=(20+at*STEP-3)+'cqw';h.style.top='42%';world.appendChild(h);setTimeout(()=>h.remove(),800);
+  if(clock<hopEnd){fall()}else{frog.classList.remove('hic');void frog.offsetWidth;frog.classList.add('hic')}}
+ let falling=false;
+ async function fall(){if(falling)return;falling=true;splashes++;frog.classList.remove('hop');frog.classList.add('sink');sfx.drop();const s=$('<div class="splash"></div>');s.style.left=(20+(at+.5)*STEP)+'cqw';s.style.top='80%';world.appendChild(s);
+  K.say(FR,'Hic! The hiccup made me miss. Hop right after a hic, when the path is clear.','Гик! Через гикавку я схибив. Стрибай одразу після «гик», коли шлях вільний.');
+  await wait(1000);s.remove();frog.classList.remove('sink');frog.src=A+'frog_sit.webp';place();falling=false;busy=false}
+ async function hop(){if(busy||paused||done)return;busy=true;hopEnd=clock+.62;frog.src=A+'frog_jump.webp';frog.classList.remove('hic');frog.classList.add('hop');sfx.whoosh();
+  const from=at;frog.style.transition='left .7s linear';frog.style.left=(20+(at+1)*STEP)+'cqw';await wait(700);frog.style.transition='';
+  if(falling){at=from;return}
+  frog.classList.remove('hop');frog.src=A+'frog_sit.webp';at=from+1;sfx.pop();place();if(calm>0)calm--;
+  const pad=world.querySelectorAll('.pad')[at];if(pad){pad.classList.add('dip');setTimeout(()=>pad.classList.remove('dip'),500)}
+  if(at>N){done=true;return finish()}
+  if(calmAt.has(at)){pad.classList.remove('calm');await breathe()}
+  busy=false}
+ async function breathe(){paused=true;K.say(FR,'A calm flower! Slow breaths calm the breathing muscle. Hold to breathe in, let go to breathe out.','Квітка спокою! Повільні вдихи заспокоюють дихальний м’яз. Тримай — вдих, відпусти — видих.');
+  const o=$(`<div class="breath"><div class="ring"><div class="ball">${T('hold','тримай')}</div></div><div class="dots"><i></i><i></i><i></i></div></div>`);S.appendChild(o);const ball=o.querySelector('.ball'),dots=o.querySelectorAll('.dots i');
+  let size=8,down=false,full=false,n=0,alive=true;const up=()=>{down=false};o.addEventListener('pointerdown',()=>{down=true;sfx.pour()});window.addEventListener('pointerup',up);
+  await new Promise(res=>{(function f(){if(!alive)return;requestAnimationFrame(f);
+    if(down&&size<28){size+=.13;if(size>=28&&!full){full=true;sfx.ding();ball.textContent=T('let go','відпусти')}}
+    if(!down&&size>8){size-=.16;if(size<=8){if(full){dots[n].classList.add('on');n++;full=false;sfx.pop();if(n>=3){alive=false;res()}}ball.textContent=T('hold','тримай')}}
+    ball.style.width=ball.style.height=size+'cqw';const y=58+(size-8)*.9;dia.setAttribute('d',`M8 76 Q60 ${y} 112 76`);lu.forEach(l=>l.setAttribute('ry',27*(1+(size-8)/60)))})()});
+  window.removeEventListener('pointerup',up);o.remove();calm=4;next=[];fill();K.say(FR,'Ahh. The hiccups slowed down.','Ох. Гикавка сповільнилася.');paused=false}
+ let finish;const ended=new Promise(r=>finish=r);
+ btn.onclick=hop;
+ K.say(FR,'I have the hiccups! Each orange dot is a hic. Hop when no hic is close to the line.','У мене гикавка! Кожна помаранчева цятка — це «гик». Стрибай, коли біля лінії немає «гика».');
+ paused=false;requestAnimationFrame(tick);await ended;beat.remove();btn.remove();return splashes}
+
+for(;;){
+ await K.card({title:T('Hiccup Hop','Гикавка-стрибавка'),text:T(`Pond ${level}. Freddie the frog has the hiccups. Help him cross the pond between hics.`,`Ставок ${level}. У жабеняти Фредді гикавка. Допоможи йому перейти ставок між «гиками».`),go:T('Play','Грати')});
+ const sp=await run();K.quiet();const stars=sp===0?3:sp<=2?2:1;level++;K.store.set('hiccup_level',level);K.done();K.confetti();sfx.win();
+ await K.card({title:T('You crossed the pond!','Ти перейшов ставок!'),stars,text:T('A hiccup is your breathing muscle, the diaphragm, jumping by surprise. Slow, calm breaths help it settle.','Гикавка — це коли твій дихальний м’яз, діафрагма, раптово смикається. Повільне спокійне дихання допомагає йому заспокоїтися.'),go:T('Next pond','Наступний ставок'),alt:{href:'HeartbeatTown.dc.html',label:T('Back to town','До містечка')}});
+}
+})();
+</script>
+</body></html>
