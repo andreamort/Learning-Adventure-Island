@@ -66,7 +66,7 @@ async function order(){
   K.say(GL,level<=2?`Who comes ${ord} from the Sun? ${want.en}: ${want.clue[0]}.`:`Who comes ${ord} from the Sun? It is ${want.clue[0]}.`,level<=2?`Хто йде ${ord} від Сонця? ${want.uk}: ${want.clue[1]}.`:`Хто йде ${ord} від Сонця? Це ${want.clue[1]}.`);
   await new Promise(res=>{const tap=async e=>{const p=pick(e);if(!p||p.placed||p.moving)return;
     if(p===want){G.cv.removeEventListener('pointerdown',tap);p.moving=true;sfx.whoosh();const a=p.g.position.clone(),b=new T3.Vector3(slotX(n),0,0);await G.tween(650,x=>{p.g.position.lerpVectors(a,b,x);p.g.position.y=Math.sin(x*Math.PI)*2;p.g.scale.setScalar(.8+.2*x)},G.ease.io);p.moving=false;p.placed=true;sfx.ding();tag(p);rings[n].material.color.set('#ffffff');rings[n].material.opacity=.3;cnt.textContent=`🪐 ${n+1} / 8`;res()}
-    else{slips++;sfx.no();wob(p);tag(p);K.say(GL,`That is ${p.en}, ${p.clue[0]}. Look for ${want.clue[0]}.`,`Це ${p.uk}, ${p.clue[1]}. Шукай: ${want.clue[1]}.`)}};
+    else{slips++;sfx.no();wob(p);tag(p);K.say(GL,`That is ${p.en}, ${p.clue[0]}. Try again.`,`Це ${p.uk}, ${p.clue[1]}. Спробуй ще.`)}};
    G.cv.addEventListener('pointerdown',tap)});await wait(700)}
  cnt.remove()}
 
@@ -76,7 +76,7 @@ async function quiz(){
  const Q=[['earth','Tap the planet we live on.','Торкнися планети, на якій ми живемо.'],['saturn','Tap the planet with rings.','Торкнися планети з кільцями.'],['jupiter','Tap the biggest planet.','Торкнися найбільшої планети.'],['mars','Tap the red planet.','Торкнися червоної планети.'],['mercury','Tap the planet closest to the Sun.','Торкнися планети, найближчої до Сонця.'],['neptune','Tap the planet farthest from the Sun.','Торкнися планети, найдальшої від Сонця.'],['venus','Tap the hottest planet, next to Earth, with yellow clouds.','Торкнися найгарячішої планети поруч із Землею, з жовтими хмарами.'],['uranus','Tap the planet that spins on its side.','Торкнися планети, що крутиться на боці.']].sort(()=>Math.random()-.5).slice(0,Math.min(6,3+level));
  const cnt=$(`<div class="cnt">⭐ 0 / ${Q.length}</div>`);S.appendChild(cnt);
  for(let i=0;i<Q.length;i++){const q=Q[i],want=P.find(p=>p.id===q[0]);K.say(GL,q[1],q[2]);
-  await new Promise(res=>{const tap=e=>{const p=pick(e);if(!p)return;if(p===want){G.cv.removeEventListener('pointerdown',tap);sfx.ding();tag(p,1400);G.tween(500,x=>p.g.scale.setScalar(1+Math.sin(x*Math.PI)*.5));cnt.textContent=`⭐ ${i+1} / ${Q.length}`;res()}else{slips++;sfx.no();wob(p);tag(p,1400);K.say(GL,`That is ${p.en}. ${q[1]}`,`Це ${p.uk}. ${q[2]}`)}};G.cv.addEventListener('pointerdown',tap)});await wait(900)}
+  await new Promise(res=>{const tap=e=>{const p=pick(e);if(!p)return;if(p===want){G.cv.removeEventListener('pointerdown',tap);sfx.ding();tag(p,1400);G.tween(500,x=>p.g.scale.setScalar(1+Math.sin(x*Math.PI)*.5));cnt.textContent=`⭐ ${i+1} / ${Q.length}`;res()}else{slips++;sfx.no();wob(p);tag(p,1400);K.say(GL,`That is ${p.en}, ${p.clue[0]}. Try again.`,`Це ${p.uk}, ${p.clue[1]}. Спробуй ще.`)}};G.cv.addEventListener('pointerdown',tap)});await wait(900)}
  cnt.remove()}
 
 for(;;){

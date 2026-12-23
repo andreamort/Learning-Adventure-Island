@@ -86,10 +86,10 @@ async function sell(price){
  for(let i=0;i<n;i++){
   const budget=Math.min(6,rnd(1,5)+bonus),c=$(`<img class="who cust walk" src="${A}c${order[i%5]}.webp" alt="">`);S.appendChild(c);await wait(40);c.style.left='63%';await wait(1150);c.classList.remove('walk');
   const bub=$(`<div class="bubble">${T('I have','У мене')} ${coins(budget,'sm')}</div>`);S.appendChild(bub);sfx.pop();
-  if(budget<price){await wait(500);c.classList.add('no');sfx.no();K.say(T('Customer','Покупець'),`${price} coins is too much for me. I only have ${budget}.`,`${price} монет — це забагато. У мене лише ${budget}.`);left++;await wait(2600);bub.remove();c.classList.add('walk');c.style.left='112%';await wait(900);c.remove();continue}
+  if(budget<price){await wait(500);c.classList.add('no');sfx.no();K.say(T('Customer','Покупець'),'That is too much for me. Sorry!','Для мене це задорого. Вибач!','c'+order[i%5]);left++;await wait(2600);bub.remove();c.classList.add('walk');c.style.left='112%';await wait(900);c.remove();continue}
   // they buy: pour, then take the money and give change
   const payBig=st.day>=2&&price<5&&budget>=5&&Math.random()<.7,paid=payBig?5:price,change=paid-price;
-  K.say(T('Customer','Покупець'),'One lemonade, please!','Один лимонад, будь ласка!');
+  K.say(T('Customer','Покупець'),'One lemonade, please!','Один лимонад, будь ласка!','c'+order[i%5]);
   const till=$(`<div class="panel till"><div>${T('Tap the pitcher button to pour.','Натисни, щоб налити.')}</div><div class="btns" style="margin-top:1cqw"><button class="act alt">🍋 ${T('Pour','Налити')}</button></div></div>`);S.appendChild(till);
   await new Promise(r=>till.querySelector('.act').onclick=r);sfx.pour();setTimeout(sfx.pour,150);setTimeout(sfx.pour,300);
   const cup=$('<div class="cup"></div>');S.appendChild(cup);await wait(500);cup.style.left='56%';cup.style.top='50%';await wait(650);
@@ -104,15 +104,15 @@ async function sell(price){
    await new Promise(r=>{bs[2].onclick=()=>{if(give===change){r()}else{slips++;sfx.no();tray.classList.remove('k-hint');K.say(AD,`Count up from ${price} to 5: ${Array.from({length:change},(_,k)=>price+k+1).join(', ')}. That is ${change}.`,`Рахуй від ${price} до 5: ${Array.from({length:change},(_,k)=>price+k+1).join(', ')}. Це ${change}.`);give=0;draw()}}});
    sfx.ding();flyCoin(bub,jar,'big');await wait(500);for(let k=0;k<change;k++){flyCoin(tray,bub);await wait(260)}}
   sold++;got+=price;cnt.textContent='🥤 '+sold;till.remove();cup.remove();bub.remove();
-  K.say(T('Customer','Покупець'),'Thank you! Yum.','Дякую! Смачно.');await wait(900);c.classList.add('walk');c.style.left='-14%';await wait(1000);c.remove()}
+  K.say(T('Customer','Покупець'),'Thank you! Yum.','Дякую! Смачно.','c'+order[i%5]);await wait(900);c.classList.add('walk');c.style.left='-14%';await wait(1000);c.remove()}
  cnt.remove();return{sold,got,left,slips,n}}
 
 async function profit(r,price){
  const cost=r.sold,ans=r.got-cost;let slips=0;
- if(r.sold===0){K.say(AD,`Nobody bought at ${price} coins. Tomorrow let us try a lower price.`,`Ніхто не купив за ${price} монет. Завтра спробуймо нижчу ціну.`);await wait(4200);return{ans:0,slips:0}}
+ if(r.sold===0){K.say(AD,'Nobody bought today. Tomorrow let us try a lower price.','Сьогодні ніхто не купив. Завтра спробуймо нижчу ціну.');await wait(4200);return{ans:0,slips:0}}
  const opts=[...new Set([ans,ans+1,Math.max(0,ans-1),ans+2])].slice(0,3).sort(()=>Math.random()-.5);
  const box=$(`<div class="panel" style="left:50%;top:31%;transform:translateX(-50%);width:66cqw"><div>${T(`You sold ${r.sold} cups and got ${r.got} coins. Making them cost ${cost} coins.`,`Ти продав ${r.sold} склянок і отримав ${r.got} монет. Зробити їх коштувало ${cost} монет.`)}</div><div class="sum"><div class="rowc">${coins(r.got,'sm')}</div>−<div class="rowc">${coins(cost,'sm')}</div>= ?</div><div>${T('How many coins are left for you? That is your profit.','Скільки монет лишилося тобі? Це твій прибуток.')}</div><div class="opts">${opts.map(o=>`<button class="opt">${o}</button>`).join('')}</div></div>`);S.appendChild(box);
- K.say(AD,`${r.got} take away ${cost}. How much is left?`,`${r.got} мінус ${cost}. Скільки лишилося?`);
+ K.say(AD,'Take away what the cups cost. How much is left?','Відніми те, що коштували склянки. Скільки лишилося?');
  await new Promise(res=>box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(+b.textContent===ans){b.classList.add('ok');sfx.ding();res()}else{b.classList.add('bad');slips++;sfx.no();const rows=box.querySelectorAll('.rowc')[0].children;for(let k=0;k<cost&&k<rows.length;k++)rows[rows.length-1-k].style.opacity=.25}}));
  await wait(700);box.remove();return{ans,slips}}
 
@@ -130,7 +130,7 @@ for(;;){
  K.steps(ICONS,1);const r=await sell(price);
  K.steps(ICONS,2);K.quiet();const pr=await profit(r,price);
  K.steps(ICONS,3);st.save+=pr.ans;setJar();if(pr.ans>0){sfx.coin();K.confetti()}
- const tip=r.sold===0?['Nobody could pay that much. Lower the price tomorrow.','Ніхто не міг стільки заплатити. Завтра знизь ціну.']:r.left>=r.n/2?[`${r.left} people walked away. A lower price would sell more cups.`,`${r.left} людей пішли. За нижчої ціни ти продав би більше.`]:price<=1?['Everyone bought, but each cup cost 1 to make, so nothing was left. Try a higher price.','Купили всі, але кожна склянка коштувала тобі 1, тож нічого не лишилося. Спробуй вищу ціну.']:r.left===0?['Everyone bought! You could try one coin more tomorrow.','Купили всі! Завтра можна спробувати на монету більше.']:[`You earned ${pr.ans} coins of profit. Into the savings jar!`,`Ти заробив ${pr.ans} монет прибутку. У скарбничку!`];
+ const tip=r.sold===0?['Nobody could pay that much. Lower the price tomorrow.','Ніхто не міг стільки заплатити. Завтра знизь ціну.']:r.left>=r.n/2?['Lots of people walked away. A lower price would sell more cups.','Багато людей пішли. За нижчої ціни ти продав би більше.']:price<=1?['Everyone bought, but each cup cost 1 to make, so nothing was left. Try a higher price.','Купили всі, але кожна склянка коштувала тобі 1, тож нічого не лишилося. Спробуй вищу ціну.']:r.left===0?['Everyone bought! You could try one coin more tomorrow.','Купили всі! Завтра можна спробувати на монету більше.']:['You made a profit. Into the savings jar!','Ти отримав прибуток. У скарбничку!'];
  K.say(AD,tip[0],tip[1]);await wait(4500);K.quiet();
  await shop();K.quiet();
  const slips=r.slips+pr.slips,stars=pr.ans<=0?1:slips<=1?3:2;st.day++;K.store.set('lemon',st);K.done();sfx.win();

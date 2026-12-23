@@ -53,7 +53,7 @@ let spin=0,vel=0,drag=false,lx=0,locked=false,turned=0;
 function step(dt){if(!drag){spin+=vel*dt;turned+=vel*dt;vel*=Math.pow(.05,dt)}earth.rotation.y=spin;
  PL.forEach(p=>{const l=light(p),f=facing(p)>-.15;p.day.visible=f&&l>0;p.night.visible=f&&l<=0;p.pin.material.color.set(l>0?p.c:'#fff2a8')})}
 G.cv.addEventListener('pointerdown',e=>{if(locked)return;drag=true;lx=e.clientX;vel=0;const h=S.querySelector('.hint');if(h)h.remove()});
-window.addEventListener('pointermove',e=>{if(!drag)return;const d=(e.clientX-lx)/G.cv.getBoundingClientRect().width*4.2;lx=e.clientX;if(d>0){spin+=d;turned+=d;vel=d*40}else if(d<-.004&&!step.warned){step.warned=1;sfx.no();const keep=K.sayEl.innerHTML;K.say(GL,'The Earth only spins one way. Drag to the right, toward the east.','Земля крутиться лише в один бік. Тягни праворуч, на схід.');setTimeout(()=>{K.sayEl.innerHTML=keep;const b=K.sayEl.querySelector('button'),t=K.sayEl.querySelector('div').lastChild.textContent;b.onclick=()=>K.speak(t);K.speak(t)},3800)}});
+window.addEventListener('pointermove',e=>{if(!drag)return;const d=(e.clientX-lx)/G.cv.getBoundingClientRect().width*4.2;lx=e.clientX;if(d>0){spin+=d;turned+=d;vel=d*40}else if(d<-.004&&!step.warned){step.warned=1;sfx.no();const keep=K.last;K.say(GL,'The Earth only spins one way. Drag to the right, toward the east.','Земля крутиться лише в один бік. Тягни праворуч, на схід.');setTimeout(()=>{if(keep&&K.last[1].startsWith('The Earth only'))K.say(...keep)},3800)}});
 window.addEventListener('pointerup',()=>{drag=false});
 window.__k={spin:a=>{spin+=a;turned+=a},light:id=>light(PL.find(p=>p.id===id)),say:()=>K.sayEl.textContent};
 const ring=$('<div class="ring" style="display:none"></div>');S.appendChild(ring);
@@ -72,7 +72,7 @@ async function round(){
    K.say(GL,`Noon in ${p.en}. The Sun is at its highest.`,`Полудень: ${p.uk}. Сонце найвище.`);await wait(2400);
    // the question uses this frozen moment
    const q=PL.filter(x=>x!==p&&Math.abs(light(x))>.25)[0]||PL.find(x=>x!==p);locked=true;vel=0;const awake=light(q)>0;
-   K.steps(['☀️','🌙','🕛','❓','📅'],3);cnt.textContent='🌍 3 / 5';K.say(GL,`It is noon in ${p.en}. Right now, is ${q.en} awake or asleep?`,`У місті ${p.uk} полудень. А ${q.uk} зараз не спить чи спить?`);
+   K.steps(['☀️','🌙','🕛','❓','📅'],3);cnt.textContent='🌍 3 / 5';K.say(GL,`Now find ${q.en}. Is ${q.en} awake or asleep?`,`Тепер знайди: ${q.uk}. Там не сплять чи сплять?`);
    const a=$(`<div class="ans"><button data-a="1"><span>☀️</span>${T('Awake, it is day','Не спить, там день')}</button><button data-a="0"><span>🌙</span>${T('Asleep, it is night','Спить, там ніч')}</button></div>`);S.appendChild(a);
    await new Promise(res=>a.querySelectorAll('button').forEach(b=>b.onclick=()=>{if((b.dataset.a==='1')===awake){b.classList.add('ok');sfx.ding();res()}else{b.classList.add('bad');slips++;sfx.no()}}));
    K.say(GL,awake?`Yes! ${q.en} is on the sunny side too.`:`Yes! ${q.en} is on the dark side, fast asleep.`,awake?`Так! ${q.uk} теж на сонячному боці.`:`Так! ${q.uk} на темному боці й міцно спить.`);await wait(2600);a.remove();locked=false;i++}

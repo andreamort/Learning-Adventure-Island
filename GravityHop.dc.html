@@ -64,7 +64,7 @@ async function world(w,idx){
  for(let i=0;i<n;i++){const target=Math.max(maxH*.35,Math.min(maxH,maxH*(.45+Math.random()*.5))),tol=Math.max(2.2,Math.min(6,target*.2))*(level>=4?.8:1);window.__need=Math.sqrt(target*w.g/EMAX)*100;
   const st=$('<div class="star">⭐</div>');st.style.bottom=(18+target+21)+'%';S.appendChild(st);let tries=0;
   await new Promise(res=>{const h=async p=>{onRelease=null;const H=await jump(p,w);tries++;
-    if(Math.abs(H-target)<=tol){st.classList.add('got');sfx.ding();K.say(PN,T('Got it!','Є!'),'Є!');setTimeout(()=>st.remove(),400);res()}
+    if(Math.abs(H-target)<=tol){st.classList.add('got');sfx.ding();K.say(PN,'Got it!','Є!');setTimeout(()=>st.remove(),400);res()}
     else{if(tries>1)slips++;K.say(PN,H<target?'Too low. Hold a bit longer.':'Too high! Let go sooner.',H<target?'Занизько. Потримай трохи довше.':'Зависоко! Відпусти раніше.');onRelease=h}};onRelease=h});await wait(700)}
  onRelease=null}
 for(;;){

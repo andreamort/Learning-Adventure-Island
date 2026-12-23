@@ -71,7 +71,7 @@ async function food(){
  bowl.style.cursor='pointer';bowl.onclick=()=>{if(n>0){n--;sfx.pop();draw()}};
  await new Promise(res=>{ok.onclick=async()=>{
   if(n===need){sfx.ding();res()}
-  else if(n<need){slips++;sfx.no();pose('annoyed',{x:34,h:44});K.say(V,`That is only ${n}. I need ${need}.`,`Це лише ${n}. Треба ${need}.`);await wait(1500);pose('sit',{x:34})}
+  else if(n<need){slips++;sfx.no();pose('annoyed',{x:34,h:44});K.say(V,'Not enough yet. Count the scoops again.','Ще замало. Порахуй ложки ще раз.');await wait(1500);pose('sit',{x:34})}
   else{slips++;sfx.no();K.say(V,'Too much! That gives me a tummy ache. Tap the bowl to take some out.','Забагато! Від цього болить животик. Торкнись миски, щоб трохи забрати.')}
  }});
  clear();pose('eat',{x:48,h:50,breathe:false});sfx.munch();K.say(V,'Just right. Thank you.','Саме стільки. Дякую.');await wait(2300);

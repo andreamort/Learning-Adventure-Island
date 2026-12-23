@@ -1,0 +1,1142 @@
+{
+"ScabSquad|Ouch, a scrape! Blood is leaking out. Tap the yellow platelets. They stick together and plug the hole.": [
+"ScabSquad_ruby_6.mp3",
+0.0,
+7.04
+],
+"ScabSquad|That is a red cell like me. We carry oxygen. Find the yellow platelets!": [
+"ScabSquad_ruby_6.mp3",
+7.15,
+12.12
+],
+"ScabSquad|Plugged! The platelets made a clot. No more leaking.": [
+"ScabSquad_ruby_6.mp3",
+12.43,
+15.985
+],
+"ScabSquad|All clear! Now the clot dries into a hard scab. It is a bandage your body makes by itself.": [
+"ScabSquad_ruby_6.mp3",
+16.05,
+22.18
+],
+"ScabSquad|New skin grows under the scab. Tap each glowing spot. The scab will itch, but do not pick it!": [
+"ScabSquad_ruby_6.mp3",
+22.38,
+29.05
+],
+"ScabSquad|Oops! Picking a scab opens the cut again, and germs can get in. Leave it alone.": [
+"ScabSquad_ruby_6.mp3",
+29.19,
+34.45
+],
+"ScabSquad|Germs want to sneak in through the cut. Tap a germ and I will catch it!": [
+"ScabSquad_fluff_7.mp3",
+0.0,
+4.34
+],
+"ScabSquad|One got close! Tap them while they are still far away.": [
+"ScabSquad_fluff_7.mp3",
+4.54,
+7.83
+],
+"GravityHop|Got it!": [
+"GravityHop_pip_13.mp3",
+0.0,
+0.53
+],
+"GravityHop|Too low. Hold a bit longer.": [
+"GravityHop_pip_13.mp3",
+0.93,
+3.0
+],
+"GravityHop|Too high! Let go sooner.": [
+"GravityHop_pip_13.mp3",
+3.3,
+5.55
+],
+"HiccupHop|I have the hiccups! Each orange dot is a hic. Hop when no hic is close to the line.": [
+"HiccupHop_freddie_5.mp3",
+0.0,
+6.94
+],
+"HiccupHop|Hic! The hiccup made me miss. Hop right after a hic, when the path is clear.": [
+"HiccupHop_freddie_5.mp3",
+7.09,
+12.78
+],
+"HiccupHop|A calm flower! Slow breaths calm the breathing muscle. Hold to breathe in, let go to breathe out.": [
+"HiccupHop_freddie_5.mp3",
+13.07,
+21.44
+],
+"HiccupHop|Ahh. The hiccups slowed down.": [
+"HiccupHop_freddie_5.mp3",
+21.72,
+24.74
+],
+"KittyCare|Breakfast. I need 2 scoops. Count them.": [
+"KittyCare_vincent_0.mp3",
+0.05,
+3.19
+],
+"KittyCare|Breakfast. I need 3 scoops. Count them.": [
+"KittyCare_vincent_0.mp3",
+3.81,
+7.03
+],
+"KittyCare|Breakfast. I need 4 scoops. Count them.": [
+"KittyCare_vincent_0.mp3",
+7.8,
+10.94
+],
+"KittyCare|Breakfast. I need 5 scoops. Count them.": [
+"KittyCare_vincent_0.mp3",
+11.72,
+14.95
+],
+"KittyCare|Breakfast. I need 6 scoops. Count them.": [
+"KittyCare_vincent_0.mp3",
+15.72,
+18.87
+],
+"KittyCare|1": [
+"KittyCare_vincent_0.mp3",
+19.61,
+20.22
+],
+"KittyCare|2": [
+"KittyCare_vincent_0.mp3",
+20.38,
+21.03
+],
+"KittyCare|3": [
+"KittyCare_vincent_0.mp3",
+21.12,
+21.83
+],
+"KittyCare|4": [
+"KittyCare_vincent_0.mp3",
+21.93,
+22.6
+],
+"KittyCare|5": [
+"KittyCare_vincent_0.mp3",
+22.69,
+23.28
+],
+"KittyCare|6": [
+"KittyCare_vincent_0.mp3",
+23.34,
+24.1
+],
+"KittyCare|Not enough yet. Count the scoops again.": [
+"KittyCare_vincent_0.mp3",
+24.66,
+27.06
+],
+"KittyCare|Too much! That gives me a tummy ache. Tap the bowl to take some out.": [
+"KittyCare_vincent_0.mp3",
+27.51,
+32.04
+],
+"KittyCare|Just right. Thank you.": [
+"KittyCare_vincent_0.mp3",
+32.54,
+34.05
+],
+"KittyCare|Fresh water every day, please. Fill it to the green line.": [
+"KittyCare_vincent_0.mp3",
+34.41,
+38.15
+],
+"KittyCare|It spilled. Let us try again.": [
+"KittyCare_vincent_0.mp3",
+38.61,
+40.77
+],
+"KittyCare|A little more.": [
+"KittyCare_vincent_0.mp3",
+41.2,
+42.0
+],
+"KittyCare|Cool and clean. Cats need water all day.": [
+"KittyCare_vincent_0.mp3",
+42.39,
+45.85
+],
+"KittyCare|Brush me from my head to my tail. That is the way my fur grows.": [
+"KittyCare_vincent_0.mp3",
+46.28,
+50.22
+],
+"KittyCare|Not that way. Head to tail, please.": [
+"KittyCare_vincent_0.mp3",
+50.64,
+53.42
+],
+"KittyCare|Purr. Brushing keeps my coat clean and stops knots.": [
+"KittyCare_vincent_0.mp3",
+53.78,
+57.94
+],
+"KittyCare|Play time. Wiggle the feather. I pounce on toys, never on hands.": [
+"KittyCare_vincent_0.mp3",
+58.57,
+63.56
+],
+"KittyCare|Good hunt. Playing every day keeps me fit and happy.": [
+"KittyCare_vincent_0.mp3",
+63.85,
+67.5
+],
+"KittyCare|A slow blink means I feel safe. You may pet me.": [
+"KittyCare_vincent_0.mp3",
+67.97,
+71.49
+],
+"KittyCare|Ears flat and tail swishing mean: give me space.": [
+"KittyCare_vincent_0.mp3",
+71.86,
+75.42
+],
+"KittyCare|I am sleeping. Let me rest.": [
+"KittyCare_vincent_0.mp3",
+75.8,
+77.95
+],
+"KittyCare|I came and sat by you. A gentle pet is fine.": [
+"KittyCare_vincent_0.mp3",
+78.42,
+81.27
+],
+"LemonadeStand|How many coins for one cup? Too many, and people walk away.": [
+"LemonadeStand_adrian_4.mp3",
+0.0,
+4.51
+],
+"LemonadeStand|1": [
+"LemonadeStand_adrian_4.mp3",
+4.79,
+5.39
+],
+"LemonadeStand|2": [
+"LemonadeStand_adrian_4.mp3",
+5.71,
+6.32
+],
+"LemonadeStand|3": [
+"LemonadeStand_adrian_4.mp3",
+6.58,
+7.19
+],
+"LemonadeStand|4": [
+"LemonadeStand_adrian_4.mp3",
+7.48,
+8.04
+],
+"LemonadeStand|5": [
+"LemonadeStand_adrian_4.mp3",
+8.28,
+8.82
+],
+"LemonadeStand|6": [
+"LemonadeStand_adrian_4.mp3",
+8.96,
+9.66
+],
+"LemonadeStand|They gave me a five. One cup is 1. How many coins do I give back?": [
+"LemonadeStand_adrian_4.mp3",
+9.87,
+14.94
+],
+"LemonadeStand|Count up from 1 to 5: 2, 3, 4, 5. That is 4.": [
+"LemonadeStand_adrian_4.mp3",
+15.27,
+21.32
+],
+"LemonadeStand|They gave me a five. One cup is 2. How many coins do I give back?": [
+"LemonadeStand_adrian_4.mp3",
+21.48,
+26.45
+],
+"LemonadeStand|Count up from 2 to 5: 3, 4, 5. That is 3.": [
+"LemonadeStand_adrian_4.mp3",
+26.79,
+32.11
+],
+"LemonadeStand|They gave me a five. One cup is 3. How many coins do I give back?": [
+"LemonadeStand_adrian_4.mp3",
+32.28,
+37.25
+],
+"LemonadeStand|Count up from 3 to 5: 4, 5. That is 2.": [
+"LemonadeStand_adrian_4.mp3",
+37.59,
+42.25
+],
+"LemonadeStand|They gave me a five. One cup is 4. How many coins do I give back?": [
+"LemonadeStand_adrian_4.mp3",
+42.39,
+47.36
+],
+"LemonadeStand|Count up from 4 to 5: 5. That is 1.": [
+"LemonadeStand_adrian_4.mp3",
+47.71,
+51.69
+],
+"LemonadeStand|Nobody bought today. Tomorrow let us try a lower price.": [
+"LemonadeStand_adrian_4.mp3",
+51.88,
+55.685
+],
+"LemonadeStand|Take away what the cups cost. How much is left?": [
+"LemonadeStand_adrian_4.mp3",
+55.99,
+58.79
+],
+"LemonadeStand|We can spend our savings to grow the stand, or save for something bigger.": [
+"LemonadeStand_adrian_4.mp3",
+59.14,
+63.37
+],
+"LemonadeStand|Nobody could pay that much. Lower the price tomorrow.": [
+"LemonadeStand_adrian_4.mp3",
+63.55,
+67.11
+],
+"LemonadeStand|Lots of people walked away. A lower price would sell more cups.": [
+"LemonadeStand_adrian_4.mp3",
+67.27,
+71.42
+],
+"LemonadeStand|Everyone bought, but each cup cost 1 to make, so nothing was left. Try a higher price.": [
+"LemonadeStand_adrian_4.mp3",
+71.59,
+78.02
+],
+"LemonadeStand|Everyone bought! You could try one coin more tomorrow.": [
+"LemonadeStand_adrian_4.mp3",
+78.18,
+81.72
+],
+"LemonadeStand|You made a profit. Into the savings jar!": [
+"LemonadeStand_adrian_4.mp3",
+81.8,
+84.58
+],
+"KittyCare|Look at Vincent's ears, eyes and tail. What does he want?": [
+"KittyCare_emma_1.mp3",
+0.0,
+4.68
+],
+"KickIt|Saved! Watch the keeper, then aim for the open side.": [
+"KickIt_emma_3.mp3",
+0.09,
+3.91
+],
+"KickIt|Wide! Tap inside the goal posts.": [
+"KickIt_emma_3.mp3",
+4.25,
+7.28
+],
+"PlanetParade|Who comes eighth from the Sun? Neptune: the deep blue planet, farthest from the Sun, windy and cold.": [
+"PlanetParade_glorb_9.mp3",
+0.0,
+9.26
+],
+"PlanetParade|Who comes eighth from the Sun? It is the deep blue planet, farthest from the Sun, windy and cold.": [
+"PlanetParade_glorb_9.mp3",
+9.76,
+17.85
+],
+"PlanetParade|That is Neptune, the deep blue planet, farthest from the Sun, windy and cold. Try again.": [
+"PlanetParade_glorb_9.mp3",
+18.31,
+26.46
+],
+"PlanetParade|Parade time! Every planet circles the Sun. The close ones go fast, the far ones go slow.": [
+"PlanetParade_glorb_9.mp3",
+26.96,
+35.01
+],
+"PlanetParade|Tap the planet we live on.": [
+"PlanetParade_glorb_9.mp3",
+35.49,
+37.37
+],
+"PlanetParade|Tap the planet with rings.": [
+"PlanetParade_glorb_9.mp3",
+37.8,
+39.75
+],
+"PlanetParade|Tap the biggest planet.": [
+"PlanetParade_glorb_9.mp3",
+40.18,
+41.9
+],
+"PlanetParade|Tap the red planet.": [
+"PlanetParade_glorb_9.mp3",
+42.35,
+43.88
+],
+"PlanetParade|Tap the planet closest to the Sun.": [
+"PlanetParade_glorb_9.mp3",
+44.3,
+46.77
+],
+"PlanetParade|Tap the planet farthest from the Sun.": [
+"PlanetParade_glorb_9.mp3",
+47.18,
+49.65
+],
+"PlanetParade|Tap the hottest planet, next to Earth, with yellow clouds.": [
+"PlanetParade_glorb_9.mp3",
+50.03,
+54.16
+],
+"PlanetParade|Tap the planet that spins on its side.": [
+"PlanetParade_glorb_9.mp3",
+54.55,
+57.1
+],
+"KickIt|Kick the ball 3 times. Count out loud, then press Done.": [
+"KickIt_emma_2.mp3",
+0.0,
+4.89
+],
+"KickIt|Kick the ball 4 times. Count out loud, then press Done.": [
+"KickIt_emma_2.mp3",
+5.46,
+10.28
+],
+"KickIt|Kick the ball 5 times. Count out loud, then press Done.": [
+"KickIt_emma_2.mp3",
+10.82,
+15.71
+],
+"KickIt|Kick the ball 6 times. Count out loud, then press Done.": [
+"KickIt_emma_2.mp3",
+16.26,
+21.07
+],
+"KickIt|Kick the ball 7 times. Count out loud, then press Done.": [
+"KickIt_emma_2.mp3",
+21.63,
+26.46
+],
+"KickIt|Kick the ball 8 times. Count out loud, then press Done.": [
+"KickIt_emma_2.mp3",
+26.98,
+31.78
+],
+"KickIt|Kick the ball 9 times. Count out loud, then press Done.": [
+"KickIt_emma_2.mp3",
+32.34,
+37.23
+],
+"KickIt|Kick the ball 10 times. Count out loud, then press Done.": [
+"KickIt_emma_2.mp3",
+37.78,
+42.59
+],
+"KickIt|Kick the ball 11 times. Count out loud, then press Done.": [
+"KickIt_emma_2.mp3",
+43.14,
+48.1
+],
+"KickIt|Kick the ball 12 times. Count out loud, then press Done.": [
+"KickIt_emma_2.mp3",
+48.65,
+53.55
+],
+"KickIt|Kick the ball 13 times. Count out loud, then press Done.": [
+"KickIt_emma_2.mp3",
+54.1,
+59.18
+],
+"KickIt|Kick the ball 14 times. Count out loud, then press Done.": [
+"KickIt_emma_2.mp3",
+59.7,
+64.78
+],
+"KickIt|Kick the ball 15 times. Count out loud, then press Done.": [
+"KickIt_emma_2.mp3",
+65.3,
+70.38
+],
+"KickIt|one": [
+"KickIt_emma_2.mp3",
+70.93,
+71.6
+],
+"KickIt|two": [
+"KickIt_emma_2.mp3",
+72.14,
+72.75
+],
+"KickIt|three": [
+"KickIt_emma_2.mp3",
+73.31,
+73.92
+],
+"KickIt|four": [
+"KickIt_emma_2.mp3",
+74.44,
+75.0
+],
+"KickIt|five": [
+"KickIt_emma_2.mp3",
+75.55,
+76.11
+],
+"KickIt|six": [
+"KickIt_emma_2.mp3",
+76.68,
+77.2
+],
+"KickIt|seven": [
+"KickIt_emma_2.mp3",
+77.84,
+78.45
+],
+"KickIt|eight": [
+"KickIt_emma_2.mp3",
+78.79,
+79.38
+],
+"KickIt|nine": [
+"KickIt_emma_2.mp3",
+79.72,
+80.46
+],
+"KickIt|ten": [
+"KickIt_emma_2.mp3",
+80.79,
+81.43
+],
+"KickIt|eleven": [
+"KickIt_emma_2.mp3",
+81.76,
+82.55
+],
+"KickIt|twelve": [
+"KickIt_emma_2.mp3",
+82.85,
+83.5
+],
+"KickIt|thirteen": [
+"KickIt_emma_2.mp3",
+83.96,
+84.79
+],
+"KickIt|fourteen": [
+"KickIt_emma_2.mp3",
+85.11,
+85.82
+],
+"KickIt|fifteen": [
+"KickIt_emma_2.mp3",
+86.2,
+87.02
+],
+"KickIt|sixteen": [
+"KickIt_emma_2.mp3",
+87.35,
+88.18
+],
+"KickIt|seventeen": [
+"KickIt_emma_2.mp3",
+88.46,
+89.31
+],
+"KickIt|eighteen": [
+"KickIt_emma_2.mp3",
+89.48,
+90.31
+],
+"KickIt|nineteen": [
+"KickIt_emma_2.mp3",
+90.43,
+91.34
+],
+"KickIt|twenty": [
+"KickIt_emma_2.mp3",
+91.46,
+92.23
+],
+"KickIt|Pass to number one. Tap that player.": [
+"KickIt_emma_2.mp3",
+92.59,
+95.51
+],
+"KickIt|Pass to number two. Tap that player.": [
+"KickIt_emma_2.mp3",
+95.9,
+98.85
+],
+"KickIt|Pass to number three. Tap that player.": [
+"KickIt_emma_2.mp3",
+99.23,
+102.15
+],
+"KickIt|Pass to number four. Tap that player.": [
+"KickIt_emma_2.mp3",
+102.53,
+105.49
+],
+"KickIt|Pass to number five. Tap that player.": [
+"KickIt_emma_2.mp3",
+105.87,
+108.85
+],
+"KickIt|Pass to number six. Tap that player.": [
+"KickIt_emma_2.mp3",
+109.23,
+112.2
+],
+"KickIt|Pass to number seven. Tap that player.": [
+"KickIt_emma_2.mp3",
+112.58,
+115.43
+],
+"KickIt|Pass to number eight. Tap that player.": [
+"KickIt_emma_2.mp3",
+115.89,
+118.69
+],
+"KickIt|Pass to number nine. Tap that player.": [
+"KickIt_emma_2.mp3",
+119.12,
+121.955
+],
+"KickIt|Pass to number ten. Tap that player.": [
+"KickIt_emma_2.mp3",
+122.39,
+125.26
+],
+"KickIt|Yes! You counted every kick.": [
+"KickIt_emma_2.mp3",
+125.55,
+127.985
+],
+"KickIt|Not enough yet. Keep kicking!": [
+"KickIt_emma_2.mp3",
+128.39,
+130.675
+],
+"KickIt|Too many! Start again and count carefully.": [
+"KickIt_emma_2.mp3",
+131.03,
+134.49
+],
+"KickIt|Add the two numbers. Pass to the answer.": [
+"KickIt_emma_2.mp3",
+134.88,
+137.805
+],
+"KickIt|Blocked! Wait until the path is clear.": [
+"KickIt_emma_2.mp3",
+138.18,
+140.83
+],
+"KickIt|Yes! Great pass!": [
+"KickIt_emma_2.mp3",
+141.19,
+143.04
+],
+"KickIt|Not that one. Look at the numbers again.": [
+"KickIt_emma_2.mp3",
+143.43,
+146.13
+],
+"KickIt|Shoot! Tap an empty spot in the goal, away from the keeper.": [
+"KickIt_emma_2.mp3",
+146.37,
+150.5
+],
+"KickIt|Goal! You aimed where the keeper was not.": [
+"KickIt_emma_2.mp3",
+150.82,
+153.7
+],
+"PlanetParade|Who comes first from the Sun? Mercury: the smallest planet, closest to the Sun.": [
+"PlanetParade_glorb_8.mp3",
+0.01,
+6.87
+],
+"PlanetParade|Who comes first from the Sun? It is the smallest planet, closest to the Sun.": [
+"PlanetParade_glorb_8.mp3",
+7.54,
+13.43
+],
+"PlanetParade|That is Mercury, the smallest planet, closest to the Sun. Try again.": [
+"PlanetParade_glorb_8.mp3",
+13.87,
+19.73
+],
+"PlanetParade|Who comes second from the Sun? Venus: the hottest planet, wrapped in yellow clouds.": [
+"PlanetParade_glorb_8.mp3",
+20.41,
+27.5
+],
+"PlanetParade|Who comes second from the Sun? It is the hottest planet, wrapped in yellow clouds.": [
+"PlanetParade_glorb_8.mp3",
+28.01,
+34.22
+],
+"PlanetParade|That is Venus, the hottest planet, wrapped in yellow clouds. Try again.": [
+"PlanetParade_glorb_8.mp3",
+34.67,
+40.67
+],
+"PlanetParade|Who comes third from the Sun? Earth: our home, blue with oceans and green with land.": [
+"PlanetParade_glorb_8.mp3",
+41.37,
+49.2
+],
+"PlanetParade|Who comes third from the Sun? It is our home, blue with oceans and green with land.": [
+"PlanetParade_glorb_8.mp3",
+49.68,
+56.55
+],
+"PlanetParade|That is Earth, our home, blue with oceans and green with land. Try again.": [
+"PlanetParade_glorb_8.mp3",
+56.99,
+63.71
+],
+"PlanetParade|Who comes fourth from the Sun? Mars: the red planet, covered in rusty dust.": [
+"PlanetParade_glorb_8.mp3",
+64.41,
+71.23
+],
+"PlanetParade|Who comes fourth from the Sun? It is the red planet, covered in rusty dust.": [
+"PlanetParade_glorb_8.mp3",
+71.69,
+77.43
+],
+"PlanetParade|That is Mars, the red planet, covered in rusty dust. Try again.": [
+"PlanetParade_glorb_8.mp3",
+77.43,
+83.86
+],
+"PlanetParade|Who comes fifth from the Sun? Jupiter: the biggest planet, with stripes and a giant storm.": [
+"PlanetParade_glorb_8.mp3",
+84.54,
+92.07
+],
+"PlanetParade|Who comes fifth from the Sun? It is the biggest planet, with stripes and a giant storm.": [
+"PlanetParade_glorb_8.mp3",
+92.54,
+99.12
+],
+"PlanetParade|That is Jupiter, the biggest planet, with stripes and a giant storm. Try again.": [
+"PlanetParade_glorb_8.mp3",
+99.55,
+106.06
+],
+"PlanetParade|Who comes sixth from the Sun? Saturn: the planet with the big bright rings.": [
+"PlanetParade_glorb_8.mp3",
+106.74,
+113.2
+],
+"PlanetParade|Who comes sixth from the Sun? It is the planet with the big bright rings.": [
+"PlanetParade_glorb_8.mp3",
+113.66,
+119.17
+],
+"PlanetParade|That is Saturn, the planet with the big bright rings. Try again.": [
+"PlanetParade_glorb_8.mp3",
+119.62,
+124.84
+],
+"PlanetParade|Who comes seventh from the Sun? Uranus: the pale green-blue planet that spins on its side.": [
+"PlanetParade_glorb_8.mp3",
+125.52,
+132.92
+],
+"PlanetParade|Who comes seventh from the Sun? It is the pale green-blue planet that spins on its side.": [
+"PlanetParade_glorb_8.mp3",
+133.49,
+140.04
+],
+"PlanetParade|That is Uranus, the pale green-blue planet that spins on its side. Try again.": [
+"PlanetParade_glorb_8.mp3",
+140.49,
+146.9
+],
+"SpinTheEarth|Good morning, Hometown! Spin the Earth until Hometown turns into the sunlight.": [
+"SpinTheEarth_glorb_10.mp3",
+0.0,
+6.05
+],
+"SpinTheEarth|Sunrise in Hometown! The Sun did not move. The Earth turned.": [
+"SpinTheEarth_glorb_10.mp3",
+6.53,
+12.34
+],
+"SpinTheEarth|Bedtime in Hometown. Spin until Hometown is in the dark.": [
+"SpinTheEarth_glorb_10.mp3",
+12.85,
+17.66
+],
+"SpinTheEarth|Good night, Hometown. Night is just the side of Earth facing away from the Sun.": [
+"SpinTheEarth_glorb_10.mp3",
+18.08,
+23.71
+],
+"SpinTheEarth|Lunch time in Hometown! Turn Hometown to face the Sun as much as you can.": [
+"SpinTheEarth_glorb_10.mp3",
+24.16,
+29.67
+],
+"SpinTheEarth|Noon in Hometown. The Sun is at its highest.": [
+"SpinTheEarth_glorb_10.mp3",
+30.07,
+33.92
+],
+"SpinTheEarth|Now find Hometown. Is Hometown awake or asleep?": [
+"SpinTheEarth_glorb_10.mp3",
+34.22,
+38.69
+],
+"SpinTheEarth|Yes! Hometown is on the sunny side too.": [
+"SpinTheEarth_glorb_10.mp3",
+39.07,
+42.3
+],
+"SpinTheEarth|Yes! Hometown is on the dark side, fast asleep.": [
+"SpinTheEarth_glorb_10.mp3",
+42.65,
+46.86
+],
+"SpinTheEarth|Good morning, Kyiv! Spin the Earth until Kyiv turns into the sunlight.": [
+"SpinTheEarth_glorb_10.mp3",
+47.42,
+52.75
+],
+"SpinTheEarth|Sunrise in Kyiv! The Sun did not move. The Earth turned.": [
+"SpinTheEarth_glorb_10.mp3",
+53.15,
+58.54
+],
+"SpinTheEarth|Bedtime in Kyiv. Spin until Kyiv is in the dark.": [
+"SpinTheEarth_glorb_10.mp3",
+58.93,
+63.29
+],
+"SpinTheEarth|Good night, Kyiv. Night is just the side of Earth facing away from the Sun.": [
+"SpinTheEarth_glorb_10.mp3",
+63.68,
+69.07
+],
+"SpinTheEarth|Lunch time in Kyiv! Turn Kyiv to face the Sun as much as you can.": [
+"SpinTheEarth_glorb_10.mp3",
+69.49,
+74.63
+],
+"SpinTheEarth|Noon in Kyiv. The Sun is at its highest.": [
+"SpinTheEarth_glorb_10.mp3",
+75.02,
+78.64
+],
+"SpinTheEarth|Now find Kyiv. Is Kyiv awake or asleep?": [
+"SpinTheEarth_glorb_10.mp3",
+78.92,
+83.09
+],
+"SpinTheEarth|Yes! Kyiv is on the sunny side too.": [
+"SpinTheEarth_glorb_10.mp3",
+83.47,
+86.53
+],
+"SpinTheEarth|Yes! Kyiv is on the dark side, fast asleep.": [
+"SpinTheEarth_glorb_10.mp3",
+86.88,
+90.86
+],
+"SpinTheEarth|Good morning, Tokyo! Spin the Earth until Tokyo turns into the sunlight.": [
+"SpinTheEarth_glorb_10.mp3",
+91.41,
+96.96
+],
+"SpinTheEarth|Sunrise in Tokyo! The Sun did not move. The Earth turned.": [
+"SpinTheEarth_glorb_10.mp3",
+97.35,
+102.86
+],
+"SpinTheEarth|Bedtime in Tokyo. Spin until Tokyo is in the dark.": [
+"SpinTheEarth_glorb_10.mp3",
+103.24,
+107.79
+],
+"SpinTheEarth|Good night, Tokyo. Night is just the side of Earth facing away from the Sun.": [
+"SpinTheEarth_glorb_10.mp3",
+108.17,
+113.6
+],
+"SpinTheEarth|Lunch time in Tokyo! Turn Tokyo to face the Sun as much as you can.": [
+"SpinTheEarth_glorb_10.mp3",
+114.04,
+119.39
+],
+"SpinTheEarth|Noon in Tokyo. The Sun is at its highest.": [
+"SpinTheEarth_glorb_10.mp3",
+119.79,
+123.53
+],
+"SpinTheEarth|Now find Tokyo. Is Tokyo awake or asleep?": [
+"SpinTheEarth_glorb_10.mp3",
+123.8,
+128.2
+],
+"SpinTheEarth|Yes! Tokyo is on the sunny side too.": [
+"SpinTheEarth_glorb_10.mp3",
+128.58,
+131.71
+],
+"SpinTheEarth|Yes! Tokyo is on the dark side, fast asleep.": [
+"SpinTheEarth_glorb_10.mp3",
+132.08,
+136.21
+],
+"SpinTheEarth|Good morning, Sydney! Spin the Earth until Sydney turns into the sunlight.": [
+"SpinTheEarth_glorb_10.mp3",
+136.79,
+142.13
+],
+"SpinTheEarth|Sunrise in Sydney! The Sun did not move. The Earth turned.": [
+"SpinTheEarth_glorb_10.mp3",
+142.53,
+147.98
+],
+"SpinTheEarth|Bedtime in Sydney. Spin until Sydney is in the dark.": [
+"SpinTheEarth_glorb_11.mp3",
+0.0,
+4.62
+],
+"SpinTheEarth|Good night, Sydney. Night is just the side of Earth facing away from the Sun.": [
+"SpinTheEarth_glorb_11.mp3",
+5.0,
+10.54
+],
+"SpinTheEarth|Lunch time in Sydney! Turn Sydney to face the Sun as much as you can.": [
+"SpinTheEarth_glorb_11.mp3",
+11.15,
+16.39
+],
+"SpinTheEarth|Noon in Sydney. The Sun is at its highest.": [
+"SpinTheEarth_glorb_11.mp3",
+16.97,
+20.73
+],
+"SpinTheEarth|Now find Sydney. Is Sydney awake or asleep?": [
+"SpinTheEarth_glorb_11.mp3",
+21.1,
+25.12
+],
+"SpinTheEarth|Yes! Sydney is on the sunny side too.": [
+"SpinTheEarth_glorb_11.mp3",
+25.12,
+28.75
+],
+"SpinTheEarth|Yes! Sydney is on the dark side, fast asleep.": [
+"SpinTheEarth_glorb_11.mp3",
+29.1,
+33.16
+],
+"SpinTheEarth|Good morning, Rio! Spin the Earth until Rio turns into the sunlight.": [
+"SpinTheEarth_glorb_11.mp3",
+33.92,
+38.93
+],
+"SpinTheEarth|Sunrise in Rio! The Sun did not move. The Earth turned.": [
+"SpinTheEarth_glorb_11.mp3",
+39.27,
+44.52
+],
+"SpinTheEarth|Bedtime in Rio. Spin until Rio is in the dark.": [
+"SpinTheEarth_glorb_11.mp3",
+45.13,
+49.58
+],
+"SpinTheEarth|Good night, Rio. Night is just the side of Earth facing away from the Sun.": [
+"SpinTheEarth_glorb_11.mp3",
+49.95,
+55.42
+],
+"SpinTheEarth|Lunch time in Rio! Turn Rio to face the Sun as much as you can.": [
+"SpinTheEarth_glorb_11.mp3",
+56.01,
+61.14
+],
+"SpinTheEarth|Noon in Rio. The Sun is at its highest.": [
+"SpinTheEarth_glorb_11.mp3",
+61.49,
+65.2
+],
+"SpinTheEarth|Now find Rio. Is Rio awake or asleep?": [
+"SpinTheEarth_glorb_11.mp3",
+65.56,
+69.68
+],
+"SpinTheEarth|Yes! Rio is on the sunny side too.": [
+"SpinTheEarth_glorb_11.mp3",
+70.05,
+73.11
+],
+"SpinTheEarth|Yes! Rio is on the dark side, fast asleep.": [
+"SpinTheEarth_glorb_11.mp3",
+73.45,
+77.26
+],
+"SpinTheEarth|The Earth only spins one way. Drag to the right, toward the east.": [
+"SpinTheEarth_glorb_11.mp3",
+77.99,
+83.34
+],
+"SpinTheEarth|One whole spin is one day. Spin the Earth 2 whole times.": [
+"SpinTheEarth_glorb_11.mp3",
+83.95,
+89.02
+],
+"SpinTheEarth|2 spins, 2 days. Day, night, day, night.": [
+"SpinTheEarth_glorb_11.mp3",
+89.34,
+94.31
+],
+"SpinTheEarth|One whole spin is one day. Spin the Earth 3 whole times.": [
+"SpinTheEarth_glorb_11.mp3",
+94.64,
+99.96
+],
+"SpinTheEarth|3 spins, 3 days. Day, night, day, night.": [
+"SpinTheEarth_glorb_11.mp3",
+100.23,
+105.35
+],
+"SpinTheEarth|1": [
+"SpinTheEarth_glorb_11.mp3",
+105.68,
+106.31
+],
+"SpinTheEarth|2": [
+"SpinTheEarth_glorb_11.mp3",
+106.61,
+107.2
+],
+"SpinTheEarth|3": [
+"SpinTheEarth_glorb_11.mp3",
+107.35,
+108.0
+],
+"GravityHop|Next stop: the Moon. Will Pip jump higher or lower here than on Earth?": [
+"GravityHop_glorb_12.mp3",
+0.0,
+5.995
+],
+"GravityHop|Next stop: Mars. Will Pip jump higher or lower here than on Earth?": [
+"GravityHop_glorb_12.mp3",
+6.73,
+12.47
+],
+"GravityHop|Next stop: Jupiter. Will Pip jump higher or lower here than on Earth?": [
+"GravityHop_glorb_12.mp3",
+13.16,
+18.94
+],
+"GravityHop|This is home. Remember how high you can jump here.": [
+"GravityHop_glorb_12.mp3",
+19.62,
+23.68
+],
+"GravityHop|The Moon is small, so it pulls gently. You jump six times higher, and float down slowly.": [
+"GravityHop_glorb_12.mp3",
+24.37,
+32.34
+],
+"GravityHop|Mars is smaller than Earth. It pulls less, so you jump almost three times higher.": [
+"GravityHop_glorb_12.mp3",
+33.06,
+39.59
+],
+"GravityHop|Jupiter is gigantic, so it pulls very hard. You feel heavy, and can barely hop. (It has no ground. We brought a floating deck.)": [
+"GravityHop_glorb_12.mp3",
+40.27,
+51.25
+],
+"LemonadeStand|c0:One lemonade, please!": [
+"LemonadeStand_c0_14.mp3",
+0.0,
+1.465
+],
+"LemonadeStand|c0:Thank you! Yum.": [
+"LemonadeStand_c0_14.mp3",
+1.47,
+4.085
+],
+"LemonadeStand|c0:That is too much for me. Sorry!": [
+"LemonadeStand_c0_14.mp3",
+4.085,
+7.11
+],
+"LemonadeStand|c1:One lemonade, please!": [
+"LemonadeStand_c1_15.mp3",
+0.0,
+1.3
+],
+"LemonadeStand|c1:Thank you! Yum.": [
+"LemonadeStand_c1_15.mp3",
+1.48,
+3.1
+],
+"LemonadeStand|c1:That is too much for me. Sorry!": [
+"LemonadeStand_c1_15.mp3",
+3.51,
+6.03
+],
+"LemonadeStand|c2:One lemonade, please!": [
+"LemonadeStand_c2_16.mp3",
+0.0,
+1.35
+],
+"LemonadeStand|c2:Thank you! Yum.": [
+"LemonadeStand_c2_16.mp3",
+1.68,
+3.81
+],
+"LemonadeStand|c2:That is too much for me. Sorry!": [
+"LemonadeStand_c2_16.mp3",
+4.19,
+7.09
+],
+"LemonadeStand|c3:One lemonade, please!": [
+"LemonadeStand_c3_17.mp3",
+0.0,
+1.28
+],
+"LemonadeStand|c3:Thank you! Yum.": [
+"LemonadeStand_c3_17.mp3",
+1.49,
+3.25
+],
+"LemonadeStand|c3:That is too much for me. Sorry!": [
+"LemonadeStand_c3_17.mp3",
+3.64,
+6.24
+],
+"LemonadeStand|c4:One lemonade, please!": [
+"LemonadeStand_c4_18.mp3",
+0.0,
+1.25
+],
+"LemonadeStand|c4:Thank you! Yum.": [
+"LemonadeStand_c4_18.mp3",
+1.39,
+3.03
+],
+"LemonadeStand|c4:That is too much for me. Sorry!": [
+"LemonadeStand_c4_18.mp3",
+3.38,
+5.81
+]
+}

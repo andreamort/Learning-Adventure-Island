@@ -91,8 +91,8 @@ async function juggle(target){
    if(d<.13){bv.y=8.4;n++;sfx.boing();setNum(n);K.hush();K.speak(W(Math.min(n,20)))}};
   G.cv.addEventListener('pointerdown',tap);
   wh.onclick=async()=>{if(busy)return;busy=true;
-   if(n===target){sfx.ding();K.say(T('Coach','Тренер'),`${target}! You counted every kick.`,`${target}! Ти порахував кожен удар.`);G.cv.removeEventListener('pointerdown',tap);wh.remove();await wait(2200);busy=false;res()}
-   else{slips++;sfx.no();const more=n<target;K.say(T('Coach','Тренер'),more?`That was ${n}. We need ${target}. Keep kicking!`:`That was ${n}. Too many! Start again and stop at ${target}.`,more?`Це було ${n}. Треба ${target}. Бий ще!`:`Це було ${n}. Забагато! Почни знову й зупинись на ${target}.`);if(!more){n=0;setNum(0)}await wait(600);busy=false}}})}
+   if(n===target){sfx.ding();K.say(T('Coach','Тренер'),'Yes! You counted every kick.','Так! Ти порахував кожен удар.');G.cv.removeEventListener('pointerdown',tap);wh.remove();await wait(2200);busy=false;res()}
+   else{slips++;sfx.no();const more=n<target;K.say(T('Coach','Тренер'),more?'Not enough yet. Keep kicking!':'Too many! Start again and count carefully.',more?'Ще замало. Бий ще!':'Забагато! Почни знову й рахуй уважно.');if(!more){n=0;setNum(0)}await wait(600);busy=false}}})}
 
 // ---------- 2: pass to the right number ----------
 async function pass(){
@@ -103,13 +103,13 @@ async function pass(){
  const want=nums[rnd(0,count-1)];let q=String(want),qs=W(want);
  if(level>=3&&want>=2){const a=rnd(1,want-1);q=`${a} + ${want-a}`;qs=T(`${W(a)} plus ${W(want-a)}`,`${W(a)} плюс ${W(want-a)}`)}
  setNum(q,T('pass to','пас на'));
- K.say(T('Coach','Тренер'),q.includes('+')?`How much is ${qs}? Pass to that number.`:`Pass to number ${qs}. Tap that player.`,q.includes('+')?`Скільки буде ${qs}? Дай пас на це число.`:`Дай пас номеру ${qs}. Торкнися гравця.`);
+ K.say(T('Coach','Тренер'),q.includes('+')?'Add the two numbers. Pass to the answer.':`Pass to number ${qs}. Tap that player.`,q.includes('+')?'Додай два числа. Дай пас на відповідь.':`Дай пас номеру ${qs}. Торкнися гравця.`);
  return new Promise(res=>{
   const tap=async e=>{if(busy)return;const bx=G.cv.getBoundingClientRect();let m=null,best=bx.height*.16;mates.forEach(x=>{const q=scr(x.position.clone().setY(1.5)),d=Math.hypot(q[0]-e.clientX,q[1]-e.clientY);if(d<best){best=d;m=x}});
    if(!m)return;busy=true;sfx.whoosh();const how=await fly(new T3.Vector3(m.position.x,BR,m.position.z+.8),.75,1.1,!!defender);
    if(how==='blocked'){slips++;sfx.no();defender.jump();K.say(T('Coach','Тренер'),'Blocked! Wait until the path is clear.','Перехоплено! Зачекай, поки шлях вільний.');await back();busy=false;return}
-   if(m.userData.n===want){sfx.ding();m.jump();K.say(T('Coach','Тренер'),`Yes! ${q.includes('+')?q+' = '+want:'Number '+want}. Great pass!`,`Так! ${q.includes('+')?q+' = '+want:'Номер '+want}. Чудовий пас!`);G.cv.removeEventListener('pointerdown',tap);await wait(2000);await back();busy=false;res()}
-   else{slips++;sfx.no();m.no();K.say(T('Coach','Тренер'),`That is number ${m.userData.n}. Find ${q}.`,`Це номер ${m.userData.n}. Знайди ${q}.`);await back();busy=false}};
+   if(m.userData.n===want){sfx.ding();m.jump();K.say(T('Coach','Тренер'),'Yes! Great pass!','Так! Чудовий пас!');G.cv.removeEventListener('pointerdown',tap);await wait(2000);await back();busy=false;res()}
+   else{slips++;sfx.no();m.no();K.say(T('Coach','Тренер'),'Not that one. Look at the numbers again.','Не той. Подивись на номери ще раз.');await back();busy=false}};
   G.cv.addEventListener('pointerdown',tap)})}
 
 // ---------- 3: shoot past the keeper ----------
