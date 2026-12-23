@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Gravity Hop · Stargazer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./play/kit.css">
+<script src="./_runtime/lai-knowledge.js"></script>
+<style>
+.k-wrap{background:radial-gradient(circle at 70% 20%,#2a3170,#141a3d 60%)}
+.stars{position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#fff 1px,transparent 1.5px);background-size:9cqw 7cqw,13cqw 11cqw;background-position:0 0,4cqw 3cqw;opacity:.5}
+.ground{position:absolute;left:-20%;right:-20%;bottom:-62%;height:80%;border-radius:50%;transition:background .6s}
+.far{position:absolute;right:9%;top:30%;width:11cqw;height:11cqw;border-radius:50%;transition:.6s;box-shadow:inset -1.6cqw -1cqw 0 rgba(0,0,0,.25)}
+.pip{position:absolute;left:34%;bottom:18%;width:11cqw;margin-left:-5.5cqw;pointer-events:none;filter:drop-shadow(0 .6cqw .5cqw rgba(0,0,0,.4));transform-origin:50% 100%}
+.pip.squash{transform:scale(1.12,.84)}
+.shadow{position:absolute;left:34%;bottom:16.6%;width:9cqw;height:1.8cqw;margin-left:-4.5cqw;border-radius:50%;background:rgba(0,0,0,.3)}
+.star{position:absolute;left:34%;width:7cqw;height:7cqw;margin:0 0 -3.5cqw -3.5cqw;display:grid;place-items:center;font-size:5.4cqw;animation:kbob 1.2s infinite}
+.star:before{content:'';position:absolute;left:-12cqw;right:-12cqw;top:50%;border-top:.3cqw dashed rgba(255,255,255,.5)}
+.star.got{animation:kpop .4s reverse forwards}
+.host{position:absolute;right:1.5%;bottom:1%;width:13cqw;pointer-events:none;animation:kbob 3s ease-in-out infinite}
+.meter{position:absolute;left:5%;bottom:8%;width:5cqw;height:56%;border-radius:2.5cqw;background:rgba(255,255,255,.2);border:.4cqw solid #fff;overflow:hidden}
+.meter i{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(#ff6b5b,#ffc23d 50%,#3fcf7a)}
+.hold{position:absolute;left:12%;bottom:8%;width:15cqw;height:15cqw;border:0;border-radius:50%;background:#ffc23d;box-shadow:0 .9cqw 0 #d6951a;font:700 2.3cqw/1.1 Fredoka,Nunito;color:#5a3a06;cursor:pointer;touch-action:none}
+.hold.on{transform:translateY(.5cqw);box-shadow:0 .4cqw 0 #d6951a}
+.world{position:absolute;right:3cqw;top:2cqw;background:#fff;border-radius:3cqw;padding:.8cqw 1.8cqw;font:700 2.4cqw Fredoka;box-shadow:0 .5cqw 0 rgba(29,43,100,.2);z-index:20}
+.pull{position:absolute;left:44%;bottom:19%;display:flex;flex-direction:column;align-items:center;gap:.2cqw;color:#fff;font:900 1.4cqw Nunito;text-transform:uppercase;letter-spacing:.05em}
+.pull b{font-size:3.2cqw;line-height:.8;color:#9fe0ff}
+.ans{position:absolute;left:0;right:0;top:38%;display:flex;gap:4cqw;justify-content:center;z-index:21}
+.ans button{width:22cqw;border:0;border-radius:3cqw;background:#fff;padding:1.4cqw;font:800 2.3cqw Nunito;color:#1d2b64;box-shadow:0 .8cqw 0 rgba(0,0,0,.35);cursor:pointer}.ans button span{display:block;font-size:6cqw;line-height:1.1}
+.ans button.bad{animation:kshake .3s;opacity:.5}.ans button.ok{background:#d9f7e5}
+</style></head>
+<body>
+<script src="./play/kit.js"></script>
+<script>
+(async function(){
+const {T,$,sfx,wait,rnd}=K;
+K.init({id:'GravityHop',title:'Gravity Hop',titleUk:'Гравітаційні стрибки',back:'StargazerCity.dc.html'});
+const S=K.stage,GL=T('Professor Glorb','Професор Ґлорб'),PN=T('Pip','Піп');
+const W=[{id:'earth',en:'Earth',uk:'Земля',g:1,col:'linear-gradient(#58c46a,#3f9e58)',far:'#cfd6e6',ic:'🌍',arrows:3,fact:['This is home. Remember how high you can jump here.','Це дім. Запам’ятай, як високо тут можна стрибнути.']},
+ {id:'moon',en:'the Moon',uk:'Місяць',g:.17,col:'linear-gradient(#d9dce6,#a9aebd)',far:'#3f8cf0',ic:'🌙',arrows:1,fact:['The Moon is small, so it pulls gently. You jump six times higher, and float down slowly.','Місяць маленький, тож тягне слабенько. Стрибаєш у шість разів вище й повільно опускаєшся.']},
+ {id:'mars',en:'Mars',uk:'Марс',g:.38,col:'linear-gradient(#e0603f,#b84a2c)',far:'#ffe7c2',ic:'🔴',arrows:2,fact:['Mars is smaller than Earth. It pulls less, so you jump almost three times higher.','Марс менший за Землю. Він тягне слабше, тож стрибаєш майже втричі вище.']},
+ {id:'jupiter',en:'Jupiter',uk:'Юпітер',g:2.5,col:'repeating-linear-gradient(8deg,#e8b98a 0 3cqw,#c98a5c 3cqw 6cqw)',far:'#ffc93d',ic:'🟠',arrows:5,fact:['Jupiter is gigantic, so it pulls very hard. You feel heavy, and can barely hop. (It has no ground. We brought a floating deck.)','Юпітер велетенський, тож тягне дуже сильно. Ти почуваєшся важким і ледве підстрибуєш. (Там немає землі. Ми привезли летючу платформу.)']}];
+const EMAX=34; // % of screen an Earth jump reaches at full power
+S.appendChild($('<div class="stars"></div>'));const far=$('<div class="far"></div>'),ground=$('<div class="ground"></div>');S.appendChild(far);S.appendChild(ground);
+const shadow=$('<div class="shadow"></div>'),pip=$('<img class="pip" src="./play/space/pip.webp" alt="">');S.appendChild(shadow);S.appendChild(pip);
+S.appendChild($('<img class="host" src="./play/space/glorb.webp" alt="">'));
+const meter=$('<div class="meter"><i></i></div>'),hold=$(`<button class="hold">${T('Hold, then let go','Тримай і відпусти')}</button>`),wl=$('<div class="world"></div>'),pull=$('<div class="pull"></div>');[meter,hold,wl,pull].forEach(e=>S.appendChild(e));
+let level=K.store.get('grav_level',1),slips=0,power=0,charging=false,jumping=false,dir=1,onRelease=null;
+(function f(){requestAnimationFrame(f);if(charging){power+=dir*1.6;if(power>=100){power=100;dir=-1}if(power<=0){power=0;dir=1}meter.firstChild.style.height=power+'%'}})();
+hold.addEventListener('pointerdown',e=>{if(jumping||!onRelease)return;hold.setPointerCapture(e.pointerId);charging=true;power=0;dir=1;hold.classList.add('on');pip.classList.add('squash');sfx.tick()});
+const rel=()=>{if(!charging)return;charging=false;hold.classList.remove('on');pip.classList.remove('squash');if(onRelease)onRelease(power)};hold.addEventListener('pointerup',rel);hold.addEventListener('pointercancel',rel);
+window.__k={jump:p=>{if(onRelease&&!jumping){power=p;meter.firstChild.style.height=p+'%';onRelease(p)}},need:()=>window.__need,busy:()=>jumping,say:()=>K.sayEl.textContent};
+// one jump with real physics: slower and higher where gravity is weak
+function jump(p,w){return new Promise(res=>{jumping=true;sfx.boing();const H=EMAX*(p/100)*(p/100)/w.g,Tt=1.05*(p/100)/w.g+.25,t0=performance.now();
+ (function f(now){const x=Math.min(1,(now-t0)/1000/Tt),h=4*H*x*(1-x);pip.style.bottom=(18+h)+'%';shadow.style.transform=`scale(${Math.max(.35,1-h/90)})`;if(x<1)requestAnimationFrame(f);else{pip.style.bottom='18%';sfx.drop();jumping=false;res(H)}})(t0)})}
+async function world(w,idx){
+ ground.style.background=w.col;far.style.background=w.far;wl.textContent=`${w.ic} ${T(w.en,w.uk)}`;pull.innerHTML=`<b>${'↓'.repeat(w.arrows)}</b>${T('pull','тяжіння')}`;
+ if(idx>0){const higher=w.g<1;K.say(GL,`Next stop: ${w.en}. Will Pip jump higher or lower here than on Earth?`,`Наступна зупинка: ${w.uk}. Піп стрибне тут вище чи нижче, ніж на Землі?`);
+  const a=$(`<div class="ans"><button data-a="1"><span>⬆️</span>${T('Higher','Вище')}</button><button data-a="0"><span>⬇️</span>${T('Lower','Нижче')}</button></div>`);S.appendChild(a);
+  await new Promise(res=>a.querySelectorAll('button').forEach(b=>b.onclick=()=>{if((b.dataset.a==='1')===higher){b.classList.add('ok');sfx.ding();res()}else{b.classList.add('bad');slips++;sfx.no()}}));await wait(500);a.remove()}
+ K.say(GL,w.fact[0],w.fact[1]);await wait(900);
+ const n=level>=3?3:2,maxH=Math.min(38,EMAX/w.g*.92);
+ for(let i=0;i<n;i++){const target=Math.max(maxH*.35,Math.min(maxH,maxH*(.45+Math.random()*.5))),tol=Math.max(2.2,Math.min(6,target*.2))*(level>=4?.8:1);window.__need=Math.sqrt(target*w.g/EMAX)*100;
+  const st=$('<div class="star">⭐</div>');st.style.bottom=(18+target+21)+'%';S.appendChild(st);let tries=0;
+  await new Promise(res=>{const h=async p=>{onRelease=null;const H=await jump(p,w);tries++;
+    if(Math.abs(H-target)<=tol){st.classList.add('got');sfx.ding();K.say(PN,T('Got it!','Є!'),'Є!');setTimeout(()=>st.remove(),400);res()}
+    else{if(tries>1)slips++;K.say(PN,H<target?'Too low. Hold a bit longer.':'Too high! Let go sooner.',H<target?'Занизько. Потримай трохи довше.':'Зависоко! Відпусти раніше.');onRelease=h}};onRelease=h});await wait(700)}
+ onRelease=null}
+for(;;){
+ await K.card({title:T('Gravity Hop','Гравітаційні стрибки'),text:T('Gravity is the pull that brings you back down. Help Pip grab the stars on four different worlds.','Гравітація — це сила, що тягне тебе вниз. Допоможи Піпу зібрати зірки на чотирьох різних світах.'),go:T('Play','Грати')});
+ slips=0;for(let i=0;i<W.length;i++){K.steps(W.map(w=>w.ic),i);await world(W[i],i)}K.steps(W.map(w=>w.ic),4);K.quiet();
+ const stars=slips<=2?3:slips<=6?2:1;level++;K.store.set('grav_level',level);K.done();K.confetti();sfx.win();
+ await K.card({title:T('Star jumper!','Зоряний стрибун!'),stars,text:T('Big worlds pull hard, so you jump low. Small worlds pull gently, so you jump high. Same Pip, same legs, different gravity.','Великі світи тягнуть сильно, тож стрибаєш низько. Малі тягнуть слабко, тож стрибаєш високо. Той самий Піп, ті самі ноги — інша гравітація.'),go:T('Hop again','Стрибати ще'),alt:{href:'StargazerCity.dc.html',label:T('Back to the city','До міста')}});
+}
+})();
+</script>
+</body></html>
