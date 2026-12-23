@@ -1,0 +1,34 @@
+/* Whyo new-games kit: one 16:9 stage, big touch targets, calm motion */
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#10142b;overflow:hidden;font-family:Nunito,system-ui,sans-serif;color:#1d2b64;touch-action:none;user-select:none;-webkit-user-select:none}
+.k-wrap{position:fixed;left:50%;top:50%;width:min(100vw,177.78vh);aspect-ratio:16/9;transform:translate(-50%,-50%);container-type:size;overflow:hidden;border-radius:min(1.4vw,14px);background:#bfe6ff}
+.k-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.k-layer{position:absolute;inset:0}
+.k-top{position:absolute;left:1.4cqw;top:1.4cqw;display:flex;gap:1cqw;z-index:30}
+.k-btn{display:flex;align-items:center;justify-content:center;gap:.6cqw;min-width:5.4cqw;height:5.4cqw;padding:0 1.5cqw;border:0;border-radius:3cqw;background:#fff;color:#1d2b64;font:800 1.9cqw Nunito,sans-serif;box-shadow:0 .5cqw 0 rgba(29,43,100,.22);cursor:pointer;text-decoration:none}
+.k-btn:active{transform:translateY(.3cqw);box-shadow:0 .2cqw 0 rgba(29,43,100,.22)}
+.k-btn svg{width:2.6cqw;height:2.6cqw}
+.k-steps{position:absolute;left:50%;top:1.8cqw;transform:translateX(-50%);display:flex;gap:1cqw;z-index:30;background:rgba(255,255,255,.85);padding:.9cqw 1.4cqw;border-radius:3cqw}
+.k-steps i{width:2.6cqw;height:2.6cqw;border-radius:50%;background:#dfe6f5;display:grid;place-items:center;font-style:normal;font-size:1.6cqw}
+.k-steps i.on{background:#ffc23d;animation:kpop .4s}
+.k-steps i.now{outline:.4cqw solid #3fa0f0}
+.k-say{position:absolute;left:50%;top:8.6cqw;transform:translateX(-50%);max-width:74cqw;background:#fff;border:.35cqw solid #d5def2;border-radius:2.4cqw;padding:1.1cqw 2cqw 1.3cqw;font:800 2.5cqw/1.2 Nunito,sans-serif;text-align:center;box-shadow:0 .6cqw 1.6cqw rgba(29,43,100,.25);z-index:25;display:flex;align-items:center;gap:1.2cqw}
+.k-say small{display:block;font:900 1.3cqw Nunito;color:#d9661a;letter-spacing:.03em;text-align:left}
+.k-say button{flex:none}
+.k-card{position:absolute;inset:0;display:grid;place-items:center;background:rgba(16,20,43,.55);z-index:50}
+.k-card>div{background:#fff;border-radius:3.4cqw;padding:3cqw 4cqw;text-align:center;max-width:70cqw;box-shadow:0 1cqw 0 rgba(29,43,100,.25);animation:kpop .45s}
+.k-card h1{font:700 5cqw Fredoka,Nunito,sans-serif;margin:0 0 1cqw;color:#1d2b64}
+.k-card p{font:800 2.3cqw/1.3 Nunito;margin:.6cqw 0 2cqw;color:#44528a}
+.k-go{font:700 3.2cqw Fredoka,Nunito,sans-serif;color:#fff;background:#3fa860;border:0;border-radius:3cqw;padding:1.3cqw 4cqw;box-shadow:0 .7cqw 0 #24773f;cursor:pointer}
+.k-go:active{transform:translateY(.4cqw);box-shadow:0 .3cqw 0 #24773f}
+.k-stars{font-size:5cqw;letter-spacing:1cqw}
+.k-conf{position:absolute;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+.k-conf i{position:absolute;top:-4cqw;width:1.4cqw;height:2cqw;border-radius:.3cqw;animation:kfall 1.8s ease-in forwards}
+@keyframes kfall{to{transform:translateY(64cqw) rotate(600deg)}}
+@keyframes kpop{0%{transform:scale(.7);opacity:0}70%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}
+@keyframes kbob{50%{transform:translateY(-1.2cqw)}}
+@keyframes kshake{25%{transform:translateX(-.8cqw)}75%{transform:translateX(.8cqw)}}
+.k-hint{animation:kbob 1s infinite}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
+.k-rot{display:none}
+@media (orientation:portrait) and (max-width:700px){.k-rot{display:flex;position:fixed;left:0;right:0;bottom:4vh;justify-content:center;z-index:99;pointer-events:none}.k-rot span{padding:10px 16px;border-radius:999px;background:#fff;font:800 15px Nunito,sans-serif}}

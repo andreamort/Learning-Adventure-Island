@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Kitty Care · Hometown</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./play/kit.css">
+<script src="./_runtime/lai-knowledge.js"></script>
+<style>
+.cat{position:absolute;left:50%;bottom:12%;height:52cqh;transform:translateX(-50%);transition:left .35s cubic-bezier(.3,1.4,.5,1),bottom .35s,height .3s;filter:drop-shadow(0 1.2cqw 1cqw rgba(60,40,20,.25));pointer-events:none}
+.cat.breathe{animation:breathe 3s ease-in-out infinite}@keyframes breathe{50%{transform:translateX(-50%) scale(1.02,.985)}}
+.prop{position:absolute}
+.bowl{left:60%;bottom:9%;width:17cqw;height:8.5cqw}
+.bowl .b{position:absolute;inset:auto 0 0 0;height:6.4cqw;border-radius:1.2cqw 1.2cqw 3.4cqw 3.4cqw;background:linear-gradient(#4aa3f2,#2b7fd6);box-shadow:inset 0 -1cqw 0 rgba(0,0,0,.12)}
+.bowl .rim{position:absolute;left:-.6cqw;right:-.6cqw;top:1.2cqw;height:2.4cqw;border-radius:50%;background:#7cc0ff;border:.4cqw solid #2b7fd6}
+.bowl .fill{position:absolute;z-index:2;left:1.4cqw;right:1.4cqw;bottom:4.6cqw;display:flex;flex-wrap:wrap-reverse;justify-content:center;align-content:flex-start;gap:.1cqw}
+.kib{width:2.1cqw;height:1.7cqw;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d99a5a,#a8642c);animation:kdrop .35s cubic-bezier(.3,1.5,.5,1)}
+@keyframes kdrop{from{transform:translateY(-14cqw)}}
+.need{position:absolute;left:68.5%;top:50%;transform:translateX(-50%);background:#fff;border-radius:3cqw;padding:1.2cqw 2cqw;display:flex;gap:1cqw;align-items:center;box-shadow:0 .5cqw 0 rgba(29,43,100,.2);font:900 3cqw Fredoka,Nunito}
+.need i{width:3.4cqw;height:3.4cqw;border-radius:50%;border:.45cqw dashed #c9a27a;display:grid;place-items:center}
+.need i.f{border-style:solid;border-color:#a8642c;background:radial-gradient(circle at 35% 30%,#d99a5a,#a8642c)}
+.big{position:absolute;border:0;border-radius:50%;width:14cqw;height:14cqw;background:#ffc23d;box-shadow:0 .9cqw 0 #d6951a;font:700 2.4cqw Fredoka,Nunito;color:#5a3a06;cursor:pointer;display:grid;place-items:center;line-height:1.05}
+.big:active{transform:translateY(.5cqw);box-shadow:0 .4cqw 0 #d6951a}
+.big.green{background:#3fcf7a;box-shadow:0 .9cqw 0 #249a53;color:#063d1d}
+.big svg{width:7cqw;height:7cqw}
+.glass{left:58%;bottom:9%;width:15cqw;height:20cqw;border:.6cqw solid rgba(255,255,255,.95);border-top:0;border-radius:0 0 3cqw 3cqw;background:rgba(190,230,255,.35);overflow:hidden;box-shadow:0 .6cqw 1.2cqw rgba(0,0,0,.15)}
+.glass .w{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(#7fd0ff,#3fa0f0);height:0}
+.glass .band{position:absolute;left:0;right:0;border-top:.5cqw dashed #1e9a54;border-bottom:.5cqw dashed #1e9a54;background:rgba(63,207,122,.25)}
+.tuft{position:absolute;width:6cqw;height:6cqw;margin:-3cqw;border-radius:50%;display:grid;place-items:center;pointer-events:none}
+.tuft svg{width:5cqw;height:5cqw}
+.tuft.gone{transition:.5s;transform:translate(6cqw,-8cqw) rotate(80deg);opacity:0}
+.brush{position:absolute;width:11cqw;height:7cqw;margin:-3.5cqw -5.5cqw;pointer-events:none;transition:transform .1s}
+.arrow{position:absolute;left:30%;top:31%;width:40cqw;height:5cqw;opacity:.85;animation:arr 1.4s infinite}@keyframes arr{0%{transform:translateX(-3cqw);opacity:0}40%{opacity:.9}100%{transform:translateX(4cqw);opacity:0}}
+.wand{position:absolute;width:10cqw;height:10cqw;margin:-5cqw;pointer-events:none}
+.count{position:absolute;right:3cqw;top:34%;background:#fff;border-radius:3cqw;padding:1cqw 1.8cqw;font:700 3cqw Fredoka,Nunito;box-shadow:0 .5cqw 0 rgba(29,43,100,.2)}
+.choices{position:absolute;left:0;right:0;bottom:8%;display:flex;justify-content:space-between;padding:0 6cqw;pointer-events:none}
+.choice{pointer-events:auto;width:21cqw;border:0;border-radius:3cqw;background:#fff;padding:1.6cqw 1cqw 1.4cqw;font:800 2.2cqw Nunito;color:#1d2b64;box-shadow:0 .8cqw 0 rgba(29,43,100,.22);cursor:pointer}
+.choice:active{transform:translateY(.4cqw)}.choice svg{width:9cqw;height:9cqw;display:block;margin:0 auto .6cqw}
+.choice.ok{background:#d9f7e5;animation:kpop .4s}.choice.bad{animation:kshake .3s}
+.heart{position:absolute;font-size:4cqw;animation:hup 1.2s ease-out forwards;pointer-events:none}@keyframes hup{to{transform:translateY(-14cqw) scale(1.4);opacity:0}}
+.stick{display:inline-grid;place-items:center;width:9cqw;height:9cqw;border-radius:50%;margin:.5cqw;background:#eef2fb;border:.5cqw dashed #c6d0ea;overflow:hidden}
+.stick.got{background:#fff3d1;border:.5cqw solid #ffc23d}.stick img{width:86%;height:86%;object-fit:contain}
+</style></head>
+<body>
+<script src="./play/kit.js"></script>
+<script>
+(async function(){
+const {T,$,sfx,wait,rnd}=K, A='./play/kitty/';
+K.init({id:'KittyCare',title:'Kitty Care',titleUk:'Догляд за котиком',bg:A+'room.jpg',back:'HometownTown.dc.html'});
+const S=K.stage, V=T('Vincent','Вінсент');
+const cat=$(`<img class="cat breathe" src="${A}sit.webp" alt="">`);S.appendChild(cat);
+['blink','eat','annoyed','pounce','sleep','lie'].forEach(n=>{new Image().src=A+n+'.webp'});
+const pose=(n,o={})=>{cat.src=A+n+'.webp';cat.style.left=(o.x??50)+'%';cat.style.bottom=(o.y??12)+'%';cat.style.height=(o.h??52)+'cqh';cat.classList.toggle('breathe',o.breathe!==false)};
+const hearts=(n=3)=>{for(let i=0;i<n;i++){const h=$('<div class="heart">💛</div>');h.style.left=(parseFloat(cat.style.left||50)-6+i*6)+'%';h.style.top=(30+Math.random()*10)+'%';h.style.animationDelay=i*.15+'s';S.appendChild(h);setTimeout(()=>h.remove(),1600)}};
+const clear=()=>{[...S.children].forEach(c=>{if(c!==cat)c.remove()})};
+const ICONS=['🥣','💧','🪮','🪶','💛'];
+let day=K.store.get('kitty_day',1), stickers=K.store.get('kitty_stick',[]), slips=0;
+
+// 1 — breakfast: count the scoops
+async function food(){
+ const need=Math.min(6,rnd(2,3)+Math.min(3,Math.floor((day-1)/2)));let n=0;
+ pose('sit',{x:34});
+ const bowl=$('<div class="prop bowl"><div class="fill"></div><div class="b"></div><div class="rim"></div></div>');S.appendChild(bowl);
+ const needEl=$(`<div class="need">${'<i></i>'.repeat(need)}</div>`);S.appendChild(needEl);
+ const scoop=$(`<button class="big" style="right:6%;bottom:30%">${T('Scoop','Ложка')}</button>`);S.appendChild(scoop);
+ const ok=$(`<button class="big green" style="right:6%;bottom:6%"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.500l4.500 4.500L19 7"/></svg></button>`);S.appendChild(ok);
+ K.say(V,`Breakfast. I need ${need} scoops. Count them.`,`Сніданок. Мені треба ${need} ложки корму. Порахуй.`);
+ const draw=()=>{bowl.querySelector('.fill').innerHTML='<span class="kib"></span>'.repeat(Math.min(n,8)*3);[...needEl.children].forEach((d,i)=>d.classList.toggle('f',i<n))};
+ scoop.onclick=()=>{if(n>=8)return;n++;sfx.drop();draw();if(n<=need)K.speak(String(n))};
+ bowl.style.cursor='pointer';bowl.onclick=()=>{if(n>0){n--;sfx.pop();draw()}};
+ await new Promise(res=>{ok.onclick=async()=>{
+  if(n===need){sfx.ding();res()}
+  else if(n<need){slips++;sfx.no();pose('annoyed',{x:34,h:44});K.say(V,`That is only ${n}. I need ${need}.`,`Це лише ${n}. Треба ${need}.`);await wait(1500);pose('sit',{x:34})}
+  else{slips++;sfx.no();K.say(V,'Too much! That gives me a tummy ache. Tap the bowl to take some out.','Забагато! Від цього болить животик. Торкнись миски, щоб трохи забрати.')}
+ }});
+ clear();pose('eat',{x:48,h:50,breathe:false});sfx.munch();K.say(V,'Just right. Thank you.','Саме стільки. Дякую.');await wait(2300);
+}
+// 2 — fresh water: stop inside the green band
+async function water(){
+ pose('sit',{x:32});const lo=rnd(45,62),hi=lo+16;let lvl=0,on=false,doneF;
+ const g=$(`<div class="prop glass"><div class="band" style="bottom:${lo}%;height:${hi-lo}%"></div><div class="w"></div></div>`);S.appendChild(g);
+ const b=$(`<button class="big" style="right:6%;bottom:18%">${T('Hold to pour','Тримай — ллється')}</button>`);S.appendChild(b);
+ K.say(V,'Fresh water every day, please. Fill it to the green line.','Свіжа вода щодня, будь ласка. Наливай до зеленої смужки.');
+ const w=g.querySelector('.w');
+ const loop=()=>{if(on){lvl=Math.min(100,lvl+.75);w.style.height=lvl+'%';if(Math.random()<.2)sfx.pour()}if(!doneF.d)requestAnimationFrame(loop)};
+ await new Promise(res=>{doneF={d:false};
+  b.onpointerdown=()=>{on=true};
+  const up=async()=>{if(!on)return;on=false;
+   if(lvl>=lo&&lvl<=hi){doneF.d=true;sfx.ding();res()}
+   else if(lvl>hi){slips++;sfx.no();K.say(V,'It spilled. Let us try again.','Розлилося. Спробуймо ще раз.');await wait(900);lvl=0;w.style.height='0%'}
+   else K.say(V,'A little more.','Ще трішки.')};
+  b.onpointerup=up;b.onpointerleave=up;requestAnimationFrame(loop)});
+ pose('blink',{x:32});hearts();K.say(V,'Cool and clean. Cats need water all day.','Прохолодна й чиста. Котам вода потрібна цілий день.');await wait(2400);clear();
+}
+// 3 — brushing: follow the fur, head to tail
+async function brush(){
+ pose('lie',{x:50,y:16,h:40,breathe:false});
+ const n=Math.min(8,4+Math.floor(day/2));const tufts=[];
+ const TU='<svg viewBox="0 0 40 40"><path d="M8 34 C6 18 14 8 20 4 C18 14 24 14 30 8 C30 20 34 26 30 34Z" fill="#f0a24a" stroke="#c9741e" stroke-width="2.5" stroke-linejoin="round"/></svg>';
+ for(let i=0;i<n;i++){const t=$(`<div class="tuft">${TU}</div>`);t.x=32+i*(40/(n-1))+rnd(-2,2);t.y=53+rnd(-4,4);t.style.left=t.x+'%';t.style.top=t.y+'%';S.appendChild(t);tufts.push(t)}
+ S.appendChild($('<svg class="arrow" viewBox="0 0 200 25"><path d="M5 12 H175 M160 3 L180 12 L160 21" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>'));
+ const br=$('<svg class="brush" viewBox="0 0 110 70"><rect x="6" y="8" width="98" height="26" rx="13" fill="#8b6cf0"/><g stroke="#5b43c0" stroke-width="5" stroke-linecap="round"><path d="M20 34v22M34 34v24M48 34v24M62 34v24M76 34v24M90 34v22"/></g></svg>');br.style.left='18%';br.style.top='30%';S.appendChild(br);
+ K.say(V,'Brush me from my head to my tail. That is the way my fur grows.','Розчісуй мене від голови до хвоста. Так росте моя шерсть.');
+ let last=null,left=n,wrong=0;
+ await new Promise(res=>{
+  const mv=e=>{const p=K.pt(e);br.style.left=p.x+'%';br.style.top=p.y+'%';if(last){const dx=p.x-last.x;
+    tufts.forEach(t=>{if(!t.g&&Math.abs(p.x-t.x)<5&&Math.abs(p.y-t.y)<9){
+      if(dx>.15){t.g=1;t.classList.add('gone');sfx.swish();left--;if(left%2===0)sfx.purr();if(!left){K.wrap.removeEventListener('pointermove',mv);res()}}
+      else if(dx<-.6&&++wrong%14===1){slips++;sfx.meow();K.say(V,'Not that way. Head to tail, please.','Не туди. Від голови до хвоста, будь ласка.')}}})}
+   last=p};
+  K.wrap.addEventListener('pointermove',mv);K.wrap.addEventListener('pointerdown',mv)});
+ sfx.purr();pose('blink',{x:50});hearts(4);K.say(V,'Purr. Brushing keeps my coat clean and stops knots.','Мур. Розчісування тримає шерсть чистою і без ковтунів.');await wait(2600);clear();
+}
+// 4 — play: toys, not hands
+async function play(){
+ pose('sit',{x:26});const goal=Math.min(8,4+Math.floor(day/3));let got=0,busy=false,last=null,energy=0;
+ const wand=$('<svg class="wand" viewBox="0 0 100 100"><path d="M92 96 L40 44" stroke="#b9895a" stroke-width="5" stroke-linecap="round"/><path d="M40 44 C20 40 8 22 10 6 C24 10 40 22 40 44Z" fill="#ff6b5b"/><path d="M40 44 C44 24 34 10 22 4 C22 20 28 34 40 44Z" fill="#ffc23d"/><path d="M40 44 C26 46 12 40 4 28 C18 28 32 34 40 44Z" fill="#3ccf9a"/></svg>');wand.style.left='70%';wand.style.top='50%';S.appendChild(wand);
+ const cnt=$(`<div class="count">0 / ${goal}</div>`);S.appendChild(cnt);
+ K.say(V,'Play time. Wiggle the feather. I pounce on toys, never on hands.','Час гратися. Поворуши пір’їнкою. Я стрибаю на іграшки, а не на руки.');
+ await new Promise(res=>{
+  const mv=async e=>{const p=K.pt(e);wand.style.left=p.x+'%';wand.style.top=p.y+'%';
+   if(last&&!busy){energy=energy*.9+Math.hypot(p.x-last.x,p.y-last.y);
+    if(energy>26&&p.y>38){busy=true;energy=0;sfx.boing();pose('pounce',{x:Math.max(18,Math.min(82,p.x-4)),y:Math.max(6,74-p.y),h:30,breathe:false});got++;cnt.textContent=got+' / '+goal;await wait(520);sfx.pop();
+     if(got>=goal){K.wrap.removeEventListener('pointermove',mv);res();return}
+     pose('sit',{x:Math.max(20,Math.min(80,p.x-22))});await wait(450);busy=false}}
+   last=p};
+  K.wrap.addEventListener('pointermove',mv);K.wrap.addEventListener('pointerdown',mv)});
+ pose('blink',{x:50});hearts(4);K.say(V,'Good hunt. Playing every day keeps me fit and happy.','Гарне полювання. Щоденна гра тримає мене у формі й у доброму настрої.');await wait(2600);clear();
+}
+// 5 — read the cat: pet or give space?
+async function read(){
+ const Q=[['blink',1,'A slow blink means I feel safe. You may pet me.','Повільне кліпання означає, що мені спокійно. Можна погладити.'],
+          ['annoyed',0,'Ears flat and tail swishing mean: give me space.','Вуха притиснуті й хвіст б’є — дай мені спокій.'],
+          ['sleep',0,'I am sleeping. Let me rest.','Я сплю. Дай мені відпочити.'],
+          ['sit',1,'I came and sat by you. A gentle pet is fine.','Я сам прийшов і сів поруч. Можна ніжно погладити.']];
+ const order=Q.map((q,i)=>i).sort(()=>Math.random()-.5).slice(0,3);
+ const HAND='<svg viewBox="0 0 64 64"><path d="M32 54 C14 42 8 32 8 23 C8 15 14 10 21 10 C26 10 30 13 32 17 C34 13 38 10 43 10 C50 10 56 15 56 23 C56 32 50 42 32 54Z" fill="#ff6b8b"/></svg>';
+ const SPACE='<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="none" stroke="#3fa0f0" stroke-width="6" stroke-dasharray="9 8"/><path d="M22 44 C24 36 28 34 32 34 C36 34 40 36 42 44Z M32 30 a6 6 0 1 0 0-12 a6 6 0 0 0 0 12Z" fill="#3fa0f0"/></svg>';
+ for(const qi of order){const q=Q[qi];
+  pose(q[0],{x:50,h:q[0]==='sleep'?34:q[0]==='annoyed'?44:52,breathe:q[0]!=='annoyed'});
+  const ch=$(`<div class="choices"><button class="choice">${HAND}${T('Pet him','Погладити')}</button><button class="choice">${SPACE}${T('Give him space','Дати спокій')}</button></div>`);S.appendChild(ch);
+  K.say('',"Look at Vincent's ears, eyes and tail. What does he want?",'Подивись на вуха, очі й хвіст Вінсента. Чого він хоче?');
+  await new Promise(res=>{[...ch.children].forEach((b,i)=>{b.onclick=async()=>{const yes=(i===0)===(q[1]===1);
+    if(yes){b.classList.add('ok');sfx.ding();if(q[1]){hearts();sfx.purr()}K.say(V,q[2],q[3]);await wait(2900);ch.remove();res()}
+    else{slips++;b.classList.add('bad');sfx.no();K.say(V,q[2],q[3]);setTimeout(()=>b.classList.remove('bad'),400)}}})});
+ }
+ clear();
+}
+const TASKS=[food,water,brush,play,read];
+while(true){
+ pose('sit');K.steps(ICONS,-1);
+ await K.card({title:T('Kitty Care','Догляд за котиком'),text:T(`Day ${day}. Vincent needs five things today. Can you give him all five?`,`День ${day}. Сьогодні Вінсентові потрібні п’ять речей. Впораєшся?`),go:T('Play','Грати'),say:T('Vincent needs five things today. Can you give him all five?','Сьогодні Вінсентові потрібні п’ять речей. Впораєшся?')});
+ slips=0;
+ for(let i=0;i<TASKS.length;i++){K.steps(ICONS,i);await TASKS[i]();K.quiet()}
+ K.steps(ICONS,5);pose('sleep',{h:36});sfx.win();K.confetti();K.done();
+ const stars=slips<=1?3:slips<=4?2:1,MOODS=['sit','blink','eat','pounce','sleep','lie'];
+ const fresh=MOODS.find(m=>!stickers.includes(m));if(fresh){stickers.push(fresh);K.store.set('kitty_stick',stickers)}
+ day++;K.store.set('kitty_day',day);
+ await K.card({title:T('Vincent is happy!','Вінсент задоволений!'),stars,
+  art:`<div>${MOODS.map(m=>`<span class="stick ${stickers.includes(m)?'got':''}">${stickers.includes(m)?`<img src="${A+m}.webp" alt="">`:''}</span>`).join('')}</div>`,
+  text:T('Food, water, brushing, play and respect: that is what a cat needs every day.'+(fresh?' You won a new Vincent sticker!':''),'Їжа, вода, розчісування, гра і повага — ось що потрібно котикові щодня.'+(fresh?' У тебе нова наліпка з Вінсентом!':'')),
+  say:T('Food, water, brushing, play and respect. That is what a cat needs every day.','Їжа, вода, розчісування, гра і повага. Ось що потрібно котикові щодня.'),
+  go:T('Next day','Наступний день'),alt:{href:'HometownTown.dc.html',label:T('Back to town','До містечка')}});
+}
+})();
+</script>
+</body></html>
