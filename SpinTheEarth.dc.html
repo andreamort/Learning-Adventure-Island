@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Spin the Earth · Stargazer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./play/kit.css">
+<script src="./_runtime/lai-knowledge.js"></script>
+<script src="./assets/8368cef67b5cb2009c4e4164fdfb6777.js"></script>
+<style>
+.host{position:absolute;right:1.5%;bottom:1%;width:13cqw;pointer-events:none;animation:kbob 3s ease-in-out infinite;filter:drop-shadow(0 .8cqw .6cqw rgba(0,0,0,.4))}
+.cnt{position:absolute;right:3cqw;top:2cqw;background:#fff;border-radius:3cqw;padding:.8cqw 1.8cqw;font:700 2.4cqw Fredoka;box-shadow:0 .5cqw 0 rgba(29,43,100,.2);z-index:20}
+.hint{position:absolute;left:50%;bottom:5%;transform:translateX(-50%);background:rgba(255,255,255,.92);border-radius:3cqw;padding:.8cqw 2.2cqw;font:800 2.1cqw Nunito;animation:kbob 1.6s infinite;pointer-events:none}
+.ring{position:absolute;left:3cqw;bottom:4%;width:10cqw;height:10cqw;border-radius:50%;background:conic-gradient(#3fcf7a var(--p,0%),rgba(255,255,255,.3) 0);display:grid;place-items:center}.ring:after{content:'';width:7.4cqw;height:7.4cqw;border-radius:50%;background:#141a3d}
+.ans{position:absolute;left:3cqw;top:34%;display:flex;flex-direction:column;gap:1.8cqw}
+.ans button{width:19cqw;border:0;border-radius:3cqw;background:#fff;padding:1.4cqw;font:800 2.3cqw Nunito;color:#1d2b64;box-shadow:0 .8cqw 0 rgba(29,43,100,.3);cursor:pointer}.ans button span{display:block;font-size:4.6cqw;line-height:1.1}
+.ans button.bad{animation:kshake .3s;opacity:.5}.ans button.ok{background:#d9f7e5}
+</style></head>
+<body>
+<script src="./play/kit.js"></script>
+<script src="./play/k3.js"></script>
+<script>
+(async function(){
+const {T,$,sfx,wait,rnd}=K;
+K.init({id:'SpinTheEarth',title:'Spin the Earth',titleUk:'Розкрути Землю',back:'StargazerCity.dc.html'});
+const G=K.three({sky:'#141a3d',hemi:.1,hemiSky:0x6f86ff,hemiGround:0x0a0d24,sun:0,tick:step}),T3=G.T,S=K.stage;
+G.r.shadowMap.enabled=false;G.cam.position.set(1.2,0,16);G.cam.lookAt(1.2,0,0);
+const GL=T('Professor Glorb','Професор Ґлорб');S.appendChild($('<img class="host" src="./play/space/glorb.webp" alt="">'));
+{const g=new T3.BufferGeometry(),n=400,a=new Float32Array(n*3);for(let i=0;i<n;i++){a[i*3]=(Math.random()-.5)*110;a[i*3+1]=(Math.random()-.5)*60;a[i*3+2]=-30-Math.random()*30}g.setAttribute('position',new T3.BufferAttribute(a,3));G.scene.add(new T3.Points(g,new T3.PointsMaterial({color:'#fff',size:.2,transparent:true,opacity:.8})))}
+const SUN=new T3.Vector3(-1,0,.42).normalize();
+const sunM=new T3.Mesh(new T3.SphereGeometry(5,40,28),new T3.MeshBasicMaterial({color:'#ffc93d'}));sunM.position.set(-15.5,-1.9,-2);G.scene.add(sunM);
+const gl=new T3.Mesh(new T3.SphereGeometry(5.8,32,20),new T3.MeshBasicMaterial({color:'#ffb020',transparent:true,opacity:.22}));gl.position.copy(sunM.position);G.scene.add(gl);
+const dl=new T3.DirectionalLight(0xfff4e0,1.5);dl.position.copy(SUN.clone().multiplyScalar(20));G.scene.add(dl);
+// Earth: a hand-painted toy globe
+const R=3.3,ec=document.createElement('canvas');ec.width=1024;ec.height=512;{const g=ec.getContext('2d');g.fillStyle='#3f8cf0';g.fillRect(0,0,1024,512);
+ const land=(lon,lat,rx,ry,c)=>{g.fillStyle=c||'#4cc46f';g.beginPath();g.ellipse((lon+180)/360*1024,(90-lat)/180*512,rx/360*1024,ry/180*512,0,0,7);g.fill()};
+ [[-105,48,30,17],[-90,28,14,12],[-150,63,12,7],[-60,-12,15,20],[-67,-38,7,14],[15,50,20,10],[35,58,22,9],[20,8,20,22],[25,-20,12,14],[85,50,50,18],[105,28,24,14],[78,20,9,10],[135,-25,16,11],[-42,73,12,7,'#f2f7ff'],[140,38,4,6],[115,0,10,5]].forEach(a=>land(...a));
+ g.fillStyle='#f2f7ff';g.fillRect(0,478,1024,34);g.fillRect(0,0,1024,14)}
+const et=new T3.CanvasTexture(ec);if(T3.sRGBEncoding)et.encoding=T3.sRGBEncoding;
+const tiltG=new T3.Group();tiltG.rotation.z=-.3;tiltG.position.set(1.2,-1.9,0);G.scene.add(tiltG);
+const earth=new T3.Mesh(new T3.SphereGeometry(R,64,40),new T3.MeshStandardMaterial({map:et,roughness:.9}));tiltG.add(earth);
+const axis=new T3.Mesh(new T3.CylinderGeometry(.05,.05,R*2+1.6,8),new T3.MeshBasicMaterial({color:'#ffffff',transparent:true,opacity:.5}));tiltG.add(axis);
+const PL=[{id:'home',en:'Hometown',uk:'Рідне містечко',lat:40,lon:-75,c:'#ff6b5b'},{id:'kyiv',en:'Kyiv',uk:'Київ',lat:50,lon:30,c:'#ffc23d'},{id:'tokyo',en:'Tokyo',uk:'Токіо',lat:36,lon:140,c:'#ff8ad0'},{id:'sydney',en:'Sydney',uk:'Сідней',lat:-34,lon:151,c:'#8b6cf0'},{id:'rio',en:'Rio',uk:'Ріо',lat:-23,lon:-43,c:'#3ccf9a'}];
+function lab(txt,face,bg){const c=document.createElement('canvas');c.width=360;c.height=128;const g=c.getContext('2d');g.fillStyle=bg;g.beginPath();g.roundRect(4,14,352,100,50);g.fill();g.fillStyle='#1d2b64';g.font='700 46px Fredoka,Nunito,sans-serif';g.textBaseline='middle';g.fillText(txt,104,66,240);g.font='64px serif';g.fillText(face,22,68);const t=new T3.CanvasTexture(c);if(T3.sRGBEncoding)t.encoding=T3.sRGBEncoding;const s=new T3.Sprite(new T3.SpriteMaterial({map:t,depthTest:false,transparent:true}));s.scale.set(2.5,.89,1);s.renderOrder=5;return s}
+PL.forEach(p=>{const u=(p.lon+180)/360*Math.PI*2,v=(90-p.lat)/180*Math.PI;p.n=new T3.Vector3(-Math.cos(u)*Math.sin(v),Math.cos(v),Math.sin(u)*Math.sin(v));
+ p.pin=new T3.Mesh(new T3.SphereGeometry(.2,14,10),new T3.MeshBasicMaterial({color:p.c}));p.pin.position.copy(p.n).multiplyScalar(R+.05);earth.add(p.pin);
+ p.day=lab(T(p.en,p.uk),'😀','#ffffff');p.night=lab(T(p.en,p.uk),'😴','#b9c2ea');[p.day,p.night].forEach(s=>{s.position.copy(p.n).multiplyScalar(R+.75);earth.add(s)})});
+const wn=new T3.Vector3(),wc=new T3.Vector3();
+const light=p=>{wn.copy(p.n).applyQuaternion(earth.getWorldQuaternion(new T3.Quaternion()));return wn.dot(SUN)};
+const facing=p=>{wn.copy(p.n).applyQuaternion(earth.getWorldQuaternion(new T3.Quaternion()));return wn.z};
+let spin=0,vel=0,drag=false,lx=0,locked=false,turned=0;
+function step(dt){if(!drag){spin+=vel*dt;turned+=vel*dt;vel*=Math.pow(.05,dt)}earth.rotation.y=spin;
+ PL.forEach(p=>{const l=light(p),f=facing(p)>-.15;p.day.visible=f&&l>0;p.night.visible=f&&l<=0;p.pin.material.color.set(l>0?p.c:'#fff2a8')})}
+G.cv.addEventListener('pointerdown',e=>{if(locked)return;drag=true;lx=e.clientX;vel=0;const h=S.querySelector('.hint');if(h)h.remove()});
+window.addEventListener('pointermove',e=>{if(!drag)return;const d=(e.clientX-lx)/G.cv.getBoundingClientRect().width*4.2;lx=e.clientX;if(d>0){spin+=d;turned+=d;vel=d*40}else if(d<-.004&&!step.warned){step.warned=1;sfx.no();const keep=K.sayEl.innerHTML;K.say(GL,'The Earth only spins one way. Drag to the right, toward the east.','Земля крутиться лише в один бік. Тягни праворуч, на схід.');setTimeout(()=>{K.sayEl.innerHTML=keep;const b=K.sayEl.querySelector('button'),t=K.sayEl.querySelector('div').lastChild.textContent;b.onclick=()=>K.speak(t);K.speak(t)},3800)}});
+window.addEventListener('pointerup',()=>{drag=false});
+window.__k={spin:a=>{spin+=a;turned+=a},light:id=>light(PL.find(p=>p.id===id)),say:()=>K.sayEl.textContent};
+const ring=$('<div class="ring" style="display:none"></div>');S.appendChild(ring);
+// hold a condition true for a moment to finish a task
+async function until(test,ms=900){ring.style.display='grid';let held=0,last=performance.now();await new Promise(res=>{(function f(now){const dt=now-last;last=now;if(test()&&!drag)held+=dt;else held=Math.max(0,held-dt*2);ring.style.setProperty('--p',Math.min(100,held/ms*100)+'%');if(held>=ms){res();return}requestAnimationFrame(f)})(last)});ring.style.display='none';sfx.ding()}
+let level=K.store.get('spin_level',1),slips=0;
+const N=p=>T(p.en,p.uk),pickP=()=>PL[rnd(0,PL.length-1)];
+
+async function round(){
+ const kinds=['wake','sleep','noon','ask','days'],cnt=$('<div class="cnt">🌍 0 / 5</div>');S.appendChild(cnt);
+ S.appendChild($(`<div class="hint">👉 ${T('Drag the Earth to the right to spin it','Тягни Землю праворуч, щоб розкрутити')}</div>`));
+ for(let i=0;i<5;i++){K.steps(['☀️','🌙','🕛','❓','📅'],i);const k=kinds[i];let p=pickP();
+  if(k==='wake'){while(light(p)>0)p=pickP();K.say(GL,`Good morning, ${p.en}! Spin the Earth until ${p.en} turns into the sunlight.`,`Доброго ранку, ${p.uk}! Крути Землю, доки ${p.uk} не повернеться до сонячного світла.`);await until(()=>light(p)>.3);K.say(GL,`Sunrise in ${p.en}! The Sun did not move. The Earth turned.`,`Схід сонця: ${p.uk}! Сонце не рухалося. Це повернулася Земля.`)}
+  if(k==='sleep'){while(light(p)<0)p=pickP();K.say(GL,`Bedtime in ${p.en}. Spin until ${p.en} is in the dark.`,`Час спати: ${p.uk}. Крути, доки ${p.uk} не опиниться в темряві.`);await until(()=>light(p)<-.3);K.say(GL,`Good night, ${p.en}. Night is just the side of Earth facing away from the Sun.`,`На добраніч, ${p.uk}. Ніч — це просто той бік Землі, що відвернувся від Сонця.`)}
+  if(k==='noon'){const best=Math.cos((p.lat)*Math.PI/180)*.9;K.say(GL,`Lunch time in ${p.en}! Turn ${p.en} to face the Sun as much as you can.`,`Обід: ${p.uk}! Поверни ${p.uk} якнайбільше до Сонця.`);await until(()=>light(p)>best-(level>2?.06:.12),700);
+   K.say(GL,`Noon in ${p.en}. The Sun is at its highest.`,`Полудень: ${p.uk}. Сонце найвище.`);await wait(2400);
+   // the question uses this frozen moment
+   const q=PL.filter(x=>x!==p&&Math.abs(light(x))>.25)[0]||PL.find(x=>x!==p);locked=true;vel=0;const awake=light(q)>0;
+   K.steps(['☀️','🌙','🕛','❓','📅'],3);cnt.textContent='🌍 3 / 5';K.say(GL,`It is noon in ${p.en}. Right now, is ${q.en} awake or asleep?`,`У місті ${p.uk} полудень. А ${q.uk} зараз не спить чи спить?`);
+   const a=$(`<div class="ans"><button data-a="1"><span>☀️</span>${T('Awake, it is day','Не спить, там день')}</button><button data-a="0"><span>🌙</span>${T('Asleep, it is night','Спить, там ніч')}</button></div>`);S.appendChild(a);
+   await new Promise(res=>a.querySelectorAll('button').forEach(b=>b.onclick=()=>{if((b.dataset.a==='1')===awake){b.classList.add('ok');sfx.ding();res()}else{b.classList.add('bad');slips++;sfx.no()}}));
+   K.say(GL,awake?`Yes! ${q.en} is on the sunny side too.`:`Yes! ${q.en} is on the dark side, fast asleep.`,awake?`Так! ${q.uk} теж на сонячному боці.`:`Так! ${q.uk} на темному боці й міцно спить.`);await wait(2600);a.remove();locked=false;i++}
+  if(k==='days'){const need=level>=3?3:2;turned=0;K.say(GL,`One whole spin is one day. Spin the Earth ${need} whole times.`,`Один повний оберт — це одна доба. Розкрути Землю ${need} повних рази.`);let seen=0;
+   await new Promise(res=>{(function f(){const d=Math.floor(turned/(Math.PI*2));if(d>seen){seen=d;sfx.coin();cnt.textContent=`📅 ${seen} / ${need}`;K.hush();K.speak(String(seen))}if(seen>=need){res();return}requestAnimationFrame(f)})()});
+   K.say(GL,`${need} spins, ${need} days. Day, night, day, night.`,`${need} оберти — ${need} доби. День, ніч, день, ніч.`)}
+  cnt.textContent=`🌍 ${Math.min(5,i+1)} / 5`;await wait(k==='days'?2600:3000)}
+ cnt.remove()}
+
+for(;;){
+ await K.card({title:T('Spin the Earth','Розкрути Землю'),text:T('Why is it day here and night somewhere else? Spin the Earth with Professor Glorb and find out.','Чому тут день, а десь ніч? Розкрути Землю разом із професором Ґлорбом і дізнайся.'),go:T('Play','Грати')});
+ slips=0;await round();K.steps(['☀️','🌙','🕛','❓','📅'],5);K.quiet();
+ const stars=slips===0?3:slips===1?2:1;level++;K.store.set('spin_level',level);K.done();K.confetti();sfx.win();
+ await K.card({title:T('You made day and night!','Ти створив день і ніч!'),stars,text:T('The Earth spins like a top. The side facing the Sun has day. The other side has night. One whole spin is one day.','Земля крутиться, як дзиґа. На боці, що дивиться на Сонце, день. На іншому — ніч. Один повний оберт — це одна доба.'),go:T('Spin again','Крутити ще'),alt:{href:'StargazerCity.dc.html',label:T('Back to the city','До міста')}});
+}
+})();
+</script>
+</body></html>
