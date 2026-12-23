@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Planet Parade · Stargazer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./play/kit.css">
+<script src="./_runtime/lai-knowledge.js"></script>
+<script src="./assets/8368cef67b5cb2009c4e4164fdfb6777.js"></script>
+<style>
+.host{position:absolute;left:1.5%;bottom:1%;width:15cqw;pointer-events:none;animation:kbob 3s ease-in-out infinite;filter:drop-shadow(0 .8cqw .6cqw rgba(0,0,0,.4))}
+.pip{position:absolute;left:15%;bottom:2%;width:7cqw;pointer-events:none;animation:kbob 1.6s ease-in-out infinite}
+.tag{position:absolute;transform:translate(-50%,0);background:rgba(255,255,255,.95);border-radius:2cqw;padding:.3cqw 1.2cqw;font:700 1.7cqw Fredoka;pointer-events:none;animation:kpop .3s;white-space:nowrap}
+.cnt{position:absolute;right:3cqw;top:2cqw;background:#fff;border-radius:3cqw;padding:.8cqw 1.8cqw;font:700 2.4cqw Fredoka;box-shadow:0 .5cqw 0 rgba(29,43,100,.2);z-index:20}
+</style></head>
+<body>
+<script src="./play/kit.js"></script>
+<script src="./play/k3.js"></script>
+<script>
+(async function(){
+const {T,$,sfx,wait,rnd}=K;
+K.init({id:'PlanetParade',title:'Planet Parade',titleUk:'Парад планет',back:'StargazerCity.dc.html'});
+const G=K.three({sky:'#141a3d',hemi:.5,hemiSky:0x8aa0ff,hemiGround:0x221a44,sun:0,tick:step}),T3=G.T,S=K.stage;
+G.r.shadowMap.enabled=false;G.cam.position.set(0,7.5,17);G.cam.lookAt(0,-.6,0);
+const GL=T('Professor Glorb','Професор Ґлорб');
+S.appendChild($('<img class="host" src="./play/space/glorb.webp" alt="">'));S.appendChild($('<img class="pip" src="./play/space/pip.webp" alt="">'));
+// stars
+{const g=new T3.BufferGeometry(),n=500,a=new Float32Array(n*3);for(let i=0;i<n;i++){a[i*3]=(Math.random()-.5)*120;a[i*3+1]=(Math.random()-.5)*60+6;a[i*3+2]=-30-Math.random()*40}g.setAttribute('position',new T3.BufferAttribute(a,3));G.scene.add(new T3.Points(g,new T3.PointsMaterial({color:'#ffffff',size:.22,transparent:true,opacity:.85})))}
+// the Sun lights everything
+const SX=-13.5,sunM=new T3.Mesh(new T3.SphereGeometry(3.6,40,28),new T3.MeshBasicMaterial({color:'#ffc93d'}));sunM.position.set(SX,0,0);G.scene.add(sunM);
+const glow=new T3.Mesh(new T3.SphereGeometry(4.3,32,20),new T3.MeshBasicMaterial({color:'#ffb020',transparent:true,opacity:.25}));glow.position.copy(sunM.position);G.scene.add(glow);
+const pl=new T3.PointLight(0xfff0d0,1.5,0,0);pl.position.set(SX+5,3,4);G.scene.add(pl);
+function tex(draw,w=256,h=128){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new T3.CanvasTexture(c);if(T3.sRGBEncoding)t.encoding=T3.sRGBEncoding;return t}
+const bands=(cols)=>tex((g,w,h)=>{cols.forEach((c,i)=>{g.fillStyle=c;g.fillRect(0,i*h/cols.length,w,h/cols.length+1)})});
+const spots=(base,spot,n)=>tex((g,w,h)=>{g.fillStyle=base;g.fillRect(0,0,w,h);g.fillStyle=spot;for(let i=0;i<n;i++){g.beginPath();g.ellipse(Math.random()*w,Math.random()*h,8+Math.random()*22,5+Math.random()*12,Math.random()*3,0,7);g.fill()}});
+const P=[
+ {id:'mercury',en:'Mercury',uk:'Меркурій',r:.42,map:spots('#a9a3b5','#8c869b',14),clue:['the smallest planet, closest to the Sun','найменша планета, найближча до Сонця']},
+ {id:'venus',en:'Venus',uk:'Венера',r:.62,map:bands(['#ffd9a0','#ffb980','#ffd0a0','#f7a56b','#ffc890']),clue:['the hottest planet, wrapped in yellow clouds','найгарячіша планета, закутана в жовті хмари']},
+ {id:'earth',en:'Earth',uk:'Земля',r:.66,map:spots('#3f8cf0','#45c46e',12),clue:['our home, blue with oceans and green with land','наш дім, синій від океанів і зелений від суші']},
+ {id:'mars',en:'Mars',uk:'Марс',r:.5,map:spots('#e0603f','#c24a2c',10),clue:['the red planet, covered in rusty dust','червона планета, вкрита іржавим пилом']},
+ {id:'jupiter',en:'Jupiter',uk:'Юпітер',r:1.25,map:bands(['#e8b98a','#c98a5c','#f3d9b0','#c47a4e','#eac79c','#b86e48','#f0d2a8']),clue:['the biggest planet, with stripes and a giant storm','найбільша планета, зі смугами та велетенською бурею']},
+ {id:'saturn',en:'Saturn',uk:'Сатурн',r:1.02,map:bands(['#f5dc9a','#e6c27a','#f7e3ab','#dcb56a','#f2d590']),ring:1,clue:['the planet with the big bright rings','планета з великими яскравими кільцями']},
+ {id:'uranus',en:'Uranus',uk:'Уран',r:.82,map:bands(['#8fe6e0','#7fdcd8','#9aeae4']),tilt:1,clue:['the pale green-blue planet that spins on its side','блідо-зеленкувата планета, що крутиться на боці']},
+ {id:'neptune',en:'Neptune',uk:'Нептун',r:.8,map:bands(['#4862dd','#3a52c8','#5672e8','#3f58d0']),clue:['the deep blue planet, farthest from the Sun, windy and cold','темно-синя планета, найдальша від Сонця, вітряна й холодна']}];
+const slotX=i=>-7.6+i*2.45+(i>=4?.9:0)+(i>=5?.6:0);
+const rings=[];P.forEach((p,i)=>{const g=new T3.Group();const m=new T3.Mesh(new T3.SphereGeometry(p.r,36,24),new T3.MeshStandardMaterial({map:p.map,roughness:.85}));g.add(m);p.ball=m;
+ if(p.ring){const rg=new T3.Mesh(new T3.RingGeometry(p.r*1.5,p.r*2.05,48),new T3.MeshBasicMaterial({color:'#f3dfae',side:T3.DoubleSide,transparent:true,opacity:.85}));rg.rotation.x=-1.25;g.add(rg)}
+ if(p.tilt)m.rotation.z=1.4;p.g=g;G.scene.add(g);
+ const ring=new T3.Mesh(new T3.RingGeometry(p.r+.28,p.r+.36,40),new T3.MeshBasicMaterial({color:'#ffffff',transparent:true,opacity:.45,side:T3.DoubleSide}));ring.rotation.x=-Math.PI/2;ring.position.set(slotX(i),0,0);G.scene.add(ring);rings.push(ring)});
+const scr=v=>{const q=v.clone().project(G.cam),b=G.cv.getBoundingClientRect();return[b.left+(q.x+1)/2*b.width,b.top+(1-q.y)/2*b.height]};
+let orbit=false,ot=0;
+function step(dt,t){P.forEach((p,i)=>{p.ball.rotation.y+=dt*.5;if(orbit){const R=3.3+i*1.02,a=p.ph+ot*(1.5/(1+i*.55));p.g.position.set(Math.cos(a)*R*1.18,0,Math.sin(a)*R*.66)}else if(!p.placed&&!p.moving)p.g.position.y=p.home.y+Math.sin(t*1.5+i)*.12});if(orbit)ot+=dt;}
+const pick=e=>{let best=null,bd=G.cv.getBoundingClientRect().height*.11;P.forEach(p=>{const q=scr(p.g.position),d=Math.hypot(q[0]-e.clientX,q[1]-e.clientY);if(d<bd){bd=d;best=p}});return best};
+function tag(p,ms=1800){const q=scr(p.g.position.clone().add(new T3.Vector3(0,p.r+.5,0))),w=K.wrap.getBoundingClientRect(),t=$(`<div class="tag">${T(p.en,p.uk)}</div>`);t.style.left=(q[0]-w.left)/w.width*100+'%';t.style.top=((q[1]-w.top)/w.height*100-5)+'%';S.appendChild(t);setTimeout(()=>t.remove(),ms)}
+const wob=p=>G.tween(450,x=>{p.g.rotation.z=Math.sin(x*Math.PI*4)*.3});
+let level=K.store.get('parade_level',1),slips=0;
+window.__k={pos:id=>scr(P.find(p=>p.id===id).g.position),say:()=>K.sayEl.textContent};
+
+async function order(){
+ orbit=false;rings.forEach(r=>r.visible=true);const tray=P.map((_,i)=>i).sort(()=>Math.random()-.5);
+ P.forEach((p,i)=>{p.placed=false;p.home=new T3.Vector3(-5.2+tray.indexOf(i)*1.62,0,6.4);p.g.position.copy(p.home);p.g.scale.setScalar(.8)});
+ const cnt=$('<div class="cnt">🪐 0 / 8</div>');S.appendChild(cnt);
+ for(let n=0;n<8;n++){const want=P[n];rings[n].material.opacity=1;rings[n].material.color.set('#ffc23d');
+  const ord=T(['first','second','third','fourth','fifth','sixth','seventh','eighth'][n],['першою','другою','третьою','четвертою','п’ятою','шостою','сьомою','восьмою'][n]);
+  K.say(GL,level<=2?`Who comes ${ord} from the Sun? ${want.en}: ${want.clue[0]}.`:`Who comes ${ord} from the Sun? It is ${want.clue[0]}.`,level<=2?`Хто йде ${ord} від Сонця? ${want.uk}: ${want.clue[1]}.`:`Хто йде ${ord} від Сонця? Це ${want.clue[1]}.`);
+  await new Promise(res=>{const tap=async e=>{const p=pick(e);if(!p||p.placed||p.moving)return;
+    if(p===want){G.cv.removeEventListener('pointerdown',tap);p.moving=true;sfx.whoosh();const a=p.g.position.clone(),b=new T3.Vector3(slotX(n),0,0);await G.tween(650,x=>{p.g.position.lerpVectors(a,b,x);p.g.position.y=Math.sin(x*Math.PI)*2;p.g.scale.setScalar(.8+.2*x)},G.ease.io);p.moving=false;p.placed=true;sfx.ding();tag(p);rings[n].material.color.set('#ffffff');rings[n].material.opacity=.3;cnt.textContent=`🪐 ${n+1} / 8`;res()}
+    else{slips++;sfx.no();wob(p);tag(p);K.say(GL,`That is ${p.en}, ${p.clue[0]}. Look for ${want.clue[0]}.`,`Це ${p.uk}, ${p.clue[1]}. Шукай: ${want.clue[1]}.`)}};
+   G.cv.addEventListener('pointerdown',tap)});await wait(700)}
+ cnt.remove()}
+
+async function quiz(){
+ rings.forEach(r=>r.visible=false);P.forEach((p,i)=>{p.ph=i*1.3});ot=0;orbit=true;P.forEach(p=>p.g.scale.setScalar(.8));await G.tween(1100,x=>{G.cam.position.set(0,7.5+x*15.5,17-x*4);G.cam.lookAt(0,-.6*(1-x),-3.2*x);const sx=SX*(1-x),sc=1-.45*x;sunM.position.x=glow.position.x=sx;sunM.scale.setScalar(sc);glow.scale.setScalar(sc);pl.position.set(sx*(1-x),6*x+3,4*(1-x))},G.ease.io);
+ K.say(GL,'Parade time! Every planet circles the Sun. The close ones go fast, the far ones go slow.','Парад! Кожна планета кружляє навколо Сонця. Ближні летять швидко, дальні — повільно.');await wait(4200);
+ const Q=[['earth','Tap the planet we live on.','Торкнися планети, на якій ми живемо.'],['saturn','Tap the planet with rings.','Торкнися планети з кільцями.'],['jupiter','Tap the biggest planet.','Торкнися найбільшої планети.'],['mars','Tap the red planet.','Торкнися червоної планети.'],['mercury','Tap the planet closest to the Sun.','Торкнися планети, найближчої до Сонця.'],['neptune','Tap the planet farthest from the Sun.','Торкнися планети, найдальшої від Сонця.'],['venus','Tap the hottest planet, next to Earth, with yellow clouds.','Торкнися найгарячішої планети поруч із Землею, з жовтими хмарами.'],['uranus','Tap the planet that spins on its side.','Торкнися планети, що крутиться на боці.']].sort(()=>Math.random()-.5).slice(0,Math.min(6,3+level));
+ const cnt=$(`<div class="cnt">⭐ 0 / ${Q.length}</div>`);S.appendChild(cnt);
+ for(let i=0;i<Q.length;i++){const q=Q[i],want=P.find(p=>p.id===q[0]);K.say(GL,q[1],q[2]);
+  await new Promise(res=>{const tap=e=>{const p=pick(e);if(!p)return;if(p===want){G.cv.removeEventListener('pointerdown',tap);sfx.ding();tag(p,1400);G.tween(500,x=>p.g.scale.setScalar(1+Math.sin(x*Math.PI)*.5));cnt.textContent=`⭐ ${i+1} / ${Q.length}`;res()}else{slips++;sfx.no();wob(p);tag(p,1400);K.say(GL,`That is ${p.en}. ${q[1]}`,`Це ${p.uk}. ${q[2]}`)}};G.cv.addEventListener('pointerdown',tap)});await wait(900)}
+ cnt.remove()}
+
+for(;;){
+ G.cam.position.set(0,7.5,17);G.cam.lookAt(0,-.6,0);orbit=false;sunM.position.x=glow.position.x=SX;sunM.scale.setScalar(1);pl.position.set(SX+5,3,4);P.forEach((p,i)=>{p.home=new T3.Vector3(slotX(i),0,6.6);p.g.position.copy(p.home)});
+ await K.card({title:T('Planet Parade','Парад планет'),text:T('The planets got mixed up! Help Professor Glorb and Pip line them up from the Sun, then start the parade.','Планети переплуталися! Допоможи професорові Ґлорбу й Піпу вишикувати їх від Сонця, а тоді почни парад.'),go:T('Play','Грати')});
+ slips=0;K.steps(['🪐','⭐'],0);await order();K.steps(['🪐','⭐'],1);await quiz();K.steps(['🪐','⭐'],2);K.quiet();
+ const stars=slips<=1?3:slips<=4?2:1;level++;K.store.set('parade_level',level);K.done();K.confetti();sfx.win();
+ await K.card({title:T('What a parade!','Оце парад!'),stars,text:T('Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune. Eight planets, all circling one star: our Sun.','Меркурій, Венера, Земля, Марс, Юпітер, Сатурн, Уран, Нептун. Вісім планет кружляють навколо однієї зорі — нашого Сонця.'),go:T('Again, harder','Ще раз, складніше'),alt:{href:'StargazerCity.dc.html',label:T('Back to the city','До міста')}});
+}
+})();
+</script>
+</body></html>
