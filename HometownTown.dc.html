@@ -236,7 +236,7 @@ class Component extends DCLogic {
     ['post_office', 0, 'Post Office', 'Пошта', 'Career', 'Професія', 'Special Delivery', 'Особлива доставка', 'Sort mail by street and learn your own address.', 'Сортуй листи за вулицями й вивчи свою адресу.', '#4F7FB8'],
     ['fixit_garage', 0, 'Fix-It Garage', 'Майстерня «Полагодь»', 'Career', 'Професія', 'Little Mechanic', 'Маленький механік', 'Match the right tool to each job and change a tire.', 'Добирай інструмент до кожної роботи й міняй колесо.', '#4F7FB8'],
     ['town_hall', 0, 'Town Hall', 'Ратуша', 'Place', 'Місце', 'Mayor for a Day', 'Мер на один день', 'Vote and help your town decide.', 'Голосуй і допомагай містечку вирішувати.', '#E0775A'],
-    ['lemonade_stand', 0, 'Lemonade Stand', 'Лимонадний кіоск', 'Career', 'Професія', 'First Business', 'Моя перша справа', 'Set a price, sell, and count your profit.', 'Признач ціну, продавай і рахуй прибуток.', '#F7D04A'],
+    ['lemonade_stand', 1, 'Lemonade Stand', 'Лимонадний кіоск', 'Career', 'Професія', 'First Business', 'Моя перша справа', 'Set a price, sell, and count your profit.', 'Признач ціну, продавай і рахуй прибуток.', '#F7D04A'],
     ['garden', 0, 'Garden and Market', 'Город і ринок', 'Outdoors', 'Природа', 'Seed to Stand', 'Від зернятка до прилавка', 'Grow food, harvest it and sell it at the market.', 'Вирощуй, збирай урожай і продавай на ринку.', '#72B84B'],
     ['campground', 0, 'Campground', 'Табір', 'Outdoors', 'Природа', 'Pack Your Pack', 'Збери рюкзак', 'Pack for the weather and camp safely.', 'Збирайся за погодою й безпечно ночуй у наметі.', '#7FB3D9'],
     ['balloon_field', 0, 'Balloon Field', 'Поле повітряних куль', 'Outdoors', 'Природа', 'Weather Watch', 'Спостерігач погоди', 'Read the sky and dress for the weather.', 'Читай небо й вдягайся за погодою.', '#A98BD9'],
@@ -2205,7 +2205,7 @@ class Component extends DCLogic {
     const step = (d) => () => this.pick(list[(Math.max(0, i) + d + list.length) % list.length][0], true);
     const sel = s ? { name: uk ? s[3] : s[2], kind: uk ? s[5] : s[4], game: uk ? s[7] : s[6], learn: uk ? s[9] : s[8],
       color: s[10], soft: '#EAF5E1', status: s[1] ? t.open : t.soon, statusBg: s[1] ? '#E3F6EA' : '#EEF0F6', statusInk: s[1] ? '#1F6B43' : '#4A5A78',
-      href: s[0] === 'adrians_house' ? 'https://andreamort.github.io/adrians-quests/' : ({ fire_station: 'FirehouseRescue.dc.html', grocery: 'Shopkeeper.dc.html', ticktock_tower: 'MorningRoutine.dc.html', sortomatic: 'SortItOut.dc.html', bike_loop: 'BikeSafety.dc.html', vincent: 'KittyCare.dc.html', soccer_ball: 'KickIt.dc.html' }[s[0]] || 'Main.dc.html'), playLabel: s[0] === 'adrians_house' ? t.door + ': ' + (uk ? s[7] : s[6]) : t.playNow + ': ' + (uk ? s[7] : s[6]),
+      href: s[0] === 'adrians_house' ? 'https://andreamort.github.io/adrians-quests/' : ({ fire_station: 'FirehouseRescue.dc.html', grocery: 'Shopkeeper.dc.html', ticktock_tower: 'MorningRoutine.dc.html', sortomatic: 'SortItOut.dc.html', bike_loop: 'BikeSafety.dc.html', vincent: 'KittyCare.dc.html', soccer_ball: 'KickIt.dc.html', lemonade_stand: 'LemonadeStand.dc.html' }[s[0]] || 'Main.dc.html'), playLabel: s[0] === 'adrians_house' ? t.door + ': ' + (uk ? s[7] : s[6]) : t.playNow + ': ' + (uk ? s[7] : s[6]),
       go: () => { try { window.localStorage.setItem('ht_game', s[0]); } catch (e) {} } }
       : { name: '', kind: '', game: '', learn: '', color: '#5FAE4E', soft: '#EAF5E1', status: '', statusBg: '#FFFFFF', statusInk: '#1E3A5F', href: 'Main.dc.html', playLabel: '', go: () => {} };
     return {
