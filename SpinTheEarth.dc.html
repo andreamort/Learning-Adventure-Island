@@ -59,7 +59,7 @@ window.addEventListener('pointerup',()=>{drag=false});
 window.__k={spin:a=>{spin+=a;turned+=a},light:id=>light(PL.find(p=>p.id===id)),say:()=>K.sayEl.textContent};
 const ring=$('<div class="ring" style="display:none"></div>');S.appendChild(ring);
 // hold a condition true for a moment to finish a task
-async function until(test,ms=900){ring.style.display='grid';let held=0,last=performance.now();await new Promise(res=>{(function f(now){const dt=now-last;last=now;if(test()&&!drag)held+=dt;else held=Math.max(0,held-dt*2);ring.style.setProperty('--p',Math.min(100,held/ms*100)+'%');if(held>=ms){res();return}requestAnimationFrame(f)})(last)});ring.style.display='none';sfx.ding()}
+async function until(test,ms=900){await wait(1500);ring.style.display='grid';let held=0,last=performance.now();await new Promise(res=>{(function f(now){const dt=now-last;last=now;if(test()&&!drag)held+=dt;else held=Math.max(0,held-dt*2);ring.style.setProperty('--p',Math.min(100,held/ms*100)+'%');if(held>=ms){res();return}requestAnimationFrame(f)})(last)});ring.style.display='none';sfx.ding()}
 let level=K.store.get('spin_level',1),slips=0;
 const N=p=>T(p.en,p.uk),pickP=()=>PL[rnd(0,PL.length-1)];
 
@@ -69,7 +69,7 @@ async function round(){
  for(let i=0;i<5;i++){K.steps(['☀️','🌙','🕛','❓','📅'],i);const k=kinds[i];let p=pickP();
   if(k==='wake'){while(light(p)>0)p=pickP();K.say(GL,`Good morning, ${p.en}! Spin the Earth until ${p.en} turns into the sunlight.`,`Доброго ранку, ${p.uk}! Крути Землю, доки ${p.uk} не повернеться до сонячного світла.`);await until(()=>light(p)>.3);K.say(GL,`Sunrise in ${p.en}! The Sun did not move. The Earth turned.`,`Схід сонця: ${p.uk}! Сонце не рухалося. Це повернулася Земля.`)}
   if(k==='sleep'){while(light(p)<0)p=pickP();K.say(GL,`Bedtime in ${p.en}. Spin until ${p.en} is in the dark.`,`Час спати: ${p.uk}. Крути, доки ${p.uk} не опиниться в темряві.`);await until(()=>light(p)<-.3);K.say(GL,`Good night, ${p.en}. Night is just the side of Earth facing away from the Sun.`,`На добраніч, ${p.uk}. Ніч — це просто той бік Землі, що відвернувся від Сонця.`)}
-  if(k==='noon'){const best=Math.cos((p.lat)*Math.PI/180)*.9;K.say(GL,`Lunch time in ${p.en}! Turn ${p.en} to face the Sun as much as you can.`,`Обід: ${p.uk}! Поверни ${p.uk} якнайбільше до Сонця.`);await until(()=>light(p)>best-(level>2?.06:.12),700);
+  if(k==='noon'){for(let t=0;t<10&&light(p)>Math.cos(p.lat*Math.PI/180)*.9-.4;t++)p=pickP();const best=Math.cos((p.lat)*Math.PI/180)*.9;K.say(GL,`Lunch time in ${p.en}! Turn ${p.en} to face the Sun as much as you can.`,`Обід: ${p.uk}! Поверни ${p.uk} якнайбільше до Сонця.`);await until(()=>light(p)>best-(level>2?.06:.12),700);
    K.say(GL,`Noon in ${p.en}. The Sun is at its highest.`,`Полудень: ${p.uk}. Сонце найвище.`);await wait(2400);
    // the question uses this frozen moment
    const q=PL.filter(x=>x!==p&&Math.abs(light(x))>.25)[0]||PL.find(x=>x!==p);locked=true;vel=0;const awake=light(q)>0;
