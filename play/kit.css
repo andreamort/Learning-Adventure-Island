@@ -32,3 +32,4 @@ html,body{margin:0;height:100%;background:#10142b;overflow:hidden;font-family:Nu
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
 .k-rot{display:none}
 @media (orientation:portrait) and (max-width:700px){.k-rot{display:flex;position:fixed;left:0;right:0;bottom:4vh;justify-content:center;z-index:99;pointer-events:none}.k-rot span{padding:10px 16px;border-radius:999px;background:#fff;font:800 15px Nunito,sans-serif}}
+.k-pass{pointer-events:none}.k-pass>*{pointer-events:auto}

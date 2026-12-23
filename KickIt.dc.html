@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Kick It · Hometown</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./play/kit.css">
+<script src="./_runtime/lai-knowledge.js"></script>
+<script src="./assets/8368cef67b5cb2009c4e4164fdfb6777.js"></script>
+<style>
+.num{position:absolute;right:3cqw;top:3cqw;min-width:13cqw;text-align:center;background:#fff;border-radius:3cqw;padding:.6cqw 2cqw 1cqw;box-shadow:0 .6cqw 0 rgba(29,43,100,.22);z-index:20}
+.num b{display:block;font:700 8cqw/1 Fredoka,Nunito}.num small{font:900 1.5cqw Nunito;color:#5b6aa3;text-transform:uppercase;letter-spacing:.06em}
+.num.bump b{animation:kpop .25s}
+.whistle{position:absolute;right:3cqw;bottom:4cqw;width:15cqw;height:15cqw;border:0;border-radius:50%;background:#3fcf7a;box-shadow:0 .9cqw 0 #249a53;font:700 2.3cqw/1.1 Fredoka,Nunito;color:#063d1d;cursor:pointer;z-index:20}
+.whistle:active{transform:translateY(.5cqw);box-shadow:0 .4cqw 0 #249a53}
+.goalflash{position:absolute;inset:0;display:grid;place-items:center;font:700 14cqw Fredoka,Nunito;color:#fff;text-shadow:0 .8cqw 0 #1d2b64;pointer-events:none;animation:kpop .5s;z-index:22}
+</style></head>
+<body>
+<script src="./play/kit.js"></script>
+<script src="./play/k3.js"></script>
+<script>
+(async function(){
+const {T,$,sfx,wait,rnd}=K;
+K.init({id:'KickIt',title:'Kick It',titleUk:'Удар!',back:'HometownTown.dc.html'});
+const G=K.three({sky:'#9fd8ff',fog:'#bfe6ff',fogNear:40,fogFar:95,tick:step}),T3=G.T,S=K.stage;
+G.cam.position.set(0,4.6,12.5);G.cam.lookAt(0,3.5,-6);
+const UKN=['нуль','один','два','три','чотири','п’ять','шість','сім','вісім','дев’ять','десять','одинадцять','дванадцять','тринадцять','чотирнадцять','п’ятнадцять','шістнадцять','сімнадцять','вісімнадцять','дев’ятнадцять','двадцять'];
+const ENN=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty'];
+const W=n=>K.uk()?UKN[n]:ENN[n];
+
+// ---------- the pitch ----------
+const grass=document.createElement('canvas');grass.width=grass.height=512;{const g=grass.getContext('2d');for(let i=0;i<8;i++){g.fillStyle=i%2?'#63c56b':'#58b961';g.fillRect(0,i*64,512,64)}}
+const gt=new T3.CanvasTexture(grass);gt.wrapS=gt.wrapT=T3.RepeatWrapping;gt.repeat.set(1,3);if(T3.sRGBEncoding)gt.encoding=T3.sRGBEncoding;
+const ground=G.mesh(new T3.PlaneGeometry(44,70),G.mat('#fff',{map:gt,roughness:.95}),0,0,-12,false);ground.rotation.x=-Math.PI/2;G.scene.add(ground);
+const line=(w,d,x,z)=>{const m=G.mesh(new T3.PlaneGeometry(w,d),new T3.MeshBasicMaterial({color:'#f4fff0'}),x,.02,z,false);m.rotation.x=-Math.PI/2;m.receiveShadow=false;G.scene.add(m)};
+line(16,.18,0,-10.5);line(.18,5.6,-8,-13.3);line(.18,5.6,8,-13.3);line(30,.18,0,-16.1);
+const ring=G.mesh(new T3.RingGeometry(3.4,3.58,48),new T3.MeshBasicMaterial({color:'#f4fff0'}),0,.02,-2,false);ring.rotation.x=-Math.PI/2;ring.receiveShadow=false;G.scene.add(ring);
+// goal
+const GZ=-16,GW=7.4,GH=3;const post=G.mat('#ffffff',{roughness:.4});
+[[-GW/2,GH/2,GZ,.2,GH],[GW/2,GH/2,GZ,.2,GH]].forEach(p=>G.scene.add(G.mesh(new T3.CylinderGeometry(.13,.13,p[4],12),post,p[0],p[1],p[2])));
+const bar=G.mesh(new T3.CylinderGeometry(.13,.13,GW+.26,12),post,0,GH,GZ);bar.rotation.z=Math.PI/2;G.scene.add(bar);
+const netc=document.createElement('canvas');netc.width=netc.height=128;{const g=netc.getContext('2d');g.strokeStyle='rgba(255,255,255,.9)';g.lineWidth=5;g.strokeRect(0,0,128,128)}
+const nt=new T3.CanvasTexture(netc);nt.wrapS=nt.wrapT=T3.RepeatWrapping;nt.repeat.set(12,5);
+const net=G.mesh(new T3.PlaneGeometry(GW,GH),new T3.MeshBasicMaterial({map:nt,transparent:true,side:T3.DoubleSide}),0,GH/2,GZ-1.6,false);G.scene.add(net);
+// hills, trees, clouds: a soft toy horizon
+for(let i=0;i<9;i++){const h=G.mesh(new T3.SphereGeometry(8+Math.random()*6,24,16),G.mat(i%2?'#8fd487':'#7cc978'),-48+i*12,-4,-44-Math.random()*8,false);h.scale.y=.6;G.scene.add(h)}
+for(let i=0;i<10;i++){const x=(i<5?-1:1)*(13+Math.random()*6),z=-3-Math.random()*22;G.scene.add(G.mesh(new T3.CylinderGeometry(.25,.3,1.4,10),G.mat('#9a6b43'),x,.7,z));const c=G.mesh(new T3.SphereGeometry(1.3+Math.random()*.5,16,12),G.mat(['#4fae5c','#6cc46a','#3f9e58'][i%3]),x,2.3,z);G.scene.add(c)}
+const clouds=[];for(let i=0;i<5;i++){const c=new T3.Group();for(let j=0;j<3;j++){const b=G.mesh(new T3.SphereGeometry(1.6+Math.random(),14,10),new T3.MeshBasicMaterial({color:'#fff'}),j*1.9-1.9,Math.random()*.5,0,false);c.add(b)}c.position.set(-30+i*15,13+Math.random()*4,-40);G.scene.add(c);clouds.push(c)}
+
+// ---------- the ball ----------
+const bc=document.createElement('canvas');bc.width=256;bc.height=128;{const g=bc.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,256,128);g.fillStyle='#27305c';[[32,30],[96,70],[160,28],[224,72],[64,108],[192,112],[128,0],[0,84],[256,84]].forEach(p=>{g.beginPath();for(let k=0;k<5;k++){const a=k/5*6.283-1.57;g.lineTo(p[0]+Math.cos(a)*17,p[1]+Math.sin(a)*17)}g.fill()})}
+const bt=new T3.CanvasTexture(bc);if(T3.sRGBEncoding)bt.encoding=T3.sRGBEncoding;
+const BR=.48,ball=G.mesh(new T3.SphereGeometry(BR,28,20),G.mat('#fff',{map:bt,roughness:.5}),0,BR,2);G.scene.add(ball);
+const bv=new T3.Vector3();let mode='idle',flight=null;
+const HOME=new T3.Vector3(0,BR,2);
+
+// ---------- people ----------
+const shirts=['#ff6b5b','#3fa0f0','#ffc23d','#8b6cf0','#3ccf9a'],skins=['#f3c9a5','#d9a06f','#8d5a3b','#f6d7bd','#b97a4e'],hairs=['#6b4423','#1f1a17','#d9a441','#a8482a','#3a2a20'];
+let mates=[],defender=null,goalie=null;
+function clearPeople(){mates.forEach(m=>G.scene.remove(m));mates=[];if(defender){G.scene.remove(defender);defender=null}if(goalie){G.scene.remove(goalie);goalie=null}}
+function addMate(n,x,z,i){const m=K.toy(G,shirts[i%5],skins[(i*2)%5],hairs[(i*3)%5]);m.position.set(x,0,z);const l=G.label(n,'#fff','#1d2b64');l.scale.set(1.5,1.5,1);l.position.y=3.3;m.add(l);m.userData.n=n;G.scene.add(m);mates.push(m);return m}
+
+const scr=v=>{const q=v.clone().project(G.cam),b=G.cv.getBoundingClientRect();return[Math.round(b.left+(q.x+1)/2*b.width),Math.round(b.top+(1-q.y)/2*b.height)]};
+// ---------- HUD ----------
+const hud=$('<div class="num" style="display:none"><small></small><b>0</b></div>');S.appendChild(hud);
+const setNum=(n,lab)=>{hud.style.display='block';hud.querySelector('b').textContent=n;if(lab!=null)hud.querySelector('small').textContent=lab;hud.classList.remove('bump');void hud.offsetWidth;hud.classList.add('bump')};
+const ICONS=['⚽','👟','🥅','👟','🥅'];
+let match=K.store.get('kick_level',1),level=Math.ceil(match/2),slips=0,busy=false;
+
+function step(dt,t){
+ clouds.forEach(c=>{c.position.x+=dt*.35;if(c.position.x>40)c.position.x=-40});
+ if(goalie&&goalie.userData.go){const u=goalie.userData;goalie.position.x=Math.sin(t*u.sp+u.ph)*(GW/2-.9)}
+ if(defender){const u=defender.userData;defender.position.x=Math.sin(t*u.sp)*u.w}
+ if(mode==='juggle'){bv.y-=17*dt;ball.position.y+=bv.y*dt;ball.rotation.x+=dt*4;
+  if(ball.position.y<BR){ball.position.y=BR;if(Math.abs(bv.y)>1.2){bv.y=-bv.y*.55;sfx.drop()}else bv.y=0}}
+ if(flight){const f=flight;f.t+=dt;const p=Math.min(1,f.t/f.d);ball.position.lerpVectors(f.a,f.b,p);ball.position.y+=Math.sin(p*Math.PI)*f.h;ball.rotation.x-=dt*14;
+  if(f.block&&!f.blocked&&defender&&Math.abs(ball.position.z-defender.position.z)<.35&&Math.abs(ball.position.x-defender.position.x)<1){f.blocked=true;flight=null;f.done('blocked')}
+  else if(p>=1){flight=null;f.done('there')}}
+}
+const fly=(to,d,h,block)=>new Promise(res=>{flight={a:ball.position.clone(),b:to.clone(),t:0,d,h,block,done:res}});
+const back=async()=>{await fly(HOME,.5,.6);ball.position.copy(HOME)};
+
+// ---------- 1: count your kicks ----------
+async function juggle(target){
+ clearPeople();mode='juggle';ball.position.set(0,BR,2);bv.set(0,0,0);let n=0;setNum(0,T('kicks','удари'));
+ const wh=$(`<button class="whistle">${T('Done!','Готово!')}</button>`);S.appendChild(wh);
+ K.say(T('Coach','Тренер'),`Kick the ball ${target} times. Count out loud, then press Done.`,`Вдар по м’ячу ${target} разів. Рахуй уголос, а тоді натисни «Готово».`);
+ return new Promise(res=>{
+  const tap=e=>{if(busy)return;const q=scr(ball.position),bx=G.cv.getBoundingClientRect(),d=Math.hypot(q[0]-e.clientX,q[1]-e.clientY)/bx.height;
+   if(d<.13){bv.y=8.4;n++;sfx.boing();setNum(n);K.hush();K.speak(W(Math.min(n,20)))}};
+  G.cv.addEventListener('pointerdown',tap);
+  wh.onclick=async()=>{if(busy)return;busy=true;
+   if(n===target){sfx.ding();K.say(T('Coach','Тренер'),`${target}! You counted every kick.`,`${target}! Ти порахував кожен удар.`);G.cv.removeEventListener('pointerdown',tap);wh.remove();await wait(2200);busy=false;res()}
+   else{slips++;sfx.no();const more=n<target;K.say(T('Coach','Тренер'),more?`That was ${n}. We need ${target}. Keep kicking!`:`That was ${n}. Too many! Start again and stop at ${target}.`,more?`Це було ${n}. Треба ${target}. Бий ще!`:`Це було ${n}. Забагато! Почни знову й зупинись на ${target}.`);if(!more){n=0;setNum(0)}await wait(600);busy=false}}})}
+
+// ---------- 2: pass to the right number ----------
+async function pass(){
+ clearPeople();mode='idle';hud.style.display='none';await back();
+ const count=Math.min(5,2+level),max=level>=3?10:Math.min(10,4+level*2),nums=[];while(nums.length<count){const v=rnd(1,max);if(!nums.includes(v))nums.push(v)}
+ nums.forEach((n,i)=>{const a=(i/(count-1)-.5)*1.5;addMate(n,Math.sin(a)*8.5,-6-Math.cos(a)*3.5+rnd(-1,1)*.4,i)});
+ if(level>=2){defender=K.toy(G,'#39456e','#f3c9a5','#1f1a17');defender.position.set(0,0,-1.8);defender.userData={sp:Math.min(1.6,.8+level*.1),w:4.5};G.scene.add(defender)}
+ const want=nums[rnd(0,count-1)];let q=String(want),qs=W(want);
+ if(level>=3&&want>=2){const a=rnd(1,want-1);q=`${a} + ${want-a}`;qs=T(`${W(a)} plus ${W(want-a)}`,`${W(a)} плюс ${W(want-a)}`)}
+ setNum(q,T('pass to','пас на'));
+ K.say(T('Coach','Тренер'),q.includes('+')?`How much is ${qs}? Pass to that number.`:`Pass to number ${qs}. Tap that player.`,q.includes('+')?`Скільки буде ${qs}? Дай пас на це число.`:`Дай пас номеру ${qs}. Торкнися гравця.`);
+ return new Promise(res=>{
+  const tap=async e=>{if(busy)return;const bx=G.cv.getBoundingClientRect();let m=null,best=bx.height*.16;mates.forEach(x=>{const q=scr(x.position.clone().setY(1.5)),d=Math.hypot(q[0]-e.clientX,q[1]-e.clientY);if(d<best){best=d;m=x}});
+   if(!m)return;busy=true;sfx.whoosh();const how=await fly(new T3.Vector3(m.position.x,BR,m.position.z+.8),.75,1.1,!!defender);
+   if(how==='blocked'){slips++;sfx.no();defender.jump();K.say(T('Coach','Тренер'),'Blocked! Wait until the path is clear.','Перехоплено! Зачекай, поки шлях вільний.');await back();busy=false;return}
+   if(m.userData.n===want){sfx.ding();m.jump();K.say(T('Coach','Тренер'),`Yes! ${q.includes('+')?q+' = '+want:'Number '+want}. Great pass!`,`Так! ${q.includes('+')?q+' = '+want:'Номер '+want}. Чудовий пас!`);G.cv.removeEventListener('pointerdown',tap);await wait(2000);await back();busy=false;res()}
+   else{slips++;sfx.no();m.no();K.say(T('Coach','Тренер'),`That is number ${m.userData.n}. Find ${q}.`,`Це номер ${m.userData.n}. Знайди ${q}.`);await back();busy=false}};
+  G.cv.addEventListener('pointerdown',tap)})}
+
+// ---------- 3: shoot past the keeper ----------
+async function shoot(){
+ clearPeople();mode='idle';hud.style.display='none';await back();
+ goalie=K.toy(G,'#ffc23d','#d9a06f','#1f1a17');goalie.position.set(0,0,GZ+.5);goalie.scale.setScalar(1.25);goalie.userData={go:true,sp:Math.min(1.5,.7+level*.1),ph:Math.random()*6};G.scene.add(goalie);
+ let goals=0;const need=level>=3?2:1;setNum(need>1?`0/${need}`:'⚽',T('goals','голи'));
+ K.say(T('Coach','Тренер'),'Shoot! Tap an empty spot in the goal, away from the keeper.','Бий! Торкнися вільного місця у воротах, подалі від воротаря.');
+ return new Promise(res=>{
+  const tap=async e=>{if(busy)return;const p=G.hit(e,'z',GZ);if(!p)return;busy=true;sfx.whoosh();
+   const inside=Math.abs(p.x)<GW/2-.2&&p.y>0&&p.y<GH-.15;p.y=Math.max(BR,p.y);await fly(p,.5,inside?.4:1.4);
+   const saved=inside&&Math.abs(goalie.position.x-p.x)<1;
+   if(inside&&!saved){goals++;sfx.win();K.confetti();const f=$(`<div class="goalflash">${T('GOAL!','ГОЛ!')}</div>`);S.appendChild(f);setTimeout(()=>f.remove(),1300);if(need>1)setNum(`${goals}/${need}`);G.tween(400,q=>{net.position.z=GZ-1.6-Math.sin(q*Math.PI)*.6});
+    if(goals>=need){goalie.userData.go=false;K.say(T('Coach','Тренер'),'Goal! You aimed where the keeper was not.','Гол! Ти цілився туди, де не було воротаря.');G.cv.removeEventListener('pointerdown',tap);await wait(2200);await back();busy=false;res();return}
+    await wait(900)}
+   else{slips++;sfx.no();if(saved){goalie.jump();K.say(T('Coach','Тренер'),'Saved! Watch the keeper, then aim for the open side.','Впіймав! Стеж за воротарем і ціль у вільний бік.')}else K.say(T('Coach','Тренер'),'Wide! Tap inside the goal posts.','Мимо! Торкнися всередині воріт.');await wait(500)}
+   await back();busy=false};
+  G.cv.addEventListener('pointerdown',tap)})}
+
+window.__k={ball:()=>scr(ball.position),mates:()=>mates.map(m=>[m.userData.n,...scr(m.position.clone().setY(1.2))]),want:()=>hud.querySelector('b').textContent,open:()=>{const x=goalie.position.x>0?-2.6:2.6;return scr(new T3.Vector3(x,1.2,GZ))},def:()=>defender?defender.position.x:null};
+// ---------- match loop ----------
+for(;;){
+ await K.card({title:T('Kick It','Удар!'),text:T(`Match ${match}. Count your kicks, pass to the right number, and score!`,`Матч ${match}. Рахуй удари, давай пас на правильний номер і забивай!`),go:T('Play','Грати')});
+ slips=0;const plays=[()=>juggle(Math.min(15,rnd(2+level,3+level*2))),pass,shoot,pass,shoot];
+ for(let i=0;i<plays.length;i++){K.steps(ICONS,i);await plays[i]();sfx.coin()}
+ K.steps(ICONS,5);K.quiet();clearPeople();hud.style.display='none';
+ const stars=slips<=1?3:slips<=4?2:1;match++;level=Math.ceil(match/2);K.store.set('kick_level',match);K.done();K.confetti();sfx.win();
+ await K.card({title:T('Full time!','Фінальний свисток!'),stars,text:T('You counted, you passed, you scored. Next match the keeper gets quicker.','Ти рахував, пасував і забивав. У наступному матчі воротар буде швидший.'),go:T('Next match','Наступний матч'),alt:{href:'HometownTown.dc.html',label:T('Back to town','До містечка')}});
+}
+})();
+</script>
+</body></html>

@@ -249,7 +249,7 @@ class Component extends DCLogic {
     ['sortomatic', 1, 'Sort-o-Matic', 'Сортобот', 'Landmark', 'Дивовижа', 'Sort It Out', 'Розсортуй', 'Sort trash, recycling and compost.', 'Сортуй сміття, вторсировину й компост.', '#5FAE4E'],
     ['prometheus', 0, 'Prometheus Culture House', 'Палац культури «Прометей»', 'Place', 'Місце', 'Showtime', 'Виходимо на сцену', 'Sing, dance and put on a show. Inspired by the real Prometheus in Burshtyn, Ukraine.', 'Співай, танцюй і став виставу. За мотивами справжнього «Прометея» в Бурштині.', '#E58F8F'],
     ['stadium', 0, 'Stadium', 'Стадіон', 'Outdoors', 'Природа', 'Team Player', 'Командний гравець', 'Warm up, take turns, play fair and cheer for both teams.', 'Розминайся, грай по черзі, чесно, і підбадьорюй обидві команди.', '#2F7FE0'],
-    ['soccer_ball', 0, 'Giant Soccer Ball', 'Велетенський м’яч', 'Landmark', 'Дивовижа', 'Kick It', 'Удар!', 'Count your kicks and practice passing.', 'Рахуй удари й тренуй передачі.', '#3A3D44'],
+    ['soccer_ball', 1, 'Giant Soccer Ball', 'Велетенський м’яч', 'Landmark', 'Дивовижа', 'Kick It', 'Удар!', 'Count your kicks and practice passing.', 'Рахуй удари й тренуй передачі.', '#3A3D44'],
     ['vincent', 1, 'Vincent the Cat', 'Кіт Вінсент', 'Landmark', 'Дивовижа', 'Kitty Care', 'Догляд за котиком', 'Feed, brush and play with Vincent, and learn what a cat needs every day.', 'Годуй, розчісуй і грайся з Вінсентом та дізнайся, що потрібно котику щодня.', '#E58A3A']
   ]; }
   CHIPS() { return ['adrians_house', 'prometheus', 'acorn_bank', 'hospital', 'fishing_dock', 'train_station']; }
@@ -2205,7 +2205,7 @@ class Component extends DCLogic {
     const step = (d) => () => this.pick(list[(Math.max(0, i) + d + list.length) % list.length][0], true);
     const sel = s ? { name: uk ? s[3] : s[2], kind: uk ? s[5] : s[4], game: uk ? s[7] : s[6], learn: uk ? s[9] : s[8],
       color: s[10], soft: '#EAF5E1', status: s[1] ? t.open : t.soon, statusBg: s[1] ? '#E3F6EA' : '#EEF0F6', statusInk: s[1] ? '#1F6B43' : '#4A5A78',
-      href: s[0] === 'adrians_house' ? 'https://andreamort.github.io/adrians-quests/' : ({ fire_station: 'FirehouseRescue.dc.html', grocery: 'Shopkeeper.dc.html', ticktock_tower: 'MorningRoutine.dc.html', sortomatic: 'SortItOut.dc.html', bike_loop: 'BikeSafety.dc.html', vincent: 'KittyCare.dc.html' }[s[0]] || 'Main.dc.html'), playLabel: s[0] === 'adrians_house' ? t.door + ': ' + (uk ? s[7] : s[6]) : t.playNow + ': ' + (uk ? s[7] : s[6]),
+      href: s[0] === 'adrians_house' ? 'https://andreamort.github.io/adrians-quests/' : ({ fire_station: 'FirehouseRescue.dc.html', grocery: 'Shopkeeper.dc.html', ticktock_tower: 'MorningRoutine.dc.html', sortomatic: 'SortItOut.dc.html', bike_loop: 'BikeSafety.dc.html', vincent: 'KittyCare.dc.html', soccer_ball: 'KickIt.dc.html' }[s[0]] || 'Main.dc.html'), playLabel: s[0] === 'adrians_house' ? t.door + ': ' + (uk ? s[7] : s[6]) : t.playNow + ': ' + (uk ? s[7] : s[6]),
       go: () => { try { window.localStorage.setItem('ht_game', s[0]); } catch (e) {} } }
       : { name: '', kind: '', game: '', learn: '', color: '#5FAE4E', soft: '#EAF5E1', status: '', statusBg: '#FFFFFF', statusInk: '#1E3A5F', href: 'Main.dc.html', playLabel: '', go: () => {} };
     return {
