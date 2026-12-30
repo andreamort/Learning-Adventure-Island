@@ -97,7 +97,12 @@
         if (parent) {
           const k = Math.round(f / parent.f);
           const rel = a / parent.strength;
-          if (now - parent.since > 40 && a > Math.max(.0015, key.prevAmp * 1.35)) key.attack = now;
+          // A new treble note over a continuing bass can partially cancel
+          // at the fundamental. Its second or third partial still rises.
+          const upperAttack = goal && k >= 3 && now-parent.since > 96 && (
+            (a > key.prevAmp*1.10 && b > key.prevSecond*1.27 && b > .085*loud) ||
+            (c > key.prevThird*1.27 && c > .12*loud && a > .26*loud));
+          if (now-parent.since > 40 && a > .0015 && (a > key.prevAmp*1.35 || upperAttack)) key.attack = now;
           const rising = now - key.attack < 70;
           // On a fifth plus an octave the upper fundamental can even get
           // quieter on attack. Look for its upper partials over several frames.
@@ -119,7 +124,8 @@
         const present = root && separate && level > Math.max(.0018, loud*(goal ? .09 : .15));
         const was = key.level, lastAmp = key.prevAmp;
         key.level = level;
-        key.prevAmp = a;
+        if (a > .001 && a > (lastAmp || 0)*1.18 && a > level*.25) key.riseAt = now;
+        key.prevAmp = a; key.prevSecond = b; key.prevThird = c;
         const residual = key.down && level > key.peak * .19 && (b > .07*loud || a > .08*loud);
         if ((present && (goal || a > .085*loud)) || residual) sources.push({f, a, c, strength:Math.max(a,b,c,.0001), since:key.down ? key.last : now});
         if (!present) {
@@ -132,7 +138,7 @@
         }
         key.quiet = 0;
         key.floor = Math.min(key.floor, level);
-        if (key.down && now - key.last > 135 && level > key.floor * 1.49 && level > was * 1.12 &&
+        if (key.down && now - key.last > (parent ? 135 : 110) && level > key.floor * 1.49 && level > was * 1.12 &&
             level > key.peak * .5 && a > lastAmp * 1.08 && a > level * .25) {
           key.down = false;
           key.votes = 0;
@@ -141,7 +147,10 @@
         if (++key.votes < (goal ? 3 : 4) || now - key.last < 130) continue;
         key.down = true; key.last = now; key.peak = key.floor = level;
         // During a demo or spoken cue keep tracking held notes without scoring.
-        if (!muted && (goal || (!parent && a > loud * .55 && sources.length === 1))) struck.push(m);
+        // A fading bass can leave a louder octave behind. Only an actual
+        // fresh attack should ever cost the player a perfect run.
+        const wrong = !parent && now-key.riseAt < 115 && a > loud*.55 && sources.length === 1;
+        if (!muted && (goal || wrong)) struck.push(m);
       }
       return struck;
     }
