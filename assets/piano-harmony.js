@@ -60,6 +60,12 @@
     read(samples, now, wanted, muted = false) {
       if (now - this.lastFrame < 13) return [];
       this.lastFrame = now;
+      // A lesson keeps one Set for the whole chord as each hand arrives.
+      // A different Set starts the next group, even for repeated pitches.
+      if (this.wanted !== wanted) {
+        this.groupStart = this.wanted ? now : -Infinity;
+        this.wanted = wanted;
+      }
       const peaks = this.spectrum(samples);
       let loud = 0;
       for (const p of peaks) if (p.frequency < 2100) loud = Math.max(loud, p.amp);
@@ -125,6 +131,8 @@
         const was = key.level, lastAmp = key.prevAmp;
         key.level = level;
         if (a > .001 && a > (lastAmp || 0)*1.18 && a > level*.25) key.riseAt = now;
+        if (level > .001 && level > was*1.1 && (a > (lastAmp || 0)*1.12 ||
+            (b > (key.prevSecond || 0)*1.2 && c > (key.prevThird || 0)*1.2))) key.fresh = now;
         key.prevAmp = a; key.prevSecond = b; key.prevThird = c;
         const residual = key.down && level > key.peak * .19 && (b > .07*loud || a > .08*loud);
         if ((present && (goal || a > .085*loud)) || residual) sources.push({f, a, c, strength:Math.max(a,b,c,.0001), since:key.down ? key.last : now});
@@ -150,7 +158,11 @@
         // A fading bass can leave a louder octave behind. Only an actual
         // fresh attack should ever cost the player a perfect run.
         const wrong = !parent && now-key.riseAt < 115 && a > loud*.55 && sources.length === 1;
-        if (!muted && (goal || wrong)) struck.push(m);
+        // The analysis window overlaps the previous group. A key ringing
+        // through that boundary must not pay for the next group's note.
+        const onset = Math.max(key.fresh ?? -Infinity, key.attack ?? -Infinity);
+        const isNew = onset >= this.groupStart + 30;
+        if (!muted && (goal ? isNew : wrong)) struck.push(m);
       }
       return struck;
     }
