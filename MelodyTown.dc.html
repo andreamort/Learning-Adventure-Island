@@ -23,6 +23,9 @@
 <script src="./_runtime/terrain.js?v=8e628308d0"></script>
 <script src="./_runtime/explore.js?v=8e628308d0"></script>
 <script src="./_runtime/walk.js?v=8e628308d0"></script>
+<link rel="stylesheet" href="./assets/melody-gold.css">
+<script src="./assets/melody-gold.js"></script>
+<script src="./assets/melody-sky.js"></script>
 </head>
 <body>
 <x-dc>
@@ -216,6 +219,7 @@ class Component extends DCLogic {
   componentDidUpdate() { if (this.labelLang && this.labelLang !== this.L()) { try { this.makeLabels(); } catch (e) {} } }
   componentWillUnmount() {
     this.heroControl?.destroy();
+    this.nightShow?.destroy();
     this.dead = true;clearTimeout(this.hintTimer);if(this.mirror)this.mirror.dispose(); clearTimeout(this.wait);
     try { if (this.audio) { this.audio.pause(); this.audio.src = ''; } } catch (e) {}
     if (this.raf) cancelAnimationFrame(this.raf);
@@ -270,6 +274,7 @@ class Component extends DCLogic {
       if (this.dead) return;
       const root = gltf.scene; scene.add(root); this.root = root;
       this.installRecord(root);
+      this.nightShow = window.MelodySky?.(this);
       const mk = () => { try { this.makeLabels(); } catch (e) {} };
       try { (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(mk, mk); } catch (e) { mk(); }
       this.setState({ loading: false });
@@ -321,6 +326,7 @@ class Component extends DCLogic {
         l.visible = id === picked || id === hv;
         if (pn) { pn.position.copy(l.position); pn.visible = !l.visible; }
       });
+      this.nightShow?.step(dt,play);
       if(this.reflectRecord)this.reflectRecord();
       window.WhyoWalk?.step(this);
       if (this.post) { try { this.post.render(scene, cam); } catch (e) { this.post = null; renderer.setRenderTarget(null); renderer.render(scene, cam); } } else renderer.render(scene, cam);
@@ -342,9 +348,11 @@ class Component extends DCLogic {
         vec4 p=modelViewMatrix*vec4(position,1.);
         eye=-p.xyz;clip=projectionMatrix*p;gl_Position=clip;
       }`;
-    const shader=body=>new T.ShaderMaterial({side:T.DoubleSide,uniforms:{echo:{value:mirror.texture}},
+    this.starlight = {value:0};
+    this.starlightTime = {value:0};
+    const shader=body=>new T.ShaderMaterial({side:T.DoubleSide,uniforms:{echo:{value:mirror.texture},night:this.starlight,showTime:this.starlightTime},
       vertexShader,fragmentShader:common+`
-      varying vec3 daylight;uniform sampler2D echo;
+      varying vec3 daylight;uniform sampler2D echo;uniform float night;uniform float showTime;
       void main(){
         vec3 rgb=daylight;
         vec3 n=normalize(N),v=normalize(eye),r=reflect(-v,n);
@@ -371,6 +379,12 @@ class Component extends DCLogic {
       }else if(finishId>3.5){
         rgb=rgb*.82+vec3(.128,.089,.106)*(.45*key+.27*soft+.33*edge);
       }else{rgb+=vec3(.026,.018,.017)*(key+soft+.44*edge);}
+      if(night>0.){
+        float light=.5+.5*cos(showTime*1.4+pos.x*.68-pos.z*.23);
+        vec3 glow=mix(vec3(1.,.32,.13),vec3(.17,.9,1.),light);
+        vec3 moon=rgb*vec3(.56,.55,.88)+vec3(.022,.018,.063);
+        rgb=mix(rgb,moon+glow*(.17*edge+.038*light)+vec3(.21,.12,.05)*key,night);
+      }
     `);
     const lamps=shader('rgb=vec3(1.,.79,.41)+daylight*.25;');
     const vinyl=shader(`
@@ -398,6 +412,13 @@ class Component extends DCLogic {
       rgb+=top*band*dash*vec3(1.,.61,.23)*(.19+.77*gleam)*(1.-smoothstep(.018,.042+fwidth(radius),abs(radius-4.08)));
       rgb+=top*vec3(.082,.055,.046)*pow(.5+.5*cos(2.*a+radius*.24),14.)*smoothstep(8.3,11.8,radius);
       rgb+=.027*vec3(.89,.64,.57)*exp(-abs(radius-11.944)*93.);
+      if(night>0.){
+        float dotLight=pow(max(0.,cos(56.*atan(pos.z,pos.x))),8.);
+        float wave=.5+.5*cos(6.*atan(pos.z,pos.x)+showTime*2.);
+        vec3 lightColor=mix(vec3(.15,.97,1.),vec3(1.,.27,.61),wave);
+        float glow=exp(-abs(radius-11.73)*6.)*(.23+dotLight*1.5);
+        rgb+=night*top*lightColor*(glow+band*.12+.07*sheen);
+      }
     `);
     // A narrow run-out band keeps rotating under the promenade when an
     // instrument is selected. Its highlights are independent of the camera.
